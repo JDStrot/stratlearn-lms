@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { CourseArt } from "@/app/learn/course-art";
+import { FINE_PRINT_LABEL, disclaimerFor } from "@/lib/disclaimers";
 
 /**
  * Shows a course inside an iframe and listens for its completion message.
@@ -192,6 +193,7 @@ function FinishScreen({
   info: { certificate: string | null; share: string | null } | null;
 }) {
   const [copied, setCopied] = useState(false);
+  const fine = disclaimerFor(slug, es ? "es" : "en");
   async function share() {
     if (!info?.share) return;
     const url = `${window.location.origin}/share/${info.share}`;
@@ -250,6 +252,12 @@ function FinishScreen({
                 {copied ? (es ? "¡Enlace copiado!" : "Link copied!") : es ? "Compartir" : "Share"}
               </button>
             </div>
+            {fine && (
+              <p role="note" className="border-t border-line pt-4 text-left text-xs leading-relaxed text-muted">
+                <span className="mb-0.5 block font-bold uppercase tracking-wider">{FINE_PRINT_LABEL[es ? "es" : "en"]}</span>
+                {fine}
+              </p>
+            )}
           </div>
         </section>
       </div>

@@ -56,6 +56,14 @@ export default function Terms() {
           for any site-specific training a regulator requires.
         </li>
         <li>
+          Courses share general information for training only. Health and fitness courses are not medical advice and do
+          not replace a doctor or other health professional; in an emergency, call 911. Courses about laws and workplace
+          rules are not legal advice. Laws differ by state and city and change over time, and we can&apos;t promise every
+          course matches every rule where you work. Follow your employer&apos;s policies, and check official sources (such
+          as osha.gov or your state&apos;s website) or a qualified professional for your own situation. Courses with
+          health, legal or safety content show a short &quot;Fine print&quot; note saying the same.
+        </li>
+        <li>
           Certificates show that a learner finished a course and passed its final check on the date shown. Anyone with a
           certificate code can check it on our verify page.
         </li>
