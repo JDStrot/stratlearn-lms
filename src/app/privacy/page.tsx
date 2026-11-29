@@ -69,8 +69,25 @@ export default function Privacy() {
         <li><strong>Anyone with your certificate code</strong> can check the certificate: your name, the course, your employer&apos;s name and the dates.</li>
         <li><strong>Anyone with a badge link you share</strong> sees your first name, the course and the date. No scores.</li>
         <li><strong>STRATLEARN staff</strong> see information only when needed to support your employer or run the Service.</li>
-        <li><strong>Service providers</strong> that host the platform and send email for us (listed below). They may use the information only to provide their service to us.</li>
+        <li><strong>Service providers</strong> that host the platform, send email, and help draft custom courses for us (listed below). They may use the information only to provide their service to us.</li>
         <li><strong>Authorities</strong>, if the law requires it.</li>
+      </ul>
+
+      <h2>AI tools</h2>
+      <ul>
+        <li>
+          The learning platform does not send your training information, scores or questions to AI tools. Questions you
+          send through Ask a trainer are answered by a person.
+        </li>
+        <li>
+          If your employer orders a custom course, we use AI tools (today, Claude by Anthropic) to help turn your
+          employer&apos;s policies and handbooks into a course. We ask employers not to include workers&apos; personal
+          information in those materials.
+        </li>
+        <li>
+          We use AI tools only on business plans whose terms say the provider does not use our content to train its AI
+          models. A person at STRATLEARN reviews every custom course before it is delivered.
+        </li>
       </ul>
 
       <h2>How long we keep it</h2>

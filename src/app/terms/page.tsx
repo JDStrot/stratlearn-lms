@@ -72,6 +72,36 @@ export default function Terms() {
         <Link href="/client-agreement">client data agreement</Link> explains how we handle it.
       </p>
 
+      <h2>Custom courses and AI tools</h2>
+      <ul>
+        <li>
+          When a client orders a custom course, we build it from the materials the client sends us, such as policies,
+          handbooks and procedures. We use AI tools to help draft it. Today that is Claude, made by Anthropic.
+        </li>
+        <li>
+          We use AI tools only on business plans whose terms say the provider does not use our content to train its AI
+          models.
+        </li>
+        <li>
+          A person at STRATLEARN reviews and edits every custom course before we deliver it. The client reviews and
+          approves it before assigning it to workers, and is responsible for making sure it matches its own policies and
+          the law.
+        </li>
+        <li>
+          Please do not put workers&apos; personal information (names, health details, ID numbers, disciplinary
+          records) in materials you send us for custom courses. Use roles or made-up examples instead.
+        </li>
+        <li>
+          The client owns its source materials and the content of its custom course that is specific to the client.
+          STRATLEARN keeps its platform, characters (including Lottie and friends), artwork, templates and course
+          designs, and licenses them to the client for use with its custom course.
+        </li>
+        <li>
+          We use the client&apos;s materials only to build that client&apos;s courses, and delete our working copies
+          within 90 days after the client approves the course, unless the client asks us to keep them for updates.
+        </li>
+      </ul>
+
       <h2>Fees</h2>
       <p>
         Clients pay the fees in their order form or plan. Unless the order form says otherwise, fees are billed ahead of
