@@ -90,6 +90,16 @@ export default function ClientAgreement() {
         Client&apos;s signed agreement. If this DPA and another document disagree about personal data, this DPA wins.
       </p>
 
+      <h2>10. Custom courses made with AI tools</h2>
+      <ol>
+        <li>When the Client orders a custom course, STRATLEARN may send the Client&apos;s materials (policies, handbooks, procedures) to an AI service listed in section 5 to help draft the course.</li>
+        <li>We use only business AI services whose terms say they do not use our content to train their models.</li>
+        <li>The platform itself does not send learner records, scores or trainer questions to any AI service.</li>
+        <li>The Client agrees not to include workers&apos; personal information in materials sent for custom courses. If some slips in, we remove it before using the materials where we can.</li>
+        <li>A person at STRATLEARN reviews every AI-assisted draft before delivery. The Client reviews and approves each custom course before assigning it.</li>
+        <li>We use the Client&apos;s materials only for the Client&apos;s own courses, and delete our working copies within 90 days after the Client approves the course, unless the Client asks us to keep them for updates.</li>
+      </ol>
+
       <h2>Contact</h2>
       <p>
         Privacy and security questions: <Link href="/contact">Contact us</Link>, or {LEGAL.company}, {LEGAL.address}.
