@@ -86,7 +86,7 @@ export default async function Settings() {
           <section className="card p-6">
             <h2 className="mb-2 text-3xl">{es ? "Tu PIN" : "Your PIN"}</h2>
             <p className="text-muted">
-              {es ? "Código de equipo" : "Team code"} <b className="text-plum">{joinCode}</b> · {es ? "nombre" : "name"}{" "}
+              {es ? "Código de equipo" : "Team code"} <b className="text-plum">{joinCode}</b> · {es ? "usuario" : "username"}{" "}
               <b className="text-plum">{me?.username}</b>.{" "}
               {es ? "¿Olvidaste tu PIN? Pídele a tu gerente uno nuevo." : "Forgot your PIN? Your manager can give you a new one."}
             </p>

@@ -21,7 +21,7 @@ export async function loginWithPin(_prev: LoginState, form: FormData): Promise<L
   const remember = form.get("remember") === "on";
 
   if (!joinCode || !username || !/^[0-9]{4,8}$/.test(pin)) {
-    return { error: "Enter your team code, your name and your PIN." };
+    return { error: "Enter your team code, your username and your PIN." };
   }
 
   const { data, error } = await supabaseAdmin().rpc("verify_learner_pin", {
