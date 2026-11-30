@@ -5,7 +5,6 @@ import { SiteFooter } from "@/components/site-footer";
 import { LearnView } from "./learn-view";
 import { IdleSignOut } from "./kiosk";
 import { readSession } from "@/lib/session";
-import Link from "next/link";
 
 export default async function LearnPage() {
   const learner = await requireLearner();
@@ -35,16 +34,7 @@ export default async function LearnPage() {
 
   return (
     <>
-      <SiteHeader
-        es={es}
-        extra={
-          !kiosk && (
-            <Link href="/learn/account" className="btn btn-ghost btn-sm">
-              {es ? "Mi acceso" : "My sign-in"}
-            </Link>
-          )
-        }
-      />
+      <SiteHeader es={es} />
       {kiosk && <IdleSignOut />}
       <LearnView name={learner.display_name} es={es} items={items} certByCourse={certByCourse} />
       {docs.length > 0 && (

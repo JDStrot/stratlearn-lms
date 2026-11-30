@@ -125,8 +125,9 @@ function PinForm() {
         <input name="joinCode" autoCapitalize="characters" autoComplete="organization" className="field uppercase" required />
       </label>
       <label className="flex flex-col gap-1.5">
-        <span className="label text-plum">Your name</span>
-        <input name="username" autoCapitalize="none" autoComplete="username" className="field" required />
+        <span className="label text-plum">Username</span>
+        <input name="username" autoCapitalize="none" autoCorrect="off" spellCheck={false} autoComplete="username" placeholder="maria.lopez" aria-describedby="username-hint" className="field" required />
+        <span id="username-hint" className="text-sm text-muted">Like maria.lopez. Your manager can tell you yours.</span>
       </label>
       <label className="flex flex-col gap-1.5">
         <span className="label text-plum">PIN</span>
