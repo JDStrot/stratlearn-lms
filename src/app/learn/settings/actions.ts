@@ -46,14 +46,14 @@ export async function saveEmailPassword(_p: AccountState, f: FormData): Promise<
     authId = data.user.id;
   }
   await db.from("learners").update({ email, auth_user_id: authId }).eq("id", learner.id);
-  revalidatePath("/learn/account");
+  revalidatePath("/learn/settings");
   return { ok: "Saved. You can now sign in with your email and password." };
 }
 
 export async function removePasskey(f: FormData) {
   const learner = await requireLearner();
   await supabaseAdmin().from("learner_passkeys").delete().eq("id", String(f.get("id"))).eq("learner_id", learner.id);
-  revalidatePath("/learn/account");
+  revalidatePath("/learn/settings");
 }
 
 export async function setLanguage(f: FormData) {
