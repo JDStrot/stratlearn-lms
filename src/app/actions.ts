@@ -26,7 +26,7 @@ export async function loginWithPin(_prev: LoginState, form: FormData): Promise<L
 
   const { data, error } = await supabaseAdmin().rpc("verify_learner_pin", {
     p_join_code: joinCode,
-    p_username: username,
+    p_username: await resolveUsername(joinCode, username),
     p_pin: pin,
   });
   if (error) {
@@ -43,6 +43,35 @@ export async function loginWithPin(_prev: LoginState, form: FormData): Promise<L
   if (!(await teamAllows(match.org_id, "pin"))) return { error: OFF };
   await startSession(match.learner_id, match.org_id, remember);
   redirect("/learn");
+}
+
+/** "Maria López", "maria-lopez", "MariaLopez" -> "marialopez". */
+function looseName(s: string) {
+  return s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[\s._\-']+/g, "");
+}
+
+/**
+ * Workers type their username many ways. If what they typed isn't an exact
+ * username, find the one person on the team whose username or full name
+ * matches once spaces, dots, dashes, accents and capitals are ignored.
+ * First name alone, or anything that fits two people, still doesn't match.
+ * The PIN check (and its 5-try lockout) then runs as usual.
+ */
+async function resolveUsername(joinCode: string, typed: string): Promise<string> {
+  const want = looseName(typed);
+  if (!want) return typed;
+  const db = supabaseAdmin();
+  const { data: org } = await db.from("organizations").select("id").eq("join_code", joinCode.trim().toUpperCase()).maybeSingle();
+  if (!org) return typed;
+  const { data: people } = await db.from("learners").select("username, display_name").eq("org_id", org.id).eq("is_active", true);
+  const list = people ?? [];
+  if (list.some((p) => p.username.toLowerCase() === typed.toLowerCase())) return typed;
+  for (const field of ["username", "display_name"] as const) {
+    const hits = list.filter((p) => looseName(p[field] ?? "") === want);
+    if (hits.length === 1) return hits[0].username;
+    if (hits.length > 1) return typed;
+  }
+  return typed;
 }
 
 async function teamAllows(orgId: string, method: keyof LoginSettings) {
