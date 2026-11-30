@@ -5,6 +5,7 @@ import { courseHook } from "@/lib/course-hook";
 import { attemptState, roundStartOf } from "@/lib/attempts";
 import { loadOrgSettings } from "@/lib/org-settings";
 import { topicOf } from "@/lib/trainer";
+import { DISCLAIMER_TEXT, disclaimerKind } from "@/lib/disclaimers";
 
 /**
  * Serves a course's HTML file from the private "courses" storage bucket.
@@ -43,6 +44,10 @@ export async function GET(_req: NextRequest, { params }: { params: Promise<{ slu
     courseVersion: course.version,
     completed: Boolean(item.completedAt),
     ask: !!topicOf(course.slug),
+    fine: (() => {
+      const k = disclaimerKind(course.slug);
+      return k ? DISCLAIMER_TEXT[k] : null;
+    })(),
     round: item.completedAt ? "" : roundKey(item.lastFinishedAt, item.retakeAfter) + (tries ? `t${tries}` : ""),
   });
   const html = hook + (await data.text());

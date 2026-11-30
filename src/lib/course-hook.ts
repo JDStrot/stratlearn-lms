@@ -26,7 +26,10 @@ import "server-only";
  *    "Ask a trainer" button (id="askT"); when the course needs a trainer, a tap
  *    sends "stratlearn:ask" and the app opens its own question box, which
  *    reaches the team's real trainer.
- * 6. Reports script errors in the course file to error alerts (at most two per
+ * 6. Adds the course's fine print (src/lib/disclaimers.ts) under the Start
+ *    button on the course's start screen, in the language the course is
+ *    showing. Courses without fine print get nothing.
+ * 7. Reports script errors in the course file to error alerts (at most two per
  *    visit), so a broken course is noticed before a client reports it.
  */
 export function courseHook(opts: {
@@ -43,6 +46,8 @@ export function courseHook(opts: {
   round?: string;
   /** This course has Ask a trainer (src/lib/trainer.ts). */
   ask?: boolean;
+  /** Fine print for the start screen, in both languages (src/lib/disclaimers.ts). */
+  fine?: { en: string; es: string } | null;
 }) {
   const prefix = `sl:${opts.learnerId}:${opts.slug}:v${opts.courseVersion}:${opts.round ? `r${opts.round}:` : ""}`;
   const js = `(function(){
@@ -73,6 +78,15 @@ if(!DONE&&window.MutationObserver){var seen=[];new MutationObserver(function(){
 if(${opts.ask ? "true" : "false"})document.addEventListener("click",function(e){var t=e.target;
   if(!t||!t.closest||!t.closest("#askT"))return;e.preventDefault();e.stopPropagation();
   try{window.parent.postMessage({type:"stratlearn:ask"},location.origin)}catch(x){}},true);
+var FINE=${opts.fine ? JSON.stringify(opts.fine).replace(/</g, "\\u003c") : "null"};
+if(FINE&&window.MutationObserver){var fineCss=false;function fine(){
+  var w=document.querySelector("#app .th-welcome");if(!w||w.querySelector(".sl-fine"))return;
+  if(!fineCss){fineCss=true;var st=document.createElement("style");st.textContent=".sl-fine{margin:14px auto 0;max-width:40ch;padding:10px 14px;border-radius:14px;border:1.5px dashed var(--line,#D6E6E6);background:rgba(255,255,255,.82);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:var(--muted,#557079);font:600 12.5px/1.5 Nunito,system-ui,sans-serif;text-align:left}.sl-fine b{display:block;font-weight:800;font-size:11px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:2px}";document.head.appendChild(st)}
+  var es=String(window.LOTTIE_LANG||document.documentElement.lang||"en").slice(0,2)==="es";
+  var d=document.createElement("p");d.className="sl-fine";d.setAttribute("role","note");
+  var b=document.createElement("b");b.textContent=es?"Letra pequeña":"Fine print";d.appendChild(b);
+  d.appendChild(document.createTextNode(es?FINE.es:FINE.en));w.appendChild(d)}
+  new MutationObserver(fine).observe(document.documentElement,{childList:true,subtree:true})}
 function finished(){try{window.parent.postMessage({type:"stratlearn:finished"},location.origin)}catch(e){}}
 function takeEnd(){if(typeof window.renderBadge==="function"&&window.renderBadge!==finished){try{window.renderBadge=finished}catch(e){}}}
 document.addEventListener("DOMContentLoaded",takeEnd);window.addEventListener("load",takeEnd);
