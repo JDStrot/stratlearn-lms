@@ -24,9 +24,13 @@ export async function loginWithPin(_prev: LoginState, form: FormData): Promise<L
     return { error: "Enter your team code, your username and your PIN." };
   }
 
+  const who = await resolveUsername(joinCode, username);
+  if (who.twoPeople) {
+    return { error: "Two people on your team match that name. Type your exact username, like maria.lopez2. Your manager can tell you yours." };
+  }
   const { data, error } = await supabaseAdmin().rpc("verify_learner_pin", {
     p_join_code: joinCode,
-    p_username: await resolveUsername(joinCode, username),
+    p_username: who.username,
     p_pin: pin,
   });
   if (error) {
@@ -54,24 +58,22 @@ function looseName(s: string) {
  * Workers type their username many ways. If what they typed isn't an exact
  * username, find the one person on the team whose username or full name
  * matches once spaces, dots, dashes, accents and capitals are ignored.
- * First name alone, or anything that fits two people, still doesn't match.
- * The PIN check (and its 5-try lockout) then runs as usual.
+ * If that fits two people, we never guess (that could charge a wrong PIN try
+ * to the other person): they're asked for their exact username instead.
+ * First name alone doesn't match. The PIN check and lockout run as usual.
  */
-async function resolveUsername(joinCode: string, typed: string): Promise<string> {
+async function resolveUsername(joinCode: string, typed: string): Promise<{ username: string; twoPeople?: boolean }> {
   const want = looseName(typed);
-  if (!want) return typed;
+  if (!want) return { username: typed };
   const db = supabaseAdmin();
   const { data: org } = await db.from("organizations").select("id").eq("join_code", joinCode.trim().toUpperCase()).maybeSingle();
-  if (!org) return typed;
+  if (!org) return { username: typed };
   const { data: people } = await db.from("learners").select("username, display_name").eq("org_id", org.id).eq("is_active", true);
   const list = people ?? [];
-  if (list.some((p) => p.username.toLowerCase() === typed.toLowerCase())) return typed;
-  for (const field of ["username", "display_name"] as const) {
-    const hits = list.filter((p) => looseName(p[field] ?? "") === want);
-    if (hits.length === 1) return hits[0].username;
-    if (hits.length > 1) return typed;
-  }
-  return typed;
+  if (list.some((p) => p.username.toLowerCase() === typed.toLowerCase())) return { username: typed };
+  const hits = list.filter((p) => looseName(p.username) === want || looseName(p.display_name ?? "") === want);
+  if (hits.length === 1) return { username: hits[0].username };
+  return { username: typed, twoPeople: hits.length > 1 };
 }
 
 async function teamAllows(orgId: string, method: keyof LoginSettings) {
