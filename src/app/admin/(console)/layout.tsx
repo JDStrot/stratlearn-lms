@@ -11,15 +11,16 @@ export default async function ConsoleLayout({ children }: { children: React.Reac
   return (
     <div className="flex min-h-dvh flex-col bg-paper">
       <header className="sticky top-0 z-40 border-b border-line bg-white/95 backdrop-blur print:hidden">
-        <div className="wrap flex min-h-[68px] flex-wrap items-center justify-between gap-3 py-2">
-          <div className="flex items-center gap-4">
-            <Link href="/admin" aria-label="Manager console home" className="no-underline">
-              <Logo />
-            </Link>
+        <div className="wrap flex min-h-[68px] flex-wrap items-center gap-x-4 gap-y-2 py-2">
+          <Link href="/admin" aria-label="Manager console home" className="shrink-0 no-underline">
+            <Logo />
+          </Link>
+          {/* Team: its own row under the logo on phones, beside the logo from sm up */}
+          <div className="order-last flex w-full min-w-0 items-center sm:order-none sm:w-auto">
             {s.orgs.length > 1 ? (
-              <form action={switchTeam} className="flex items-center gap-2">
+              <form action={switchTeam} className="flex w-full min-w-0 items-center gap-2 sm:w-auto">
                 <label className="sr-only" htmlFor="team-pick">Team</label>
-                <select id="team-pick" name="orgId" defaultValue={s.org.id} className="field !min-h-[40px] !py-1 !text-sm" >
+                <select id="team-pick" name="orgId" defaultValue={s.org.id} className="field !min-h-[40px] min-w-0 flex-1 !py-1 !text-sm sm:flex-none" >
                   {s.orgs.map((o) => (
                     <option key={o.id} value={o.id}>{o.name}</option>
                   ))}
@@ -27,10 +28,10 @@ export default async function ConsoleLayout({ children }: { children: React.Reac
                 <button className="btn btn-ghost btn-sm !min-h-[40px]">Open</button>
               </form>
             ) : (
-              <span className="chip">{s.org.name}</span>
+              <span className="chip !block max-w-full truncate">{s.org.name}</span>
             )}
           </div>
-          <div className="flex items-center gap-3">
+          <div className="ml-auto flex items-center gap-3">
             <span className="hidden text-sm text-muted md:inline">{s.email}</span>
             <Link href="/contact" className="label hidden text-plum no-underline hover:text-violet sm:inline">Contact us</Link>
             <form action={staffSignOut}>

@@ -58,8 +58,8 @@ export async function SiteHeader({ es = false, extra }: { es?: boolean; extra?: 
 
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-paper/95 backdrop-blur print:hidden">
-      <div className="wrap flex min-h-[72px] items-center justify-between gap-3">
-        <Link href={home} aria-label={es ? "STRATLEARN Learning, inicio" : "STRATLEARN Learning, home"} className="flex items-center gap-2 no-underline">
+      <div className="wrap flex min-h-[72px] items-center justify-between gap-2 sm:gap-3">
+        <Link href={home} aria-label={es ? "STRATLEARN Learning, inicio" : "STRATLEARN Learning, home"} className="flex shrink-0 items-center gap-2 no-underline">
           <Logo />
           <span className="label hidden rounded-full bg-mist px-2.5 py-1 text-[0.7rem] text-plum sm:inline">
             {es ? "Aprendizaje" : "Learning"}
@@ -84,9 +84,13 @@ export async function SiteHeader({ es = false, extra }: { es?: boolean; extra?: 
             )}
           </ul>
           {who?.kind === "learner" && !who.kiosk && (
-            <Link href="/learn/settings" className={`${link} label gap-1.5`}>
+            <Link
+              href="/learn/settings"
+              aria-label={es ? "Ajustes" : "Settings"}
+              className={`${link} label gap-1.5 max-sm:min-w-[44px] max-sm:justify-center max-sm:px-2`}
+            >
               <GearIcon />
-              {es ? "Ajustes" : "Settings"}
+              <span className="hidden sm:inline">{es ? "Ajustes" : "Settings"}</span>
             </Link>
           )}
           {extra}
