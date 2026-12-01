@@ -161,6 +161,14 @@ a {
   min-height: 44px;
   padding: 0.6rem 1.15rem;
   font-size: 0.75rem;
+  white-space: nowrap;
+}
+@media (max-width: 400px) {
+  .btn-sm {
+    padding: 0.55rem 0.9rem;
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+  }
 }
 
 /* Cards */

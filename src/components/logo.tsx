@@ -23,7 +23,7 @@ export function Logo({ tone = "dark", tagline = false }: { tone?: "dark" | "ligh
       alt="STRATLEARN"
       width={720}
       height={119}
-      className="h-auto w-[150px] sm:w-[180px]"
+      className="h-auto w-[150px] max-[359px]:w-[132px] sm:w-[180px]"
     />
   );
 }
