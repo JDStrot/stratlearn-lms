@@ -126,7 +126,190 @@
   "calling-out",
   "talking-to-your-boss",
   "first-job",
-  "burnout-bad-days"
+  "burnout-bad-days",
+  "accessible-rooms-service-animals",
+  "aerial-scissor-lifts",
+  "ai-at-work",
+  "animal-bites-zoonotic",
+  "asbestos-awareness",
+  "banquet-setup-teardown",
+  "beauty-tester-hygiene",
+  "bed-bugs-spot-report",
+  "behind-the-bar-safety",
+  "big-sale-crowds",
+  "bloodborne-pathogens-yearly",
+  "box-cutter-safety",
+  "cannabis-id-limits",
+  "cannabis-product-rules",
+  "caregiving-work-life",
+  "cargo-loading-securing",
+  "cash-handling-basics",
+  "catering-event-food-safety",
+  "chainsaw-safety-basics",
+  "child-care-medicines-allergies",
+  "child-care-safe-sleep",
+  "child-care-safe-spaces-emergencies",
+  "child-care-transporting-children",
+  "coaching-leadership-style",
+  "coaching-your-crew",
+  "cold-stress",
+  "compressed-gas-cylinders",
+  "confined-spaces",
+  "conveyor-safety",
+  "cooling-reheating-hot-holding",
+  "customer-device-privacy",
+  "cutting-mixing-stations",
+  "cybersecurity-managers",
+  "damaged-leaking-packages",
+  "deli-bakery-equipment",
+  "dementia-care-basics",
+  "democratic-leadership-style",
+  "directive-leadership-style",
+  "dish-room-safety",
+  "documenting-discipline",
+  "dog-bites-field-safety",
+  "drive-thru-safety",
+  "driver-vehicle-safety",
+  "drug-theft-diversion",
+  "eating-well-on-shift",
+  "employment-law-supervisors",
+  "english-at-work",
+  "entering-guest-rooms",
+  "equipment-around-shoppers",
+  "espresso-hot-drink-safety",
+  "explaining-changes",
+  "falling-stock-top-shelves",
+  "filling-out-work-forms",
+  "find-your-leadership-style",
+  "fire-safety-yearly",
+  "fitting-room-privacy",
+  "food-truck-safety",
+  "forklift-battery-charging",
+  "forklift-yearly",
+  "fryer-hot-oil-safety",
+  "gas-station-fuel-safety",
+  "getting-promoted",
+  "greeting-seating-guests",
+  "grief-and-loss",
+  "grocery-food-safety",
+  "group-chat-drama",
+  "handling-a-complaint",
+  "harassment-prevention-chicago",
+  "harassment-prevention-chicago-supervisors",
+  "harassment-prevention-co",
+  "harassment-prevention-dc",
+  "harassment-prevention-de",
+  "harassment-prevention-ma",
+  "harassment-prevention-me",
+  "harassment-prevention-nj",
+  "harassment-prevention-or",
+  "harassment-prevention-ri",
+  "harassment-prevention-vt",
+  "harassment-prevention-wa",
+  "hazard-communication-yearly",
+  "hazmat-general-awareness",
+  "hearing-conservation-yearly",
+  "helping-a-coworker",
+  "helping-older-shoppers",
+  "hipaa-basics",
+  "hiring-fairly",
+  "hot-work-welding",
+  "hotel-laundry-safety",
+  "housekeeping-clear-exits",
+  "housekeeping-injury-prevention",
+  "human-trafficking-awareness",
+  "human-trafficking-hotels-ca",
+  "iipp-california",
+  "insider-fraud-theft",
+  "keeping-pests-out",
+  "last-mile-delivery-safety",
+  "leading-through-crisis",
+  "lift-evaluator-kit",
+  "lithium-battery-safety",
+  "loading-dock-safety",
+  "lockout-tagout-yearly",
+  "loneliness-connection",
+  "machine-guarding",
+  "mandated-reporter",
+  "mandated-reporter-ca",
+  "mandated-reporter-childcare",
+  "mandated-reporter-ct",
+  "mandated-reporter-eldercare",
+  "mandated-reporter-faith",
+  "mandated-reporter-fl",
+  "mandated-reporter-healthcare",
+  "mandated-reporter-hr",
+  "mandated-reporter-il",
+  "mandated-reporter-ny",
+  "mandated-reporter-oh",
+  "mandated-reporter-pa",
+  "mandated-reporter-supervisors",
+  "mandated-reporter-teachers",
+  "mandated-reporter-tx",
+  "mandated-reporter-yearly",
+  "mandated-reporter-youth",
+  "mobile-wifi-safety",
+  "money-basics",
+  "money-stress",
+  "moving-more-at-work",
+  "mower-trimmer-safety",
+  "organized-retail-theft",
+  "pallet-jacks-carts",
+  "pallet-racking-safety",
+  "panic-buttons-guest-harassment",
+  "performance-checkin",
+  "pesticide-label-basics",
+  "pharmacy-counter-privacy",
+  "phones-socials",
+  "preventing-resident-falls",
+  "protection-plans-honestly",
+  "pseudoephedrine-sales",
+  "ransomware-reporting",
+  "reasonable-suspicion-dot",
+  "renting-credit-scams",
+  "resident-rights-abuse-prevention",
+  "respect-boundaries",
+  "respiratory-protection-yearly",
+  "responsible-alcohol-service",
+  "resume-and-raise",
+  "robbery-response",
+  "room-keys-guest-privacy",
+  "safe-patient-handling",
+  "safe-supervision-students",
+  "saying-no-boundaries",
+  "scaffold-safety",
+  "scheduling-fairly",
+  "screen-time-balance",
+  "sensitive-sales-talk",
+  "servant-leadership-style",
+  "serving-floor-safety",
+  "sharps-needlestick-safety",
+  "side-hustles-taxes",
+  "silica-lead-awareness",
+  "sleep-shift-work",
+  "snap-wic-checkout",
+  "spanish-at-work",
+  "store-animal-handling",
+  "struck-by-caught-in",
+  "switching-leadership-styles",
+  "takeout-delivery-orders",
+  "team-burnout",
+  "ticks-bugs-plants",
+  "tips-and-tip-pools",
+  "title-ix-employees",
+  "tobacco-vape-lottery-age",
+  "trenching-excavation",
+  "unloading-trailers-containers",
+  "upset-people-languages",
+  "using-your-benefits",
+  "valet-bell-desk-safety",
+  "visionary-leadership-style",
+  "walk-in-coolers-freezers",
+  "warehouse-quotas-rights",
+  "wildfire-smoke",
+  "working-across-generations",
+  "working-around-forklifts",
+  "workplace-violence-healthcare"
  ],
  "packs": [
   {
@@ -218,6 +401,18 @@
      "talking-to-your-boss",
      "first-job",
      "burnout-bad-days"
+    ],
+    "life-and-work-skills": [
+     "english-at-work",
+     "spanish-at-work",
+     "ai-at-work",
+     "group-chat-drama",
+     "working-across-generations",
+     "respect-boundaries"
+    ],
+    "cyber-safety": [
+     "mobile-wifi-safety",
+     "ransomware-reporting"
     ]
    }
   },
@@ -247,6 +442,10 @@
      "social-media-trainers",
      "building-client-base"
     ],
+    "trainers-add-ons": [
+     "first-aid-cpr",
+     "bloodborne-pathogens"
+    ],
     "anatomy": [
      "anatomy-basics-trainers",
      "lower-body-anatomy",
@@ -272,6 +471,12 @@
      "customer-goes-off",
      "card-payment-safety"
     ],
+    "front-desk-add-ons": [
+     "data-privacy",
+     "upset-people-languages",
+     "cybersecurity-phishing",
+     "first-aid-cpr"
+    ],
     "facility": [
      "gym-equipment-floor-safety",
      "equipment-checks-repair-reports",
@@ -280,6 +485,17 @@
      "kids-club-child-watch",
      "opening-closing-alone",
      "gym-cleaning-sanitation"
+    ],
+    "facility-add-ons": [
+     "first-aid-cpr",
+     "bloodborne-pathogens",
+     "cleaning-chemical-safety",
+     "slips-trips-falls",
+     "fire-safety",
+     "electrical-safety",
+     "safe-lifting-ergonomics",
+     "workplace-violence",
+     "active-shooter"
     ],
     "leads": [
      "leading-friends",
@@ -292,6 +508,29 @@
      "accountability-talks",
      "safety-huddle",
      "injury-report"
+    ],
+    "leads-add-ons": [
+     "explaining-changes",
+     "coaching-your-crew",
+     "scheduling-fairly",
+     "handling-a-complaint",
+     "performance-checkin",
+     "documenting-discipline",
+     "hiring-fairly",
+     "employment-law-supervisors",
+     "team-burnout",
+     "leading-through-crisis",
+     "coworker-conflict",
+     "taking-feedback"
+    ],
+    "leadership-styles": [
+     "find-your-leadership-style",
+     "coaching-leadership-style",
+     "servant-leadership-style",
+     "democratic-leadership-style",
+     "directive-leadership-style",
+     "visionary-leadership-style",
+     "switching-leadership-styles"
     ]
    }
   },
@@ -314,8 +553,36 @@
      "customer-goes-off",
      "wage-hour-basics"
     ],
+    "crew-add-ons": [
+     "responsible-alcohol-service",
+     "fryer-hot-oil-safety",
+     "cooling-reheating-hot-holding",
+     "dish-room-safety",
+     "serving-floor-safety",
+     "greeting-seating-guests",
+     "behind-the-bar-safety",
+     "espresso-hot-drink-safety",
+     "takeout-delivery-orders",
+     "drive-thru-safety",
+     "tips-and-tip-pools",
+     "keeping-pests-out",
+     "catering-event-food-safety",
+     "food-truck-safety",
+     "safe-lifting-ergonomics",
+     "heat-illness-prevention",
+     "first-aid-cpr",
+     "card-payment-safety",
+     "customer-service-basics",
+     "upset-people-languages",
+     "calling-out",
+     "first-job",
+     "security-theft-awareness"
+    ],
     "illinois": [
      "harassment-prevention-il-restaurants"
+    ],
+    "dc-tipped-workers": [
+     "harassment-prevention-dc"
     ],
     "leads": [
      "leading-friends",
@@ -328,6 +595,29 @@
      "accountability-talks",
      "safety-huddle",
      "injury-report"
+    ],
+    "leads-add-ons": [
+     "explaining-changes",
+     "coaching-your-crew",
+     "scheduling-fairly",
+     "handling-a-complaint",
+     "performance-checkin",
+     "documenting-discipline",
+     "hiring-fairly",
+     "employment-law-supervisors",
+     "team-burnout",
+     "leading-through-crisis",
+     "coworker-conflict",
+     "taking-feedback"
+    ],
+    "leadership-styles": [
+     "find-your-leadership-style",
+     "coaching-leadership-style",
+     "servant-leadership-style",
+     "democratic-leadership-style",
+     "directive-leadership-style",
+     "visionary-leadership-style",
+     "switching-leadership-styles"
     ]
    }
   },
@@ -348,6 +638,21 @@
      "slips-trips-falls",
      "emergency-action-plans"
     ],
+    "add-ons": [
+     "loading-dock-safety",
+     "ladder-safety",
+     "workplace-violence",
+     "active-shooter",
+     "cybersecurity-phishing",
+     "social-engineering",
+     "wage-hour-basics",
+     "calling-out",
+     "phones-socials"
+    ],
+    "state-required": [
+     "workplace-violence-ny-retail",
+     "workplace-violence-ca"
+    ],
     "leads": [
      "leading-friends",
      "running-a-great-shift",
@@ -359,6 +664,1887 @@
      "accountability-talks",
      "safety-huddle",
      "injury-report"
+    ],
+    "leads-add-ons": [
+     "cybersecurity-managers",
+     "explaining-changes",
+     "coaching-your-crew",
+     "scheduling-fairly",
+     "handling-a-complaint",
+     "performance-checkin",
+     "documenting-discipline",
+     "hiring-fairly",
+     "employment-law-supervisors",
+     "team-burnout",
+     "leading-through-crisis",
+     "coworker-conflict",
+     "taking-feedback"
+    ],
+    "leadership-styles": [
+     "find-your-leadership-style",
+     "coaching-leadership-style",
+     "servant-leadership-style",
+     "democratic-leadership-style",
+     "directive-leadership-style",
+     "visionary-leadership-style",
+     "switching-leadership-styles"
+    ]
+   }
+  },
+  {
+   "slug": "employee-wellbeing",
+   "title": "Employee Wellbeing",
+   "title_es": "Bienestar para el personal",
+   "industry": "wellbeing",
+   "description": "For every employee, in any industry. Start with Essentials, then pick a path for mind, body, money or work-life balance.",
+   "paths": {
+    "essentials": [
+     "mental-health-basics",
+     "stress-anxiety-coping",
+     "sleep-shift-work",
+     "eating-well-on-shift",
+     "moving-more-at-work",
+     "money-stress",
+     "using-your-benefits",
+     "helping-a-coworker"
+    ],
+    "essentials-add-ons": [
+     "burnout-bad-days",
+     "screen-time-balance",
+     "loneliness-connection",
+     "grief-and-loss",
+     "caregiving-work-life",
+     "drugs-alcohol-fentanyl"
+    ],
+    "mind-and-mood": [
+     "mental-health-basics",
+     "stress-anxiety-coping",
+     "burnout-bad-days",
+     "grief-and-loss",
+     "loneliness-connection",
+     "screen-time-balance",
+     "helping-a-coworker",
+     "using-your-benefits"
+    ],
+    "mind-and-mood-add-ons": [
+     "sleep-shift-work",
+     "workplace-bullying",
+     "saying-no-boundaries",
+     "drugs-alcohol-fentanyl",
+     "reasonable-accommodations",
+     "talking-to-your-boss"
+    ],
+    "body-and-energy": [
+     "eating-well-on-shift",
+     "moving-more-at-work",
+     "sleep-shift-work",
+     "office-ergonomics",
+     "safe-lifting-ergonomics",
+     "screen-time-balance",
+     "drugs-alcohol-fentanyl"
+    ],
+    "body-and-energy-add-ons": [
+     "heat-illness-prevention",
+     "cold-stress",
+     "stress-anxiety-coping",
+     "first-aid-cpr",
+     "burnout-bad-days"
+    ],
+    "money-and-benefits": [
+     "money-basics",
+     "money-stress",
+     "using-your-benefits",
+     "side-hustles-taxes",
+     "renting-credit-scams",
+     "filling-out-work-forms",
+     "resume-and-raise"
+    ],
+    "money-and-benefits-add-ons": [
+     "wage-hour-basics",
+     "deepfake-scams",
+     "getting-promoted",
+     "caregiving-work-life"
+    ],
+    "work-life-balance": [
+     "caregiving-work-life",
+     "screen-time-balance",
+     "saying-no-boundaries",
+     "time-management",
+     "calling-out",
+     "talking-to-your-boss",
+     "burnout-bad-days"
+    ],
+    "work-life-balance-add-ons": [
+     "reasonable-accommodations",
+     "phones-socials",
+     "coworker-conflict",
+     "retaliation-speaking-up",
+     "loneliness-connection"
+    ],
+    "leads": [
+     "leading-friends",
+     "running-a-great-shift",
+     "setting-expectations",
+     "training-on-the-job",
+     "giving-feedback",
+     "recognizing-good-work",
+     "delegating-tasks",
+     "accountability-talks",
+     "safety-huddle",
+     "injury-report"
+    ],
+    "leads-add-ons": [
+     "helping-a-coworker",
+     "reasonable-accommodations",
+     "explaining-changes",
+     "coaching-your-crew",
+     "scheduling-fairly",
+     "handling-a-complaint",
+     "performance-checkin",
+     "documenting-discipline",
+     "hiring-fairly",
+     "employment-law-supervisors",
+     "team-burnout",
+     "leading-through-crisis",
+     "coworker-conflict",
+     "taking-feedback"
+    ],
+    "leadership-styles": [
+     "find-your-leadership-style",
+     "coaching-leadership-style",
+     "servant-leadership-style",
+     "democratic-leadership-style",
+     "directive-leadership-style",
+     "visionary-leadership-style",
+     "switching-leadership-styles"
+    ]
+   }
+  },
+  {
+   "slug": "warehouse-delivery",
+   "title": "Warehouse and Delivery",
+   "title_es": "Almacenes y entregas",
+   "industry": "warehouse",
+   "description": "Pickers, packers, equipment operators, dock crews and delivery drivers. Pick a path for each job.",
+   "paths": {
+    "pickers-packers": [
+     "osha-rights",
+     "working-around-forklifts",
+     "safe-lifting-ergonomics",
+     "conveyor-safety",
+     "pallet-racking-safety",
+     "box-cutter-safety",
+     "slips-trips-falls",
+     "damaged-leaking-packages",
+     "warehouse-quotas-rights",
+     "emergency-action-plans"
+    ],
+    "pickers-packers-add-ons": [
+     "heat-illness-prevention",
+     "cold-stress",
+     "hazard-communication",
+     "ppe",
+     "pallet-jacks-carts",
+     "lithium-battery-safety",
+     "housekeeping-clear-exits",
+     "fire-safety",
+     "first-aid-cpr",
+     "sleep-shift-work",
+     "workplace-violence"
+    ],
+    "equipment-and-dock": [
+     "osha-rights",
+     "forklift-safety",
+     "forklift-battery-charging",
+     "loading-dock-safety",
+     "unloading-trailers-containers",
+     "pallet-racking-safety",
+     "pallet-jacks-carts",
+     "struck-by-caught-in",
+     "lockout-tagout",
+     "ppe"
+    ],
+    "equipment-and-dock-add-ons": [
+     "forklift-yearly",
+     "conveyor-safety",
+     "working-around-forklifts",
+     "aerial-scissor-lifts",
+     "machine-guarding",
+     "heat-illness-prevention",
+     "cold-stress",
+     "hazard-communication",
+     "hearing-conservation",
+     "spill-response",
+     "compressed-gas-cylinders",
+     "hazmat-general-awareness"
+    ],
+    "delivery-drivers": [
+     "driver-vehicle-safety",
+     "last-mile-delivery-safety",
+     "safe-lifting-ergonomics",
+     "dog-bites-field-safety",
+     "cargo-loading-securing",
+     "heat-illness-prevention",
+     "working-alone",
+     "damaged-leaking-packages",
+     "severe-weather"
+    ],
+    "delivery-drivers-add-ons": [
+     "cold-stress",
+     "slips-trips-falls",
+     "customer-goes-off",
+     "security-theft-awareness",
+     "robbery-response",
+     "first-aid-cpr",
+     "pallet-jacks-carts",
+     "loading-dock-safety",
+     "hazmat-general-awareness",
+     "lithium-battery-safety",
+     "sleep-shift-work"
+    ],
+    "state-required": [
+     "workplace-violence-ca",
+     "iipp-california"
+    ],
+    "leads": [
+     "leading-friends",
+     "running-a-great-shift",
+     "setting-expectations",
+     "training-on-the-job",
+     "giving-feedback",
+     "recognizing-good-work",
+     "delegating-tasks",
+     "accountability-talks",
+     "safety-huddle",
+     "injury-report"
+    ],
+    "leads-add-ons": [
+     "lift-evaluator-kit",
+     "reasonable-suspicion-dot",
+     "explaining-changes",
+     "coaching-your-crew",
+     "scheduling-fairly",
+     "handling-a-complaint",
+     "performance-checkin",
+     "documenting-discipline",
+     "hiring-fairly",
+     "employment-law-supervisors",
+     "team-burnout",
+     "leading-through-crisis",
+     "coworker-conflict",
+     "taking-feedback"
+    ],
+    "leadership-styles": [
+     "find-your-leadership-style",
+     "coaching-leadership-style",
+     "servant-leadership-style",
+     "democratic-leadership-style",
+     "directive-leadership-style",
+     "visionary-leadership-style",
+     "switching-leadership-styles"
+    ]
+   }
+  },
+  {
+   "slug": "healthcare-support",
+   "title": "Healthcare Support",
+   "title_es": "Apoyo en servicios de salud",
+   "industry": "healthcare",
+   "description": "CNAs, aides, home care, dietary and environmental services.",
+   "paths": {
+    "crew": [
+     "infection-prevention",
+     "bloodborne-pathogens",
+     "hipaa-basics",
+     "safe-lifting-ergonomics",
+     "workplace-violence",
+     "mandated-reporter-healthcare",
+     "slips-trips-falls",
+     "fire-safety"
+    ],
+    "add-ons": [
+     "mandated-reporter-eldercare",
+     "emergency-action-plans",
+     "hazard-communication",
+     "cleaning-chemical-safety",
+     "first-aid-cpr",
+     "sleep-shift-work",
+     "burnout-bad-days",
+     "helping-a-coworker",
+     "data-privacy"
+    ],
+    "leads": [
+     "leading-friends",
+     "running-a-great-shift",
+     "setting-expectations",
+     "training-on-the-job",
+     "giving-feedback",
+     "recognizing-good-work",
+     "delegating-tasks",
+     "accountability-talks",
+     "safety-huddle",
+     "injury-report"
+    ],
+    "leads-add-ons": [
+     "explaining-changes",
+     "coaching-your-crew",
+     "scheduling-fairly",
+     "handling-a-complaint",
+     "performance-checkin",
+     "documenting-discipline",
+     "hiring-fairly",
+     "employment-law-supervisors",
+     "team-burnout",
+     "leading-through-crisis",
+     "coworker-conflict",
+     "taking-feedback"
+    ],
+    "leadership-styles": [
+     "find-your-leadership-style",
+     "coaching-leadership-style",
+     "servant-leadership-style",
+     "democratic-leadership-style",
+     "directive-leadership-style",
+     "visionary-leadership-style",
+     "switching-leadership-styles"
+    ]
+   }
+  },
+  {
+   "slug": "hotels-hospitality",
+   "title": "Hotels and Hospitality",
+   "title_es": "Hoteles y hospitalidad",
+   "industry": "hospitality",
+   "description": "Housekeeping, laundry, front desk, bell, valet, maintenance, pool and banquet staff. Pick a path for each job.",
+   "paths": {
+    "housekeeping": [
+     "housekeeping-injury-prevention",
+     "entering-guest-rooms",
+     "panic-buttons-guest-harassment",
+     "human-trafficking-awareness",
+     "cleaning-chemical-safety",
+     "bloodborne-pathogens",
+     "bed-bugs-spot-report",
+     "hotel-laundry-safety",
+     "slips-trips-falls",
+     "fire-safety"
+    ],
+    "housekeeping-add-ons": [
+     "sharps-needlestick-safety",
+     "infection-prevention",
+     "safe-lifting-ergonomics",
+     "hazard-communication",
+     "ppe",
+     "working-alone",
+     "emergency-action-plans",
+     "heat-illness-prevention",
+     "upset-people-languages",
+     "helping-a-coworker"
+    ],
+    "front-desk": [
+     "room-keys-guest-privacy",
+     "human-trafficking-awareness",
+     "accessible-rooms-service-animals",
+     "customer-service-basics",
+     "customer-goes-off",
+     "handling-a-complaint",
+     "card-payment-safety",
+     "social-engineering",
+     "valet-bell-desk-safety",
+     "fire-safety"
+    ],
+    "front-desk-add-ons": [
+     "cash-handling-basics",
+     "data-privacy",
+     "robbery-response",
+     "working-alone",
+     "workplace-violence",
+     "active-shooter",
+     "upset-people-languages",
+     "emergency-action-plans",
+     "first-aid-cpr",
+     "severe-weather",
+     "safe-lifting-ergonomics",
+     "driver-vehicle-safety",
+     "disability-etiquette"
+    ],
+    "engineering-and-pool": [
+     "lockout-tagout",
+     "electrical-safety",
+     "ladder-safety",
+     "hand-power-tools",
+     "pool-hot-tub-sauna-safety",
+     "hazard-communication",
+     "entering-guest-rooms",
+     "panic-buttons-guest-harassment",
+     "working-alone",
+     "fire-safety"
+    ],
+    "engineering-and-pool-add-ons": [
+     "hot-work-welding",
+     "compressed-gas-cylinders",
+     "respiratory-protection",
+     "asbestos-awareness",
+     "fall-protection",
+     "aerial-scissor-lifts",
+     "spill-response",
+     "severe-weather",
+     "bloodborne-pathogens",
+     "safe-lifting-ergonomics",
+     "ppe",
+     "bed-bugs-spot-report"
+    ],
+    "banquets": [
+     "banquet-setup-teardown",
+     "food-safety-allergens",
+     "catering-event-food-safety",
+     "alcohol-id-checks",
+     "kitchen-knife-burn-safety",
+     "safe-lifting-ergonomics",
+     "slips-trips-falls",
+     "customer-service-basics",
+     "fire-safety"
+    ],
+    "banquets-add-ons": [
+     "responsible-alcohol-service",
+     "behind-the-bar-safety",
+     "bystander-intervention",
+     "big-sale-crowds",
+     "emergency-action-plans",
+     "active-shooter",
+     "workplace-violence",
+     "first-aid-cpr",
+     "cleaning-chemical-safety",
+     "upset-people-languages",
+     "heat-illness-prevention"
+    ],
+    "state-required": [
+     "human-trafficking-hotels-ca"
+    ],
+    "leads": [
+     "leading-friends",
+     "running-a-great-shift",
+     "setting-expectations",
+     "training-on-the-job",
+     "giving-feedback",
+     "recognizing-good-work",
+     "delegating-tasks",
+     "accountability-talks",
+     "safety-huddle",
+     "injury-report"
+    ],
+    "leads-add-ons": [
+     "explaining-changes",
+     "coaching-your-crew",
+     "scheduling-fairly",
+     "handling-a-complaint",
+     "performance-checkin",
+     "documenting-discipline",
+     "hiring-fairly",
+     "employment-law-supervisors",
+     "team-burnout",
+     "leading-through-crisis",
+     "coworker-conflict",
+     "taking-feedback"
+    ],
+    "leadership-styles": [
+     "find-your-leadership-style",
+     "coaching-leadership-style",
+     "servant-leadership-style",
+     "democratic-leadership-style",
+     "directive-leadership-style",
+     "visionary-leadership-style",
+     "switching-leadership-styles"
+    ]
+   }
+  },
+  {
+   "slug": "manufacturing",
+   "title": "Manufacturing",
+   "title_es": "Manufactura",
+   "industry": "manufacturing",
+   "description": "Line operators, maintenance, material handlers and team leads.",
+   "paths": {
+    "crew": [
+     "osha-rights",
+     "lockout-tagout",
+     "machine-guarding",
+     "hazard-communication",
+     "ppe",
+     "hearing-conservation",
+     "electrical-safety",
+     "forklift-safety"
+    ],
+    "add-ons": [
+     "respiratory-protection",
+     "confined-spaces",
+     "fall-protection",
+     "ladder-safety",
+     "slips-trips-falls",
+     "heat-illness-prevention",
+     "fire-safety",
+     "first-aid-cpr",
+     "safe-lifting-ergonomics"
+    ],
+    "leads": [
+     "leading-friends",
+     "running-a-great-shift",
+     "setting-expectations",
+     "training-on-the-job",
+     "giving-feedback",
+     "recognizing-good-work",
+     "delegating-tasks",
+     "accountability-talks",
+     "safety-huddle",
+     "injury-report"
+    ],
+    "leads-add-ons": [
+     "explaining-changes",
+     "coaching-your-crew",
+     "scheduling-fairly",
+     "handling-a-complaint",
+     "performance-checkin",
+     "documenting-discipline",
+     "hiring-fairly",
+     "employment-law-supervisors",
+     "team-burnout",
+     "leading-through-crisis",
+     "coworker-conflict",
+     "taking-feedback"
+    ],
+    "leadership-styles": [
+     "find-your-leadership-style",
+     "coaching-leadership-style",
+     "servant-leadership-style",
+     "democratic-leadership-style",
+     "directive-leadership-style",
+     "visionary-leadership-style",
+     "switching-leadership-styles"
+    ]
+   }
+  },
+  {
+   "slug": "cleaning-facilities",
+   "title": "Cleaning and Facilities",
+   "title_es": "Limpieza y mantenimiento",
+   "industry": "cleaning",
+   "description": "Janitorial, custodial, porters and building maintenance.",
+   "paths": {
+    "crew": [
+     "cleaning-chemical-safety",
+     "hazard-communication",
+     "infection-prevention",
+     "bloodborne-pathogens",
+     "slips-trips-falls",
+     "ladder-safety",
+     "safe-lifting-ergonomics",
+     "electrical-safety"
+    ],
+    "add-ons": [
+     "ppe",
+     "respiratory-protection",
+     "lockout-tagout",
+     "fall-protection",
+     "heat-illness-prevention",
+     "security-theft-awareness",
+     "social-engineering",
+     "upset-people-languages",
+     "sleep-shift-work"
+    ],
+    "leads": [
+     "leading-friends",
+     "running-a-great-shift",
+     "setting-expectations",
+     "training-on-the-job",
+     "giving-feedback",
+     "recognizing-good-work",
+     "delegating-tasks",
+     "accountability-talks",
+     "safety-huddle",
+     "injury-report"
+    ],
+    "leads-add-ons": [
+     "explaining-changes",
+     "coaching-your-crew",
+     "scheduling-fairly",
+     "handling-a-complaint",
+     "performance-checkin",
+     "documenting-discipline",
+     "hiring-fairly",
+     "employment-law-supervisors",
+     "team-burnout",
+     "leading-through-crisis",
+     "coworker-conflict",
+     "taking-feedback"
+    ],
+    "leadership-styles": [
+     "find-your-leadership-style",
+     "coaching-leadership-style",
+     "servant-leadership-style",
+     "democratic-leadership-style",
+     "directive-leadership-style",
+     "visionary-leadership-style",
+     "switching-leadership-styles"
+    ]
+   }
+  },
+  {
+   "slug": "child-care-youth",
+   "title": "Child Care and Youth Programs",
+   "title_es": "Cuidado infantil y programas juveniles",
+   "industry": "childcare",
+   "description": "Child care staff, camp counselors, coaches and after-school teams.",
+   "paths": {
+    "crew": [
+     "mandated-reporter-childcare",
+     "infection-prevention",
+     "first-aid-cpr",
+     "food-safety-allergens",
+     "emergency-action-plans",
+     "bloodborne-pathogens",
+     "fire-safety",
+     "safe-lifting-ergonomics"
+    ],
+    "add-ons": [
+     "mandated-reporter-youth",
+     "workplace-violence",
+     "active-shooter",
+     "helping-a-coworker",
+     "burnout-bad-days",
+     "data-privacy",
+     "customer-service-basics",
+     "upset-people-languages",
+     "heat-illness-prevention"
+    ],
+    "leads": [
+     "leading-friends",
+     "running-a-great-shift",
+     "setting-expectations",
+     "training-on-the-job",
+     "giving-feedback",
+     "recognizing-good-work",
+     "delegating-tasks",
+     "accountability-talks",
+     "safety-huddle",
+     "injury-report"
+    ],
+    "leads-add-ons": [
+     "explaining-changes",
+     "coaching-your-crew",
+     "scheduling-fairly",
+     "handling-a-complaint",
+     "performance-checkin",
+     "documenting-discipline",
+     "hiring-fairly",
+     "employment-law-supervisors",
+     "team-burnout",
+     "leading-through-crisis",
+     "coworker-conflict",
+     "taking-feedback"
+    ],
+    "leadership-styles": [
+     "find-your-leadership-style",
+     "coaching-leadership-style",
+     "servant-leadership-style",
+     "democratic-leadership-style",
+     "directive-leadership-style",
+     "visionary-leadership-style",
+     "switching-leadership-styles"
+    ]
+   }
+  },
+  {
+   "slug": "transportation-delivery",
+   "title": "Transportation and Delivery",
+   "title_es": "Transporte y entregas",
+   "industry": "transportation",
+   "description": "Delivery drivers, route drivers, helpers and dispatch.",
+   "paths": {
+    "crew": [
+     "driver-vehicle-safety",
+     "cargo-loading-securing",
+     "safe-lifting-ergonomics",
+     "dog-bites-field-safety",
+     "working-alone",
+     "heat-illness-prevention",
+     "severe-weather",
+     "hazmat-general-awareness"
+    ],
+    "add-ons": [
+     "last-mile-delivery-safety",
+     "loading-dock-safety",
+     "forklift-safety",
+     "pallet-jacks-carts",
+     "cold-stress",
+     "slips-trips-falls",
+     "customer-goes-off",
+     "security-theft-awareness",
+     "first-aid-cpr",
+     "sleep-shift-work"
+    ],
+    "leads": [
+     "leading-friends",
+     "running-a-great-shift",
+     "setting-expectations",
+     "training-on-the-job",
+     "giving-feedback",
+     "recognizing-good-work",
+     "delegating-tasks",
+     "accountability-talks",
+     "safety-huddle",
+     "injury-report"
+    ],
+    "leads-add-ons": [
+     "reasonable-suspicion-dot",
+     "explaining-changes",
+     "coaching-your-crew",
+     "scheduling-fairly",
+     "handling-a-complaint",
+     "performance-checkin",
+     "documenting-discipline",
+     "hiring-fairly",
+     "employment-law-supervisors",
+     "team-burnout",
+     "leading-through-crisis",
+     "coworker-conflict",
+     "taking-feedback"
+    ],
+    "leadership-styles": [
+     "find-your-leadership-style",
+     "coaching-leadership-style",
+     "servant-leadership-style",
+     "democratic-leadership-style",
+     "directive-leadership-style",
+     "visionary-leadership-style",
+     "switching-leadership-styles"
+    ]
+   }
+  },
+  {
+   "slug": "senior-living-home-care",
+   "title": "Senior Living and Home Care",
+   "title_es": "Residencias de mayores y cuidado en casa",
+   "industry": "seniorliving",
+   "description": "Caregivers, aides, med techs, dietary, housekeeping and home care workers.",
+   "paths": {
+    "crew": [
+     "resident-rights-abuse-prevention",
+     "dementia-care-basics",
+     "safe-patient-handling",
+     "preventing-resident-falls",
+     "infection-prevention",
+     "bloodborne-pathogens",
+     "mandated-reporter-eldercare",
+     "hipaa-basics"
+    ],
+    "add-ons": [
+     "sharps-needlestick-safety",
+     "working-alone",
+     "dog-bites-field-safety",
+     "food-safety-allergens",
+     "cleaning-chemical-safety",
+     "emergency-action-plans",
+     "fire-safety",
+     "first-aid-cpr",
+     "burnout-bad-days"
+    ],
+    "leads": [
+     "leading-friends",
+     "running-a-great-shift",
+     "setting-expectations",
+     "training-on-the-job",
+     "giving-feedback",
+     "recognizing-good-work",
+     "delegating-tasks",
+     "accountability-talks",
+     "safety-huddle",
+     "injury-report"
+    ],
+    "leads-add-ons": [
+     "explaining-changes",
+     "coaching-your-crew",
+     "scheduling-fairly",
+     "handling-a-complaint",
+     "performance-checkin",
+     "documenting-discipline",
+     "hiring-fairly",
+     "employment-law-supervisors",
+     "team-burnout",
+     "leading-through-crisis",
+     "coworker-conflict",
+     "taking-feedback"
+    ],
+    "leadership-styles": [
+     "find-your-leadership-style",
+     "coaching-leadership-style",
+     "servant-leadership-style",
+     "democratic-leadership-style",
+     "directive-leadership-style",
+     "visionary-leadership-style",
+     "switching-leadership-styles"
+    ]
+   }
+  },
+  {
+   "slug": "construction",
+   "title": "Construction",
+   "title_es": "Construcción",
+   "industry": "construction",
+   "description": "Laborers, trades, equipment operators and site leads.",
+   "paths": {
+    "crew": [
+     "osha-rights",
+     "fall-protection",
+     "struck-by-caught-in",
+     "scaffold-safety",
+     "ladder-safety",
+     "electrical-safety",
+     "trenching-excavation",
+     "silica-lead-awareness"
+    ],
+    "add-ons": [
+     "hand-power-tools",
+     "aerial-scissor-lifts",
+     "hot-work-welding",
+     "compressed-gas-cylinders",
+     "heat-illness-prevention",
+     "hearing-conservation",
+     "respiratory-protection",
+     "ppe",
+     "first-aid-cpr"
+    ],
+    "state-required": [
+     "iipp-california"
+    ],
+    "leads": [
+     "leading-friends",
+     "running-a-great-shift",
+     "setting-expectations",
+     "training-on-the-job",
+     "giving-feedback",
+     "recognizing-good-work",
+     "delegating-tasks",
+     "accountability-talks",
+     "safety-huddle",
+     "injury-report"
+    ],
+    "leads-add-ons": [
+     "lift-evaluator-kit",
+     "explaining-changes",
+     "coaching-your-crew",
+     "scheduling-fairly",
+     "handling-a-complaint",
+     "performance-checkin",
+     "documenting-discipline",
+     "hiring-fairly",
+     "employment-law-supervisors",
+     "team-burnout",
+     "leading-through-crisis",
+     "coworker-conflict",
+     "taking-feedback"
+    ],
+    "leadership-styles": [
+     "find-your-leadership-style",
+     "coaching-leadership-style",
+     "servant-leadership-style",
+     "democratic-leadership-style",
+     "directive-leadership-style",
+     "visionary-leadership-style",
+     "switching-leadership-styles"
+    ]
+   }
+  },
+  {
+   "slug": "property-maintenance",
+   "title": "Property Maintenance",
+   "title_es": "Mantenimiento de propiedades",
+   "industry": "propertymaint",
+   "description": "Maintenance techs, porters, make-ready crews and building engineers.",
+   "paths": {
+    "crew": [
+     "hand-power-tools",
+     "ladder-safety",
+     "electrical-safety",
+     "lockout-tagout",
+     "asbestos-awareness",
+     "hazard-communication",
+     "working-alone",
+     "housekeeping-clear-exits"
+    ],
+    "add-ons": [
+     "spill-response",
+     "hot-work-welding",
+     "aerial-scissor-lifts",
+     "confined-spaces",
+     "fall-protection",
+     "slips-trips-falls",
+     "safe-lifting-ergonomics",
+     "mower-trimmer-safety",
+     "dog-bites-field-safety"
+    ],
+    "leads": [
+     "leading-friends",
+     "running-a-great-shift",
+     "setting-expectations",
+     "training-on-the-job",
+     "giving-feedback",
+     "recognizing-good-work",
+     "delegating-tasks",
+     "accountability-talks",
+     "safety-huddle",
+     "injury-report"
+    ],
+    "leads-add-ons": [
+     "explaining-changes",
+     "coaching-your-crew",
+     "scheduling-fairly",
+     "handling-a-complaint",
+     "performance-checkin",
+     "documenting-discipline",
+     "hiring-fairly",
+     "employment-law-supervisors",
+     "team-burnout",
+     "leading-through-crisis",
+     "coworker-conflict",
+     "taking-feedback"
+    ],
+    "leadership-styles": [
+     "find-your-leadership-style",
+     "coaching-leadership-style",
+     "servant-leadership-style",
+     "democratic-leadership-style",
+     "directive-leadership-style",
+     "visionary-leadership-style",
+     "switching-leadership-styles"
+    ]
+   }
+  },
+  {
+   "slug": "landscaping-grounds",
+   "title": "Landscaping and Grounds",
+   "title_es": "Jardinería y áreas verdes",
+   "industry": "landscaping",
+   "description": "Landscape crews, groundskeepers, tree and irrigation workers.",
+   "paths": {
+    "crew": [
+     "mower-trimmer-safety",
+     "chainsaw-safety-basics",
+     "heat-illness-prevention",
+     "ticks-bugs-plants",
+     "pesticide-label-basics",
+     "hearing-conservation",
+     "wildfire-smoke",
+     "driver-vehicle-safety"
+    ],
+    "add-ons": [
+     "hand-power-tools",
+     "cargo-loading-securing",
+     "severe-weather",
+     "cold-stress",
+     "ppe",
+     "safe-lifting-ergonomics",
+     "ladder-safety",
+     "working-alone",
+     "first-aid-cpr"
+    ],
+    "leads": [
+     "leading-friends",
+     "running-a-great-shift",
+     "setting-expectations",
+     "training-on-the-job",
+     "giving-feedback",
+     "recognizing-good-work",
+     "delegating-tasks",
+     "accountability-talks",
+     "safety-huddle",
+     "injury-report"
+    ],
+    "leads-add-ons": [
+     "explaining-changes",
+     "coaching-your-crew",
+     "scheduling-fairly",
+     "handling-a-complaint",
+     "performance-checkin",
+     "documenting-discipline",
+     "hiring-fairly",
+     "employment-law-supervisors",
+     "team-burnout",
+     "leading-through-crisis",
+     "coworker-conflict",
+     "taking-feedback"
+    ],
+    "leadership-styles": [
+     "find-your-leadership-style",
+     "coaching-leadership-style",
+     "servant-leadership-style",
+     "democratic-leadership-style",
+     "directive-leadership-style",
+     "visionary-leadership-style",
+     "switching-leadership-styles"
+    ]
+   }
+  },
+  {
+   "slug": "schools",
+   "title": "Schools",
+   "title_es": "Escuelas",
+   "industry": "schools",
+   "description": "Teachers, aides, bus and lunch staff, custodians and early learning teams.",
+   "paths": {
+    "crew": [
+     "safe-supervision-students",
+     "mandated-reporter-teachers",
+     "title-ix-employees",
+     "emergency-action-plans",
+     "active-shooter",
+     "bloodborne-pathogens",
+     "workplace-violence",
+     "data-privacy"
+    ],
+    "add-ons": [
+     "child-care-safe-sleep",
+     "child-care-medicines-allergies",
+     "child-care-safe-spaces-emergencies",
+     "child-care-transporting-children",
+     "food-safety-allergens",
+     "cleaning-chemical-safety",
+     "slips-trips-falls",
+     "first-aid-cpr",
+     "burnout-bad-days"
+    ],
+    "leads": [
+     "leading-friends",
+     "running-a-great-shift",
+     "setting-expectations",
+     "training-on-the-job",
+     "giving-feedback",
+     "recognizing-good-work",
+     "delegating-tasks",
+     "accountability-talks",
+     "safety-huddle",
+     "injury-report"
+    ],
+    "leads-add-ons": [
+     "explaining-changes",
+     "coaching-your-crew",
+     "scheduling-fairly",
+     "handling-a-complaint",
+     "performance-checkin",
+     "documenting-discipline",
+     "hiring-fairly",
+     "employment-law-supervisors",
+     "team-burnout",
+     "leading-through-crisis",
+     "coworker-conflict",
+     "taking-feedback"
+    ],
+    "leadership-styles": [
+     "find-your-leadership-style",
+     "coaching-leadership-style",
+     "servant-leadership-style",
+     "democratic-leadership-style",
+     "directive-leadership-style",
+     "visionary-leadership-style",
+     "switching-leadership-styles"
+    ]
+   }
+  },
+  {
+   "slug": "grocery",
+   "title": "Grocery and Supermarkets",
+   "title_es": "Supermercados",
+   "industry": "retail",
+   "description": "Cashiers, stockers, deli, bakery, produce and night crew.",
+   "paths": {
+    "crew": [
+     "grocery-food-safety",
+     "deli-bakery-equipment",
+     "walk-in-coolers-freezers",
+     "snap-wic-checkout",
+     "box-cutter-safety",
+     "falling-stock-top-shelves",
+     "slips-trips-falls",
+     "cash-handling-basics"
+    ],
+    "add-ons": [
+     "food-safety-allergens",
+     "kitchen-knife-burn-safety",
+     "cold-stress",
+     "pallet-jacks-carts",
+     "safe-lifting-ergonomics",
+     "alcohol-id-checks",
+     "helping-older-shoppers",
+     "customer-goes-off",
+     "security-theft-awareness",
+     "cleaning-chemical-safety",
+     "customer-service-basics"
+    ],
+    "state-required": [
+     "workplace-violence-ny-retail",
+     "workplace-violence-ca"
+    ],
+    "leads": [
+     "leading-friends",
+     "running-a-great-shift",
+     "setting-expectations",
+     "training-on-the-job",
+     "giving-feedback",
+     "recognizing-good-work",
+     "delegating-tasks",
+     "accountability-talks",
+     "safety-huddle",
+     "injury-report"
+    ],
+    "leads-add-ons": [
+     "explaining-changes",
+     "coaching-your-crew",
+     "scheduling-fairly",
+     "handling-a-complaint",
+     "performance-checkin",
+     "documenting-discipline",
+     "hiring-fairly",
+     "employment-law-supervisors",
+     "team-burnout",
+     "leading-through-crisis",
+     "coworker-conflict",
+     "taking-feedback"
+    ],
+    "leadership-styles": [
+     "find-your-leadership-style",
+     "coaching-leadership-style",
+     "servant-leadership-style",
+     "democratic-leadership-style",
+     "directive-leadership-style",
+     "visionary-leadership-style",
+     "switching-leadership-styles"
+    ]
+   }
+  },
+  {
+   "slug": "convenience-gas",
+   "title": "Convenience Stores and Gas Stations",
+   "title_es": "Tiendas de conveniencia y gasolineras",
+   "industry": "retail",
+   "description": "Clerks, cashiers and night shift at c-stores, gas stations and travel centers.",
+   "paths": {
+    "crew": [
+     "robbery-response",
+     "tobacco-vape-lottery-age",
+     "alcohol-id-checks",
+     "gas-station-fuel-safety",
+     "cash-handling-basics",
+     "working-alone",
+     "card-payment-safety",
+     "slips-trips-falls"
+    ],
+    "add-ons": [
+     "security-theft-awareness",
+     "workplace-violence",
+     "active-shooter",
+     "food-safety-allergens",
+     "box-cutter-safety",
+     "falling-stock-top-shelves",
+     "walk-in-coolers-freezers",
+     "snap-wic-checkout",
+     "human-trafficking-awareness",
+     "customer-goes-off",
+     "sleep-shift-work"
+    ],
+    "state-required": [
+     "workplace-violence-ny-retail",
+     "workplace-violence-ca"
+    ],
+    "leads": [
+     "leading-friends",
+     "running-a-great-shift",
+     "setting-expectations",
+     "training-on-the-job",
+     "giving-feedback",
+     "recognizing-good-work",
+     "delegating-tasks",
+     "accountability-talks",
+     "safety-huddle",
+     "injury-report"
+    ],
+    "leads-add-ons": [
+     "insider-fraud-theft",
+     "explaining-changes",
+     "coaching-your-crew",
+     "scheduling-fairly",
+     "handling-a-complaint",
+     "performance-checkin",
+     "documenting-discipline",
+     "hiring-fairly",
+     "employment-law-supervisors",
+     "team-burnout",
+     "leading-through-crisis",
+     "coworker-conflict",
+     "taking-feedback"
+    ],
+    "leadership-styles": [
+     "find-your-leadership-style",
+     "coaching-leadership-style",
+     "servant-leadership-style",
+     "democratic-leadership-style",
+     "directive-leadership-style",
+     "visionary-leadership-style",
+     "switching-leadership-styles"
+    ]
+   }
+  },
+  {
+   "slug": "pharmacy",
+   "title": "Pharmacies and Drugstores",
+   "title_es": "Farmacias",
+   "industry": "retail",
+   "description": "Pharmacy technicians, clerks, cashiers and front-store staff.",
+   "paths": {
+    "crew": [
+     "pharmacy-counter-privacy",
+     "drug-theft-diversion",
+     "pseudoephedrine-sales",
+     "helping-older-shoppers",
+     "hipaa-basics",
+     "robbery-response",
+     "customer-goes-off",
+     "card-payment-safety"
+    ],
+    "add-ons": [
+     "sensitive-sales-talk",
+     "tobacco-vape-lottery-age",
+     "alcohol-id-checks",
+     "cash-handling-basics",
+     "infection-prevention",
+     "sharps-needlestick-safety",
+     "dementia-care-basics",
+     "disability-etiquette",
+     "upset-people-languages",
+     "data-privacy",
+     "box-cutter-safety"
+    ],
+    "state-required": [
+     "workplace-violence-ny-retail",
+     "workplace-violence-ca"
+    ],
+    "leads": [
+     "leading-friends",
+     "running-a-great-shift",
+     "setting-expectations",
+     "training-on-the-job",
+     "giving-feedback",
+     "recognizing-good-work",
+     "delegating-tasks",
+     "accountability-talks",
+     "safety-huddle",
+     "injury-report"
+    ],
+    "leads-add-ons": [
+     "insider-fraud-theft",
+     "explaining-changes",
+     "coaching-your-crew",
+     "scheduling-fairly",
+     "handling-a-complaint",
+     "performance-checkin",
+     "documenting-discipline",
+     "hiring-fairly",
+     "employment-law-supervisors",
+     "team-burnout",
+     "leading-through-crisis",
+     "coworker-conflict",
+     "taking-feedback"
+    ],
+    "leadership-styles": [
+     "find-your-leadership-style",
+     "coaching-leadership-style",
+     "servant-leadership-style",
+     "democratic-leadership-style",
+     "directive-leadership-style",
+     "visionary-leadership-style",
+     "switching-leadership-styles"
+    ]
+   }
+  },
+  {
+   "slug": "cannabis-dispensaries",
+   "title": "Cannabis Dispensaries",
+   "title_es": "Dispensarios de cannabis",
+   "industry": "retail",
+   "description": "Budtenders, door checkers, cashiers and inventory staff at licensed dispensaries.",
+   "paths": {
+    "crew": [
+     "cannabis-id-limits",
+     "cannabis-product-rules",
+     "cash-handling-basics",
+     "robbery-response",
+     "insider-fraud-theft",
+     "customer-goes-off",
+     "data-privacy",
+     "slips-trips-falls"
+    ],
+    "add-ons": [
+     "customer-service-basics",
+     "upset-people-languages",
+     "workplace-violence",
+     "active-shooter",
+     "working-alone",
+     "safe-lifting-ergonomics",
+     "box-cutter-safety",
+     "drugs-alcohol-fentanyl",
+     "emergency-action-plans",
+     "card-payment-safety"
+    ],
+    "state-required": [
+     "workplace-violence-ny-retail",
+     "workplace-violence-ca"
+    ],
+    "leads": [
+     "leading-friends",
+     "running-a-great-shift",
+     "setting-expectations",
+     "training-on-the-job",
+     "giving-feedback",
+     "recognizing-good-work",
+     "delegating-tasks",
+     "accountability-talks",
+     "safety-huddle",
+     "injury-report"
+    ],
+    "leads-add-ons": [
+     "cybersecurity-managers",
+     "explaining-changes",
+     "coaching-your-crew",
+     "scheduling-fairly",
+     "handling-a-complaint",
+     "performance-checkin",
+     "documenting-discipline",
+     "hiring-fairly",
+     "employment-law-supervisors",
+     "team-burnout",
+     "leading-through-crisis",
+     "coworker-conflict",
+     "taking-feedback"
+    ],
+    "leadership-styles": [
+     "find-your-leadership-style",
+     "coaching-leadership-style",
+     "servant-leadership-style",
+     "democratic-leadership-style",
+     "directive-leadership-style",
+     "visionary-leadership-style",
+     "switching-leadership-styles"
+    ]
+   }
+  },
+  {
+   "slug": "home-improvement",
+   "title": "Home Improvement and Hardware",
+   "title_es": "Ferreterías y tiendas para el hogar",
+   "industry": "retail",
+   "description": "Floor staff, lumber and paint desk, receiving and lift drivers.",
+   "paths": {
+    "crew": [
+     "equipment-around-shoppers",
+     "cutting-mixing-stations",
+     "falling-stock-top-shelves",
+     "forklift-safety",
+     "ladder-safety",
+     "pallet-jacks-carts",
+     "hazard-communication",
+     "safe-lifting-ergonomics"
+    ],
+    "add-ons": [
+     "box-cutter-safety",
+     "aerial-scissor-lifts",
+     "hand-power-tools",
+     "compressed-gas-cylinders",
+     "spill-response",
+     "struck-by-caught-in",
+     "lithium-battery-safety",
+     "heat-illness-prevention",
+     "cold-stress",
+     "loading-dock-safety",
+     "organized-retail-theft",
+     "customer-service-basics"
+    ],
+    "state-required": [
+     "workplace-violence-ny-retail",
+     "workplace-violence-ca"
+    ],
+    "leads": [
+     "leading-friends",
+     "running-a-great-shift",
+     "setting-expectations",
+     "training-on-the-job",
+     "giving-feedback",
+     "recognizing-good-work",
+     "delegating-tasks",
+     "accountability-talks",
+     "safety-huddle",
+     "injury-report"
+    ],
+    "leads-add-ons": [
+     "explaining-changes",
+     "coaching-your-crew",
+     "scheduling-fairly",
+     "handling-a-complaint",
+     "performance-checkin",
+     "documenting-discipline",
+     "hiring-fairly",
+     "employment-law-supervisors",
+     "team-burnout",
+     "leading-through-crisis",
+     "coworker-conflict",
+     "taking-feedback"
+    ],
+    "leadership-styles": [
+     "find-your-leadership-style",
+     "coaching-leadership-style",
+     "servant-leadership-style",
+     "democratic-leadership-style",
+     "directive-leadership-style",
+     "visionary-leadership-style",
+     "switching-leadership-styles"
+    ]
+   }
+  },
+  {
+   "slug": "apparel-beauty",
+   "title": "Apparel and Beauty",
+   "title_es": "Ropa y belleza",
+   "industry": "retail",
+   "description": "Sales associates, fitting room, beauty advisors and cashiers.",
+   "paths": {
+    "crew": [
+     "fitting-room-privacy",
+     "organized-retail-theft",
+     "beauty-tester-hygiene",
+     "sensitive-sales-talk",
+     "customer-service-basics",
+     "security-theft-awareness",
+     "card-payment-safety",
+     "box-cutter-safety"
+    ],
+    "add-ons": [
+     "customer-goes-off",
+     "upset-people-languages",
+     "cash-handling-basics",
+     "falling-stock-top-shelves",
+     "ladder-safety",
+     "safe-lifting-ergonomics",
+     "slips-trips-falls",
+     "disability-etiquette",
+     "big-sale-crowds",
+     "cleaning-chemical-safety",
+     "inclusive-language"
+    ],
+    "state-required": [
+     "workplace-violence-ny-retail",
+     "workplace-violence-ca"
+    ],
+    "leads": [
+     "leading-friends",
+     "running-a-great-shift",
+     "setting-expectations",
+     "training-on-the-job",
+     "giving-feedback",
+     "recognizing-good-work",
+     "delegating-tasks",
+     "accountability-talks",
+     "safety-huddle",
+     "injury-report"
+    ],
+    "leads-add-ons": [
+     "explaining-changes",
+     "coaching-your-crew",
+     "scheduling-fairly",
+     "handling-a-complaint",
+     "performance-checkin",
+     "documenting-discipline",
+     "hiring-fairly",
+     "employment-law-supervisors",
+     "team-burnout",
+     "leading-through-crisis",
+     "coworker-conflict",
+     "taking-feedback"
+    ],
+    "leadership-styles": [
+     "find-your-leadership-style",
+     "coaching-leadership-style",
+     "servant-leadership-style",
+     "democratic-leadership-style",
+     "directive-leadership-style",
+     "visionary-leadership-style",
+     "switching-leadership-styles"
+    ]
+   }
+  },
+  {
+   "slug": "electronics-phone",
+   "title": "Electronics and Phone Stores",
+   "title_es": "Tiendas de electrónica y celulares",
+   "industry": "retail",
+   "description": "Sales, repair, activation and returns staff at electronics and carrier stores.",
+   "paths": {
+    "crew": [
+     "customer-device-privacy",
+     "protection-plans-honestly",
+     "lithium-battery-safety",
+     "deepfake-scams",
+     "social-engineering",
+     "organized-retail-theft",
+     "card-payment-safety",
+     "customer-goes-off"
+    ],
+    "add-ons": [
+     "data-privacy",
+     "cybersecurity-phishing",
+     "passwords-mfa",
+     "helping-older-shoppers",
+     "robbery-response",
+     "security-theft-awareness",
+     "big-sale-crowds",
+     "safe-lifting-ergonomics",
+     "box-cutter-safety",
+     "customer-service-basics",
+     "upset-people-languages"
+    ],
+    "state-required": [
+     "workplace-violence-ny-retail",
+     "workplace-violence-ca"
+    ],
+    "leads": [
+     "leading-friends",
+     "running-a-great-shift",
+     "setting-expectations",
+     "training-on-the-job",
+     "giving-feedback",
+     "recognizing-good-work",
+     "delegating-tasks",
+     "accountability-talks",
+     "safety-huddle",
+     "injury-report"
+    ],
+    "leads-add-ons": [
+     "cybersecurity-managers",
+     "explaining-changes",
+     "coaching-your-crew",
+     "scheduling-fairly",
+     "handling-a-complaint",
+     "performance-checkin",
+     "documenting-discipline",
+     "hiring-fairly",
+     "employment-law-supervisors",
+     "team-burnout",
+     "leading-through-crisis",
+     "coworker-conflict",
+     "taking-feedback"
+    ],
+    "leadership-styles": [
+     "find-your-leadership-style",
+     "coaching-leadership-style",
+     "servant-leadership-style",
+     "democratic-leadership-style",
+     "directive-leadership-style",
+     "visionary-leadership-style",
+     "switching-leadership-styles"
+    ]
+   }
+  },
+  {
+   "slug": "big-box-clubs",
+   "title": "Big Box and Warehouse Clubs",
+   "title_es": "Tiendas grandes y clubes de precios",
+   "industry": "retail",
+   "description": "Floor, stocking, receiving, front end and overnight crews.",
+   "paths": {
+    "crew": [
+     "big-sale-crowds",
+     "box-cutter-safety",
+     "pallet-jacks-carts",
+     "ladder-safety",
+     "equipment-around-shoppers",
+     "falling-stock-top-shelves",
+     "safe-lifting-ergonomics",
+     "slips-trips-falls"
+    ],
+    "add-ons": [
+     "forklift-safety",
+     "aerial-scissor-lifts",
+     "loading-dock-safety",
+     "organized-retail-theft",
+     "security-theft-awareness",
+     "cash-handling-basics",
+     "lithium-battery-safety",
+     "protection-plans-honestly",
+     "active-shooter",
+     "emergency-action-plans",
+     "helping-older-shoppers",
+     "customer-service-basics"
+    ],
+    "state-required": [
+     "workplace-violence-ny-retail",
+     "workplace-violence-ca"
+    ],
+    "leads": [
+     "leading-friends",
+     "running-a-great-shift",
+     "setting-expectations",
+     "training-on-the-job",
+     "giving-feedback",
+     "recognizing-good-work",
+     "delegating-tasks",
+     "accountability-talks",
+     "safety-huddle",
+     "injury-report"
+    ],
+    "leads-add-ons": [
+     "explaining-changes",
+     "coaching-your-crew",
+     "scheduling-fairly",
+     "handling-a-complaint",
+     "performance-checkin",
+     "documenting-discipline",
+     "hiring-fairly",
+     "employment-law-supervisors",
+     "team-burnout",
+     "leading-through-crisis",
+     "coworker-conflict",
+     "taking-feedback"
+    ],
+    "leadership-styles": [
+     "find-your-leadership-style",
+     "coaching-leadership-style",
+     "servant-leadership-style",
+     "democratic-leadership-style",
+     "directive-leadership-style",
+     "visionary-leadership-style",
+     "switching-leadership-styles"
+    ]
+   }
+  },
+  {
+   "slug": "pet-stores",
+   "title": "Pet Stores",
+   "title_es": "Tiendas de mascotas",
+   "industry": "retail",
+   "description": "Animal care, grooming desk, sales floor and cashiers.",
+   "paths": {
+    "crew": [
+     "store-animal-handling",
+     "animal-bites-zoonotic",
+     "cleaning-chemical-safety",
+     "safe-lifting-ergonomics",
+     "slips-trips-falls",
+     "customer-service-basics",
+     "box-cutter-safety",
+     "cash-handling-basics"
+    ],
+    "add-ons": [
+     "dog-bites-field-safety",
+     "infection-prevention",
+     "falling-stock-top-shelves",
+     "ladder-safety",
+     "pallet-jacks-carts",
+     "spill-response",
+     "card-payment-safety",
+     "customer-goes-off",
+     "helping-older-shoppers",
+     "first-aid-cpr"
+    ],
+    "state-required": [
+     "workplace-violence-ny-retail",
+     "workplace-violence-ca"
+    ],
+    "leads": [
+     "leading-friends",
+     "running-a-great-shift",
+     "setting-expectations",
+     "training-on-the-job",
+     "giving-feedback",
+     "recognizing-good-work",
+     "delegating-tasks",
+     "accountability-talks",
+     "safety-huddle",
+     "injury-report"
+    ],
+    "leads-add-ons": [
+     "explaining-changes",
+     "coaching-your-crew",
+     "scheduling-fairly",
+     "handling-a-complaint",
+     "performance-checkin",
+     "documenting-discipline",
+     "hiring-fairly",
+     "employment-law-supervisors",
+     "team-burnout",
+     "leading-through-crisis",
+     "coworker-conflict",
+     "taking-feedback"
+    ],
+    "leadership-styles": [
+     "find-your-leadership-style",
+     "coaching-leadership-style",
+     "servant-leadership-style",
+     "democratic-leadership-style",
+     "directive-leadership-style",
+     "visionary-leadership-style",
+     "switching-leadership-styles"
+    ]
+   }
+  },
+  {
+   "slug": "state-city-training",
+   "title": "State and City Training",
+   "title_es": "Capacitación estatal y local",
+   "industry": "any",
+   "description": "Harassment, workplace violence and safety courses built around one state or city’s law. Each one shows a note to check the current rules.",
+   "paths": {
+    "harassment-by-state": [
+     "harassment-prevention-ca",
+     "harassment-prevention-ca-supervisors",
+     "harassment-prevention-chicago",
+     "harassment-prevention-chicago-supervisors",
+     "harassment-prevention-co",
+     "harassment-prevention-ct",
+     "harassment-prevention-dc",
+     "harassment-prevention-de",
+     "harassment-prevention-il",
+     "harassment-prevention-il-restaurants",
+     "harassment-prevention-ma",
+     "harassment-prevention-me",
+     "harassment-prevention-nj",
+     "harassment-prevention-ny",
+     "harassment-prevention-nyc",
+     "harassment-prevention-or",
+     "harassment-prevention-ri",
+     "harassment-prevention-vt",
+     "harassment-prevention-wa"
+    ],
+    "workplace-violence-by-state": [
+     "workplace-violence-ca",
+     "workplace-violence-ny-retail",
+     "workplace-violence-healthcare"
+    ],
+    "california": [
+     "iipp-california",
+     "workplace-violence-ca",
+     "human-trafficking-hotels-ca",
+     "wildfire-smoke",
+     "harassment-prevention-ca",
+     "harassment-prevention-ca-supervisors"
+    ]
+   }
+  },
+  {
+   "slug": "mandated-reporter",
+   "title": "Mandated Reporter",
+   "title_es": "Reportero obligatorio",
+   "industry": "any",
+   "description": "Spotting and reporting child and elder abuse: a general course, state versions and role versions, plus a yearly refresher.",
+   "paths": {
+    "general": [
+     "mandated-reporter",
+     "mandated-reporter-yearly"
+    ],
+    "by-state": [
+     "mandated-reporter-ca",
+     "mandated-reporter-ct",
+     "mandated-reporter-fl",
+     "mandated-reporter-il",
+     "mandated-reporter-ny",
+     "mandated-reporter-oh",
+     "mandated-reporter-pa",
+     "mandated-reporter-tx"
+    ],
+    "by-role": [
+     "mandated-reporter-childcare",
+     "mandated-reporter-eldercare",
+     "mandated-reporter-faith",
+     "mandated-reporter-healthcare",
+     "mandated-reporter-hr",
+     "mandated-reporter-supervisors",
+     "mandated-reporter-teachers",
+     "mandated-reporter-youth"
+    ]
+   }
+  },
+  {
+   "slug": "yearly-refreshers",
+   "title": "Yearly Refreshers",
+   "title_es": "Repasos anuales",
+   "industry": "any",
+   "description": "Short yearly refreshers for training that comes back every year.",
+   "paths": {
+    "safety-refreshers": [
+     "bloodborne-pathogens-yearly",
+     "fire-safety-yearly",
+     "forklift-yearly",
+     "hazard-communication-yearly",
+     "hearing-conservation-yearly",
+     "lockout-tagout-yearly",
+     "respiratory-protection-yearly"
+    ],
+    "other-refreshers": [
+     "harassment-prevention-refresher",
+     "mandated-reporter-yearly"
+    ]
+   }
+  },
+  {
+   "slug": "shift-leads-managers",
+   "title": "Shift Leads and Managers",
+   "title_es": "Líderes de turno y gerentes",
+   "industry": "any",
+   "description": "For shift leads, supervisors and assistant managers in any industry: the basics, managing people, leadership styles and supervisor-only rules.",
+   "paths": {
+    "leads": [
+     "leading-friends",
+     "running-a-great-shift",
+     "setting-expectations",
+     "training-on-the-job",
+     "giving-feedback",
+     "recognizing-good-work",
+     "delegating-tasks",
+     "accountability-talks",
+     "safety-huddle",
+     "injury-report"
+    ],
+    "managing-people": [
+     "helping-a-coworker",
+     "reasonable-accommodations",
+     "explaining-changes",
+     "coaching-your-crew",
+     "scheduling-fairly",
+     "handling-a-complaint",
+     "performance-checkin",
+     "documenting-discipline",
+     "hiring-fairly",
+     "employment-law-supervisors",
+     "team-burnout",
+     "leading-through-crisis",
+     "coworker-conflict",
+     "taking-feedback",
+     "cybersecurity-managers",
+     "lift-evaluator-kit",
+     "reasonable-suspicion-dot",
+     "insider-fraud-theft"
+    ],
+    "leadership-styles": [
+     "find-your-leadership-style",
+     "coaching-leadership-style",
+     "servant-leadership-style",
+     "democratic-leadership-style",
+     "directive-leadership-style",
+     "visionary-leadership-style",
+     "switching-leadership-styles"
+    ],
+    "supervisor-required": [
+     "harassment-prevention-ca-supervisors",
+     "harassment-prevention-chicago-supervisors",
+     "mandated-reporter-supervisors",
+     "reasonable-suspicion-dot",
+     "employment-law-supervisors",
+     "lift-evaluator-kit"
     ]
    }
   }
@@ -451,6 +2637,38 @@
   "forklift-safety": {
    "months": 36,
    "note": "OSHA 1910.178: performance evaluation at least every 3 years"
+  },
+  "harassment-prevention-chicago": {
+   "months": 12,
+   "note": "Chicago law: every year"
+  },
+  "harassment-prevention-chicago-supervisors": {
+   "months": 12,
+   "note": "Chicago law: every year"
+  },
+  "harassment-prevention-de": {
+   "months": 24,
+   "note": "Delaware law (50+ workers): every 2 years"
+  },
+  "harassment-prevention-dc": {
+   "months": 24,
+   "note": "DC tipped workers law: every 2 years"
+  },
+  "human-trafficking-hotels-ca": {
+   "months": 24,
+   "note": "California hotels and motels: every 2 years"
+  },
+  "hazmat-general-awareness": {
+   "months": 36,
+   "note": "DOT 49 CFR 172.704: at least every 3 years"
+  },
+  "mandated-reporter-il": {
+   "months": 36,
+   "note": "Illinois: at least every 3 years (every 6 for medical staff)"
+  },
+  "fire-safety-yearly": {
+   "months": 12,
+   "note": "OSHA 1910.157: fire extinguisher training every year"
   }
  },
  "versionNotes": {}
