@@ -58,10 +58,13 @@ export default function Terms() {
         <li>
           Courses share general information for training only. Health and fitness courses are not medical advice and do
           not replace a doctor or other health professional; in an emergency, call 911. Courses about laws and workplace
-          rules are not legal advice. Laws differ by state and city and change over time, and we can&apos;t promise every
-          course matches every rule where you work. Follow your employer&apos;s policies, and check official sources (such
+          rules are not legal advice, and money courses are not financial or tax advice. Laws differ by state and city
+          and change over time, and we can&apos;t promise every course matches every rule where you work. Some states only
+          count training from a state-approved or certified provider for some topics (for example, mandated reporter
+          credit in New York, Pennsylvania and Illinois, or DC harassment training for tipped workers); our courses are
+          not state-approved unless the course says so. Follow your employer&apos;s policies, and check official sources (such
           as osha.gov or your state&apos;s website) or a qualified professional for your own situation. Courses with
-          health, legal or safety content show a short &quot;Fine print&quot; note saying the same.
+          health, money, legal or safety content show a short &quot;Fine print&quot; note saying the same.
         </li>
         <li>
           Certificates show that a learner finished a course and passed its final check on the date shown. Anyone with a
