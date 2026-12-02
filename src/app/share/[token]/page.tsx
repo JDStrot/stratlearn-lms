@@ -14,14 +14,15 @@ async function load(token: string) {
   if (!clean) return null;
   const { data } = await supabaseAdmin()
     .from("learner_badges")
-    .select("earned_at, learners(display_name), badges(courses(slug, title))")
+    .select("earned_at, learners(display_name), badges(courses(*))")
     .eq("share_token", clean)
     .maybeSingle();
   if (!data) return null;
   const one = <T,>(v: T | T[] | null | undefined): T | undefined => (Array.isArray(v) ? v[0] : (v ?? undefined));
   const badge = one(data.badges as unknown as { courses: unknown } | { courses: unknown }[]);
-  const course = one(badge?.courses as { slug: string; title: string } | { slug: string; title: string }[] | undefined);
-  if (!course) return null;
+  type C = { slug: string; title: string; private_org_id?: string | null };
+  const course = one(badge?.courses as C | C[] | undefined);
+  if (!course || course.private_org_id) return null; // private courses have no public card
   const name = (one(data.learners as unknown as { display_name: string } | { display_name: string }[])?.display_name ?? "").trim().split(/\s+/)[0] || "Someone";
   return { name, course, earned: data.earned_at as string };
 }

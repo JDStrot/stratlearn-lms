@@ -1,5 +1,5 @@
 {
- "_readme": "Launch catalog. Every course listed here is uploaded to Supabase Storage and published on each production deploy (scripts/sync-courses.mjs). Add a course: put its bilingual.html in courses/lottie/<slug>/ and list the slug here. \"retrain\" = starting retraining rule (months) for NEW courses; after that the owner portal course library decides. \"versionNotes\" = force a new version on the next deploy with this note (e.g. the yearly Harassment Prevention refresh); old versions and everyone's records are kept.",
+ "_readme": "Launch catalog. Every course listed here is uploaded to Supabase Storage and published on each production deploy (scripts/sync-courses.mjs). Add a course: put its bilingual.html in courses/lottie/<slug>/ and list the slug here. \"retrain\" = starting retraining rule (months) for NEW courses; after that the owner portal course library decides. \"versionNotes\" = force a new version on the next deploy with this note (e.g. the yearly Harassment Prevention refresh); old versions and everyone's records are kept. \"private\" = courses for ONE team only (team = its join code): published only for that team, assigned to everyone on it, never to the demo team or a pack; skipped if the team doesn't exist. \"noCertificate\" = no certificate.",
  "courses": [
   "harassment-prevention",
   "harassment-prevention-ca",
@@ -2671,5 +2671,31 @@
    "note": "OSHA 1910.157: fire extinguisher training every year"
   }
  },
- "versionNotes": {}
+ "versionNotes": {},
+ "private": [
+  {
+   "slug": "private-pilates-beginner-mat",
+   "team": "PILATESJF",
+   "noCertificate": true,
+   "note": "Private one-off study path (2026-12-02). Not for the public library."
+  },
+  {
+   "slug": "private-pilates-beginner-reformer",
+   "team": "PILATESJF",
+   "noCertificate": true,
+   "note": "Private one-off study path (2026-12-02). Not for the public library."
+  },
+  {
+   "slug": "private-pilates-beginner-cadillac",
+   "team": "PILATESJF",
+   "noCertificate": true,
+   "note": "Private one-off study path (2026-12-02). Not for the public library."
+  },
+  {
+   "slug": "private-pilates-chairs-barrel-endings",
+   "team": "PILATESJF",
+   "noCertificate": true,
+   "note": "Private one-off study path (2026-12-02). Not for the public library."
+  }
+ ]
 }

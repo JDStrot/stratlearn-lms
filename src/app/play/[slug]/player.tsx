@@ -21,7 +21,7 @@ export function CoursePlayer({ slug, lang, title }: { slug: string; lang: "en" |
   const frame = useRef<HTMLIFrameElement>(null);
   const [saved, setSaved] = useState(false);
   // Finish screen: null = hidden, then the certificate code and share token once loaded.
-  const [finish, setFinish] = useState<{ certificate: string | null; share: string | null } | "loading" | null>(null);
+  const [finish, setFinish] = useState<FinishInfo | "loading" | null>(null);
   const saving = useRef<Promise<boolean> | null>(null);
   const flushTime = useRef<() => Promise<unknown>>(async () => {});
   const onFrameLoad = useRef<() => void>(() => {});
@@ -103,7 +103,12 @@ export function CoursePlayer({ slug, lang, title }: { slug: string; lang: "en" |
         const info = await fetch(`/api/completions?slug=${encodeURIComponent(slug)}`)
           .then((r) => r.json())
           .catch(() => ({}));
-        setFinish({ certificate: info.certificate ?? null, share: info.share ?? null });
+        setFinish({
+          certificate: info.certificate ?? null,
+          share: info.share ?? null,
+          noCertificate: !!info.noCertificate,
+          noShare: !!info.noShare,
+        });
         return;
       }
       if (msg?.type !== "stratlearn:complete") return;
@@ -180,6 +185,15 @@ export function CoursePlayer({ slug, lang, title }: { slug: string; lang: "en" |
   );
 }
 
+type FinishInfo = {
+  certificate: string | null;
+  share: string | null;
+  /** The course gives no certificate. */
+  noCertificate?: boolean;
+  /** Private course: no public share card. */
+  noShare?: boolean;
+};
+
 /** End of a course: one clear way back to My courses, plus certificate and share. */
 function FinishScreen({
   slug,
@@ -190,7 +204,7 @@ function FinishScreen({
   slug: string;
   title: string;
   es: boolean;
-  info: { certificate: string | null; share: string | null } | null;
+  info: FinishInfo | null;
 }) {
   const [copied, setCopied] = useState(false);
   const fine = disclaimerFor(slug, es ? "es" : "en");
@@ -231,27 +245,41 @@ function FinishScreen({
               <em>{title}</em>
             </h1>
             <p className="text-muted">
-              {es
-                ? "Tu certificado quedó guardado en Mis cursos, en la sección Ya terminados."
-                : "Your certificate is saved in My courses, under Already finished."}
+              {info?.noCertificate
+                ? es
+                  ? "Quedó guardado en Mis cursos, en la sección Ya terminados."
+                  : "It’s saved in My courses, under Already finished."
+                : es
+                  ? "Tu certificado quedó guardado en Mis cursos, en la sección Ya terminados."
+                  : "Your certificate is saved in My courses, under Already finished."}
             </p>
             <Link href="/learn" className="btn btn-primary">
               {es ? "Volver a Mis cursos" : "Back to My courses"}
             </Link>
-            <div className="grid grid-cols-2 gap-3">
-              {info?.certificate ? (
-                <Link href={`/verify/${info.certificate}`} className="btn btn-ghost btn-sm">
-                  {es ? "Ver certificado" : "View certificate"}
-                </Link>
-              ) : (
-                <span className="btn btn-ghost btn-sm" aria-disabled>
-                  {info ? (es ? "Certificado listo pronto" : "Certificate coming") : "…"}
-                </span>
-              )}
-              <button className="btn btn-ghost btn-sm" onClick={share} disabled={!info?.share}>
-                {copied ? (es ? "¡Enlace copiado!" : "Link copied!") : es ? "Compartir" : "Share"}
-              </button>
-            </div>
+            {!(info?.noCertificate && info?.noShare) && (
+              <div className={`grid gap-3 ${info?.noCertificate || info?.noShare ? "grid-cols-1" : "grid-cols-2"}`}>
+                {!info?.noCertificate && (
+                  <>
+                  {info?.certificate ? (
+                    <Link href={`/verify/${info.certificate}`} className="btn btn-ghost btn-sm">
+                      {es ? "Ver certificado" : "View certificate"}
+                    </Link>
+                  ) : (
+                    <span className="btn btn-ghost btn-sm" aria-disabled>
+                      {info ? (es ? "Certificado listo pronto" : "Certificate coming") : "…"}
+                    </span>
+                  )}
+                  </>
+                )}
+                {!info?.noShare && (
+                  <>
+                  <button className="btn btn-ghost btn-sm" onClick={share} disabled={!info?.share}>
+                    {copied ? (es ? "¡Enlace copiado!" : "Link copied!") : es ? "Compartir" : "Share"}
+                  </button>
+                  </>
+                )}
+              </div>
+            )}
             {fine && (
               <p role="note" className="border-t border-line pt-4 text-left text-xs leading-relaxed text-muted">
                 <span className="mb-0.5 block font-bold uppercase tracking-wider">{FINE_PRINT_LABEL[es ? "es" : "en"]}</span>

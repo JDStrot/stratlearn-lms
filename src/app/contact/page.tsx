@@ -5,6 +5,7 @@ import { supabaseAdmin } from "@/lib/supabase/admin";
 import { assignedCourses, type Learner } from "@/lib/learner";
 import { ContactForm, type CourseOption } from "./form";
 import { formStamp } from "@/lib/spam";
+import { isPublicCourse } from "@/lib/private-courses";
 
 export const metadata = { title: "STRATLEARN · Contact us" };
 
@@ -25,9 +26,10 @@ export default async function Contact({ searchParams }: { searchParams: Promise<
   }
   const es = learner?.preferred_language === "es";
 
-  const { data: rows } = await db.from("courses").select("id, slug, title, title_es").eq("is_published", true).order("title");
+  // "*" works before and after the private-courses update; private courses never show here.
+  const { data: rows } = await db.from("courses").select("*").eq("is_published", true).order("title");
   const name = (c: { title: string; title_es: string | null }) => (es && c.title_es) || c.title;
-  const all: CourseOption[] = (rows ?? []).map((c) => ({ id: c.id, slug: c.slug, title: name(c) }));
+  const all: CourseOption[] = ((rows ?? []) as { id: string; slug: string; title: string; title_es: string | null; private_org_id?: string | null }[]).filter(isPublicCourse).map((c) => ({ id: c.id, slug: c.slug, title: name(c) }));
   let mine: CourseOption[] = [];
   if (learner) {
     try {

@@ -7,6 +7,7 @@ import { loadTeam } from "../../../data";
 import { RepeatPicker } from "../../../repeat-picker";
 import { PageHead } from "../../../ui";
 import { TimingForm } from "./timing-form";
+import { visibleToTeam, type MaybePrivate } from "@/lib/private-courses";
 
 /** Team settings: due dates, grace days, and how often each course repeats. */
 export default async function Retraining({ searchParams }: { searchParams: Promise<{ all?: string }> }) {
@@ -21,7 +22,9 @@ export default async function Retraining({ searchParams }: { searchParams: Promi
     .order("title");
   type C = { id: string; title: string; default_recurrence_months?: number | null; recurrence_note?: string | null };
   const assigned = new Set(team.rawAssignments.map((a) => a.course_id));
-  const courses = ((info ?? []) as C[]).filter((c) => all || assigned.has(c.id) || team.rules.teamRule.has(c.id));
+  const courses = ((info ?? []) as (C & MaybePrivate)[])
+    .filter(visibleToTeam(s.org.id))
+    .filter((c) => all || assigned.has(c.id) || team.rules.teamRule.has(c.id));
   const toValue = (m: number | null | undefined) => (m ? String(m) : "never");
 
   return (

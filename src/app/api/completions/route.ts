@@ -77,18 +77,21 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "could not save" }, { status: 500 });
   }
 
-  const { data: cert } = await db
-    .from("certificates")
-    .insert({
-      completion_id: completion.id,
-      org_id: learner.org_id,
-      learner_id: learner.id,
-      course_id: course.id,
-      // Printed as "valid until" when this course has a retraining clock.
-      expires_at: item.recurrenceMonths ? addMonths(completion.completed_at, item.recurrenceMonths).toISOString() : null,
-    })
-    .select("verify_code")
-    .single();
+  // Courses set to give no certificate (a private one-off, say) skip it.
+  const { data: cert } = course.no_certificate
+    ? { data: null }
+    : await db
+        .from("certificates")
+        .insert({
+          completion_id: completion.id,
+          org_id: learner.org_id,
+          learner_id: learner.id,
+          course_id: course.id,
+          // Printed as "valid until" when this course has a retraining clock.
+          expires_at: item.recurrenceMonths ? addMonths(completion.completed_at, item.recurrenceMonths).toISOString() : null,
+        })
+        .select("verify_code")
+        .single();
 
   const { data: badge } = await db.from("badges").select("id").eq("course_id", course.id).maybeSingle();
   if (badge) {
@@ -130,8 +133,11 @@ export async function GET(req: NextRequest) {
   if (!slug) return NextResponse.json({ error: "missing slug" }, { status: 400 });
 
   const db = supabaseAdmin();
-  const { data: course } = await db.from("courses").select("id").eq("slug", slug).maybeSingle();
+  // "*" works before and after the private-courses update.
+  const { data: course } = await db.from("courses").select("*").eq("slug", slug).maybeSingle();
   if (!course) return NextResponse.json({ certificate: null, share: null });
+  // Private courses: no public share card, and maybe no certificate either.
+  const flags = { noCertificate: !!course.no_certificate, noShare: !!course.private_org_id };
 
   const [{ data: cert }, { data: badge }] = await Promise.all([
     db
@@ -150,7 +156,7 @@ export async function GET(req: NextRequest) {
       .limit(1)
       .maybeSingle(),
   ]);
-  return NextResponse.json({ certificate: cert?.verify_code ?? null, share: badge?.share_token ?? null });
+  return NextResponse.json({ certificate: cert?.verify_code ?? null, share: flags.noShare ? null : (badge?.share_token ?? null), ...flags });
 }
 
 /**

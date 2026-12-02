@@ -8,6 +8,10 @@
 //      and its completion badge
 //   3. adds or updates the packs and their role-path tabs
 //   4. switches the packs on for the demo team and assigns every course to it
+//   5. private courses ("private" in catalog.json): uploaded and published for
+//      ONE team only (courses.private_org_id), assigned to everyone on that
+//      team, never to the demo team or a pack. If that team doesn't exist yet,
+//      the course is skipped, so a private course can never go out as public.
 //
 // Course versions: each upload's fingerprint is saved in course_versions.
 // If a course file changed AND real learners (not the demo team) already
@@ -153,9 +157,42 @@ async function main() {
 
   const ok = catalog.courses.length - failed.length;
   console.log(`[courses] ${ok} of ${catalog.courses.length} courses published, ${catalog.packs.length} packs`);
+
+  // 5. Private courses: one team only.
+  for (const p of catalog.private ?? []) {
+    try {
+      await syncPrivate(db, p, ctx);
+    } catch (e) {
+      console.error(`[courses] private ${p.slug}: ${e.message}`);
+    }
+  }
 }
 
-async function syncCourse(db, slug, ctx) {
+async function syncPrivate(db, p, ctx) {
+  const { data: team } = await db.from("organizations").select("id").eq("join_code", p.team).maybeSingle();
+  if (!team) {
+    console.warn(`[courses] private ${p.slug}: team ${p.team} not found, skipped`);
+    return;
+  }
+  if (team.id === ctx.demoOrgId) throw new Error("a private course can't belong to the demo team");
+  const id = await syncCourse(db, p.slug, ctx, { private_org_id: team.id, no_certificate: !!p.noCertificate });
+  const { data: have } = await db
+    .from("assignments")
+    .select("id")
+    .eq("org_id", team.id)
+    .eq("course_id", id)
+    .is("learner_id", null)
+    .is("job_role_id", null)
+    .is("location_id", null)
+    .limit(1);
+  if (!have?.length) {
+    const res = await db.from("assignments").insert({ org_id: team.id, course_id: id });
+    if (res.error) throw new Error(`assignment: ${res.error.message}`);
+  }
+  console.log(`[courses] private ${p.slug}: published for team ${p.team} only`);
+}
+
+async function syncCourse(db, slug, ctx, extra = {}) {
   const { bySlug } = ctx;
   const html = await readFile(join(ROOT, "lottie", slug, "bilingual.html"));
   const head = html.toString("utf8", 0, Math.min(html.length, 4_000_000));
@@ -205,6 +242,8 @@ async function syncCourse(db, slug, ctx) {
         // New courses start with the catalog's retraining rule; after that the owner portal decides.
         ...(!prev && ctx.hasVersions && retrain ? { default_recurrence_months: retrain.months, recurrence_note: retrain.note ?? null } : {}),
         ...(upload ? { updated_at: new Date().toISOString() } : {}),
+        // Private courses: which team owns them, and whether they skip the certificate.
+        ...extra,
       },
       { onConflict: "slug" },
     )
@@ -236,6 +275,7 @@ async function syncCourse(db, slug, ctx) {
     { onConflict: "slug" },
   );
   if (badge.error) throw new Error(`badge: ${badge.error.message}`);
+  return course.id;
 }
 
 /** True once someone outside the demo team has finished this version. */
