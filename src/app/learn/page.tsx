@@ -1,4 +1,5 @@
-import { assignedCourses, requireLearner } from "@/lib/learner";
+import { assignedCourses, linkedLearners, requireLearner } from "@/lib/learner";
+import type { LearnItem } from "./learn-view";
 import { supabaseAdmin } from "@/lib/supabase/admin";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
@@ -8,21 +9,34 @@ import { readSession } from "@/lib/session";
 
 export default async function LearnPage() {
   const learner = await requireLearner();
-  const items = await assignedCourses(learner);
+  const own: LearnItem[] = await assignedCourses(learner);
+  // The same person on other teams (same sign-in email): their courses show here too.
+  const others = await linkedLearners(learner);
+  const theirs = await Promise.all(
+    others.map(async (o) =>
+      (await assignedCourses(o)).map((i): LearnItem => ({ ...i, team: { name: o.team, learnerId: o.id } })),
+    ),
+  );
+  // A team's own private courses (custom training) come first, then everything else in order.
+  const items = [...own, ...theirs.flat()]
+    .map((i, n) => ({ i, n }))
+    .sort((a, b) => Number(!a.i.course.private_org_id) - Number(!b.i.course.private_org_id) || a.n - b.n)
+    .map(({ i }) => i);
   const es = learner.preferred_language === "es";
   const kiosk = !!(await readSession())?.kiosk;
 
   // Newest certificate per finished course, for the "Certificate" link.
+  // Keyed by course id for this team, and by learner id + course id for other teams.
   const { data: certs } = await supabaseAdmin()
     .from("certificates")
-    .select("course_id, verify_code, issued_at")
-    .eq("learner_id", learner.id)
+    .select("learner_id, course_id, verify_code, issued_at")
+    .in("learner_id", [learner.id, ...others.map((o) => o.id)])
     .order("issued_at", { ascending: false });
   const certByCourse: Record<string, string> = {};
-  for (const c of certs ?? []) certByCourse[c.course_id] ??= c.verify_code;
+  for (const c of certs ?? []) certByCourse[(c.learner_id === learner.id ? "" : c.learner_id) + c.course_id] ??= c.verify_code;
 
   // The team's own policies and plans: the library ones, plus any tied to their courses.
-  const mine = new Set(items.map((i) => i.course.id));
+  const mine = new Set(own.map((i) => i.course.id));
   const { data: docRows } = await supabaseAdmin()
     .from("org_documents")
     .select("id, title, course_id")
@@ -30,7 +44,7 @@ export default async function LearnPage() {
     .eq("visible_to_learners", true)
     .order("title");
   const docs = (docRows ?? []).filter((d) => !d.course_id || mine.has(d.course_id));
-  const courseTitle = new Map(items.map((i) => [i.course.id, (es && i.course.title_es) || i.course.title]));
+  const courseTitle = new Map(own.map((i) => [i.course.id, (es && i.course.title_es) || i.course.title]));
 
   return (
     <>

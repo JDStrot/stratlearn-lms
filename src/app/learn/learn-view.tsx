@@ -9,7 +9,13 @@ export type LearnItem = {
   completedAt: string | null;
   /** Finished before; back on the list for retraining or a retake. */
   lastFinishedAt?: string | null;
+  /** A course from the person's other team: its name, and the learner to switch to. */
+  team?: { name: string; learnerId: string };
 };
+
+/** Where a course card goes: straight in, or through the team switch for another team's course. */
+const playHref = (i: LearnItem) =>
+  i.team ? `/learn/switch?to=${i.team.learnerId}&next=/play/${i.course.slug}` : `/play/${i.course.slug}`;
 
 /** Learner home: greeting band with progress, then courses to do and finished. */
 export function LearnView({
@@ -99,10 +105,12 @@ export function LearnView({
             </p>
           ) : (
             <ul className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-              {todo.map(({ course, dueAt, lastFinishedAt }) => (
-                <li key={course.id}>
+              {todo.map((item) => {
+                const { course, dueAt, lastFinishedAt, team } = item;
+                return (
+                <li key={`${team?.learnerId ?? ""}${course.id}`}>
                   <Go
-                    href={`/play/${course.slug}`}
+                    href={playHref(item)}
                     className="card card-hover flex h-full flex-col overflow-hidden text-ink no-underline"
                   >
                     <CourseArt
@@ -117,6 +125,7 @@ export function LearnView({
                         {lastFinishedAt ? (
                           <span className="chip">{es ? "Repaso" : "Retraining"}</span>
                         ) : null}
+                        {team ? <span className="chip">{team.name}</span> : null}
                         {dueAt ? (
                           <span className="chip">
                             {es ? "Vence" : "Due"} {date(dueAt)}
@@ -130,7 +139,8 @@ export function LearnView({
                     </div>
                   </Go>
                 </li>
-              ))}
+                );
+              })}
             </ul>
           )}
         </div>
@@ -154,11 +164,12 @@ export function LearnView({
               </h2>
             </div>
             <ul className="grid gap-3 md:grid-cols-2">
-              {done.map(({ course, completedAt }) => {
-                const code = certByCourse[course.id];
+              {done.map((item) => {
+                const { course, completedAt, team } = item;
+                const code = certByCourse[`${team?.learnerId ?? ""}${course.id}`] ?? (team ? undefined : certByCourse[course.id]);
                 return (
                   <li
-                    key={course.id}
+                    key={`${team?.learnerId ?? ""}${course.id}`}
                     className="card card-hover flex items-center gap-4 p-3 pr-5"
                   >
                     <span className="relative shrink-0">
@@ -174,10 +185,11 @@ export function LearnView({
                       </span>
                     </span>
                     <Go
-                      href={`/play/${course.slug}`}
+                      href={playHref(item)}
                       className="flex-1 text-ink no-underline hover:text-violet"
                     >
                       <span className="block font-medium">{title(course)}</span>
+                      {team && <span className="block text-sm text-muted">{team.name}</span>}
                       {completedAt && (
                         <span className="text-sm text-muted">
                           {es ? "Terminado" : "Finished"}{" "}

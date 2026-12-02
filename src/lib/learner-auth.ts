@@ -21,35 +21,36 @@ export function supabaseAnonNoSession() {
 }
 
 /**
- * Finds the learner for a signed-in Supabase user: first by the linked
- * account, then by the email or mobile number their manager put on file.
- * Links the account on first use. Picks the most recently used team if the
- * person works for more than one.
+ * Finds the learner for a signed-in Supabase user: by the linked account and
+ * by the email or mobile number a manager put on file. Every team that has
+ * this person's (now proven) email or number is linked to the account, so the
+ * learner home can show all of their teams' courses together. Signs in to the
+ * most recently used team.
  */
 export async function learnerForAuthUser(user: AuthUser): Promise<AuthMatch | null> {
   const db = supabaseAdmin();
   const cols = "id, org_id, auth_user_id, last_login_at, organizations(login_settings)";
   type Row = { id: string; org_id: string; auth_user_id: string | null; last_login_at: string | null; organizations: { login_settings: Partial<LoginSettings> } | null };
 
-  let { data } = await db.from("learners").select(cols).eq("auth_user_id", user.id).eq("is_active", true);
-  let rows = (data ?? []) as unknown as Row[];
-  if (!rows.length && user.email) {
-    ({ data } = await db.from("learners").select(cols).ilike("email", user.email).eq("is_active", true).is("auth_user_id", null));
-    rows = (data ?? []) as unknown as Row[];
+  const { data } = await db.from("learners").select(cols).eq("auth_user_id", user.id).eq("is_active", true);
+  const rows = (data ?? []) as unknown as Row[];
+  const unlinked: Row[] = [];
+  if (user.email) {
+    const { data: byEmail } = await db.from("learners").select(cols).ilike("email", user.email).eq("is_active", true).is("auth_user_id", null);
+    unlinked.push(...((byEmail ?? []) as unknown as Row[]));
   }
-  if (!rows.length && user.phone) {
-    const phone = normalizePhone(user.phone);
-    if (phone) {
-      ({ data } = await db.from("learners").select(cols).eq("phone", phone).eq("is_active", true).is("auth_user_id", null));
-      rows = (data ?? []) as unknown as Row[];
-    }
+  const phone = user.phone ? normalizePhone(user.phone) : null;
+  if (phone) {
+    const { data: byPhone } = await db.from("learners").select(cols).eq("phone", phone).eq("is_active", true).is("auth_user_id", null);
+    unlinked.push(...((byPhone ?? []) as unknown as Row[]).filter((r) => !unlinked.some((u) => u.id === r.id)));
+  }
+  if (unlinked.length) {
+    await db.from("learners").update({ auth_user_id: user.id }).in("id", unlinked.map((r) => r.id));
+    rows.push(...unlinked.map((r) => ({ ...r, auth_user_id: user.id })));
   }
   if (!rows.length) return null;
   rows.sort((a, b) => (b.last_login_at ?? "").localeCompare(a.last_login_at ?? ""));
   const pick = rows[0];
-  if (!pick.auth_user_id) {
-    await db.from("learners").update({ auth_user_id: user.id }).eq("id", pick.id);
-  }
   await db.from("learners").update({ last_login_at: new Date().toISOString() }).eq("id", pick.id);
   return {
     learnerId: pick.id,
