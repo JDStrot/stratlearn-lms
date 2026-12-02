@@ -11,7 +11,15 @@ export type LearnItem = {
   lastFinishedAt?: string | null;
   /** A course from the person's other team: its name, and the learner to switch to. */
   team?: { name: string; learnerId: string };
+  /** In the person's optional library (free to browse, not required). */
+  optional?: boolean;
+  /** Optional pack courses: the role paths (tabs) they belong to, for grouping. */
+  shelves?: { path: string; position: number }[];
 };
+
+/** "front-desk" -> "Front desk" (pack role paths). */
+const pathLabel = (p: string) =>
+  p.replace(/-/g, " ").replace(/\bhr\b/, "HR").replace(/^./, (c) => c.toUpperCase());
 
 /** Where a course card goes: straight in, or through the team switch for another team's course. */
 const playHref = (i: LearnItem) =>
@@ -33,9 +41,23 @@ export function LearnView({
   preview?: boolean;
 }) {
   const Go = preview ? PreviewBox : Link;
-  const todo = items.filter((i) => !i.completedAt);
+  // Required training drives the greeting and progress; optional courses are a library to browse.
+  const required = items.filter((i) => !i.optional);
+  const todo = required.filter((i) => !i.completedAt);
+  const library = items.filter((i) => i.optional && !i.completedAt);
   const done = items.filter((i) => i.completedAt);
-  const pct = items.length ? Math.round((done.length / items.length) * 100) : 0;
+  const requiredDone = required.length - todo.length;
+  const pct = required.length ? Math.round((requiredDone / required.length) * 100) : 0;
+  // Library shelves: one per pack role path (a course can sit on more than one), then any single courses.
+  const shelves = new Map<string, { item: LearnItem; position: number }[]>();
+  for (const item of library) {
+    const spots = item.shelves?.length ? item.shelves : [{ path: "", position: 0 }];
+    for (const { path, position } of spots) shelves.set(path, [...(shelves.get(path) ?? []), { item, position }]);
+  }
+  // Paths A to Z ("front-desk" then "front-desk-add-ons"), loose courses last.
+  const shelfList = [...shelves]
+    .sort(([a], [b]) => Number(a === "") - Number(b === "") || a.localeCompare(b))
+    .map(([path, list]) => [path, list.sort((x, y) => x.position - y.position).map((x) => x.item)] as const);
   const title = (c: Course) => (es && c.title_es) || c.title;
   const date = (d: string) => <LocalDate iso={d} lang={es ? "es" : "en"} opts={{ month: "short", day: "numeric" }} />;
 
@@ -51,20 +73,24 @@ export function LearnView({
             </h1>
             <p className="text-lg">
               {todo.length === 0
-                ? es
-                  ? "¡Todo listo! Buen trabajo."
-                  : "You're all caught up. Nice work."
+                ? required.length === 0 && library.length > 0
+                  ? es
+                    ? "No tienes cursos obligatorios. Explora tu biblioteca opcional."
+                    : "Nothing required right now. Explore your optional library below."
+                  : es
+                    ? "¡Todo listo! Buen trabajo."
+                    : "You're all caught up. Nice work."
                 : es
                   ? `Tienes ${todo.length} ${todo.length === 1 ? "curso" : "cursos"} por hacer.`
                   : `You have ${todo.length} ${todo.length === 1 ? "course" : "courses"} to do.`}
             </p>
           </div>
-          {items.length > 0 && (
+          {required.length > 0 && (
             <div className="w-full max-w-sm">
               <div className="label mb-2 flex justify-between text-[#efe7ff]">
                 <span>{es ? "Progreso" : "Progress"}</span>
                 <span>
-                  {done.length} / {items.length}
+                  {requiredDone} / {required.length}
                 </span>
               </div>
               <div
@@ -84,7 +110,7 @@ export function LearnView({
       <section className="bg-white">
         <div className="wrap flex flex-col gap-6 py-12 lg:py-16">
           <div>
-            <p className="eyebrow">{es ? "Por hacer" : "Up next"}</p>
+            <p className="eyebrow">{es ? "Asignados · Por hacer" : "Assigned · Up next"}</p>
             <h2 className="mt-2 text-4xl">
               {es ? (
                 <>
@@ -100,8 +126,8 @@ export function LearnView({
           {todo.length === 0 ? (
             <p className="card bg-mist p-6 text-muted">
               {es
-                ? "No tienes cursos pendientes ahora."
-                : "Nothing to do right now. New courses will show up here."}
+                ? "No tienes cursos asignados pendientes ahora."
+                : "No assigned courses to do right now. New ones will show up here."}
             </p>
           ) : (
             <ul className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
@@ -145,6 +171,73 @@ export function LearnView({
           )}
         </div>
       </section>
+
+      {library.length > 0 && (
+        <section className="border-t border-line bg-white">
+          <div className="wrap flex flex-col gap-6 py-12 lg:py-16">
+            <div className="flex flex-col gap-2">
+              <p className="eyebrow">{es ? "Opcional · Para explorar" : "Optional · Browse anytime"}</p>
+              <h2 className="text-4xl">
+                {es ? (
+                  <>
+                    Tu <em>biblioteca</em> opcional
+                  </>
+                ) : (
+                  <>
+                    Your optional <em>library</em>
+                  </>
+                )}
+              </h2>
+              <p className="max-w-2xl text-muted">
+                {es
+                  ? `${library.length} ${library.length === 1 ? "curso" : "cursos"} que puedes tomar cuando quieras. No son obligatorios y no tienen fecha límite.`
+                  : `${library.length} ${library.length === 1 ? "course" : "courses"} you can take whenever you like. Not required, no due dates.`}
+              </p>
+            </div>
+            {shelfList.map(([path, list], n) => (
+              <details key={path || "more"} open={n === 0} className="group rounded-[14px] border border-line">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-4 sm:px-5">
+                  <span className="text-2xl text-plum">
+                    {path ? pathLabel(path) : shelfList.length > 1 ? (es ? "Más cursos" : "More courses") : es ? "Cursos" : "Courses"}
+                  </span>
+                  <span className="label flex items-center gap-2 text-muted">
+                    {list.length} {es ? (list.length === 1 ? "curso" : "cursos") : list.length === 1 ? "course" : "courses"}
+                    <span aria-hidden className="transition-transform group-open:rotate-180">▾</span>
+                  </span>
+                </summary>
+                <ul className="grid gap-3 px-3 pb-3 sm:grid-cols-2 sm:px-5 sm:pb-5 lg:grid-cols-3">
+                  {list.map((item) => {
+                    const { course, lastFinishedAt, team } = item;
+                    return (
+                      <li key={`${team?.learnerId ?? ""}${course.id}`}>
+                        <Go
+                          href={playHref(item)}
+                          className="card card-hover flex h-full items-center gap-4 p-3 pr-4 text-ink no-underline"
+                        >
+                          <CourseArt slug={course.slug} className="h-[60px] w-24 shrink-0 rounded-[10px]" />
+                          <span className="flex min-w-0 flex-1 flex-col gap-1">
+                            <span className="font-medium leading-snug">{title(course)}</span>
+                            <span className="text-sm text-muted">
+                              {[
+                                course.minutes ? length(course.minutes, es) : null,
+                                team?.name ?? null,
+                                lastFinishedAt ? (es ? "Repasar" : "Take again") : null,
+                              ]
+                                .filter(Boolean)
+                                .join(" · ")}
+                            </span>
+                          </span>
+                          <span className="label hidden text-violet sm:inline">{es ? "Ver" : "Open"} →</span>
+                        </Go>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </details>
+            ))}
+          </div>
+        </section>
+      )}
 
       {done.length > 0 && (
         <section className="bg-mist">

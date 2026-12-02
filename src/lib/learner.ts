@@ -77,6 +77,7 @@ export async function linkedLearners(learner: Learner): Promise<(Learner & { tea
  * Courses assigned to this learner: directly, through their job role or
  * location, or to the whole organization. Repeating training (retraining
  * clocks) shows up as "to do" again once the last completion runs out.
+ * Optional courses (a library to browse) come back too, marked optional.
  */
 export async function assignedCourses(learner: Learner) {
   const targets = [
@@ -109,7 +110,27 @@ export async function assignedCourses(learner: Learner) {
     courses.set(course.id, course);
   }
   const assignments = applyRetrainRules(own as AssignmentRow[], rules);
-  const statuses = learnerStatuses(learner, assignments, (done ?? []) as CompletionRow[], new Date(), rules.timing);
+  const statuses = learnerStatuses(learner, assignments, (done ?? []) as CompletionRow[], new Date(), rules.timing, {
+    includeOptional: true,
+  });
+  // Optional courses that came from a pack: which role path (tab) they sit in,
+  // so the learner's library can group them the same way.
+  const optionalIds = new Set(statuses.filter((st) => st.optional).map((st) => st.courseId));
+  const packOf = new Map<string, string>();
+  for (const a of own as AssignmentRow[]) if (a.optional && a.pack_id && optionalIds.has(a.course_id)) packOf.set(a.course_id, a.pack_id);
+  // A course can sit in more than one path (e.g. a trainers path and an anatomy path).
+  const shelf = new Map<string, { path: string; position: number }[]>();
+  if (packOf.size) {
+    const { data: links } = await db
+      .from("pack_courses")
+      .select("pack_id, course_id, path, position")
+      .in("pack_id", [...new Set(packOf.values())])
+      .in("course_id", [...packOf.keys()]);
+    for (const l of links ?? []) {
+      if (packOf.get(l.course_id) !== l.pack_id) continue;
+      shelf.set(l.course_id, [...(shelf.get(l.course_id) ?? []), { path: l.path as string, position: (l.position as number) ?? 0 }]);
+    }
+  }
   return statuses.map((st) => ({
     course: courses.get(st.courseId)!,
     status: st.status as Status,
@@ -119,5 +140,7 @@ export async function assignedCourses(learner: Learner) {
     completedAt: isToDo(st.status) ? null : st.completedAt,
     lastFinishedAt: st.lastFinishedAt,
     retakeAfter: st.retakeAfter,
+    optional: st.optional,
+    shelves: shelf.get(st.courseId) ?? [],
   }));
 }

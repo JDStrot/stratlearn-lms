@@ -299,13 +299,15 @@ export async function assignTraining(_p: FormState, f: FormData): Promise<FormSt
   const what = str(f, "what"); // "course:<id>" or "pack:<id>:<path|*>"
   const who = str(f, "who"); // "all", "role:<id>", "location:<id>", "person:<id>"
   // "" = follow the team or course rule, "never" = no retraining, a number = months.
-  const repeatRaw = str(f, "repeat");
+  const repeatRaw = str(f, "optional") === "on" ? "" : str(f, "repeat");
   const repeatCustom = repeatRaw !== "";
   const repeat = repeatRaw === "never" ? null : Math.min(Number(repeatRaw) || 0, 240) || null;
   if (repeatRaw && repeatRaw !== "never" && !repeat) return { error: "Pick how often it repeats." };
+  // Optional: in their library to browse. No due date, no retraining, no reminders, not in reports.
+  const optional = str(f, "optional") === "on";
   // "Have them take it again": finishes from before now don't count.
-  const retake = str(f, "retake") === "on";
-  const dueDays = str(f, "dueDays");
+  const retake = !optional && str(f, "retake") === "on";
+  const dueDays = optional ? "none" : str(f, "dueDays");
   const dueDate = str(f, "dueDate");
 
   let due_at: string | null = null;
@@ -393,6 +395,8 @@ export async function assignTraining(_p: FormState, f: FormData): Promise<FormSt
   const sameGroup = (a: AssignmentRow) =>
     a.learner_id === target.learner_id && a.job_role_id === target.job_role_id && a.location_id === target.location_id;
   const have = new Map(existing.filter(sameGroup).map((a) => [a.course_id, a.id]));
+  // Same group, switched between required and optional: change those rows over.
+  const flipIds = existing.filter((a) => sameGroup(a) && !!a.optional !== optional).map((a) => a.id);
   const now = new Date().toISOString();
   const repeatCols = repeatCustom ? { recurrence_months: repeat, recurrence_custom: true } : {};
   const rows = courseIds
@@ -407,12 +411,20 @@ export async function assignTraining(_p: FormState, f: FormData): Promise<FormSt
       recurrence_months: repeatCustom ? repeat : null,
       ...(repeatCustom ? { recurrence_custom: true } : {}),
       ...(retake ? { retake_after: now } : {}),
+      ...(optional ? { optional: true } : {}),
       pack_id,
       pack_path,
       assigned_by: s.userId,
     }));
   if (rows.length) {
     const { error } = await db.from("assignments").insert(rows);
+    if (error) return { error: friendlyDbError(error.message) };
+  }
+  if (flipIds.length) {
+    const { error } = await db
+      .from("assignments")
+      .update(optional ? { optional: true } : { optional: false, due_at, due_within_days: dueWithin, ...repeatCols })
+      .in("id", flipIds);
     if (error) return { error: friendlyDbError(error.message) };
   }
   const updateIds = [...have.values()];
@@ -426,6 +438,7 @@ export async function assignTraining(_p: FormState, f: FormData): Promise<FormSt
   await logEvent(s, retake ? "assign.retake" : "assign", {
     what,
     who,
+    optional,
     due_at,
     repeat: repeatCustom ? (repeat ?? "never") : "course rule",
     added: rows.length,
@@ -437,13 +450,19 @@ export async function assignTraining(_p: FormState, f: FormData): Promise<FormSt
   const n = reach.length;
   const ppl = (k: number) => `${k} ${k === 1 ? "person" : "people"}`;
   const courses = courseIds.length === 1 ? "it" : "these";
+  if (optional)
+    return {
+      ok:
+        `Added to the optional library for ${ppl(n)}. They can take ${courses} whenever they like; no due date, and it doesn't count in reports.` +
+        (flipIds.length ? " What was required for this group is now optional." : ""),
+    };
   if (retake)
     return {
       ok:
         `Assigned to ${ppl(n)}. Everyone has to take ${courses} again, even if they finished before.` +
         (alreadyDone ? ` Old records and certificates for ${ppl(alreadyDone)} stay on file.` : ""),
     };
-  if (n && alreadyHad === n && !rows.length)
+  if (n && alreadyHad === n && !rows.length && !flipIds.length)
     return { ok: `Already assigned: ${n === 1 ? "this person already has" : `all ${ppl(n)} already have`} ${courses}. Nothing changed. To make someone redo it, tick "Have them take it again".` };
   return {
     ok:
@@ -455,7 +474,7 @@ export async function assignTraining(_p: FormState, f: FormData): Promise<FormSt
 
 /** Plain words when the retraining database update hasn't been run yet. */
 function friendlyDbError(msg: string) {
-  return /recurrence_custom|retake_after/.test(msg)
+  return /recurrence_custom|retake_after|optional/.test(msg)
     ? "This option needs the retraining database update. Ask STRATLEARN to run it."
     : msg;
 }

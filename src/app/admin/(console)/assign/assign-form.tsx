@@ -34,6 +34,8 @@ export function AssignForm({
   const initialDue = defaultDueDays == null ? "none" : String(defaultDueDays);
   const [due, setDue] = useState(initialDue);
   const [repeat, setRepeat] = useState("");
+  // Optional = shows in their library to browse: no due date, no reminders, not in reports.
+  const [optional, setOptional] = useState(false);
   const pack = packs.find((p) => p.id === packId);
 
   return (
@@ -106,51 +108,71 @@ export function AssignForm({
       </fieldset>
 
       <fieldset className="flex flex-col gap-4">
-        <legend className="mb-3 font-serif text-2xl text-plum">3. When</legend>
-        <Field label="Due" hint="For a role, location or the whole team, new hires get the same number of days from their start date">
-          <select name="dueDays" value={due} onChange={(e) => setDue(e.target.value)} className="field">
-            <option value="7">In 1 week</option>
-            <option value="14">In 2 weeks</option>
-            <option value="30">In 30 days</option>
-            <option value="60">In 60 days</option>
-            <option value="90">In 90 days</option>
-            {!presetDays.includes(initialDue) && initialDue !== "none" && (
-              <option value={initialDue}>In {initialDue} days</option>
+        <legend className="mb-3 font-serif text-2xl text-plum">3. How and when</legend>
+        <div role="tablist" aria-label="Required or optional" className="grid grid-cols-2 gap-1 rounded-full bg-mist p-1">
+          {([false, true] as const).map((o) => (
+            <button key={String(o)} type="button" role="tab" aria-selected={optional === o} onClick={() => setOptional(o)}
+              className={`label min-h-[40px] rounded-full ${optional === o ? "bg-plum text-white" : "text-plum"}`}>
+              {o ? "Optional" : "Required"}
+            </button>
+          ))}
+        </div>
+        {optional ? (
+          <>
+            <input type="hidden" name="optional" value="on" />
+            <p className="text-[0.95rem] text-muted">
+              It shows in their <b className="text-plum">Optional library</b> to take whenever they like. No due date, no
+              reminders, and it doesn&apos;t count in reports. If the same course is also required for them, required wins.
+            </p>
+          </>
+        ) : (
+          <>
+            <Field label="Due" hint="For a role, location or the whole team, new hires get the same number of days from their start date">
+              <select name="dueDays" value={due} onChange={(e) => setDue(e.target.value)} className="field">
+                <option value="7">In 1 week</option>
+                <option value="14">In 2 weeks</option>
+                <option value="30">In 30 days</option>
+                <option value="60">In 60 days</option>
+                <option value="90">In 90 days</option>
+                {!presetDays.includes(initialDue) && initialDue !== "none" && (
+                  <option value={initialDue}>In {initialDue} days</option>
+                )}
+                <option value="date">On a date...</option>
+                <option value="none">No due date</option>
+              </select>
+            </Field>
+            {due === "date" && (
+              <Field label="Due date"><input type="date" name="dueDate" required className="field" /></Field>
             )}
-            <option value="date">On a date...</option>
-            <option value="none">No due date</option>
-          </select>
-        </Field>
-        {due === "date" && (
-          <Field label="Due date"><input type="date" name="dueDate" required className="field" /></Field>
+            <Field label="Retraining" hint="The course rule follows the law, e.g. California harassment every 2 years">
+              <select name={repeat === "custom" ? undefined : "repeat"} value={repeat} onChange={(e) => setRepeat(e.target.value)} className="field">
+                <option value="">Use the course rule</option>
+                <option value="never">Never, just once</option>
+                <option value="12">Every year</option>
+                <option value="24">Every 2 years</option>
+                <option value="36">Every 3 years</option>
+                <option value="custom">Every ... months</option>
+              </select>
+            </Field>
+            {repeat === "custom" && (
+              <Field label="Months between retraining">
+                <input type="number" name="repeat" min={1} max={240} required className="field" />
+              </Field>
+            )}
+            <label className="flex items-start gap-3 text-[0.95rem]">
+              <input type="checkbox" name="retake" className="mt-1 size-4 accent-plum" />
+              <span>
+                Have them take it again
+                <span className="block text-sm text-muted">Even if they finished it before. Old records and certificates stay on file.</span>
+              </span>
+            </label>
+          </>
         )}
-        <Field label="Retraining" hint="The course rule follows the law, e.g. California harassment every 2 years">
-          <select name={repeat === "custom" ? undefined : "repeat"} value={repeat} onChange={(e) => setRepeat(e.target.value)} className="field">
-            <option value="">Use the course rule</option>
-            <option value="never">Never, just once</option>
-            <option value="12">Every year</option>
-            <option value="24">Every 2 years</option>
-            <option value="36">Every 3 years</option>
-            <option value="custom">Every ... months</option>
-          </select>
-        </Field>
-        {repeat === "custom" && (
-          <Field label="Months between retraining">
-            <input type="number" name="repeat" min={1} max={240} required className="field" />
-          </Field>
-        )}
-        <label className="flex items-start gap-3 text-[0.95rem]">
-          <input type="checkbox" name="retake" className="mt-1 size-4 accent-plum" />
-          <span>
-            Have them take it again
-            <span className="block text-sm text-muted">Even if they finished it before. Old records and certificates stay on file.</span>
-          </span>
-        </label>
       </fieldset>
 
       <div className="flex flex-col gap-3 lg:col-span-3">
         <Notice state={state} />
-        <button disabled={pending} className="btn btn-primary self-start">{pending ? "Assigning..." : "Assign"}</button>
+        <button disabled={pending} className="btn btn-primary self-start">{pending ? "Assigning..." : optional ? "Add to library" : "Assign"}</button>
       </div>
     </form>
   );

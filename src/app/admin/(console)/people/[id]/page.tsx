@@ -21,6 +21,11 @@ export default async function PersonPage({ params }: { params: Promise<{ id: str
   const statuses = learnerStatuses(p, team.assignments, team.completions, new Date(), team.rules.timing);
   const course = new Map(team.courses.map((c) => [c.id, c]));
   statuses.sort((a, b) => STATUS_ORDER[a.status] - STATUS_ORDER[b.status]);
+  // Optional library: free to browse, never due. Shown apart from required training.
+  const optional = learnerStatuses(p, team.assignments, team.completions, new Date(), team.rules.timing, { includeOptional: true })
+    .filter((st) => st.optional)
+    .sort((a, b) => Number(!a.completedAt) - Number(!b.completedAt) || (b.completedAt ?? "").localeCompare(a.completedAt ?? ""));
+  const optionalDone = optional.filter((st) => st.completedAt).length;
   const direct = team.assignments.filter((a) => a.learner_id === p.id);
 
   // Failed quiz tries this round, to show "locked" and a "Give more tries" button.
@@ -104,13 +109,29 @@ export default async function PersonPage({ params }: { params: Promise<{ id: str
               })}
             </ul>
           )}
+          {optional.length > 0 && (
+            <details className="mt-5 text-sm">
+              <summary className="label cursor-pointer text-plum">
+                Optional library ({optional.length} {optional.length === 1 ? "course" : "courses"} · {optionalDone} finished)
+              </summary>
+              <p className="mt-2 text-muted">Free to browse. Not required, never due, and left out of reports and reminders.</p>
+              <ul className="mt-2 divide-y divide-line">
+                {optional.map((st) => (
+                  <li key={st.courseId} className="flex items-center justify-between gap-3 py-2">
+                    <span>{course.get(st.courseId)?.title ?? "Course"}</span>
+                    <span className="text-muted">{st.completedAt ? `Finished ${fmtDate(st.completedAt)}` : "Not started"}</span>
+                  </li>
+                ))}
+              </ul>
+            </details>
+          )}
           {direct.length > 0 && (
             <details className="mt-5 text-sm">
               <summary className="label cursor-pointer text-plum">Assigned just to {p.display_name.split(" ")[0]} ({direct.length})</summary>
               <ul className="mt-2 divide-y divide-line">
                 {direct.map((a) => (
                   <li key={a.id} className="flex items-center justify-between gap-3 py-2">
-                    <span>{course.get(a.course_id)?.title}</span>
+                    <span>{course.get(a.course_id)?.title}{a.optional ? <span className="text-muted"> · optional</span> : null}</span>
                     <form action={removeAssignment}>
                       <input type="hidden" name="ids" value={a.id} />
                       <button className="label text-error">Remove</button>
