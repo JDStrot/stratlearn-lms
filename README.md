@@ -21,6 +21,10 @@ Gamified, bilingual training platform for frontline teams.
   passes the final check. The player then saves the completion, certificate
   and badge (`/api/completions`).
 - Demo login: team `DEMO`, name `lottie`, PIN `1234`.
+- Salespeople: add each one as a **manager** on the DEMO team (Team settings >
+  Managers) so they can show the manager console without being learners.
+  Managers can't change the shared `lottie` login (PIN, details, badge, turn
+  off); only owners and admins can. Remove a manager when they leave.
 
 ## Course card pictures
 

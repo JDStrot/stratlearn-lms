@@ -128,6 +128,24 @@ export function canManageTeam(s: Staff) {
   return s.role === "owner" || s.role === "admin";
 }
 
+/**
+ * The shared demo login (team DEMO, sign-in name "lottie") that every
+ * salesperson uses on calls. Only owners and admins may change it, so one
+ * rep can't reset its PIN or turn it off and break everyone else's demo.
+ */
+export const DEMO_TEAM_CODE = "DEMO";
+export const DEMO_LOGIN = "lottie";
+
+export function isLockedDemoLogin(s: Staff, username: string | null | undefined) {
+  return (
+    !canManageTeam(s) &&
+    s.org.join_code?.toUpperCase() === DEMO_TEAM_CODE &&
+    (username ?? "").toLowerCase() === DEMO_LOGIN
+  );
+}
+
+export const DEMO_LOCKED_MSG = "This is the shared demo login. Only an owner or admin can change it.";
+
 export async function logEvent(s: Staff, action: string, details: Record<string, unknown> = {}) {
   await supabaseAdmin()
     .from("admin_events")

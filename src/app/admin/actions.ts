@@ -12,7 +12,9 @@ import {
   DEFAULT_LOGIN_SETTINGS,
   ORG_COOKIE,
   canManageTeam,
+  DEMO_LOCKED_MSG,
   inScope,
+  isLockedDemoLogin,
   logEvent,
   normalizePhone,
   randomPin,
@@ -213,7 +215,8 @@ async function ownPerson(s: Staff, id: string) {
 export async function updatePerson(_p: FormState, f: FormData): Promise<FormState> {
   const s = await requireStaff();
   const id = str(f, "id");
-  await ownPerson(s, id);
+  const current = await ownPerson(s, id);
+  if (isLockedDemoLogin(s, current.username)) return { error: DEMO_LOCKED_MSG };
   const name = str(f, "name");
   const username = str(f, "username").toLowerCase();
   if (!name || !username) return { error: "Name and sign-in name are needed." };
@@ -257,6 +260,7 @@ export async function resetPin(_p: PinState, f: FormData): Promise<PinState> {
   const s = await requireStaff();
   const id = str(f, "id");
   const person = await ownPerson(s, id);
+  if (isLockedDemoLogin(s, person.username)) return { error: DEMO_LOCKED_MSG };
   const wanted = str(f, "pin");
   if (wanted && !/^[0-9]{4,8}$/.test(wanted)) return { error: "A PIN is 4 to 8 numbers." };
   const pin = wanted || randomPin();
@@ -271,6 +275,7 @@ export async function newBadge(f: FormData) {
   const s = await requireStaff();
   const id = str(f, "id");
   const person = await ownPerson(s, id);
+  if (isLockedDemoLogin(s, person.username)) return;
   await supabaseAdmin().from("learners").update({ qr_token: randomToken() }).eq("id", id).eq("org_id", s.org.id);
   await logEvent(s, "person.qr_reissued", { learner_id: id, username: person.username });
   revalidatePath(`/admin/people/${id}`);
@@ -280,6 +285,7 @@ export async function setActive(f: FormData) {
   const s = await requireStaff();
   const id = str(f, "id");
   const person = await ownPerson(s, id);
+  if (isLockedDemoLogin(s, person.username)) return;
   const active = str(f, "active") === "1";
   const patch: Record<string, unknown> = { is_active: active };
   // Turning someone off also kills their printed badge.
@@ -657,7 +663,8 @@ export async function unlockPerson(f: FormData) {
 export async function setLearnerPassword(_p: StaffState, f: FormData): Promise<StaffState> {
   const s = await requireStaff();
   const id = str(f, "id");
-  await ownPerson(s, id);
+  const person = await ownPerson(s, id);
+  if (isLockedDemoLogin(s, person.username)) return { error: DEMO_LOCKED_MSG };
   const db = supabaseAdmin();
   const { data: p } = await db.from("learners").select("email, auth_user_id").eq("id", id).single();
   if (!p?.email) return { error: "Add their email first (Details, below)." };
