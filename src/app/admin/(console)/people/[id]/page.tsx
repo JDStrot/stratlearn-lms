@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { requireStaff } from "@/lib/staff";
+import { DEMO_LOCKED_MSG, isLockedDemoLogin, requireStaff } from "@/lib/staff";
 import { STATUS_ORDER, isToDo, learnerStatuses, repeatLabel } from "@/lib/status";
 import { loadOrgSettings } from "@/lib/org-settings";
 import { roundStartOf } from "@/lib/attempts";
@@ -50,6 +50,7 @@ export default async function PersonPage({ params }: { params: Promise<{ id: str
   for (const c of certs ?? []) if (!cert.has(c.course_id)) cert.set(c.course_id, c.verify_code);
 
   const locked = p.locked_until && new Date(p.locked_until) > new Date();
+  const demoLocked = isLockedDemoLogin(s, p.username);
 
   return (
     <>
@@ -59,6 +60,12 @@ export default async function PersonPage({ params }: { params: Promise<{ id: str
         <Link href={`/admin/badges?ids=${p.id}`} className="btn btn-ghost btn-sm">Print badge</Link>
         <Link href={`/admin/assign?who=person:${p.id}`} className="btn btn-primary btn-sm">Assign training</Link>
       </PageHead>
+
+      {demoLocked && (
+        <p className="mb-6 rounded-[10px] border border-line px-4 py-3 text-muted">
+          {DEMO_LOCKED_MSG} You can still assign training and view as this person.
+        </p>
+      )}
 
       {!p.is_active && (
         <p className="mb-6 rounded-[10px] border border-error/30 bg-error/5 px-4 py-3 text-error">
