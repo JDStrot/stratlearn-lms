@@ -22,13 +22,13 @@ export default async function AssignPage({ searchParams }: { searchParams: Promi
   };
 
   // Group pack assignments so a 12-course pack shows as one line.
-  type Group = { key: string; title: string; sub: string; who: string; due: string | null; repeat: string; ids: string[] };
+  type Group = { key: string; title: string; sub: string; who: string; due: string | null; repeat: string; optional: boolean; ids: string[] };
   // Real clock per assignment (team and course rules filled in).
   const effective = new Map(team.assignments.map((a) => [a.id, a.recurrence_months]));
   const groups = new Map<string, Group>();
   for (const a of team.rawAssignments) {
     const target = `${a.learner_id}|${a.job_role_id}|${a.location_id}`;
-    const key = a.pack_id ? `p|${a.pack_id}|${a.pack_path}|${target}|${a.due_at}|${a.recurrence_custom}|${a.recurrence_months}` : `c|${a.id}`;
+    const key = a.pack_id ? `p|${a.pack_id}|${a.pack_path}|${target}|${a.due_at}|${a.recurrence_custom}|${a.recurrence_months}|${!!a.optional}` : `c|${a.id}`;
     const g = groups.get(key);
     if (g) {
       g.ids.push(a.id);
@@ -40,8 +40,10 @@ export default async function AssignPage({ searchParams }: { searchParams: Promi
       sub: a.pack_id ? (a.pack_path ? `${a.pack_path} path` : "whole pack") : "course",
       who: whoLabel(a),
       due: a.due_at,
-      repeat:
-        a.recurrence_custom === false
+      optional: !!a.optional,
+      repeat: a.optional
+        ? "None"
+        : a.recurrence_custom === false
           ? a.pack_id
             ? "Course rules"
             : `${repeatLabel(effective.get(a.id))} (course rule)`
@@ -90,7 +92,15 @@ export default async function AssignPage({ searchParams }: { searchParams: Promi
                   </span>
                 </td>
                 <td className="px-4 py-3">{g.who}</td>
-                <td className="px-4 py-3">{g.due ? fmtDate(g.due) : <span className="text-muted">No date</span>}</td>
+                <td className="px-4 py-3">
+                  {g.optional ? (
+                    <span className="chip">Optional</span>
+                  ) : g.due ? (
+                    fmtDate(g.due)
+                  ) : (
+                    <span className="text-muted">No date</span>
+                  )}
+                </td>
                 <td className="px-4 py-3">{g.repeat}</td>
                 <td className="px-4 py-3 text-right">
                   <form action={removeAssignment}>

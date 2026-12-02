@@ -22,6 +22,8 @@ export type AssignmentRow = {
   due_at: string | null;
   recurrence_months: number | null;
   pack_id?: string | null;
+  /** Optional = in the person's library to browse; never due, late or retrained. */
+  optional?: boolean | null;
   created_at: string;
 };
 
@@ -87,6 +89,8 @@ export type CourseStatus = {
   retakeAfter: string | null;
   /** Latest finish on record, even one that no longer counts. */
   lastFinishedAt: string | null;
+  /** Only optional assignments cover this course (library to browse, not required). */
+  optional: boolean;
 };
 
 export function appliesTo(a: AssignmentRow, l: LearnerTarget): boolean {
@@ -106,29 +110,42 @@ export function addMonths(iso: string, months: number): Date {
 }
 
 
-/** Status of every course assigned to one learner. */
+/**
+ * Status of every course assigned to one learner.
+ *
+ * Optional assignments (a library to browse) are left out unless
+ * includeOptional is set, so reports, reminders and compliance numbers only
+ * ever count required training. A required assignment of the same course
+ * always wins over an optional one.
+ */
 export function learnerStatuses(
   learner: LearnerTarget,
   assignments: AssignmentRow[],
   completions: CompletionRow[],
   now = new Date(),
   timing: TrainingTiming = DEFAULT_TIMING,
+  { includeOptional = false }: { includeOptional?: boolean } = {},
 ): CourseStatus[] {
   // Merge several assignments of the same course: earliest due date,
   // shortest retraining clock.
-  const merged = new Map<string, { dueAt: string | null; recurrence: number | null; retakeAfter: string | null }>();
+  type M = { dueAt: string | null; recurrence: number | null; retakeAfter: string | null; optional: boolean };
+  const merged = new Map<string, M>();
   for (const a of assignments) {
     if (!appliesTo(a, learner)) continue;
-    const retake = a.retake_after ?? null;
-    const due = dueFor(a, learner);
+    const optional = !!a.optional;
+    if (optional && !includeOptional) continue;
+    // Optional: no due date, no retraining clock, no retake.
+    const retake = optional ? null : (a.retake_after ?? null);
+    const due = optional ? null : dueFor(a, learner);
+    const recurrence = optional ? null : a.recurrence_months;
     const prev = merged.get(a.course_id);
-    if (!prev) {
-      merged.set(a.course_id, { dueAt: due, recurrence: a.recurrence_months, retakeAfter: retake });
+    if (!prev || (prev.optional && !optional)) {
+      merged.set(a.course_id, { dueAt: due, recurrence, retakeAfter: retake, optional });
       continue;
     }
+    if (optional) continue;
     if (due && (!prev.dueAt || due < prev.dueAt)) prev.dueAt = due;
-    if (a.recurrence_months && (!prev.recurrence || a.recurrence_months < prev.recurrence))
-      prev.recurrence = a.recurrence_months;
+    if (recurrence && (!prev.recurrence || recurrence < prev.recurrence)) prev.recurrence = recurrence;
     if (retake && (!prev.retakeAfter || retake > prev.retakeAfter)) prev.retakeAfter = retake;
   }
 
@@ -143,7 +160,7 @@ export function learnerStatuses(
   // a new version never wipes out someone's record or resets their clock.
   const grace = timing.graceDays * DAY;
   const out: CourseStatus[] = [];
-  for (const [courseId, { dueAt, recurrence, retakeAfter }] of merged) {
+  for (const [courseId, { dueAt, recurrence, retakeAfter, optional }] of merged) {
     const last = latest.get(courseId);
     // "Take it again": an older finish stays on record but doesn't count here.
     const c = last && retakeAfter && new Date(last.completed_at) < new Date(retakeAfter) ? undefined : last;
@@ -173,6 +190,7 @@ export function learnerStatuses(
       recurrenceMonths: recurrence,
       retakeAfter,
       lastFinishedAt: last?.completed_at ?? null,
+      optional,
     });
   }
   return out;
