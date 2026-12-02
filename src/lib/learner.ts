@@ -4,6 +4,7 @@ import { supabaseAdmin } from "./supabase/admin";
 import { readSession } from "./session";
 import { loadRetrainRules } from "./retrain";
 import { applyRetrainRules, isToDo, learnerStatuses, type AssignmentRow, type CompletionRow, type Status } from "./status";
+import { visibleToTeam } from "./private-courses";
 
 export type Learner = {
   id: string;
@@ -24,6 +25,10 @@ export type Course = {
   minutes: number | null;
   storage_path: string | null;
   version: number;
+  /** Set when the course belongs to one team only (private courses update). */
+  private_org_id?: string | null;
+  /** True when this course gives no certificate. */
+  no_certificate?: boolean;
 };
 
 /** The signed-in learner, or a redirect to the login page. */
@@ -64,7 +69,7 @@ export async function assignedCourses(learner: Learner) {
       .from("assignments")
       .select(
         // "*" keeps this working before and after the retraining database update.
-        "*, courses!inner(id, slug, title, title_es, minutes, storage_path, version, is_published)",
+        "*, courses!inner(*)",
       )
       .eq("org_id", learner.org_id)
       .eq("courses.is_published", true)
@@ -74,11 +79,13 @@ export async function assignedCourses(learner: Learner) {
   ]);
 
   const courses = new Map<string, Course>();
-  for (const row of rows ?? []) {
+  // Another team's private course never reaches this learner, even if assigned by mistake.
+  const own = (rows ?? []).filter((row) => visibleToTeam(learner.org_id)(row.courses as unknown as Course));
+  for (const row of own) {
     const course = row.courses as unknown as Course;
     courses.set(course.id, course);
   }
-  const assignments = applyRetrainRules((rows ?? []) as AssignmentRow[], rules);
+  const assignments = applyRetrainRules(own as AssignmentRow[], rules);
   const statuses = learnerStatuses(learner, assignments, (done ?? []) as CompletionRow[], new Date(), rules.timing);
   return statuses.map((st) => ({
     course: courses.get(st.courseId)!,

@@ -23,6 +23,7 @@ import {
   type Staff,
 } from "@/lib/staff";
 import { appliesTo, type AssignmentRow } from "@/lib/status";
+import { visibleToTeam } from "@/lib/private-courses";
 
 export type FormState = { error?: string; ok?: string };
 
@@ -351,8 +352,8 @@ export async function assignTraining(_p: FormState, f: FormData): Promise<FormSt
   let pack_id: string | null = null;
   let pack_path: string | null = null;
   if (wkind === "course") {
-    const { data } = await db.from("courses").select("id").eq("id", wid).eq("is_published", true).maybeSingle();
-    if (data) courseIds = [data.id];
+    const { data } = await db.from("courses").select("*").eq("id", wid).eq("is_published", true).maybeSingle();
+    if (data && visibleToTeam(s.org.id)(data)) courseIds = [data.id];
   } else if (wkind === "pack") {
     const { data: on } = await db.from("org_packs").select("pack_id").eq("org_id", s.org.id).eq("pack_id", wid).maybeSingle();
     if (on) {

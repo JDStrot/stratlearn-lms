@@ -2,6 +2,7 @@ import "server-only";
 import { supabaseAdmin } from "@/lib/supabase/admin";
 import { teamTz } from "@/lib/team-time";
 import { loadRetrainRules } from "@/lib/retrain";
+import { visibleToTeam, type MaybePrivate } from "@/lib/private-courses";
 import {
   applyRetrainRules,
   learnerStatuses,
@@ -57,7 +58,8 @@ export async function loadTeam(orgId: string, locationIds: string[] | null = nul
       .eq("org_id", orgId)
       .order("completed_at", { ascending: false })
       .limit(50000),
-    db.from("courses").select("id, slug, title, minutes").eq("is_published", true).order("title"),
+    // "*" keeps this working before and after the private-courses update; other teams' private courses are dropped below.
+    db.from("courses").select("*").eq("is_published", true).order("title"),
     loadRetrainRules(orgId),
   ]);
   type A = AssignmentRow & { pack_path: string | null };
@@ -77,7 +79,9 @@ export async function loadTeam(orgId: string, locationIds: string[] | null = nul
     assignments: applyRetrainRules(raw, rules),
     rules,
     completions: ((completions.data ?? []) as CompletionRow[]).filter((c) => !locationIds || visible.has(c.learner_id)),
-    courses: (courses.data ?? []) as CourseLite[],
+    courses: ((courses.data ?? []) as (CourseLite & MaybePrivate)[])
+      .filter(visibleToTeam(orgId))
+      .map(({ id, slug, title, minutes }) => ({ id, slug, title, minutes })),
   };
 }
 
