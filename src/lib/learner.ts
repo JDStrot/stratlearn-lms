@@ -15,6 +15,8 @@ export type Learner = {
   location_id: string | null;
   start_date?: string | null;
   created_at?: string | null;
+  /** The sign-in account (email, Google...) this learner is linked to, if any. */
+  auth_user_id?: string | null;
 };
 
 export type Course = {
@@ -37,7 +39,7 @@ export async function requireLearner(): Promise<Learner> {
   if (!session) redirect("/");
   const { data } = await supabaseAdmin()
     .from("learners")
-    .select("id, org_id, display_name, preferred_language, job_role_id, location_id, start_date, created_at, organizations(status)")
+    .select("id, org_id, display_name, preferred_language, job_role_id, location_id, start_date, created_at, auth_user_id, organizations(status)")
     .eq("id", session.lid)
     .eq("is_active", true)
     .maybeSingle();
@@ -48,6 +50,27 @@ export async function requireLearner(): Promise<Learner> {
   const { organizations: _org, ...learner } = data;
   void _org;
   return learner as Learner;
+}
+
+/**
+ * The same person on their other teams: learners linked to the same sign-in
+ * account (proven email or phone, see learner-auth.ts). PIN-only learners have
+ * no account, so they only ever see their own team. Paused teams are left out.
+ */
+export async function linkedLearners(learner: Learner): Promise<(Learner & { team: string })[]> {
+  if (!learner.auth_user_id) return [];
+  const { data } = await supabaseAdmin()
+    .from("learners")
+    .select("id, org_id, display_name, preferred_language, job_role_id, location_id, start_date, created_at, auth_user_id, organizations(name, status)")
+    .eq("auth_user_id", learner.auth_user_id)
+    .eq("is_active", true)
+    .neq("id", learner.id);
+  return (data ?? [])
+    .filter((r) => {
+      const st = (r.organizations as unknown as { status?: string } | null)?.status;
+      return !st || st === "active";
+    })
+    .map(({ organizations, ...r }) => ({ ...(r as Learner), team: (organizations as unknown as { name: string } | null)?.name ?? "" }));
 }
 
 /**
