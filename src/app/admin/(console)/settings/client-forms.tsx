@@ -2,7 +2,7 @@
 
 import { useActionState } from "react";
 import type { FormState } from "../../actions";
-import { saveCertificate, saveNotify, saveQuiz, saveRecords, uploadDocument } from "../../settings-actions";
+import { saveCertificate, saveNotify, saveQuiz, saveRecords, saveXp, uploadDocument } from "../../settings-actions";
 import type { CertificateSettings, NotifySettings, QuizSettings, RecordsSettings } from "@/lib/org-settings";
 import { TIME_ZONES } from "@/lib/time-zones";
 import { Field, Notice } from "../../ui";
@@ -86,6 +86,27 @@ export function QuizForm({ v, disabled }: { v: QuizSettings; disabled: boolean }
         <Field label="Tries before a manager steps in" hint="Empty = unlimited tries">
           <input type="number" name="maxAttempts" min={1} max={20} defaultValue={v.max_attempts ?? ""} placeholder="Unlimited" className="field" />
         </Field>
+      </fieldset>
+      <Notice state={state} />
+      <Save pending={pending} disabled={disabled} />
+    </form>
+  );
+}
+
+export function XpForm({ leaderboard, disabled }: { leaderboard: boolean; disabled: boolean }) {
+  const [state, action, pending] = useForm(saveXp);
+  return (
+    <form action={action} className="grid gap-4">
+      <fieldset disabled={disabled} className="grid gap-3">
+        <label className="flex items-start gap-3">
+          <input type="checkbox" name="leaderboard" defaultChecked={leaderboard} className="mt-1 accent-plum" />
+          <span>
+            <span className="font-medium text-ink">Show the XP leaderboard on Dashboards</span>
+            <span className="block text-sm text-muted">
+              Top learners by XP this week and all time. Only managers see it. Workers always see their own XP and pearls.
+            </span>
+          </span>
+        </label>
       </fieldset>
       <Notice state={state} />
       <Save pending={pending} disabled={disabled} />
