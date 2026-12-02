@@ -2,7 +2,7 @@ import "server-only";
 
 /**
  * A small script put at the top of every Lottie course file when the app
- * serves it. It does two jobs:
+ * serves it. Its jobs:
  *
  * 1. Gives each learner their own saved progress. Lottie courses save progress
  *    in the browser, so on a shared tablet the next person would see the last
