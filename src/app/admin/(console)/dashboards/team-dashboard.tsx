@@ -5,9 +5,15 @@ import { RANGES, type Filter, type Range, type TeamInsights } from "../../insigh
 import { BUCKET, BUCKET_ORDER, BarRows, Columns, Donut, Empty, Heatmap, Kpi, Panel, PercentLine, SplitBar, StackRows } from "../../charts";
 import { PrintSnapshot } from "../../print-button";
 import { LearningPanels, mins } from "../../learning-panels";
+import { XpPearl } from "@/components/xp-pearl";
+import { rankFor } from "@/lib/xp-ranks";
+
+export type BoardRow = { id: string; name: string; xp: number; total: number };
+/** XP leaderboard: top 10 in the last 7 days and all time (null = turned off). */
+export type Board = { week: BoardRow[]; all: BoardRow[] };
 
 /** The manager Dashboards page body (data in, charts out). */
-export function TeamDashboard({ orgName, roles, locations, d, f }: { orgName: string; roles: Named[]; locations: Named[]; d: TeamInsights; f: Filter }) {
+export function TeamDashboard({ orgName, roles, locations, d, f, board = null }: { orgName: string; roles: Named[]; locations: Named[]; d: TeamInsights; f: Filter; board?: Board | null }) {
   const team = { roles, locations };
   const s = { org: { name: orgName } };
   const roleName = f.role ? team.roles.find((r) => r.id === f.role)?.name : null;
@@ -128,6 +134,17 @@ export function TeamDashboard({ orgName, roles, locations, d, f }: { orgName: st
         </Panel>
       </div>
 
+      {board && (
+        <div className="mt-6 grid gap-6 lg:grid-cols-2">
+          <Panel title={<>XP <em>this week</em></>} sub="Top learners by XP earned in the last 7 days. Turn this off in Settings, Quizzes, certificates & XP.">
+            <XpRows rows={board.week} empty="No XP earned in the last 7 days yet." />
+          </Panel>
+          <Panel title={<>XP <em>all time</em></>} sub="Top learners by total XP, with the pearl each one has reached.">
+            <XpRows rows={board.all} empty="No XP earned yet. XP shows up after people finish lessons." />
+          </Panel>
+        </div>
+      )}
+
       <LearningPanels l={d.learning} unitNote={`in the ${RANGES[d.range as Range].toLowerCase()}`} />
 
       <Panel className="mt-6" title={<>Compliance <em>map</em></>} sub="Percent of people done with each course, at each location. Deeper purple means more people are done.">
@@ -242,5 +259,25 @@ function MiniLegend() {
         </li>
       ))}
     </ul>
+  );
+}
+
+function XpRows({ rows, empty }: { rows: BoardRow[]; empty: string }) {
+  if (!rows.length) return <Empty>{empty}</Empty>;
+  return (
+    <ol className="divide-y divide-line text-sm">
+      {rows.map((r, i) => {
+        const rank = rankFor(r.total);
+        return (
+          <li key={r.id} className="flex items-center gap-3 py-2">
+            <span className="w-5 text-right font-semibold text-muted">{i + 1}</span>
+            <XpPearl rank={rank} size={26} className="shrink-0 text-muted" />
+            <Link href={`/admin/people/${r.id}`} className="min-w-0 flex-1 truncate font-medium text-ink">{r.name}</Link>
+            {rank && <span className="hidden text-xs text-muted sm:inline">{rank.en}</span>}
+            <span className="w-20 shrink-0 text-right font-semibold text-plum">{r.xp.toLocaleString("en-US")} XP</span>
+          </li>
+        );
+      })}
+    </ol>
   );
 }

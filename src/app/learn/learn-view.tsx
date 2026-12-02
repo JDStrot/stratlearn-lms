@@ -2,6 +2,9 @@ import Link from "next/link";
 import type { Course } from "@/lib/learner";
 import { CourseArt } from "./course-art";
 import { LocalDate } from "@/components/local-date";
+import { XpPearl } from "@/components/xp-pearl";
+import { nextRank, rankFor, rankName } from "@/lib/xp-ranks";
+import type { LearnerXp } from "@/lib/xp";
 
 export type LearnItem = {
   course: Course;
@@ -31,12 +34,15 @@ export function LearnView({
   es,
   items,
   certByCourse = {},
+  xp = null,
   preview = false,
 }: {
   name: string;
   es: boolean;
   items: LearnItem[];
   certByCourse?: Record<string, string>;
+  /** XP saved to their account (null = not set up yet, so nothing shows). */
+  xp?: LearnerXp | null;
   /** Manager "view as" mode: same screen, nothing clickable, nothing recorded. */
   preview?: boolean;
 }) {
@@ -85,8 +91,10 @@ export function LearnView({
                   : `You have ${todo.length} ${todo.length === 1 ? "course" : "courses"} to do.`}
             </p>
           </div>
+          <div className="flex w-full max-w-sm flex-col gap-5">
+          {xp && <XpCard xp={xp} es={es} preview={preview} />}
           {required.length > 0 && (
-            <div className="w-full max-w-sm">
+            <div className="w-full">
               <div className="label mb-2 flex justify-between text-[#efe7ff]">
                 <span>{es ? "Progreso" : "Progress"}</span>
                 <span>
@@ -104,6 +112,7 @@ export function LearnView({
               </div>
             </div>
           )}
+          </div>
         </div>
       </section>
 
@@ -319,6 +328,56 @@ function length(minutes: number, es: boolean) {
   const m = minutes % 60;
   const hr = es ? (h === 1 ? "hora" : "horas") : "hr";
   return m ? `${h} ${hr} ${m} min` : `${h} ${hr}`;
+}
+
+/** Total XP, pearl rank, progress to the next pearl, streak and a share link. */
+function XpCard({ xp, es, preview }: { xp: LearnerXp; es: boolean; preview: boolean }) {
+  const rank = rankFor(xp.total);
+  const next = nextRank(xp.total);
+  const from = rank?.min ?? 0;
+  const pct = next ? Math.round(((xp.total - from) / (next.min - from)) * 100) : 100;
+  const n = (v: number) => v.toLocaleString(es ? "es-US" : "en-US");
+  return (
+    <div className="rounded-[18px] border border-white/20 bg-white/10 p-4 text-[#efe7ff]">
+      <div className="flex items-center gap-4">
+        <XpPearl rank={rank} size={60} className="shrink-0 text-[#efe7ff]" />
+        <div className="min-w-0 flex-1">
+          <p className="text-2xl font-semibold leading-tight text-white">
+            {n(xp.total)} <span className="text-base font-medium text-[#efe7ff]">XP</span>
+          </p>
+          <p className="text-sm">
+            {rank ? rankName(rank, es) : es ? "Tu primera perla te espera" : "Your first pearl is waiting"}
+            {xp.streak > 0 && (
+              <>
+                {" · "}
+                {es ? `racha de ${xp.streak} ${xp.streak === 1 ? "día" : "días"}` : `${xp.streak}-day streak`}
+              </>
+            )}
+          </p>
+        </div>
+      </div>
+      {next ? (
+        <>
+          <div className="progress mt-3" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100} aria-label={es ? "Hacia la próxima perla" : "Toward the next pearl"}>
+            <span style={{ width: `${pct}%` }} />
+          </div>
+          <p className="mt-1.5 text-xs">
+            {es ? `${n(next.min - xp.total)} XP más para la ${rankName(next, es)}` : `${n(next.min - xp.total)} XP to ${rankName(next, es)}`}
+          </p>
+        </>
+      ) : (
+        <p className="mt-2 text-xs">{es ? "¡Llegaste a la perla más alta!" : "You reached the top pearl!"}</p>
+      )}
+      <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-xs">
+        <span>{es ? "Gana XP con respuestas correctas y lecciones terminadas." : "Earn XP for right answers and finished lessons."}</span>
+        {xp.share && rank && !preview && (
+          <Link href={`/share/${xp.share}`} className="font-semibold text-white underline underline-offset-2">
+            {es ? "Compartir mi perla" : "Share my pearl"}
+          </Link>
+        )}
+      </div>
+    </div>
+  );
 }
 
 function PreviewBox({ className, children }: { href: string; className?: string; children: React.ReactNode }) {

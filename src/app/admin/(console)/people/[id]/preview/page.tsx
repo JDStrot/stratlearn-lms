@@ -4,6 +4,8 @@ import { requireStaff } from "@/lib/staff";
 import { assignedCourses, type Learner } from "@/lib/learner";
 import { supabaseAdmin } from "@/lib/supabase/admin";
 import { LearnView } from "@/app/learn/learn-view";
+import { learnerXp } from "@/lib/xp";
+import { teamTz } from "@/lib/team-time";
 
 /** "View as" a worker: their home screen exactly as they see it, read-only. */
 export default async function PreviewAs({ params }: { params: Promise<{ id: string }> }) {
@@ -26,6 +28,7 @@ export default async function PreviewAs({ params }: { params: Promise<{ id: stri
     .order("issued_at", { ascending: false });
   const certByCourse: Record<string, string> = {};
   for (const c of certs ?? []) certByCourse[c.course_id] ??= c.verify_code;
+  const xp = await learnerXp(id, teamTz());
 
   return (
     <>
@@ -37,7 +40,7 @@ export default async function PreviewAs({ params }: { params: Promise<{ id: stri
         <Link href={`/admin/people/${id}`} className="btn btn-primary btn-sm">Back to {learner.display_name.split(" ")[0]}</Link>
       </div>
       <div className="overflow-hidden rounded-[18px] border border-line">
-        <LearnView name={learner.display_name} es={learner.preferred_language === "es"} items={items} certByCourse={certByCourse} preview />
+        <LearnView name={learner.display_name} es={learner.preferred_language === "es"} items={items} certByCourse={certByCourse} xp={xp} preview />
       </div>
     </>
   );

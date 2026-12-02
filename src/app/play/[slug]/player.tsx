@@ -87,6 +87,17 @@ export function CoursePlayer({ slug, lang, title }: { slug: string; lang: "en" |
         window.dispatchEvent(new Event("stratlearn:ask"));
         return;
       }
+      if (msg?.type === "stratlearn:xp") {
+        const x = e.data as { xp?: number; day?: string };
+        if (typeof x.xp !== "number") return;
+        void fetch("/api/xp", {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({ slug, xp: x.xp, day: x.day }),
+          keepalive: true,
+        }).catch(() => {});
+        return;
+      }
       if (msg?.type === "stratlearn:try") {
         void fetch("/api/progress", {
           method: "POST",

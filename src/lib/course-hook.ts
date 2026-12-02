@@ -31,6 +31,11 @@ import "server-only";
  *    showing. Courses without fine print get nothing.
  * 7. Reports script errors in the course file to error alerts (at most two per
  *    visit), so a broken course is noticed before a client reports it.
+ * 8. Sends the course's XP to the app. Lottie courses keep a running XP
+ *    number in their saved progress and add to it after each finished lesson;
+ *    when it goes up, the script sends "stratlearn:xp" with the new number and
+ *    the learner's calendar day. It sends it once more when the course opens,
+ *    in case a send was lost. The app saves only what's new (see xp.ts).
  */
 export function courseHook(opts: {
   learnerId: string;
@@ -66,8 +71,13 @@ function report(st){if(sent||DONE)return;sent=true;var f=st&&st.final||{};
 function parse(v){try{var o=JSON.parse(v);return o&&typeof o==="object"?o:null}catch(e){return null}}
 proto.getItem=function(k){return g.call(this,mine(this)?P+k:k)};
 proto.removeItem=function(k){return r.call(this,mine(this)?P+k:k)};
+function today(){var d=new Date(),z=function(n){return("0"+n).slice(-2)};return d.getFullYear()+"-"+z(d.getMonth()+1)+"-"+z(d.getDate())}
+function xpOf(o){return o&&typeof o.xp==="number"&&o.done&&typeof o.done==="object"?o.xp:null}
+function sendXp(x){try{window.parent.postMessage({type:"stratlearn:xp",xp:x,day:today()},location.origin)}catch(e){}}
 proto.setItem=function(k,v){
-  if(mine(this)&&!sent){var n=parse(v);if(n&&n.passed===true){var o=parse(g.call(this,P+k));if(!(o&&o.passed===true))report(n)}}
+  if(mine(this)){var n=parse(v);if(n){var o=parse(g.call(this,P+k)),nx=xpOf(n),ox=xpOf(o);
+    if(nx!=null&&(ox==null||nx>ox))sendXp(nx);
+    if(!sent&&n.passed===true&&!(o&&o.passed===true))report(n)}}
   return s.call(this,mine(this)?P+k:k,v)};
 if(!DONE&&window.MutationObserver){var seen=[];new MutationObserver(function(){
   var b=document.getElementById("again");if(!b||seen.indexOf(b)>=0)return;seen.push(b);
@@ -90,6 +100,8 @@ if(FINE&&window.MutationObserver){var fineCss=false;function fine(){
 function finished(){try{window.parent.postMessage({type:"stratlearn:finished"},location.origin)}catch(e){}}
 function takeEnd(){if(typeof window.renderBadge==="function"&&window.renderBadge!==finished){try{window.renderBadge=finished}catch(e){}}}
 document.addEventListener("DOMContentLoaded",takeEnd);window.addEventListener("load",takeEnd);
+try{for(var j=0;j<ls.length;j++){var kk=ls.key(j);if(kk&&kk.indexOf(P)===0){var xo=xpOf(parse(g.call(ls,kk)));
+  if(xo){var xs=xo;setTimeout(function(){sendXp(xs)},2000);break}}}}catch(e){}
 if(!DONE){try{for(var i=0;i<ls.length;i++){var k=ls.key(i);if(k&&k.indexOf(P)===0){var o=parse(g.call(ls,k));
   if(o&&o.passed===true){var st=o;setTimeout(function(){report(st)},1500);break}}}}catch(e){}}
 })();`;

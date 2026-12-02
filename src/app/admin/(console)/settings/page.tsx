@@ -50,7 +50,7 @@ export default async function Settings() {
               ["/admin/settings/retraining", "Due dates & retraining", "Default due days, grace days, which courses repeat every year or two."],
               ["/admin/settings/states", "State rules", "Which state each location is in, and the state laws it needs."],
               ["/admin/settings/reminders", "Reminders & records", "Nudges, telling managers about overdue training, record keeping, scheduled reports."],
-              ["/admin/settings/quizzes", "Quizzes & certificates", "Passing score, number of tries, your logo and signer on certificates."],
+              ["/admin/settings/quizzes", "Quizzes, certificates & XP", "Passing score, number of tries, your logo and signer on certificates, the XP leaderboard."],
               ["/admin/settings/documents", "Policies & plans", "Upload your own plans, like the Exposure Control Plan, for workers to read."],
               ["/admin/settings/trainers", "Ask a trainer", "Your safety trainer and HR trainer, who answer workers' questions about the training."],
             ].map(([href, title, sub]) => (

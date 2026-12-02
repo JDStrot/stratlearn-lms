@@ -6,6 +6,8 @@ import { SiteFooter } from "@/components/site-footer";
 import { LearnView } from "./learn-view";
 import { IdleSignOut } from "./kiosk";
 import { readSession } from "@/lib/session";
+import { learnerXp } from "@/lib/xp";
+import { loadOrgSettings } from "@/lib/org-settings";
 
 export default async function LearnPage() {
   const learner = await requireLearner();
@@ -24,6 +26,7 @@ export default async function LearnPage() {
     .map(({ i }) => i);
   const es = learner.preferred_language === "es";
   const kiosk = !!(await readSession())?.kiosk;
+  const xp = await learnerXp(learner.id, (await loadOrgSettings(learner.org_id)).records.time_zone);
 
   // Newest certificate per finished course, for the "Certificate" link.
   // Keyed by course id for this team, and by learner id + course id for other teams.
@@ -50,7 +53,7 @@ export default async function LearnPage() {
     <>
       <SiteHeader es={es} />
       {kiosk && <IdleSignOut />}
-      <LearnView name={learner.display_name} es={es} items={items} certByCourse={certByCourse} />
+      <LearnView name={learner.display_name} es={es} items={items} certByCourse={certByCourse} xp={xp} />
       {docs.length > 0 && (
         <section className="wrap pb-12">
           <h2 className="mb-4 text-3xl">{es ? "Planes y políticas de tu empresa" : "Your company's plans and policies"}</h2>
