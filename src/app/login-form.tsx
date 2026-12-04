@@ -24,11 +24,12 @@ const ERRORS: Record<string, string> = {
 };
 
 export function LoginForm({ flags, error }: { flags: Flags; error?: string }) {
-  const [way, setWay] = useState<Way>("pin");
+  // Order Jesse picked (2026-12-04): email link first, QR badge second, PIN third.
+  const [way, setWay] = useState<Way>("email");
   const tabs: [Way, string][] = [
-    ["pin", "PIN"],
-    ["qr", "QR badge"],
     ["email", "Email"],
+    ["qr", "QR badge"],
+    ["pin", "PIN"],
   ];
   if (flags.sms) tabs.push(["text", "Text"]);
 
@@ -167,7 +168,7 @@ function QrHelp() {
 function EmailForm() {
   const [state, action, pending] = useActionState<LoginState, FormData>(loginWithEmail, {});
   const [linkState, linkAction, linkPending] = useActionState<LoginState, FormData>(sendLoginLink, {});
-  const [mode, setMode] = useState<"password" | "link">("password");
+  const [mode, setMode] = useState<"password" | "link">("link");
   return (
     <div id="way-email" role="tabpanel" className="flex flex-col gap-4">
       {mode === "password" ? (
@@ -184,7 +185,7 @@ function EmailForm() {
           <Msg state={state} />
           <button disabled={pending} className="btn btn-primary w-full">{pending ? "Signing in..." : "Start learning"}</button>
           <button type="button" onClick={() => setMode("link")} className="label text-violet">
-            No password? Email me a link instead
+            Email me a link instead
           </button>
         </form>
       ) : (
@@ -197,7 +198,7 @@ function EmailForm() {
           <Msg state={linkState} />
           <button disabled={linkPending} className="btn btn-primary w-full">{linkPending ? "Sending..." : "Email me a link"}</button>
           <button type="button" onClick={() => setMode("password")} className="label text-violet">
-            Use my password instead
+            I have a password
           </button>
         </form>
       )}

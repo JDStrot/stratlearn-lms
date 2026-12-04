@@ -5,6 +5,7 @@ import { canManageTeam, inScope, logEvent, randomToken, requireStaff } from "@/l
 import { supabaseAdmin } from "@/lib/supabase/admin";
 import { readCertificate, readRecords } from "@/lib/org-settings";
 import { DEFAULT_TZ, validTz } from "@/lib/time-zones";
+import { DASHBOARD_WIDGETS } from "@/lib/dashboard-widgets";
 import type { FormState } from "./actions";
 
 const str = (f: FormData, k: string) => String(f.get(k) ?? "").trim();
@@ -26,7 +27,7 @@ async function saveJson(column: string, value: Record<string, unknown>): Promise
   const { error } = await supabaseAdmin().from("organizations").update({ [column]: value }).eq("id", s.org.id);
   if (error)
     return {
-      error: /does not exist|schema cache/.test(error.message) ? column === "xp_settings" ? "This setting needs the XP points database update first." : "These settings need the client-settings database update first." : error.message,
+      error: /does not exist|schema cache/.test(error.message) ? column === "dashboard_settings" ? "This setting needs the dashboard database update first." : column === "xp_settings" ? "This setting needs the XP points database update first." : "These settings need the client-settings database update first." : error.message,
     };
   await logEvent(s, `settings.${column.replace("_settings", "")}`, value);
   revalidatePath("/admin", "layout");
@@ -62,9 +63,11 @@ export async function saveQuiz(_p: FormState, f: FormData): Promise<FormState> {
   return saveJson("quiz_settings", { pass_score: pass, max_attempts: tries });
 }
 
-/** XP leaderboard on the Dashboards page, on or off. */
-export async function saveXp(_p: FormState, f: FormData): Promise<FormState> {
-  return saveJson("xp_settings", { leaderboard: str(f, "leaderboard") === "on" });
+/** Which panels show on the Dashboards page (the XP leaderboard is one of them). */
+export async function saveDashboard(_p: FormState, f: FormData): Promise<FormState> {
+  const widgets = Object.fromEntries(DASHBOARD_WIDGETS.map((w) => [w.id, f.get(w.id) === "on"]));
+  if (!Object.values(widgets).some(Boolean)) return { error: "Keep at least one panel on." };
+  return saveJson("dashboard_settings", { widgets });
 }
 
 /** Gives a worker more tries on a course they're locked out of. */
