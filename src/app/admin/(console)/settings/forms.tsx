@@ -11,6 +11,8 @@ import {
   type StaffState,
 } from "../../actions";
 import type { LoginSettings, Org } from "@/lib/staff";
+import { DASHBOARD_WIDGETS, type DashboardWidgets } from "@/lib/dashboard-widgets";
+import { saveDashboard } from "../../settings-actions";
 import { Field, Notice } from "../../ui";
 
 export function TeamForm({ org, disabled }: { org: Org; disabled: boolean }) {
@@ -35,11 +37,12 @@ export function TeamForm({ org, disabled }: { org: Org; disabled: boolean }) {
   );
 }
 
+// Same order as the sign-in page: email link, QR badge, then PIN.
 const OPTIONS: { key: keyof LoginSettings; label: string; hint: string }[] = [
-  { key: "pin", label: "Team code + PIN", hint: "No email needed. Best for most frontline teams." },
+  { key: "email_link", label: "Email me a link", hint: "No password to remember. Shown first on the sign-in page." },
   { key: "qr", label: "QR badge", hint: "Scan the printed badge with a phone camera. No typing." },
+  { key: "pin", label: "Team code + PIN", hint: "No email needed. Good for people without a work email." },
   { key: "email_password", label: "Email + password", hint: "For people who'd rather use their email." },
-  { key: "email_link", label: "Email me a link", hint: "No password to remember." },
   { key: "google", label: "Sign in with Google", hint: "One tap for people who use Gmail." },
   { key: "apple", label: "Sign in with Apple", hint: "One tap on iPhone." },
   { key: "passkey", label: "Face ID / fingerprint", hint: "After the first sign-in, unlock with their face or finger." },
@@ -47,7 +50,7 @@ const OPTIONS: { key: keyof LoginSettings; label: string; hint: string }[] = [
   { key: "sms", label: "Text me a code", hint: "Off by default. Texts cost money per message." },
 ];
 
-export function LoginOptions({ settings, disabled }: { settings: LoginSettings; disabled: boolean }) {
+export function LoginOptions({ settings, disabled, ready }: { settings: LoginSettings; disabled: boolean; ready: Partial<Record<keyof LoginSettings, boolean>> }) {
   const [state, action, pending] = useActionState<FormState, FormData>(saveLoginSettings, {});
   return (
     <form action={action} className="flex flex-col gap-3">
@@ -58,7 +61,14 @@ export function LoginOptions({ settings, disabled }: { settings: LoginSettings; 
               <span className="font-medium">{o.label}</span>
               <span className="block text-sm text-muted">{o.hint}</span>
             </span>
-            <input type="checkbox" name={o.key} defaultChecked={settings[o.key]} className="toggle" />
+            {ready[o.key] === false ? (
+              <>
+                <span className="chip shrink-0 !text-[0.75rem]">Coming soon</span>
+                {settings[o.key] && <input type="hidden" name={o.key} value="on" />}
+              </>
+            ) : (
+              <input type="checkbox" name={o.key} defaultChecked={settings[o.key]} className="toggle" />
+            )}
           </label>
         ))}
       </fieldset>
@@ -140,5 +150,37 @@ export function StaffScope({ userId, locations, on }: { userId: string; location
         <Notice state={state} />
       </form>
     </details>
+  );
+}
+
+export function DashboardOptions({ widgets, disabled }: { widgets: DashboardWidgets; disabled: boolean }) {
+  const [state, action, pending] = useActionState<FormState, FormData>(saveDashboard, {});
+  const groups = [
+    { title: "Shown to start", list: DASHBOARD_WIDGETS.filter((w) => w.on) },
+    { title: "Extras you can turn on", list: DASHBOARD_WIDGETS.filter((w) => !w.on) },
+  ];
+  return (
+    <form action={action} className="flex flex-col gap-3">
+      <fieldset disabled={disabled} className="grid gap-x-8 gap-y-4 md:grid-cols-2">
+        {groups.map((g) => (
+          <div key={g.title}>
+            <p className="label mb-1 text-muted">{g.title}</p>
+            <div className="flex flex-col divide-y divide-line">
+              {g.list.map((w) => (
+                <label key={w.id} className="flex min-h-[52px] cursor-pointer items-center justify-between gap-4 py-2">
+                  <span>
+                    <span className="font-medium">{w.label}</span>
+                    <span className="block text-sm text-muted">{w.hint}</span>
+                  </span>
+                  <input type="checkbox" name={w.id} defaultChecked={widgets[w.id]} className="toggle" />
+                </label>
+              ))}
+            </div>
+          </div>
+        ))}
+      </fieldset>
+      <Notice state={state} />
+      {!disabled && <button disabled={pending} className="btn btn-primary btn-sm self-start">Save dashboard</button>}
+    </form>
   );
 }

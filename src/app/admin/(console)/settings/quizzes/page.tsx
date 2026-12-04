@@ -2,14 +2,13 @@ import Link from "next/link";
 import { canManageTeam, requireStaff } from "@/lib/staff";
 import { loadOrgSettings } from "@/lib/org-settings";
 import { PageHead } from "../../../ui";
-import { CertificateForm, QuizForm, XpForm } from "../client-forms";
-import { loadXpSettings } from "@/lib/xp";
+import { CertificateForm, QuizForm } from "../client-forms";
 import { XP_RANKS } from "@/lib/xp-ranks";
 
 export default async function Quizzes() {
   const s = await requireStaff();
   const admin = canManageTeam(s);
-  const [settings, xp] = await Promise.all([loadOrgSettings(s.org.id), loadXpSettings(s.org.id)]);
+  const settings = await loadOrgSettings(s.org.id);
   const logoUrl = settings.certificate.logo_path ? `/api/org-logo/${s.org.id}?v=${encodeURIComponent(settings.certificate.logo_path)}` : null;
 
   return (
@@ -39,7 +38,10 @@ export default async function Quizzes() {
             {XP_RANKS.map((r) => `${r.en} (${r.min.toLocaleString("en-US")})`).join(", ")}. XP is just for fun and motivation.
             It never changes scores, passing or certificates.
           </p>
-          <XpForm leaderboard={xp.leaderboard} disabled={!admin} />
+          <p className="text-sm">
+            Want a team XP leaderboard? Turn on <b>XP leaderboard</b> under{" "}
+            <Link href="/admin/settings#dashboard">Team settings, Dashboard</Link>.
+          </p>
         </section>
       </div>
     </>

@@ -3,17 +3,21 @@ import { canManageTeam, requireStaff } from "@/lib/staff";
 import { supabaseAdmin } from "@/lib/supabase/admin";
 import { removeGroup, removeStaff, startTablet } from "../../actions";
 import { PageHead } from "../../ui";
-import { AddGroup, AddStaff, LoginOptions, StaffScope, TeamForm } from "./forms";
+import { AddGroup, AddStaff, DashboardOptions, LoginOptions, StaffScope, TeamForm } from "./forms";
+import { loadDashboardWidgets } from "@/lib/dashboard-settings";
+import { providerFlags } from "@/lib/learner-auth";
 
 export default async function Settings() {
   const s = await requireStaff();
   const admin = canManageTeam(s);
   const db = supabaseAdmin();
-  const [{ data: roles }, { data: locations }, { data: staff }] = await Promise.all([
+  const [{ data: roles }, { data: locations }, { data: staff }, dash] = await Promise.all([
     db.from("job_roles").select("id, name").eq("org_id", s.org.id).order("name"),
     db.from("locations").select("id, name").eq("org_id", s.org.id).order("name"),
     db.from("staff_members").select("user_id, role, display_name, location_ids").eq("org_id", s.org.id),
+    loadDashboardWidgets(s.org.id),
   ]);
+  const flags = providerFlags();
   const { data: users } = admin ? await db.auth.admin.listUsers({ page: 1, perPage: 1000 }) : { data: null };
   const email = new Map((users?.users ?? []).map((u) => [u.id, u.email ?? ""]));
 
@@ -30,7 +34,7 @@ export default async function Settings() {
         <section className="card p-6">
           <h2 className="mb-1 text-3xl">Sign-in <em>options</em></h2>
           <p className="mb-4 text-sm text-muted">Workers pick whichever way is easiest. Turn off anything your team won&apos;t use.</p>
-          <LoginOptions settings={s.org.login_settings} disabled={!admin} />
+          <LoginOptions settings={s.org.login_settings} disabled={!admin} ready={flags} />
           {s.org.login_settings.tablet && (
             <form action={startTablet} className="mt-5 rounded-[12px] bg-mist/60 p-4">
               <p className="mb-3 text-sm">
@@ -43,6 +47,18 @@ export default async function Settings() {
           )}
         </section>
 
+        <section id="dashboard" className="card scroll-mt-24 p-6 lg:col-span-2">
+          <h2 className="mb-1 text-3xl"><em>Dashboard</em></h2>
+          <p className="mb-4 text-sm text-muted">
+            Pick what shows on your Dashboards page. The most-used panels start on. Turn on extras like the XP leaderboard
+            if your team wants them. This only changes the screen: every number is still kept and in Reports.
+          </p>
+          {!dash.ready && admin && (
+            <p className="mb-4 rounded-[10px] bg-mist/60 px-4 py-3 text-sm">Showing the standard panels. Saving your own picks needs a quick database update first.</p>
+          )}
+          <DashboardOptions widgets={dash.widgets} disabled={!admin} />
+        </section>
+
         <section className="card p-6 lg:col-span-2">
           <h2 className="mb-4 text-3xl">Training <em>rules</em></h2>
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -50,7 +66,7 @@ export default async function Settings() {
               ["/admin/settings/retraining", "Due dates & retraining", "Default due days, grace days, which courses repeat every year or two."],
               ["/admin/settings/states", "State rules", "Which state each location is in, and the state laws it needs."],
               ["/admin/settings/reminders", "Reminders & records", "Nudges, telling managers about overdue training, record keeping, scheduled reports."],
-              ["/admin/settings/quizzes", "Quizzes, certificates & XP", "Passing score, number of tries, your logo and signer on certificates, the XP leaderboard."],
+              ["/admin/settings/quizzes", "Quizzes, certificates & XP", "Passing score, number of tries, your logo and signer on certificates, how XP works."],
               ["/admin/settings/documents", "Policies & plans", "Upload your own plans, like the Exposure Control Plan, for workers to read."],
               ["/admin/settings/trainers", "Ask a trainer", "Your safety trainer and HR trainer, who answer workers' questions about the training."],
             ].map(([href, title, sub]) => (

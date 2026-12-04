@@ -7,13 +7,15 @@ import { PrintSnapshot } from "../../print-button";
 import { LearningPanels, mins } from "../../learning-panels";
 import { XpPearl } from "@/components/xp-pearl";
 import { rankFor } from "@/lib/xp-ranks";
+import { DEFAULT_WIDGETS, type DashboardWidgets } from "@/lib/dashboard-widgets";
+import type { ReactNode } from "react";
 
 export type BoardRow = { id: string; name: string; xp: number; total: number };
 /** XP leaderboard: top 10 in the last 7 days and all time (null = turned off). */
 export type Board = { week: BoardRow[]; all: BoardRow[] };
 
 /** The manager Dashboards page body (data in, charts out). */
-export function TeamDashboard({ orgName, roles, locations, d, f, board = null }: { orgName: string; roles: Named[]; locations: Named[]; d: TeamInsights; f: Filter; board?: Board | null }) {
+export function TeamDashboard({ orgName, roles, locations, d, f, board = null, show = DEFAULT_WIDGETS, canEdit = false }: { orgName: string; roles: Named[]; locations: Named[]; d: TeamInsights; f: Filter; board?: Board | null; show?: DashboardWidgets; canEdit?: boolean }) {
   const team = { roles, locations };
   const s = { org: { name: orgName } };
   const roleName = f.role ? team.roles.find((r) => r.id === f.role)?.name : null;
@@ -51,6 +53,7 @@ export function TeamDashboard({ orgName, roles, locations, d, f, board = null }:
         <PageHead eyebrow={`✦ ${s.org.name}`} title={<>Training <em>dashboards</em></>}>
           <PrintSnapshot />
           <Link href="/admin/reports" className="btn btn-ghost btn-sm">Tables & CSV</Link>
+          {canEdit && <Link href="/admin/settings#dashboard" className="btn btn-ghost btn-sm">Choose panels</Link>}
         </PageHead>
 
         <form className="mb-6 flex flex-wrap items-end gap-3">
@@ -79,27 +82,29 @@ export function TeamDashboard({ orgName, roles, locations, d, f, board = null }:
         </form>
       </div>
 
+      {show.headline && (
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <Kpi label="Training done" value={`${d.pct}%`} note={`${d.current} of ${d.assigned} assigned courses`} tone={d.assigned && d.pct >= 90 ? "good" : undefined} spark={d.trend.map((t) => t.value)} />
         <Kpi label="Late right now" value={d.late} note={d.late ? "overdue or past their retrain date" : "nobody is behind"} tone={d.late ? "bad" : "good"} />
         <Kpi label={`Finished, ${RANGES[d.range as Range].toLowerCase()}`} value={finishedTotal} note={`${d.finishedMonth} in the last 30 days`} spark={d.finished.map((p) => p.value)} />
         <Kpi label="Average quiz score" value={d.avgScore == null ? "–" : `${d.avgScore}%`} note={d.avgScore == null ? "no scored courses yet" : "on courses finished in this time"} />
       </div>
+      )}
 
-      <div className="mt-6 grid gap-6 lg:grid-cols-[1fr_1.35fr]">
-        <Panel title={<>Where training <em>stands</em></>} sub="Every assigned course, right now.">
+      <Pair cols="lg:grid-cols-[1fr_1.35fr]">
+        {show.status && <Panel title={<>Where training <em>stands</em></>} sub="Every assigned course, right now.">
           {d.assigned ? <Donut parts={parts} center={`${d.pct}%`} centerNote="done" /> : <Empty>Assign training to see this chart.</Empty>}
-        </Panel>
-        <Panel title={<>Done over <em>time</em></>} sub={`Share of assigned training that was done at the end of each ${unit}.`}>
+        </Panel>}
+        {show.trend && <Panel title={<>Done over <em>time</em></>} sub={`Share of assigned training that was done at the end of each ${unit}.`}>
           {d.trend.some((t) => t.value != null) ? <PercentLine data={d.trend} /> : <Empty>Nothing assigned in this time yet.</Empty>}
-        </Panel>
-      </div>
+        </Panel>}
+      </Pair>
 
-      <div className="mt-6 grid gap-6 lg:grid-cols-2">
-        <Panel title={<>Courses <em>finished</em></>} sub={`How many courses people finished each ${unit}.`}>
+      <Pair>
+        {show.finished && <Panel title={<>Courses <em>finished</em></>} sub={`How many courses people finished each ${unit}.`}>
           {finishedTotal ? <Columns data={d.finished} unit={["course finished", "courses finished"]} /> : <Empty>No courses finished in this time yet.</Empty>}
-        </Panel>
-        <Panel
+        </Panel>}
+        {show.retraining && <Panel
           title={<>Retraining <em>coming up</em></>}
           sub="Finished courses whose retrain date lands in each of the next 6 months."
         >
@@ -120,10 +125,10 @@ export function TeamDashboard({ orgName, roles, locations, d, f, board = null }:
               )}
             </>
           )}
-        </Panel>
-      </div>
+        </Panel>}
+      </Pair>
 
-      <div className="mt-6 grid gap-6 lg:grid-cols-2">
+      {show.groups && <div className="mt-6 grid gap-6 lg:grid-cols-2">
         <Panel title={<>By <em>role</em></>} sub="Who is ahead and who is behind. Most late first.">
           {d.byRole.length ? <StackRows rows={groupRows(d.byRole)} /> : <Empty>Add people to see this.</Empty>}
           <MiniLegend />
@@ -132,11 +137,11 @@ export function TeamDashboard({ orgName, roles, locations, d, f, board = null }:
           {d.byLocation.length ? <StackRows rows={groupRows(d.byLocation)} /> : <Empty>Add people to see this.</Empty>}
           <MiniLegend />
         </Panel>
-      </div>
+      </div>}
 
       {board && (
         <div className="mt-6 grid gap-6 lg:grid-cols-2">
-          <Panel title={<>XP <em>this week</em></>} sub="Top learners by XP earned in the last 7 days. Turn this off in Settings, Quizzes, certificates & XP.">
+          <Panel title={<>XP <em>this week</em></>} sub="Top learners by XP earned in the last 7 days. Turn this off in Team settings, Dashboard.">
             <XpRows rows={board.week} empty="No XP earned in the last 7 days yet." />
           </Panel>
           <Panel title={<>XP <em>all time</em></>} sub="Top learners by total XP, with the pearl each one has reached.">
@@ -145,14 +150,14 @@ export function TeamDashboard({ orgName, roles, locations, d, f, board = null }:
         </div>
       )}
 
-      <LearningPanels l={d.learning} unitNote={`in the ${RANGES[d.range as Range].toLowerCase()}`} />
+      {show.learning && <LearningPanels l={d.learning} unitNote={`in the ${RANGES[d.range as Range].toLowerCase()}`} />}
 
-      <Panel className="mt-6" title={<>Compliance <em>map</em></>} sub="Percent of people done with each course, at each location. Deeper purple means more people are done.">
+      {show.map && <Panel className="mt-6" title={<>Compliance <em>map</em></>} sub="Percent of people done with each course, at each location. Deeper purple means more people are done.">
         {d.grid.rows.length ? <Heatmap cols={d.grid.cols} rows={d.grid.rows} /> : <Empty>Assign training to see this map.</Empty>}
-      </Panel>
+      </Panel>}
 
-      <div className="mt-6 grid gap-6 lg:grid-cols-[1.35fr_1fr]">
-        <Panel title={<>Courses at a <em>glance</em></>} sub="Most finished in this time, with average quiz score, time and tries.">
+      <Pair cols="lg:grid-cols-[1.35fr_1fr]">
+        {show.courses && <Panel title={<>Courses at a <em>glance</em></>} sub="Most finished in this time, with average quiz score, time and tries.">
           {d.courses.length ? (
             <BarRows
               rows={d.courses.slice(0, 8).map((c) => ({
@@ -174,9 +179,9 @@ export function TeamDashboard({ orgName, roles, locations, d, f, board = null }:
           ) : (
             <Empty>No courses yet.</Empty>
           )}
-        </Panel>
-        <div className="flex flex-col gap-6">
-          <Panel title={<>People <em>signing in</em></>} sub="Have your people opened the app?">
+        </Panel>}
+        {(show.signins || show.language) && <div className="flex flex-col gap-6">
+          {show.signins && <Panel title={<>People <em>signing in</em></>} sub="Have your people opened the app?">
             <SplitBar
               parts={[
                 { key: "recent", label: "Signed in, last 30 days", value: d.people.recentIn, color: "var(--plum)" },
@@ -188,8 +193,8 @@ export function TeamDashboard({ orgName, roles, locations, d, f, board = null }:
               <span className="font-medium text-ink">{d.people.allClear}</span> of {d.people.total} people have every assigned course done.
               {d.inProgress > 0 && <> {d.inProgress} {d.inProgress === 1 ? "course is" : "courses are"} started but not finished.</>}
             </p>
-          </Panel>
-          <Panel title={<>English & <em>Spanish</em></>} sub="Language people chose when they finished a course.">
+          </Panel>}
+          {show.language && <Panel title={<>English & <em>Spanish</em></>} sub="Language people chose when they finished a course.">
             {langTotal ? (
               <SplitBar
                 parts={[
@@ -200,9 +205,9 @@ export function TeamDashboard({ orgName, roles, locations, d, f, board = null }:
             ) : (
               <Empty>No courses finished in this time yet.</Empty>
             )}
-          </Panel>
-        </div>
-      </div>
+          </Panel>}
+        </div>}
+      </Pair>
 
       <section className="print-only viz-panel mt-6">
         <h2 className="mb-2 text-2xl">Course <em>summary</em></h2>
@@ -247,6 +252,13 @@ export function TeamDashboard({ orgName, roles, locations, d, f, board = null }:
       </p>
     </div>
   );
+}
+
+/** Two panels side by side; one alone fills the row; none shows nothing. */
+function Pair({ children, cols = "lg:grid-cols-2" }: { children: ReactNode[]; cols?: string }) {
+  const count = children.filter(Boolean).length;
+  if (!count) return null;
+  return <div className={`mt-6 grid gap-6 ${count > 1 ? cols : ""}`}>{children}</div>;
 }
 
 function MiniLegend() {

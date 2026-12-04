@@ -114,12 +114,3 @@ export async function teamXp(orgId: string, tz: string) {
   };
   return { all: sum(all.data ?? []), week: sum(week.data ?? []) };
 }
-
-export type XpSettings = { leaderboard: boolean };
-
-/** Team XP settings (leaderboard on unless a manager turned it off). */
-export async function loadXpSettings(orgId: string): Promise<XpSettings> {
-  const { data, error } = await supabaseAdmin().from("organizations").select("xp_settings").eq("id", orgId).maybeSingle();
-  const raw = (error ? null : data?.xp_settings) as Record<string, unknown> | null;
-  return { leaderboard: raw?.leaderboard !== false };
-}
