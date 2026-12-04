@@ -46,7 +46,7 @@ export function LearnView({
   /** Manager "view as" mode: same screen, nothing clickable, nothing recorded. */
   preview?: boolean;
 }) {
-  const Go = preview ? PreviewBox : Link;
+  const Go = preview ? PreviewBox : CourseLink;
   // Required training drives the greeting and progress; optional courses are a library to browse.
   const required = items.filter((i) => !i.optional);
   const todo = required.filter((i) => !i.completedAt);
@@ -377,6 +377,27 @@ function XpCard({ xp, es, preview }: { xp: LearnerXp; es: boolean; preview: bool
         )}
       </div>
     </div>
+  );
+}
+
+/**
+ * A course card link. Never prefetched: a link to another team's course goes
+ * through /learn/switch, which changes who is signed in, so a browser fetching
+ * it ahead of time (as iPads did for every card on screen) would quietly switch
+ * teams and make this team's courses "not found". Team switches are full page
+ * loads so the new sign-in cookie is in place before the course opens.
+ */
+function CourseLink({ href, className, children }: { href: string; className?: string; children: React.ReactNode }) {
+  if (href.startsWith("/learn/switch"))
+    return (
+      <a href={href} className={className}>
+        {children}
+      </a>
+    );
+  return (
+    <Link href={href} prefetch={false} className={className}>
+      {children}
+    </Link>
   );
 }
 

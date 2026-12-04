@@ -1,6 +1,7 @@
 import Link from "next/link";
-import { notFound } from "next/navigation";
-import { requireLearner } from "@/lib/learner";
+import { notFound, redirect } from "next/navigation";
+import { assignedCourses, linkedLearners, requireLearner } from "@/lib/learner";
+import { readSession } from "@/lib/session";
 import { assignedCourseBySlug } from "@/lib/course-access";
 import { Logo } from "@/components/logo";
 import { topicOf } from "@/lib/trainer";
@@ -11,7 +12,17 @@ export default async function PlayPage({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const learner = await requireLearner();
   const course = await assignedCourseBySlug(learner, slug);
-  if (!course) notFound();
+  if (!course) {
+    // Signed in as this person's other team? Switch to the team that has the course.
+    const session = await readSession();
+    if (!session?.kiosk) {
+      for (const other of await linkedLearners(learner)) {
+        if ((await assignedCourses(other)).some((i) => i.course.slug === slug))
+          redirect(`/learn/switch?to=${other.id}&next=/play/${slug}`);
+      }
+    }
+    notFound();
+  }
   const es = learner.preferred_language === "es";
 
   return (
