@@ -13,7 +13,9 @@ export default async function LearnPage() {
   const learner = await requireLearner();
   const own: LearnItem[] = await assignedCourses(learner);
   // The same person on other teams (same sign-in email): their courses show here too.
-  const others = await linkedLearners(learner);
+  // Not on a shared tablet: there the session stays on one team (see /learn/switch).
+  const kiosk = !!(await readSession())?.kiosk;
+  const others = kiosk ? [] : await linkedLearners(learner);
   const theirs = await Promise.all(
     others.map(async (o) =>
       (await assignedCourses(o)).map((i): LearnItem => ({ ...i, team: { name: o.team, learnerId: o.id } })),
@@ -25,7 +27,6 @@ export default async function LearnPage() {
     .sort((a, b) => Number(!a.i.course.private_org_id) - Number(!b.i.course.private_org_id) || a.n - b.n)
     .map(({ i }) => i);
   const es = learner.preferred_language === "es";
-  const kiosk = !!(await readSession())?.kiosk;
   const xp = await learnerXp(learner.id, (await loadOrgSettings(learner.org_id)).records.time_zone);
 
   // Newest certificate per finished course, for the "Certificate" link.
