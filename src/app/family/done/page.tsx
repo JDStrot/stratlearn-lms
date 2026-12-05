@@ -1,0 +1,135 @@
+/* eslint-disable @next/next/no-img-element */
+import Link from "next/link";
+import QRCode from "qrcode";
+import { SiteHeader } from "@/components/site-header";
+import { SiteFooter } from "@/components/site-footer";
+import { supabaseAdmin } from "@/lib/supabase/admin";
+import { getCheckoutSession, stripeReady } from "@/lib/stripe";
+import { CHARITY, PRODUCTS, charityCents, fulfilOrder, money, studentAccess, testsOf, type FamilyOrder } from "@/lib/family";
+import { siteOrigin } from "@/lib/origin";
+
+export const metadata = { title: "STRATLEARN · You're all set", robots: { index: false } };
+export const dynamic = "force-dynamic";
+
+/** Thank-you page after Stripe Checkout. Sets up access if the webhook hasn't yet. */
+export default async function Done({ searchParams }: { searchParams: Promise<{ session_id?: string }> }) {
+  const id = (await searchParams).session_id ?? "";
+  if (!stripeReady() || !/^cs_[A-Za-z0-9_]+$/.test(id)) return <Shell><Problem /></Shell>;
+
+  let session;
+  try {
+    session = await getCheckoutSession(id);
+  } catch {
+    return <Shell><Problem /></Shell>;
+  }
+  const orderId = session.metadata?.order_id ?? session.client_reference_id;
+  const db = supabaseAdmin();
+  const { data: row } = await db.from("family_orders").select("*").eq("id", orderId ?? "").maybeSingle();
+  const order = row as FamilyOrder | null;
+  if (!order || order.stripe_session_id !== session.id) return <Shell><Problem /></Shell>;
+
+  if (session.payment_status !== "paid") {
+    return (
+      <Shell refresh>
+        <h1 className="text-[2.4rem] sm:text-5xl">Waiting for your payment…</h1>
+        <p className="text-lg">This page updates by itself. If it takes more than a few minutes, check your email or contact us.</p>
+      </Shell>
+    );
+  }
+
+  const result = await fulfilOrder(order.id, session.payment_intent);
+  if (result.state === "busy") {
+    return (
+      <Shell refresh>
+        <h1 className="text-[2.4rem] sm:text-5xl">Setting things up…</h1>
+        <p className="text-lg">Just a few seconds. This page updates by itself.</p>
+      </Shell>
+    );
+  }
+  if (result.state === "gone") return <Shell><Problem /></Shell>;
+
+  const [{ data: student }, { data: org }, ends] = await Promise.all([
+    db.from("learners").select("display_name, username, email, qr_token").eq("id", result.learnerId).maybeSingle(),
+    db.from("organizations").select("join_code").eq("id", result.orgId).maybeSingle(),
+    studentAccess(result.learnerId),
+  ]);
+  if (!student || !org) return <Shell><Problem /></Shell>;
+  const first = student.display_name.split(/\s+/)[0];
+  const until = (d?: Date) => d?.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
+  const isNew = !!order.student_first;
+  // The sign-in QR shows here only on the day of purchase; after that it lives on the family page.
+  const fresh = Date.now() - new Date(order.paid_at ?? order.created_at).getTime() < 86_400_000;
+  const link = `${await siteOrigin()}/q/${student.qr_token}`;
+  const qr = isNew && fresh ? await QRCode.toDataURL(link, { margin: 1, width: 360, color: { dark: "#2b1745" } }) : null;
+
+  return (
+    <Shell>
+      <p className="eyebrow">✦ Payment received</p>
+      <h1 className="text-[2.6rem] sm:text-6xl">You&apos;re all <em>set</em>.</h1>
+      <p className="max-w-xl text-lg">
+        {first}&apos;s {PRODUCTS[order.product].short} prep is ready.{" "}
+        {testsOf(order.product).map((t) => `${t.toUpperCase()} access until ${until(ends[t])}.`).join(" ")} We emailed your
+        receipt{isNew ? " and sign-in details" : ""} to {order.parent_email}.
+      </p>
+
+      {isNew && (
+        <div className="card mt-4 grid gap-6 p-6 text-ink sm:grid-cols-[auto_1fr] sm:p-8">
+          {qr && (
+            <figure className="flex flex-col items-center gap-2">
+              <img src={qr} alt={`Sign-in QR code for ${first}`} width={180} height={180} className="rounded-[12px] border border-line" />
+              <figcaption className="text-center text-sm text-muted">Scan with {first}&apos;s phone camera</figcaption>
+            </figure>
+          )}
+          <div className="flex flex-col gap-3">
+            <h2 className="text-2xl text-plum">How {first} signs in</h2>
+            {student.email ? (
+              <p>We sent a sign-in link to <strong>{student.email}</strong>. Next time, they tap &quot;Email me a link&quot;.</p>
+            ) : (
+              <p>Scan the QR code on {first}&apos;s phone. It signs them in and keeps them signed in.</p>
+            )}
+            <p className="text-[0.95rem]">
+              Or at <strong>learn.stratlearn.co</strong>: team code <strong>{org.join_code}</strong>, name <strong>{student.username}</strong>,
+              {result.pin ? <> PIN <strong className="tracking-widest">{result.pin}</strong>.</> : " and the PIN in your email."}
+            </p>
+            {result.pin && <p className="text-sm text-muted">The PIN shows only here and in your email. You can make a new one any time.</p>}
+          </div>
+        </div>
+      )}
+
+      <p className="text-[0.95rem]">
+        ♥ Thank you: {money(charityCents(order.amount_cents))} of your purchase goes to{" "}
+        <a href={CHARITY.url} target="_blank" rel="noreferrer">{CHARITY.name}</a>.
+      </p>
+
+      <div className="mt-4 flex flex-wrap gap-3">
+        <Link href="/family" className="btn btn-light">See progress on your family page</Link>
+      </div>
+      <p className="mt-2 text-sm">Sign in there with {order.parent_email}. We&apos;ll email you a link, no password.</p>
+    </Shell>
+  );
+}
+
+function Shell({ children, refresh = false }: { children: React.ReactNode; refresh?: boolean }) {
+  return (
+    <>
+      {refresh && <meta httpEquiv="refresh" content="3" />}
+      <SiteHeader />
+      <main id="main" className="on-dark flex-1">
+        <div className="wrap flex max-w-3xl flex-col gap-4 py-12 lg:py-20">{children}</div>
+      </main>
+      <SiteFooter />
+    </>
+  );
+}
+
+function Problem() {
+  return (
+    <>
+      <h1 className="text-[2.4rem] sm:text-5xl">We couldn&apos;t find that order.</h1>
+      <p className="text-lg">
+        If you paid, don&apos;t worry: your receipt and sign-in details are on their way by email. Questions?{" "}
+        <Link href="/contact">Contact us</Link>.
+      </p>
+    </>
+  );
+}

@@ -113,7 +113,64 @@ export default function Privacy() {
       </p>
 
       <h2>Children</h2>
-      <p>The Service is not meant for children under 13, and we don&apos;t knowingly collect their information.</p>
+      <p>
+        The Service is not meant for children under 13, and we don&apos;t knowingly collect their information. If we
+        learn we have, we delete it. Students 13 to 17 can use SAT and ACT prep with a parent&apos;s consent (below).
+      </p>
+
+      <h2 id="students-under-18">Students under 18 (SAT and ACT prep)</h2>
+      <p>
+        A parent or guardian buys SAT and ACT prep for their student and gives consent when they buy. We record that
+        consent: the time, the parent&apos;s email, and the version of this policy. For these Family accounts:
+      </p>
+      <ul>
+        <li>
+          <strong>We collect as little as possible.</strong> From the parent: name, email, and payment confirmation (card
+          details go straight to our payment processor, Stripe; we never see or store full card numbers). From the
+          student: first name, last name or initial, birth year (to make sure they are 13 or older), an optional email,
+          and their course progress, scores, time spent and certificates. We don&apos;t collect a student&apos;s phone
+          number, address, photo, school or school ID.
+        </li>
+        <li>
+          <strong>No ads, no selling, no sharing.</strong> We never sell or share student information, never use it for
+          advertising or to build profiles, and have no ad trackers on learning pages. AI tools are never used on student
+          information.
+        </li>
+        <li>
+          <strong>No marketing to students.</strong> Students only get sign-in and course emails. Receipts and renewal
+          notices go to the parent.
+        </li>
+        <li>
+          <strong>Nothing public.</strong> Students can&apos;t post public share cards for badges or ranks, have no public
+          profile, can&apos;t send messages to staff, and are never on a leaderboard outside their own family.
+          Certificate check pages show only the student&apos;s first name and last initial.
+        </li>
+        <li>
+          <strong>The parent is in control.</strong> On the family page, the parent can see their student&apos;s
+          progress and scores, download all of the student&apos;s data, and delete the student&apos;s account at any time.
+          Deleting removes it from the app right away and from backups within 30 days. We keep only the payment record
+          (amount and date), which tax law requires, with the student&apos;s details removed.
+        </li>
+        <li>
+          <strong>How long we keep it.</strong> While access is active, and for up to [2] years after it ends so a
+          renewing student keeps their progress, unless the parent deletes it sooner.
+        </li>
+        <li>
+          <strong>California and other state laws.</strong> We do not sell or share personal information of anyone, and
+          we never do so for consumers under 16 (California Consumer Privacy Act). Parents and students in California and
+          other states with privacy laws can ask to see, correct or delete their information using{" "}
+          <Link href="/contact">Contact us</Link> or the family page, and we won&apos;t treat them differently for asking.
+          California students under 18 can ask us to remove anything they posted, though students can&apos;t post
+          anything public on the Service.
+        </li>
+        <li>
+          <strong>When a school buys (FERPA).</strong> If a school or district buys test prep for its students, student
+          records are education records under the Family Educational Rights and Privacy Act. We act as a &quot;school
+          official&quot; under the school&apos;s direct control, use the records only to provide the Service to the
+          school, don&apos;t re-disclose them, and return or delete them when the school asks or the contract ends.
+          Parents of those students should make requests through the school.
+        </li>
+      </ul>
 
       <h2>Service providers we use</h2>
       <ul>

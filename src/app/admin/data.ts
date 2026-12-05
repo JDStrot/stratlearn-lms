@@ -68,7 +68,9 @@ export async function loadTeam(orgId: string, locationIds: string[] | null = nul
     locationIds ? list.filter((x) => { const l = loc(x); return !!l && locationIds.includes(l); }) : list;
   const peopleList = scoped((people.data ?? []) as Person[], (p) => p.location_id);
   const visible = new Set(peopleList.map((p) => p.id));
-  const raw = (assignments.data ?? []) as A[];
+  // Paid access that has ended (family test prep) no longer counts.
+  const nowIso = new Date().toISOString();
+  const raw = ((assignments.data ?? []) as (A & { expires_at?: string | null })[]).filter((a) => !a.expires_at || a.expires_at > nowIso);
   return {
     people: peopleList,
     roles: (roles.data ?? []) as Named[],

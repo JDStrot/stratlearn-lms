@@ -4,6 +4,7 @@ import { SiteFooter } from "@/components/site-footer";
 import { readCertificate } from "@/lib/org-settings";
 import { LocalDate } from "@/components/local-date";
 import { disclaimerFor } from "@/lib/disclaimers";
+import { isFamilyTeam } from "@/lib/family";
 import { PrintButton } from "@/app/admin/(console)/badges/print-tools";
 
 /** Public page that confirms a certificate is real: /verify/<code>. */
@@ -18,6 +19,12 @@ export default async function VerifyPage({ params }: { params: Promise<{ code: s
 
   const one = <T,>(v: T | T[] | null | undefined): T | undefined => (Array.isArray(v) ? v[0] : (v ?? undefined));
   const fine = disclaimerFor(one(data?.courses as { slug?: string } | undefined)?.slug ?? "", "en");
+  // Students under 18 (Family teams): first name and last initial only on this public page.
+  const fullName = one(data?.learners as { display_name?: string } | undefined)?.display_name ?? "";
+  const shownName =
+    data && (await isFamilyTeam(data.org_id))
+      ? ((p) => (p.length > 1 ? `${p[0]} ${p[p.length - 1][0]}.` : p[0]))(fullName.trim().split(/\s+/))
+      : fullName;
   const brand = readCertificate(one(data?.organizations as { certificate_settings?: unknown } | undefined)?.certificate_settings);
 
   return (
@@ -37,7 +44,7 @@ export default async function VerifyPage({ params }: { params: Promise<{ code: s
             <h1 className="mt-2 text-4xl">
               Certificate <em>verified</em>
             </h1>
-            <p className="mt-5 text-lg font-medium">{one(data.learners)?.display_name}</p>
+            <p className="mt-5 text-lg font-medium">{shownName}</p>
             <p className="text-muted">completed</p>
             <p className="text-lg font-medium">{one(data.courses)?.title}</p>
             {one(data.completions)?.course_version ? (

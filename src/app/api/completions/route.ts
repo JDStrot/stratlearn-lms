@@ -7,6 +7,7 @@ import { attemptState, roundStartOf } from "@/lib/attempts";
 import { loadOrgSettings } from "@/lib/org-settings";
 import { loadTrainers, topicOf, trainerSnapshot } from "@/lib/trainer";
 import type { Learner } from "@/lib/learner";
+import { isFamilyTeam } from "@/lib/family";
 
 /**
  * Records a course completion, issues a certificate and awards the course badge.
@@ -137,7 +138,8 @@ export async function GET(req: NextRequest) {
   const { data: course } = await db.from("courses").select("*").eq("slug", slug).maybeSingle();
   if (!course) return NextResponse.json({ certificate: null, share: null });
   // Private courses: no public share card, and maybe no certificate either.
-  const flags = { noCertificate: !!course.no_certificate, noShare: !!course.private_org_id };
+  // Students under 18 (Family teams) get no public share cards.
+  const flags = { noCertificate: !!course.no_certificate, noShare: !!course.private_org_id || (await isFamilyTeam(session.oid)) };
 
   const [{ data: cert }, { data: badge }] = await Promise.all([
     db

@@ -37,6 +37,8 @@ export async function GET(req: NextRequest) {
   const summary: Record<string, { reminders: number; escalations: number; report: boolean; questions: number }> = {};
 
   for (const org of orgs ?? []) {
+    // Family (test prep) teams: no reminder, escalation or report emails. Students only get sign-in and course emails.
+    if ((org as { account_type?: string }).account_type === "family") continue;
     try {
       summary[org.join_code] = await runOrg(org, emailOf);
     } catch (e) {

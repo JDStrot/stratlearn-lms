@@ -21,10 +21,14 @@ export default function Terms() {
         <li>
           <strong>Learners</strong> are the workers a client adds so they can take training.
         </li>
+        <li>
+          <strong>Families</strong> are parents or legal guardians who buy SAT and ACT prep for their own student. The
+          student is the learner. See <a href="#students-under-18">Students under 18</a>.
+        </li>
       </ul>
       <p>
-        Learners must be at least 13 years old. Learners under 18 use the Service only because their employer added them,
-        and the employer is responsible for any consent their state requires.
+        Learners must be at least 13 years old. Learners under 18 who work for a client use the Service only because their
+        employer added them, and the employer is responsible for any consent their state requires.
       </p>
 
       <h2>Your account</h2>
@@ -113,9 +117,59 @@ export default function Terms() {
         </li>
       </ul>
 
+      <h2 id="students-under-18">Students under 18 (SAT and ACT prep)</h2>
+      <ul>
+        <li>
+          <strong>Who can buy.</strong> Only a parent or legal guardian who is 18 or older can buy SAT and ACT prep for a
+          student. By buying, you confirm you are the student&apos;s parent or guardian, that the student is 13 or older,
+          and that you give consent for them to use the Service under these terms and our{" "}
+          <Link href="/privacy#students-under-18">Privacy Policy</Link>. We record that consent (the time, your email
+          and the policy version).
+        </li>
+        <li>
+          <strong>No students under 13.</strong> We don&apos;t sell to or knowingly collect information from children
+          under 13. If we learn that a student is under 13, we delete their account and refund the purchase.
+        </li>
+        <li>
+          <strong>Your responsibilities.</strong> You are responsible for your student&apos;s use of the Service and for
+          keeping their sign-in link, QR code and PIN private. Your student must follow the acceptable use rules above.
+        </li>
+        <li>
+          <strong>What you get.</strong> Access to the paths you bought (SAT, ACT or both) for one year from purchase, for
+          one student. Access can&apos;t be moved to another student. Renewing before the year ends adds a year on top.
+          Purchases are one-time payments and never renew automatically.
+        </li>
+        <li>
+          <strong>Refunds.</strong> If you&apos;re not happy, ask within [7] days of purchase for a full refund. After that,
+          purchases aren&apos;t refundable, except where the law requires. A refund ends the access it paid for; your
+          student&apos;s records stay until you delete them.
+        </li>
+        <li>
+          <strong>Giving back.</strong> STRATLEARN gives 10% of proceeds (the amount paid, less refunds) from every SAT and
+          ACT prep purchase to Students Without Limits (swolremote.org). This is STRATLEARN&apos;s gift, not a donation by
+          you, so it isn&apos;t tax-deductible for you. [Confirm with the charity and a lawyer before launch: written
+          agreement and any state registration.]
+        </li>
+        <li>
+          <strong>Your controls.</strong> On your family page you can see your student&apos;s progress, download their
+          data, and delete their account at any time.
+        </li>
+        <li>
+          <strong>Not affiliated.</strong> SAT is a trademark of the College Board and ACT is a trademark of ACT, Inc.
+          Neither is affiliated with or endorses STRATLEARN. Practice questions are our own, and score estimates are
+          estimates, not a promise of any score on the real test.
+        </li>
+        <li>
+          <strong>Schools and tutoring centers</strong> that buy test prep for their students sign a separate order form.
+          When a school buys, it controls the student records and is responsible for any parent consent the law requires
+          (see the Privacy Policy, including FERPA).
+        </li>
+      </ul>
+
       <h2>Fees</h2>
       <p>
-        Clients pay the fees in their order form or plan. Unless the order form says otherwise, fees are billed ahead of
+        Families pay the price shown at checkout (see <a href="#students-under-18">Students under 18</a>). Clients pay the
+        fees in their order form or plan. Unless the order form says otherwise, fees are billed ahead of
         time, are not refundable for a term already started, and may change at renewal with 30 days&apos; notice. Seats
         can be moved from someone who left to someone new.
       </p>
