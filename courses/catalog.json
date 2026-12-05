@@ -356,7 +356,8 @@
   "prep-science-conflicting-viewpoints",
   "prep-science-pacing",
   "prep-act-essay-planning",
-  "prep-act-essay-writing"
+  "prep-act-essay-writing",
+  "prep-sat-practice-test-1"
  ],
  "packs": [
   {
@@ -2657,6 +2658,9 @@
     "act-essay": [
      "prep-act-essay-planning",
      "prep-act-essay-writing"
+    ],
+    "practice-tests": [
+     "prep-sat-practice-test-1"
     ],
     "test-strategy": [
      "prep-pacing-timing",
