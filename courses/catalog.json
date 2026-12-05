@@ -324,7 +324,16 @@
   "prep-lines-angles-triangles",
   "prep-right-triangles-trig",
   "prep-circles",
-  "prep-area-volume"
+  "prep-area-volume",
+  "prep-sat-or-act",
+  "prep-how-sat-works",
+  "prep-how-act-works",
+  "prep-pacing-timing",
+  "prep-smart-guessing",
+  "prep-desmos-power-moves",
+  "prep-study-plan",
+  "prep-test-day",
+  "prep-formula-vault"
  ],
  "packs": [
   {
@@ -2570,6 +2579,11 @@
    "industry": "education",
    "description": "SAT and ACT prep for students: math first, with reading, writing, English, science and test strategy coming next. Original practice questions. Sold as its own package.",
    "paths": {
+    "start-here": [
+     "prep-sat-or-act",
+     "prep-how-sat-works",
+     "prep-how-act-works"
+    ],
     "math": [
      "prep-linear-equations-slope",
      "prep-systems-of-equations",
@@ -2585,7 +2599,15 @@
      "prep-lines-angles-triangles",
      "prep-right-triangles-trig",
      "prep-circles",
-     "prep-area-volume"
+     "prep-area-volume",
+     "prep-formula-vault"
+    ],
+    "test-strategy": [
+     "prep-pacing-timing",
+     "prep-smart-guessing",
+     "prep-desmos-power-moves",
+     "prep-study-plan",
+     "prep-test-day"
     ]
    }
   }
