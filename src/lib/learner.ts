@@ -104,7 +104,11 @@ export async function assignedCourses(learner: Learner) {
 
   const courses = new Map<string, Course>();
   // Another team's private course never reaches this learner, even if assigned by mistake.
-  const own = (rows ?? []).filter((row) => visibleToTeam(learner.org_id)(row.courses as unknown as Course));
+  // Paid access that has ended (family test prep: one year) drops off; records stay.
+  const now = new Date().toISOString();
+  const own = (rows ?? []).filter(
+    (row) => visibleToTeam(learner.org_id)(row.courses as unknown as Course) && (!row.expires_at || row.expires_at > now),
+  );
   for (const row of own) {
     const course = row.courses as unknown as Course;
     courses.set(course.id, course);

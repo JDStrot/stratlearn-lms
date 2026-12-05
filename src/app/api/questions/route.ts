@@ -5,6 +5,7 @@ import { assignedCourses, type Learner } from "@/lib/learner";
 import { randomToken } from "@/lib/staff";
 import { sendEmail } from "@/lib/email";
 import { MAX_LINKS, countLinks } from "@/lib/spam";
+import { isFamilyTeam } from "@/lib/family";
 import { SITE, TOPIC_LABEL, loadTrainers, topicOf, trainerFor } from "@/lib/trainer";
 
 /**
@@ -58,6 +59,8 @@ export async function POST(req: NextRequest) {
   const body = (await req.json().catch(() => null)) as { slug?: string; question?: string; lang?: string } | null;
   const ctx = await learnerAndCourse(body?.slug);
   if (!ctx) return NextResponse.json({ error: "not found" }, { status: 404 });
+  // Students under 18 (Family teams) can't message staff.
+  if (await isFamilyTeam(ctx.learner.org_id)) return NextResponse.json({ error: "not available" }, { status: 403 });
   const question = String(body?.question ?? "").trim().slice(0, 2000);
   if (question.length < 3) return NextResponse.json({ error: "empty" }, { status: 400 });
   if (countLinks(question) > MAX_LINKS) return NextResponse.json({ error: "too_many_links" }, { status: 400 });

@@ -8,6 +8,7 @@ import { IdleSignOut } from "./kiosk";
 import { readSession } from "@/lib/session";
 import { learnerXp } from "@/lib/xp";
 import { loadOrgSettings } from "@/lib/org-settings";
+import { isFamilyTeam } from "@/lib/family";
 
 export default async function LearnPage() {
   const learner = await requireLearner();
@@ -27,7 +28,9 @@ export default async function LearnPage() {
     .sort((a, b) => Number(!a.i.course.private_org_id) - Number(!b.i.course.private_org_id) || a.n - b.n)
     .map(({ i }) => i);
   const es = learner.preferred_language === "es";
-  const xp = await learnerXp(learner.id, (await loadOrgSettings(learner.org_id)).records.time_zone);
+  const xpRaw = await learnerXp(learner.id, (await loadOrgSettings(learner.org_id)).records.time_zone);
+  // Students under 18 (Family teams): no public share link for their pearl rank.
+  const xp = xpRaw && (await isFamilyTeam(learner.org_id)) ? { ...xpRaw, share: null } : xpRaw;
 
   // Newest certificate per finished course, for the "Certificate" link.
   // Keyed by course id for this team, and by learner id + course id for other teams.

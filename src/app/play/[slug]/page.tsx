@@ -7,6 +7,7 @@ import { Logo } from "@/components/logo";
 import { topicOf } from "@/lib/trainer";
 import { CoursePlayer } from "./player";
 import { AskTrainer } from "./ask-trainer";
+import { isFamilyTeam } from "@/lib/family";
 
 export default async function PlayPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
@@ -24,6 +25,8 @@ export default async function PlayPage({ params }: { params: Promise<{ slug: str
     notFound();
   }
   const es = learner.preferred_language === "es";
+  // Students under 18 (Family teams) don't send free-text messages to staff.
+  const canAsk = !!topicOf(course.slug) && !(await isFamilyTeam(learner.org_id));
 
   return (
     <main id="main" className="flex h-dvh flex-col">
@@ -34,7 +37,7 @@ export default async function PlayPage({ params }: { params: Promise<{ slug: str
         <span className="min-w-0 flex-1 truncate text-center font-serif text-xl text-white">
           {(es && course.title_es) || course.title}
         </span>
-        {topicOf(course.slug) && <AskTrainer slug={course.slug} es={es} />}
+        {canAsk && <AskTrainer slug={course.slug} es={es} />}
         <span className="hidden w-[130px] overflow-hidden sm:block [&_img]:w-[130px]">
           <Logo tone="light" />
         </span>
