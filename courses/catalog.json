@@ -309,7 +309,22 @@
   "wildfire-smoke",
   "working-across-generations",
   "working-around-forklifts",
-  "workplace-violence-healthcare"
+  "workplace-violence-healthcare",
+  "prep-linear-equations-slope",
+  "prep-systems-of-equations",
+  "prep-inequalities-absolute-value",
+  "prep-ratios-percents-units",
+  "prep-exponents-radicals",
+  "prep-quadratics",
+  "prep-polynomials-rational",
+  "prep-functions-graph-shifts",
+  "prep-exponential-growth-decay",
+  "prep-statistics-mean-median",
+  "prep-probability-two-way-tables",
+  "prep-lines-angles-triangles",
+  "prep-right-triangles-trig",
+  "prep-circles",
+  "prep-area-volume"
  ],
  "packs": [
   {
@@ -2545,6 +2560,32 @@
      "reasonable-suspicion-dot",
      "employment-law-supervisors",
      "lift-evaluator-kit"
+    ]
+   }
+  },
+  {
+   "slug": "test-prep-sat-act",
+   "title": "Test Prep: SAT and ACT",
+   "title_es": "Preparación para el SAT y el ACT",
+   "industry": "education",
+   "description": "SAT and ACT prep for students: math first, with reading, writing, English, science and test strategy coming next. Original practice questions. Sold as its own package.",
+   "paths": {
+    "math": [
+     "prep-linear-equations-slope",
+     "prep-systems-of-equations",
+     "prep-inequalities-absolute-value",
+     "prep-ratios-percents-units",
+     "prep-exponents-radicals",
+     "prep-quadratics",
+     "prep-polynomials-rational",
+     "prep-functions-graph-shifts",
+     "prep-exponential-growth-decay",
+     "prep-statistics-mean-median",
+     "prep-probability-two-way-tables",
+     "prep-lines-angles-triangles",
+     "prep-right-triangles-trig",
+     "prep-circles",
+     "prep-area-volume"
     ]
    }
   }
