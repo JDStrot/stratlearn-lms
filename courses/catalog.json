@@ -333,7 +333,21 @@
   "prep-desmos-power-moves",
   "prep-study-plan",
   "prep-test-day",
-  "prep-formula-vault"
+  "prep-formula-vault",
+  "prep-sentence-boundaries",
+  "prep-commas-apostrophes-dashes",
+  "prep-agreement",
+  "prep-verb-tense-modifiers",
+  "prep-transitions",
+  "prep-concision-word-choice",
+  "prep-writers-goals",
+  "prep-using-notes",
+  "prep-main-idea-purpose",
+  "prep-finding-evidence",
+  "prep-making-inferences",
+  "prep-words-in-context",
+  "prep-structure-paired-passages",
+  "prep-reading-long-passages"
  ],
  "packs": [
   {
@@ -2577,7 +2591,7 @@
    "title": "Test Prep: SAT and ACT",
    "title_es": "Preparación para el SAT y el ACT",
    "industry": "education",
-   "description": "SAT and ACT prep for students: math first, with reading, writing, English, science and test strategy coming next. Original practice questions. Sold as its own package.",
+   "description": "SAT and ACT prep for students: math, grammar, reading and test strategy, with more coming. Original practice questions. Sold as its own package.",
    "paths": {
     "start-here": [
      "prep-sat-or-act",
@@ -2601,6 +2615,24 @@
      "prep-circles",
      "prep-area-volume",
      "prep-formula-vault"
+    ],
+    "grammar": [
+     "prep-sentence-boundaries",
+     "prep-commas-apostrophes-dashes",
+     "prep-agreement",
+     "prep-verb-tense-modifiers",
+     "prep-transitions",
+     "prep-concision-word-choice",
+     "prep-writers-goals",
+     "prep-using-notes"
+    ],
+    "reading": [
+     "prep-main-idea-purpose",
+     "prep-finding-evidence",
+     "prep-making-inferences",
+     "prep-words-in-context",
+     "prep-structure-paired-passages",
+     "prep-reading-long-passages"
     ],
     "test-strategy": [
      "prep-pacing-timing",
