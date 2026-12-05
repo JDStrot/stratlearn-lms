@@ -56,6 +56,8 @@ p{line-height:1.5}.muted{color:var(--muted)}.small{font-size:.86rem}
 .sheet{position:fixed;inset:0;background:rgba(20,30,40,.45);display:flex;align-items:flex-end;justify-content:center;z-index:9}
 .sheet .card{width:100%;max-width:760px;max-height:85vh;overflow:auto;border-radius:20px 20px 0 0}
 .ref{font-size:.92rem;line-height:1.6}.ref b{display:inline-block;min-width:9em}
+.passage.long{max-height:46vh;overflow:auto}
+.optin{display:flex;gap:8px;align-items:center;margin-top:10px;font-weight:700}.optin input{width:20px;height:20px}
 .score{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
 .score div{background:#F4F8FC;border-radius:14px;padding:12px;text-align:center}.score b{display:block;font-size:1.8rem;font-weight:900}
 .score div:first-child{grid-column:1/-1;background:#E6F4F1}.score div:first-child b{font-size:2.4rem;color:#14796F}
@@ -307,7 +309,7 @@ const KEY='prepTest:'+TEST.id, app=document.getElementById('app');
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const rich=s=>esc(s).replace(/\[([^\]]+)\]/g,'<u>$1</u>');
 let S=load();
-function blank(){return {stage:'welcome',timed:true,sec:0,mod:0,path:[],ans:{},out:{},mk:{},cur:0,left:null,breakLeft:null}}
+function blank(){return {stage:'welcome',timed:true,skip:{},sec:0,mod:0,path:[],ans:{},out:{},mk:{},cur:0,left:null,breakLeft:null}}
 function load(){try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&o.stage)return o}catch(e){}return blank()}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 /* module list for a section: SAT = m1 then m2easy/m2hard by the cut; ACT = mods in order */
@@ -329,22 +331,24 @@ function render(){stopTick();window.scrollTo(0,0);({welcome,module,review,brk,re
 function welcome(){const started=Object.keys(S.ans).length>0||S.sec>0||S.mod>0;
  app.innerHTML=`<div class="wrap">${hero()}<div class="card"><span class="pill">${esc(TEST.kindLabel)}</span><h1>${esc(TEST.title)}</h1>
  <p class="muted">${TEST.intro}</p>
- <table class="dom">${TEST.sections.map(s=>`<tr><td><b>${esc(s.name)}</b></td><td>${esc(s.summary)}</td></tr>`).join('')}</table>
+ <table class="dom">${TEST.sections.map(s=>`<tr><td><b>${esc(s.name)}</b>${s.optional?' <span class="small muted">(optional)</span>':''}</td><td>${esc(s.summary)}</td></tr>`).join('')}</table>
+ ${TEST.sections.map((s,si)=>s.optional?`<label class="optin"><input type="checkbox" data-opt="${si}"${S.skip&&S.skip[si]?'':' checked'}${started?' disabled':''}> Include ${esc(s.name)}</label>`:'').join('')}
  <h2 style="margin-top:16px">How do you want to practice?</h2>
  <div class="row" id="mode"><button class="opt${S.timed?' sel':''}" data-t="1" style="flex:1 1 200px"><span class="k">⏱</span><span><b>Timed</b><br><span class="small muted">Real test timing. Best for a true score estimate.</span></span></button>
  <button class="opt${!S.timed?' sel':''}" data-t="0" style="flex:1 1 200px"><span class="k">∞</span><span><b>Untimed</b><br><span class="small muted">No clock. Good for learning.</span></span></button></div>
  <div class="row" style="margin-top:16px"><button class="btn" id="go">${started?'Resume test':'Start test'}</button>${started?'<button class="btn ghost" id="restart">Start over</button>':''}</div>
  <p class="small muted" style="margin-top:12px">Tips: tap ✕ beside a choice to cross it out. Tap ☆ to mark a question for later. Your answers save as you go.</p>
  <p class="fine">${esc(TEST.fine)}</p></div></div>`;
+ app.querySelectorAll('[data-opt]').forEach(c=>c.onchange=()=>{S.skip=S.skip||{};S.skip[c.dataset.opt]=!c.checked;save()});
  app.querySelectorAll('#mode .opt').forEach(b=>b.onclick=()=>{if(started)return;S.timed=b.dataset.t==='1';save();welcome()});
  app.querySelector('#go').onclick=()=>{if(!started){S.left=S.timed?curMod().min*60:null}S.stage='module';save();render()};
  const r=app.querySelector('#restart');if(r)r.onclick=()=>{const t=S.timed;S=blank();S.timed=t;save();render()}}
 function module(){const M=curMod(),sec=TEST.sections[S.sec],n=M.q.length;if(S.cur>=n)S.cur=n-1;const i=S.cur,q=M.q[i],id=qid(i),v=S.ans[id],out=S.out[id]||[];
  const modName=sec.m1?`Module ${S.mod+1}`:(M.name||'');
- app.innerHTML=`<div class="bar"><div class="t">${esc(sec.name)} · ${esc(modName)}</div>${sec.ref?'<button class="tool" id="ref">Formulas</button>':''}
+ app.innerHTML=`<div class="bar"><div class="t">${esc(sec.name)}${modName?' · '+esc(modName):''}</div>${sec.ref?'<button class="tool" id="ref">Formulas</button>':''}
   ${S.left!=null?`<span class="timer${S.left<=300?' low':''}${S.hideT?' hid':''}" id="tm">${fmt(S.left)}</span><button class="tool" id="ht">${S.hideT?'Show':'Hide'}</button>`:'<span class="timer">Untimed</span>'}</div>
  <div class="wrap"><div class="card"><div class="qhead"><span class="qnum">${i+1}</span><span class="muted small">of ${n}</span><button class="mark${S.mk[id]?' on':''}" id="mk">${S.mk[id]?'★ Marked':'☆ Mark for review'}</button></div>
- ${q.p?`<div class="passage">${rich(q.p)}</div>`:''}${q.notes?`<div class="notes"><b class="small">Notes</b><ul>${q.notes.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}
+ ${q.p?`<div class="passage${q.p.length>900?' long':''}">${rich(q.p)}</div>`:''}${q.notes?`<div class="notes"><b class="small">Notes</b><ul>${q.notes.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}
  ${q.tbl?`<table class="ptbl"><tr>${q.tbl.head.map(h=>`<th>${esc(h)}</th>`).join('')}</tr>${q.tbl.rows.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</table>`:''}
  <p class="stem">${rich(q.q)}</p>
  ${q.n!=null?`<div class="typein"><input id="ti" inputmode="decimal" autocomplete="off" placeholder="Your answer" value="${v!=null?esc(v):''}"><span class="small muted">Type a number. Fractions like 3/4 are OK.</span></div>`
@@ -377,11 +381,12 @@ function review(){const M=curMod(),n=M.q.length;let blanks=0;for(let k=0;k<n;k++
  app.querySelector('#bk').onclick=()=>{S.stage='module';save();render()};
  app.querySelector('#sub').onclick=endModule;
  if(S.left!=null)startTick(endModule)}
+function nextSec(){for(let k=S.sec+1;k<TEST.sections.length;k++)if(!(S.skip&&S.skip[k]))return k;return null}
 function endModule(){stopTick();const sec=TEST.sections[S.sec];
  if(sec.m1&&S.mod===0){let r=0;sec.m1.q.forEach((q,k)=>{if(isRight(q,S.ans[S.sec+':m1:'+k]))r++});S.path[S.sec]=r>=sec.cut?1:0}
  const mods=modsOf(S.sec);S.cur=0;
  if(S.mod<mods.length-1){S.mod++;S.left=S.timed?curMod().min*60:null;S.stage='module'}
- else if(S.sec<TEST.sections.length-1){S.sec++;S.mod=0;S.stage=TEST.sections[S.sec].brk?'brk':'module';S.left=S.timed?curMod().min*60:null;S.breakLeft=(TEST.sections[S.sec].brk||0)*60}
+ else if(nextSec()!=null){S.sec=nextSec();S.mod=0;S.stage=TEST.sections[S.sec].brk?'brk':'module';S.left=S.timed?curMod().min*60:null;S.breakLeft=(TEST.sections[S.sec].brk||0)*60}
  else{S.stage='results';S.done=true}
  save();render()}
 function brk(){app.innerHTML=`<div class="wrap">${hero()}<div class="card"><h1>Break time</h1><p>Stand up, stretch, drink some water. The next part is <b>${esc(TEST.sections[S.sec].name)}</b>.</p>
@@ -389,9 +394,9 @@ function brk(){app.innerHTML=`<div class="wrap">${hero()}<div class="card"><h1>B
  app.querySelector('#go').onclick=()=>{stopTick();S.stage='module';save();render()};
  tick=setInterval(()=>{S.breakLeft--;const e=document.getElementById('bt');if(e)e.textContent=fmt(S.breakLeft);if(S.breakLeft<=0){stopTick();S.stage='module';save();render()}},1000)}
 /* ---------- scoring ---------- */
-function tally(){const out=TEST.sections.map((sec,si)=>{const mods=modsOf(si).filter(Boolean);let r=0,n=0;const dom={};const items=[];
+function tally(){const out=TEST.sections.map((sec,si)=>{if(S.skip&&S.skip[si])return null;const mods=modsOf(si).filter(Boolean);let r=0,n=0;const dom={};const items=[];
   mods.forEach((M,mi)=>M.q.forEach((q,k)=>{const id=modKey(si,mi)+':'+k,v=S.ans[id],ok=isRight(q,v);n++;if(ok)r++;const d=dom[q.d]||(dom[q.d]={r:0,n:0});d.n++;if(ok)d.r++;items.push({q,v,ok,mi,k})}));
-  return {sec,r,n,dom,items,hard:sec.m1?S.path[si]===1:null}});return out}
+  return {sec,r,n,dom,items,hard:sec.m1?S.path[si]===1:null}}).filter(Boolean);return out}
 function estimate(t){return TEST.score(t)}
 function results(){const T=tally(),E=estimate(T);if(!S.sent){S.sent=true;save();try{window.parent.postMessage({type:'stratlearn:complete',lang:'en'},location.origin)}catch(e){}}
  const weak=[];T.forEach(t=>Object.entries(t.dom).forEach(([d,x])=>{if(x.r/x.n<.7&&TEST.courses[d])weak.push([x.r/x.n,d,TEST.courses[d]])}));weak.sort((a,b)=>a[0]-b[0]);

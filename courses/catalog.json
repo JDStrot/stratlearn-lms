@@ -357,7 +357,10 @@
   "prep-science-pacing",
   "prep-act-essay-planning",
   "prep-act-essay-writing",
-  "prep-sat-practice-test-1"
+  "prep-sat-practice-test-1",
+  "prep-sat-practice-test-2",
+  "prep-act-practice-test-1",
+  "prep-act-practice-test-2"
  ],
  "packs": [
   {
@@ -2660,7 +2663,10 @@
      "prep-act-essay-writing"
     ],
     "practice-tests": [
-     "prep-sat-practice-test-1"
+     "prep-sat-practice-test-1",
+     "prep-sat-practice-test-2",
+     "prep-act-practice-test-1",
+     "prep-act-practice-test-2"
     ],
     "test-strategy": [
      "prep-pacing-timing",

@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ACT Practice Test 2</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Nunito:wght@500;700;800;900&display=swap');
+/* Full practice test player (SAT and ACT prep, 2026-12-05). Original questions only. Study-mode look. */
+:root{--ink:#1D3445;--muted:#5B7080;--teal:#1C9C9A;--teal-d:#137C7A;--line:#D7E2EE;--paper:#FBFCFE;--good:#2E9D5B;--bad:#D9534F;--warn:#E7A23B}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%}
+body{font-family:Nunito,system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:#F4F8FC;
+ background-image:linear-gradient(rgba(120,160,200,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(120,160,200,.16) 1px,transparent 1px);background-size:22px 22px}
+button{font:inherit;cursor:pointer}
+.wrap{max-width:760px;margin:0 auto;padding:16px 14px 120px}
+.card{background:#fff;border-radius:18px;box-shadow:0 2px 0 rgba(0,0,0,.05),0 10px 30px -22px rgba(20,40,60,.5);padding:18px}
+h1{font-size:1.6rem;margin:6px 0 6px;font-weight:900}h2{font-size:1.15rem;margin:0 0 8px;font-weight:800}
+p{line-height:1.5}.muted{color:var(--muted)}.small{font-size:.86rem}
+.btn{border:0;border-radius:999px;padding:13px 22px;font-weight:800;background:var(--teal);color:#fff;box-shadow:0 3px 0 var(--teal-d)}
+.btn.ghost{background:#fff;color:var(--teal-d);box-shadow:inset 0 0 0 2px var(--teal)}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.pill{display:inline-block;padding:4px 10px;border-radius:999px;background:#EAF4F4;color:var(--teal-d);font-weight:800;font-size:.78rem}
+/* hero (same chalkboard as the courses) */
+.studyhero{width:100%;aspect-ratio:16/10;margin:0 0 14px;border-radius:14px;background:#8A5A35;padding:10px;box-shadow:0 14px 26px -18px rgba(30,40,20,.6)}
+.sb-board{position:relative;width:100%;height:100%;border-radius:6px;overflow:hidden;background:#2B4537;background-image:radial-gradient(ellipse at 25% 20%,rgba(255,255,255,.09),transparent 55%),radial-gradient(ellipse at 75% 80%,rgba(255,255,255,.06),transparent 50%)}
+.sb-d{position:absolute;left:6%;font-family:Caveat,'Comic Sans MS',cursive;font-weight:700;color:#F4F1E6;font-size:clamp(17px,5.4vw,30px);line-height:1;white-space:nowrap;opacity:.95;transform-origin:left center}
+.sb-d0{top:12%;color:#F6D776}.sb-d1{top:38%}.sb-d2{top:63%;color:#BFE6F2}
+.sb-graph{position:absolute;right:5%;top:8%;width:22%;fill:none;stroke:rgba(244,241,230,.55);stroke-width:3;stroke-linecap:round}
+.sb-lottie{position:absolute;right:2%;bottom:9%;width:36%}.sb-lottie svg{width:100%;height:auto;display:block}
+.sb-tray{position:absolute;left:0;right:0;bottom:0;height:7%;background:#6E4527}.sb-tray i{position:absolute;left:18%;top:-30%;width:9%;height:60%;background:#F4F1E6;border-radius:3px}
+/* test bar */
+.bar{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);padding:10px 14px;display:flex;align-items:center;gap:10px}
+.bar .t{font-weight:900;font-size:.95rem;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.timer{font-weight:900;font-variant-numeric:tabular-nums;background:#EEF5FA;border-radius:10px;padding:6px 10px;min-width:72px;text-align:center}
+.timer.low{background:#FDECEA;color:var(--bad)}.timer.hid{color:transparent;text-shadow:none}
+.tool{border:0;background:#EEF5FA;border-radius:10px;padding:6px 10px;font-weight:800;color:var(--ink);font-size:.82rem}
+.qhead{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.qnum{background:var(--ink);color:#fff;border-radius:8px;padding:4px 10px;font-weight:900}
+.mark{margin-left:auto;border:0;background:none;color:var(--muted);font-weight:800}.mark.on{color:#C47B00}
+.passage{background:#FFFDF6;border:1px solid #EFE6CF;border-radius:12px;padding:12px 14px;line-height:1.6;margin-bottom:12px;white-space:pre-line}
+.passage u{text-decoration-thickness:2px;text-underline-offset:3px;text-decoration-color:var(--teal)}
+.notes{background:#FFF9DB;border-radius:12px;padding:8px 14px;margin-bottom:12px}.notes ul{margin:4px 0;padding-left:18px}.notes li{margin:3px 0}
+.ptbl{border-collapse:collapse;margin:0 0 12px;font-size:.92rem;background:#fff}.ptbl th,.ptbl td{border:1px solid var(--line);padding:6px 10px;text-align:center}.ptbl th{background:#EAF2FA}
+.stem{font-weight:800;font-size:1.04rem;line-height:1.5;margin:0 0 12px}
+.ch{display:flex;align-items:stretch;gap:8px;margin:8px 0}
+.opt{flex:1;display:flex;gap:10px;align-items:flex-start;text-align:left;background:#fff;border:2px solid var(--line);border-radius:14px;padding:11px 12px;color:var(--ink);line-height:1.4}
+.opt .k{flex:none;width:26px;height:26px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-weight:900;font-size:.8rem}
+.opt.sel{border-color:var(--teal);background:#EAF7F6}.opt.sel .k{background:var(--teal);border-color:var(--teal);color:#fff}
+.opt.out{opacity:.45;text-decoration:line-through}
+.elim{flex:none;width:40px;border:0;border-radius:12px;background:#F1F4F7;color:var(--muted);font-weight:900}
+.elim.on{background:#FDECEA;color:var(--bad)}
+.typein{display:flex;gap:10px;align-items:center}.typein input{font:inherit;font-size:1.2rem;font-weight:800;width:170px;padding:10px 12px;border:2px solid var(--line);border-radius:12px}
+.nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:flex;gap:10px;align-items:center;justify-content:space-between;z-index:5}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(42px,1fr));gap:8px;margin:12px 0}
+.grid button{border:2px dashed #B9C8D6;background:#fff;border-radius:10px;padding:8px 0;font-weight:900;color:var(--ink);position:relative}
+.grid button.ans{border:2px solid var(--teal);background:#EAF7F6}.grid button.cur{outline:3px solid var(--ink)}
+.grid button.mk::after{content:"";position:absolute;top:-5px;right:-5px;width:12px;height:12px;border-radius:50%;background:#E7A23B}
+.sheet{position:fixed;inset:0;background:rgba(20,30,40,.45);display:flex;align-items:flex-end;justify-content:center;z-index:9}
+.sheet .card{width:100%;max-width:760px;max-height:85vh;overflow:auto;border-radius:20px 20px 0 0}
+.ref{font-size:.92rem;line-height:1.6}.ref b{display:inline-block;min-width:9em}
+.passage.long{max-height:46vh;overflow:auto}
+.optin{display:flex;gap:8px;align-items:center;margin-top:10px;font-weight:700}.optin input{width:20px;height:20px}
+.score{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
+.score div{background:#F4F8FC;border-radius:14px;padding:12px;text-align:center}.score b{display:block;font-size:1.8rem;font-weight:900}
+.score div:first-child{grid-column:1/-1;background:#E6F4F1}.score div:first-child b{font-size:2.4rem;color:#14796F}
+.dom{width:100%;border-collapse:collapse;font-size:.92rem}.dom td,.dom th{padding:7px 6px;border-bottom:1px solid var(--line);text-align:left}
+.meter{height:8px;border-radius:99px;background:#E6EEF5;overflow:hidden;min-width:70px}.meter i{display:block;height:100%;background:var(--teal)}
+.rv{border-left:4px solid var(--line);padding:6px 0 6px 12px;margin:12px 0}.rv.ok{border-color:var(--good)}.rv.no{border-color:var(--bad)}
+.rv .yo{font-size:.86rem;font-weight:800}.rv.ok .yo{color:var(--good)}.rv.no .yo{color:var(--bad)}
+.fine{font-size:.78rem;color:var(--muted);margin-top:18px;line-height:1.45}
+@media (prefers-color-scheme:dark){body{background-color:#132029;color:#E8EEF2;background-image:linear-gradient(rgba(140,170,200,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(140,170,200,.08) 1px,transparent 1px)}
+ .card,.bar,.nav,.opt,.grid button{background:#1C2B36;color:#E8EEF2}.passage{background:#24333E;border-color:#33444F;color:#E8EEF2}.notes{background:#3A3415;color:#F3EBC5}
+ .muted,.mark{color:#9DB0BE}.timer,.tool{background:#26394A;color:#E8EEF2}.opt.sel{background:#1E3F42}.score div{background:#22323D}.score div:first-child{background:#173A38}.score div:first-child b{color:#7FD8CB}.ptbl{background:#1C2B36}.ptbl th{background:#26394A}
+ .typein input{background:#1C2B36;color:#E8EEF2}.btn.ghost{background:#1C2B36}.elim{background:#26394A}}
+</style></head><body>
+<div id="app"></div>
+<script>
+const TEST=(()=>{
+/* Shared ACT practice test helpers. Write every answer at index 0 (or c for U items); SHUF places them.
+   U(d,p,t,c,why,q?) = underlined-part item: p holds {u}; t = 4 versions; c = right one. The page shows one
+   version underlined and offers NO CHANGE first, like the real ACT English test. */
+const R4=(d,q,o,a,why,x)=>Object.assign({d,q,o,a,why},x||{});
+const RP=(d,p,q,o,a,why,x)=>Object.assign({d,p,q,o,a,why},x||{});
+const U=(d,p,t,c,why,q)=>({d,p,t,c,why,q:q||'Choose the best version of the underlined part. Pick NO CHANGE if it is already best.'});
+const SHUF=(seed)=>{let s=seed;const rnd=()=>{s=(s*1103515245+12345)%2147483648;return s/2147483648};let bag=[];
+ const pos=()=>{if(!bag.length){bag=[0,1,2,3];for(let i=3;i>0;i--){const j=Math.floor(rnd()*(i+1));[bag[i],bag[j]]=[bag[j],bag[i]]}}return bag.pop()};
+ const mix=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+ return arr=>arr.map(q=>{
+  if(q.t){const k=pos();const wrong=q.t.map((x,i)=>i).filter(i=>i!==q.c);const u=k===0?q.c:wrong[Math.floor(rnd()*wrong.length)];
+   let rest=mix(q.t.map((x,i)=>i).filter(i=>i!==u));if(k!==0){rest=rest.filter(i=>i!==q.c);rest.splice(k-1,0,q.c)}
+   return {d:q.d,q:q.q,why:q.why,p:q.p.replace('{u}','['+q.t[u]+']'),o:['NO CHANGE'].concat(rest.map(i=>q.t[i])),a:k}}
+  if(!q.o)return q;const k=pos();const rest=mix(q.o.filter((_,i)=>i!==q.a));rest.splice(k,0,q.o[q.a]);return Object.assign({},q,{o:rest,a:k})})};
+/* rough raw-to-scale curve (1-36) */
+const ACT36=t=>{const x=t.r/t.n,pts=[[0,1],[.25,12],[.5,19],[.75,26],[.9,31],[1,36]];for(let i=1;i<pts.length;i++)if(x<=pts[i][0]){const[a,b]=pts[i-1],[c,d]=pts[i];return Math.round(b+(d-b)*(x-a)/(c-a))}return 36};
+const ACT_COURSES={
+ 'Production of Writing':['Transitions','Add, Delete or Move: Writer’s Goals'],
+ 'Knowledge of Language':['Saying It Shorter: Concision and Word Choice'],
+ 'Conventions of Standard English':['Sentence Boundaries','Commas, Apostrophes and Dashes','Agreement: Subjects, Verbs and Pronouns','Verb Tense and Modifiers'],
+ 'Number and Quantity':['Exponents and Radicals','Logs, Sequences and Complex Numbers','Matrices and Vectors'],
+ 'Algebra':['Linear Equations and Slope','Systems of Equations','Inequalities and Absolute Value','Quadratics'],
+ 'Functions':['Functions and Graph Shifts','Exponential Growth and Decay','Logs, Sequences and Complex Numbers'],
+ 'Geometry':['Lines, Angles and Triangles','Right Triangles and Trig','Circles','Area and Volume','Unit Circle and Trig Graphs'],
+ 'Statistics and Probability':['Statistics: Mean, Median and Spread','Probability and Two-Way Tables'],
+ 'Integrating Essential Skills':['Ratios, Percents and Unit Conversions'],
+ 'Key Ideas and Details':['Main Idea and Purpose','Finding the Evidence','Making Inferences'],
+ 'Craft and Structure':['Words in Context','Structure and Paired Passages'],
+ 'Integration of Knowledge and Ideas':['Structure and Paired Passages','Reading Long Passages Faster'],
+ 'Interpretation of Data':['Reading Science Charts and Graphs','Science Section Pacing'],
+ 'Scientific Investigation':['How Experiments Are Set Up'],
+ 'Evaluation of Models, Inferences and Results':['Conflicting Viewpoints','How Experiments Are Set Up']
+};
+const POW='Production of Writing',KLA='Knowledge of Language',CSE='Conventions of Standard English';
+const NQ='Number and Quantity',ALG='Algebra',FUN='Functions',GEO='Geometry',SP='Statistics and Probability',IES='Integrating Essential Skills';
+const KID='Key Ideas and Details',CRS='Craft and Structure',IKI='Integration of Knowledge and Ideas';
+const IOD='Interpretation of Data',SIN='Scientific Investigation',EMI='Evaluation of Models, Inferences and Results';
+function makeACT(o){const sh=SHUF(o.seed);
+ return {id:o.id,minutes:o.minutes||175,title:o.title,kindLabel:'ACT practice test',
+  intro:'A full-length practice test built like the ACT: English, Math, a 10-minute break, Reading, then optional Science. Every question has four choices and there is no penalty for guessing. Take it timed if you can, in one sitting, with a calculator ready for Math. The optional ACT essay is not part of this test; practice it in the essay courses.',
+  fine:'Original practice questions written by STRATLEARN. People, places and studies in the passages are made up unless they are general knowledge. Score estimates are rough and are not official ACT scores. ACT is a registered trademark of ACT Education Corp., which is not affiliated with and does not endorse this product.',
+  doodles:o.doodles||['English · Math · Reading','Science optional','1–36'],
+  reference:'',courses:ACT_COURSES,
+  sections:[
+   {name:'English',summary:'50 questions · 35 minutes',mods:[{name:'',min:35,q:sh(o.en)}]},
+   {name:'Math',summary:'45 questions · 50 minutes · calculator allowed',mods:[{name:'',min:50,q:sh(o.ma)}]},
+   {name:'Reading',summary:'36 questions · 40 minutes',brk:10,mods:[{name:'',min:40,q:sh(o.rd)}]},
+   {name:'Science',summary:'40 questions · 40 minutes',optional:true,mods:[{name:'',min:40,q:sh(o.sc)}]}
+  ],
+  score(T){const by={};T.forEach(t=>by[t.sec.name]=ACT36(t));const c=Math.round(((by.English||1)+(by.Math||1)+(by.Reading||1))/3);
+   const b=[['Composite',String(c),'average of English, Math and Reading'],['English',String(by.English)],['Math',String(by.Math)],['Reading',String(by.Reading)]];
+   if(by.Science!=null){b.push(['Science',String(by.Science)]);b.push(['STEM',String(Math.round((by.Math+by.Science)/2)),'average of Math and Science'])}
+   return {boxes:b,note:'This is a rough estimate on the 1 to 36 scale. Real ACT scores come from a scale set for each test form, so your official scores could be higher or lower. Science counts toward the STEM score but not the composite.'}}
+ }}
+
+/* ACT Practice Test 2, English (2026-12-05). Five original passages, 10 questions each. */
+const EN2=[
+ /* Passage I: A Library of Things */
+ U(CSE,'Most people go to the Pine Hollow Library to borrow books. Lately, though, many of them {u} with a sewing machine, a ukulele, or a ladder.',['leave','leaves','leaving','has left'],0,'The subject is “many of them” (plural), so the verb is “leave.”'),
+ U(POW,'The idea came from a librarian who noticed how often neighbors bought tools they used only once. {u} one patron told her he had spent $60 on a tile cutter for a single bathroom project.',['For example,','However,','Instead,','Meanwhile,'],0,'The patron’s story is an example of buying a tool used once.'),
+ U(CSE,'She asked residents to donate items they no longer needed, and within a month the library had collected more than two hundred {u}',['things.','thing’s.','things’.','thing.'],0,'Plural, with no ownership: “things.”'),
+ U(KLA,'The most popular item is a pressure washer, which is {u} checked out nearly every week of the summer.',['typically','typically and usually','usually, as a rule, typically','in a usual and typical way'],0,'“Typically” is enough. The others repeat the same idea.'),
+ U(CSE,'Borrowers can keep an item for one {u} if no one else is waiting, they can renew it once.',['week;','week','week,','week, and,'],0,'Two full sentences need a semicolon (or a period). A comma alone is a comma splice.'),
+ U(CSE,'Each item has a tag that {u} how to use it safely.',['explains','explain','explaining','have explained'],0,'The subject is “a tag,” which is singular.'),
+ RP(POW,'Borrowers can keep an item for one week; if no one else is waiting, they can renew it once. Each item has a tag that explains how to use it safely.','The writer is thinking about adding this sentence here: “The library building was painted blue in 1985.” Should the writer add it?',['No, because it has nothing to do with how the lending program works.','Yes, because it describes the library.','Yes, because it explains why the program is popular.','No, because it contradicts an earlier detail.'],0,'The paint color is off topic. It doesn’t contradict anything; it just doesn’t belong.'),
+ U(CSE,'The program has saved residents money and kept {u} out of landfills.',['hundreds of items','hundreds, of items','hundreds of, items','hundreds of items,'],0,'No commas belong inside this simple phrase.'),
+ U(KLA,'Other towns have taken notice, and three nearby libraries now plan to {u} similar collections.',['start','kick off a whole bunch of','get going on doing','make a beginning of'],0,'“Start” is clear and matches the tone.'),
+ RP(POW,'(The essay explains where the idea came from, how the program works, and how it helps the town.)','Suppose the writer’s goal was to explain how a library has expanded what it offers its community. Does the essay meet that goal?',['Yes, because it describes a new lending program for items other than books and its benefits.','Yes, because it lists the library’s most popular books.','No, because it focuses only on one patron’s tile cutter.','No, because it never explains how the program works.'],0,'The essay describes the program, its rules and its benefits.'),
+ /* Passage II: Monarch Migration */
+ U(CSE,'Each fall, millions of monarch butterflies leave Canada and the northern United States and fly south to {u} forests in central Mexico.',['mountain','mountain’s','mountains’','mountains'],0,'“Mountain” describes the forests here, like an adjective, so no plural or apostrophe.'),
+ U(CSE,'The trip can cover nearly 3,000 miles, a remarkable distance for an insect that {u} less than a paper clip.',['weighs','weigh','weighing','have weighed'],0,'The subject of “that” is “an insect” (singular): “weighs.”'),
+ U(CSE,'Even more surprising, the butterflies making the trip {u} never been there before.',['have','has','having','is'],0,'The subject is “butterflies” (plural), so the verb is “have.”'),
+ U(POW,'The monarchs that reach Mexico are the great-grandchildren of the ones that left the year before. {u} scientists have long wondered how they find their way.',['Not surprisingly,','For instance,','In contrast,','Nonetheless,'],0,'Since they have never been there, it makes sense that scientists wonder: “Not surprisingly.”'),
+ U(CSE,'Research suggests that the butterflies use the position of the {u} along with an internal clock, to keep heading south.',['sun,','sun','sun;','sun:'],0,'“Along with an internal clock” is an interrupting phrase, set off by commas on both sides.'),
+ U(KLA,'On cloudy days, they may also rely on Earth’s magnetic field, {u}',['though this idea is still being tested.','though this idea, which is an idea, is still being tested.','though this idea is still being tested and is not yet fully tested.','although the testing of this idea is still something that is happening.'],0,'The first choice is complete and short.'),
+ U(CSE,'Once they arrive, the monarchs cluster on fir trees by the {u} so many that branches sometimes bend under their weight.',['thousands,','thousands','thousand’s,','thousands;'],0,'The comma separates the extra phrase “so many that…”; a semicolon would need a full sentence after it.'),
+ U(POW,'{u}',['In recent decades, the number of monarchs reaching Mexico has dropped sharply.','Monarchs are orange and black.','Some butterflies are blue.','Fir trees can grow very tall.'],0,'This sentence introduces the next paragraph, which is about protecting the monarchs.','Which choice best introduces the paragraph that follows, which describes efforts to protect monarchs?'),
+ U(CSE,'Many people now plant milkweed, the only plant on which monarchs lay {u} eggs.',['their','there','they’re','its'],0,'The eggs belong to the monarchs: “their.”'),
+ RP(POW,'(1) Volunteers also count monarchs each fall. (2) Their counts help scientists track how the population is changing. (3) Many people now plant milkweed, the only plant on which monarchs lay their eggs.','For the paragraph to be most logical, Sentence 3 should be placed:',['before Sentence 1.','where it is now.','after Sentence 1.','at the end of the essay.'],0,'“Also” in Sentence 1 needs an earlier action to add to. Sentence 3 is that action, so it belongs first.'),
+ /* Passage III: Saving the Starlight Theater */
+ U(CSE,'When the Starlight Theater closed in 2016, many people in the town of Elmira Falls assumed {u} would be torn down.',['it','they','them','one'],0,'“It” refers to the theater, which is singular.'),
+ U(CSE,'The building, which opened in {u} had shown movies for nearly ninety years.',['1927,','1927','1927;','1927 and'],0,'The extra phrase starting with “which” is set off by commas on both sides.'),
+ U(POW,'A group of residents had a different plan. {u} they formed a nonprofit and began raising money to buy the building.',['Within weeks,','For example,','On the other hand,','Similarly,'],0,'The sentence tells what happened next, so a time transition fits.'),
+ U(KLA,'They held bake sales, sold T-shirts, and {u} a fundraising concert in the park.',['hosted','hosted and held','were hosting and holding','did the hosting of'],0,'“Hosted” keeps the list parallel (held, sold, hosted) and avoids repetition.'),
+ U(CSE,'By the end of the first year, they {u} enough to make a down payment.',['had raised','raises','will raise','raising'],0,'“By the end of the first year” in a past story calls for “had raised.”'),
+ RP(POW,'They held bake sales, sold T-shirts, and hosted a fundraising concert in the park. By the end of the first year, they had raised enough to make a down payment.','The writer wants to add a detail showing how much support the effort had. Which sentence would best do that, if added after “in the park”?',['More than 1,500 people, nearly a third of the town, donated.','The park has a pond and several benches.','T-shirts come in many sizes.','Bake sales are common in small towns.'],0,'Only the first choice shows the size of community support.'),
+ U(CSE,'Repairs took two more years. Volunteers {u} the seats, fixed the roof, and replaced the old projector with a digital one.',['reupholstered','reupholstering','had been reupholstering and','reupholster'],0,'The other verbs in the series (fixed, replaced) are in the simple past, so “reupholstered” keeps it parallel.'),
+ U(CSE,'Today, the theater shows new releases on weekends and {u} classic films on Wednesdays.',['offers','offer','offering','have offered'],0,'“The theater shows … and offers”: both verbs match the singular subject.'),
+ U(KLA,'For many residents, the reopened Starlight is {u}',['a reminder of what a town can do together.','a super cool thing that is pretty awesome.','an item of a theater nature.','a place, a theater, a building where films are.'],0,'The first choice is clear and fits the essay’s tone.'),
+ RP(POW,'(The essay tells how residents raised money, repaired the building and reopened the theater.)','Suppose the writer had intended to write an essay about the history of film projectors. Would this essay fulfill that goal?',['No, because it focuses on a community effort to save a theater, not on projectors.','No, because it never mentions a projector.','Yes, because it mentions replacing a projector.','Yes, because it explains how films are shown.'],0,'The projector is a passing detail; the essay is about saving the theater.'),
+ /* Passage IV: Learning to Swim at Sixteen */
+ U(CSE,'I was sixteen before I admitted, even to {u} that I couldn’t swim.',['myself,','myself','me,','myself;'],0,'The phrase “even to myself” is set off by commas; “myself” is correct because it refers back to “I.”'),
+ U(CSE,'Every summer, when my friends {u} into the lake, I found reasons to stay on the dock.',['jumped','jumps','jumping','had been jump'],0,'The paragraph is in the past: “jumped.”'),
+ U(POW,'I said the water was too cold. I said I had a headache. {u} I was afraid.',['The truth was,','For example,','Similarly,','As a result,'],0,'The writer contrasts the excuses with the real reason.'),
+ U(CSE,'That spring, I signed up for an adult lesson at the community {u} I was the only student under forty.',['pool, where','pool where,','pool. Where','pool; where'],0,'“Where I was the only student…” adds information about the pool, attached with a comma.'),
+ U(KLA,'The instructor, a former lifeguard named Mr. Hale, {u}',['never rushed me.','never rushed me or hurried me along quickly.','was someone who never once rushed me ever.','never, at any time, rushed me in a hurry.'],0,'The first choice says it once.'),
+ U(CSE,'For the first two {u} I only practiced floating while holding the wall.',['weeks,','weeks','weeks’','week’s,'],0,'An introductory phrase gets a comma; “weeks” is plural, not possessive.'),
+ U(CSE,'By June, I could swim the length of the pool without {u}',['stopping.','stopped.','to stop.','have stopped.'],0,'After “without,” use the -ing form.'),
+ RP(POW,'For the first two weeks, I only practiced floating while holding the wall. By June, I could swim the length of the pool without stopping.','The writer wants to add a sentence between these two that shows a step in the writer’s progress. Which choice does that best?',['Then I learned to kick across the shallow end with a foam board.','The pool was open seven days a week.','Mr. Hale had a whistle on a red string.','Some swimmers wear goggles.'],0,'Only the first choice shows a step between floating and swimming a full length.'),
+ U(CSE,'In August, I jumped off the dock with my {u}',['friends.','friend’s.','friends’.','friends;'],0,'Plural with no ownership, and the sentence ends with a period.'),
+ U(POW,'{u}',['The water was cold, just as I had always said, but this time I didn’t mind.','Lakes are usually colder than pools.','My friends liked to swim.','The dock was made of wood.'],0,'The first choice calls back to the writer’s old excuse and shows the change.','Which choice best ends the essay by connecting to an earlier part of it?'),
+ /* Passage V: Why Roads Are Salted */
+ U(CSE,'Before a winter storm, crews in many cities spread salt on the roads. The salt {u} the temperature at which water freezes.',['lowers','lower','lowering','are lowering'],0,'“The salt” is singular: “lowers.”'),
+ U(POW,'Pure water freezes at 32°F. {u} salty water can stay liquid at much colder temperatures.',['However,','For example,','Therefore,','Likewise,'],0,'Salty water behaves differently from pure water: a contrast.'),
+ U(CSE,'When snow falls on salted pavement, it melts into a salty {u} instead of bonding to the road as ice.',['slush','slush,','slush;','slush:'],0,'No punctuation belongs between “slush” and the phrase that finishes the idea.'),
+ U(KLA,'Salt works best when the temperature is just below freezing. In extreme cold, it {u}',['stops working well.','stops working well and doesn’t work effectively.','ceases its working operations.','is not as effective, working less well than before.'],0,'The first choice is short and complete.'),
+ U(CSE,'Some cities mix salt with sand, {u} gives tires extra grip.',['which','who','whom','it'],0,'“Which” refers to the sand-salt mix; “who” is for people, and “it” would make a comma splice.'),
+ U(CSE,'Others spray roads with brine, a mix of salt and {u} before the snow even starts.',['water,','water','water;','water:'],0,'“A mix of salt and water” is an appositive renaming brine, so it is closed with a comma.'),
+ U(POW,'Road salt keeps drivers safe. {u} it can harm plants, rust cars, and wash into nearby streams.',['At the same time,','For this reason,','In other words,','For example,'],0,'The harms are a second, contrasting side of salt.'),
+ U(CSE,'To limit the damage, some towns {u} testing alternatives such as beet juice and cheese brine.',['are','is','was','be'],0,'“Towns” is plural and the action is happening now: “are.”'),
+ U(KLA,'These options may sound strange, but they {u} the amount of salt needed.',['can reduce','can make a reduction in the reducing of','are able to possibly perhaps reduce','reduce down'],0,'“Can reduce” is clear and direct.'),
+ RP(POW,'(The essay explains how salt melts ice, when it works best, its harms, and what alternatives towns are testing.)','The writer wants to add this sentence: “Salt also costs cities millions of dollars each winter.” Where would it fit most logically?',['In the paragraph about salt’s harms','In the first sentence of the essay','Before the explanation of why salt melts ice','At the very end, after the alternatives'],0,'Cost is another downside of salt, so it fits with the harms.')
+];
+
+/* ACT Practice Test 2, Math (2026-12-05). 45 original questions. */
+const MA_2=[
+ R4(IES,'A sweater costs $45. It is on sale for 30% off. What is the sale price?',['$31.50','$13.50','$15.00','$40.50'],0,'45 × 0.70 = 31.50.'),
+ R4(ALG,'If 7 − x = 12, what is the value of x?',['−5','5','19','−19'],0,'−x = 5, so x = −5.'),
+ R4(IES,'Jae reads 24 pages in 40 minutes. At this rate, how many pages can Jae read in 1 hour?',['36','30','48','60'],0,'24/40 = 0.6 pages per minute; 0.6 × 60 = 36.'),
+ R4(ALG,'Which expression is equivalent to 4(2x − 3) − 5x?',['3x − 12','3x − 3','13x − 12','3x + 12'],0,'8x − 12 − 5x = 3x − 12.'),
+ R4(NQ,'What is the value of 2⁻³?',['1/8','−8','−6','1/6'],0,'2⁻³ = 1/2³ = 1/8.'),
+ R4(GEO,'What is the area of a triangle with a base of 10 and a height of 7?',['35','70','17','140'],0,'½ × 10 × 7 = 35.'),
+ R4(FUN,'If f(x) = 5 − 2x, what is f(−3)?',['11','−1','1','−11'],0,'5 − 2(−3) = 5 + 6 = 11.'),
+ R4(SP,'What is the mode of 4, 7, 7, 2, 9, 4, 7?',['7','4','5.7','9'],0,'7 appears three times, more than any other value.'),
+ R4(ALG,'Which values of x satisfy |x + 1| = 6?',['5 and −7','−5 and 7','5 only','6 and −6'],0,'x + 1 = 6 or x + 1 = −6.'),
+ R4(IES,'A tank holds 120 gallons and is 3/4 full. How many gallons are in the tank?',['90','30','80','160'],0,'¾ × 120 = 90.'),
+ R4(GEO,'Two parallel lines are cut by a transversal. One interior angle measures 115°. What is the measure of the other interior angle on the same side of the transversal?',['65°','115°','75°','245°'],0,'Same-side interior angles add to 180°.'),
+ R4(ALG,'What is the x-intercept of the line 2x + 5y = 20?',['(10, 0)','(0, 4)','(4, 0)','(0, 10)'],0,'Set y = 0: 2x = 20, x = 10.'),
+ R4(NQ,'What is √12 · √3?',['6','36','√15','3√2'],0,'√36 = 6.'),
+ R4(FUN,'If f(x) = 3x − 4, for what value of x does f(x) = 5?',['3','11','1/3','−3'],0,'3x − 4 = 5, so x = 3.'),
+ R4(IES,'About how many kilometers is a 5-mile run? (1 mile ≈ 1.6 km)',['8','3.1','6.6','16'],0,'5 × 1.6 = 8.'),
+ R4(ALG,'Which is the factored form of 2x² − 8x?',['2x(x − 4)','2(x² − 8x)','x(2x − 4)','2x(x − 8)'],0,'Factor out 2x: 2x(x − 4). (2(x² − 8x) is not fully factored and doesn’t equal it.)'),
+ R4(GEO,'A 13-foot ladder leans against a wall with its base 5 feet from the wall. How high up the wall does the ladder reach?',['12 feet','8 feet','18 feet','√194 feet'],0,'√(169 − 25) = √144 = 12.'),
+ R4(SP,'A spinner has 8 equal sections numbered 1 through 8. What is the probability of spinning a number greater than 5?',['3/8','5/8','1/2','3/5'],0,'6, 7 and 8: 3 of 8.'),
+ R4(NQ,'What is i⁴? (i² = −1)',['1','−1','i','−i'],0,'i⁴ = (i²)² = (−1)² = 1.'),
+ R4(ALG,'The sum of two numbers is 30, and one number is 4 more than the other. What is the larger number?',['17','13','15','26'],0,'x + (x + 4) = 30, so x = 13 and the larger is 17.'),
+ R4(FUN,'Compared with the graph of y = x², the graph of y = −(x + 3)² is:',['reflected over the x-axis and shifted 3 units left.','reflected over the x-axis and shifted 3 units right.','shifted 3 units up.','shifted 3 units left only.'],0,'The negative sign reflects it; x + 3 shifts it left 3.'),
+ R4(GEO,'A cylinder has a radius of 2 and a height of 5. What is its volume?',['20π','10π','40π','14π'],0,'πr²h = π(4)(5) = 20π.'),
+ R4(IES,'A worker earns $18 an hour, and 1.5 times that rate for hours over 40 in a week. How much does the worker earn for 44 hours?',['$828','$792','$1,188','$720'],0,'40 × 18 = 720, plus 4 × 27 = 108. Total 828.'),
+ R4(FUN,'If log₁₀ x = 3, what is x?',['1,000','30','300','0.001'],0,'10³ = 1,000.'),
+ R4(SP,'A student’s scores on four tests are 80, 85, 90, and x. The mean of the four scores is 86. What is x?',['89','86','91','344'],0,'The sum must be 4 × 86 = 344, so x = 344 − 255 = 89.'),
+ R4(ALG,'If 4ˣ = 2⁶, what is the value of x?',['3','6','2','12'],0,'4ˣ = 2²ˣ, so 2x = 6.'),
+ R4(GEO,'What is the value of tan 45°?',['1','0','√2/2','√3'],0,'In a 45-45-90 triangle the legs are equal, so tan 45° = 1.'),
+ R4(NQ,'Vector u = ⟨3, −1⟩ and vector v = ⟨−2, 5⟩. What is u + v?',['⟨1, 4⟩','⟨5, −6⟩','⟨1, −6⟩','⟨−6, −5⟩'],0,'Add parts: 3 + (−2) = 1 and −1 + 5 = 4.'),
+ R4(IES,'A rectangular garden is 12 m by 8 m. Fencing costs $15 per meter. How much does it cost to fence the whole perimeter?',['$600','$1,440','$300','$40'],0,'Perimeter = 40 m; 40 × 15 = 600.'),
+ R4(FUN,'A geometric sequence begins 3, 6, 12, … What is the 7th term?',['192','96','384','21'],0,'3 × 2⁶ = 192.'),
+ R4(GEO,'What is the midpoint of the segment from (−4, 6) to (8, 2)?',['(2, 4)','(6, 2)','(4, 8)','(−6, 2)'],0,'Average the coordinates: (4/2, 8/2).'),
+ R4(ALG,'Which point is a solution to both y = x² and y = 4, with x > 0?',['(2, 4)','(4, 2)','(16, 4)','(−2, 4)'],0,'x² = 4 with x > 0 gives x = 2.'),
+ R4(SP,'The standard deviation of a data set describes:',['how spread out the values are.','the middle value.','the most common value.','the total of the values.'],0,'Standard deviation measures spread.'),
+ R4(FUN,'A car loses 15% of its value each year. It is worth $20,000 now. Which expression gives its value after t years?',['20,000(0.85)ᵗ','20,000(0.15)ᵗ','20,000(1.15)ᵗ','20,000 − 0.15t'],0,'Keeping 85% each year means multiplying by 0.85 each year.'),
+ R4(GEO,'A circle has a circumference of 18π. What is its area?',['81π','36π','18π','324π'],0,'2πr = 18π, so r = 9 and the area is 81π.'),
+ R4(IES,'The ratio of cats to dogs at a shelter is 3 : 5. There are 40 cats and dogs in all. How many cats are there?',['15','24','8','25'],0,'Cats are 3 of every 8 animals: (3/8) × 40 = 15.'),
+ R4(NQ,'What is the value of 27^(2/3)?',['9','18','3','81'],0,'The cube root of 27 is 3, and 3² = 9.'),
+ R4(ALG,'For which values of x is x² − 9 < 0?',['−3 < x < 3','x < −3 or x > 3','x < 3','x > −3'],0,'x² < 9 means x is between −3 and 3.'),
+ R4(GEO,'A central angle of 60° cuts off an arc of a circle. What fraction of the circumference is the arc?',['1/6','1/3','1/60','1/4'],0,'60/360 = 1/6.'),
+ R4(FUN,'For which value of x is f(x) = (x − 1)/(x + 2) undefined?',['−2','1','2','0'],0,'Division by zero happens when x + 2 = 0.'),
+ R4(SP,'How many different 3-person committees can be chosen from 6 people?',['20','120','18','216'],0,'Order doesn’t matter: 6!/(3!·3!) = 20.'),
+ R4(GEO,'What is the amplitude of y = 4 sin x?',['4','2π','1','8'],0,'The number in front of sin is the amplitude.'),
+ R4(IES,'A recipe uses 2.5 cups of flour per loaf. A baker has 18 cups. What is the greatest number of whole loaves the baker can make?',['7','8','7.2','45'],0,'18 ÷ 2.5 = 7.2, so 7 whole loaves.'),
+ R4(ALG,'What is the slope of a line perpendicular to 4x − 2y = 6?',['−1/2','2','−2','1/2'],0,'The line’s slope is 2 (y = 2x − 3); the perpendicular slope is −1/2.'),
+ R4(SP,'A jar has 5 red and 3 green marbles. Two marbles are drawn with replacement. What is the probability that both are green?',['9/64','3/28','3/8','6/64'],0,'(3/8) × (3/8) = 9/64.')
+];
+
+/* ACT Practice Test 2, Reading (2026-12-05). Four original passages, 9 questions each; Passage IV is a paired set. */
+const RD2_LIT=`LITERARY NARRATIVE: This passage is adapted from a short story about a family laundromat (written for this test).
+
+Every Saturday, Nadia opened the laundromat at six, an hour before the first customer usually came. Her father had done it for twenty years, and when his back began to bother him, the keys passed to her without much discussion. She was seventeen. She did not want them.
+
+The first thing she learned was that the machines had personalities. Washer 4 needed a firm push on the door before it would start. Dryer 9 ran hot, so she taped a small sign to it: NO DELICATES. The change machine accepted only the newest bills and spat older ones back like a picky eater.
+
+The second thing she learned was that the customers had routines. Mr. Adeyemi came at 7:15 with exactly two loads and a crossword puzzle. A young mother came at eight with a toddler who liked to watch the dryers spin, his face pressed close to the round glass windows. An older woman named Lucia folded her towels into perfect thirds and never once looked at her phone.
+
+Nadia had expected to be bored. She brought a book every Saturday and read almost none of it. Instead, she found herself fixing the change machine with a butter knife, explaining the difference between the gentle and normal cycles, and keeping an eye on Mr. Adeyemi, who sometimes needed a word he couldn’t quite reach. “Seven letters,” he would say. “A kind of storm.” “Cyclone,” she would answer, not looking up from the counter, and he would grunt with satisfaction.
+
+In March, her father’s back improved, and he offered to take Saturdays again. Nadia said she would think about it. That night she lay awake, listing the reasons she should give the keys back: sleep, homework, the book she still hadn’t finished.
+
+The next Saturday, she opened at six.`;
+const RD2_SOC=`SOCIAL SCIENCE: This passage is adapted from an article about memory (written for this test).
+
+If you read someone a list of twenty words and ask them to repeat as many as they can, a pattern appears. People tend to remember the first few words and the last few words much better than the ones in the middle. Psychologists call this the serial position effect, and it has been found again and again since researchers began studying memory in the late 1800s.
+
+The effect has two parts. The advantage for early items is called the primacy effect. One explanation is that people have more time to rehearse the first words, repeating them silently while the list continues, which helps move them into long-term memory. The advantage for the last items is called the recency effect. Those words are still fresh in short-term memory when the person begins to answer.
+
+Researchers have tested these explanations by changing how the experiment is run. When participants count backward for thirty seconds before recalling the list, the recency effect largely disappears, because the counting pushes the last words out of short-term memory. The primacy effect, however, stays. When the list is read very quickly, leaving little time to rehearse, the primacy effect weakens while the recency effect remains.
+
+The serial position effect matters outside the laboratory. Teachers who put the most important point in the middle of a lesson may find that students forget it. Job candidates interviewed first or last in a long day may be remembered more clearly than those in between. Even the order of items on a menu may shape which ones people notice.
+
+None of this means the middle is hopeless. Breaking long material into shorter sections creates more beginnings and endings, and reviewing the middle portion on purpose can make up for its disadvantage. Knowing where memory is weakest is the first step toward strengthening it.`;
+const RD2_HUM=`HUMANITIES: This passage is adapted from an essay about letterpress printing (written for this test).
+
+In an age when a document can be printed in seconds, a small number of artists still set type by hand. Letterpress printing, the method that dominated publishing for more than four hundred years, involves arranging individual metal or wooden letters in a frame, inking them, and pressing paper against the raised surfaces. A single poster can take an afternoon to set. A mistake, such as an upside-down letter, may not be noticed until the first print comes off the press.
+
+Why would anyone choose such a slow process? The printers themselves give a range of answers. Some point to the look of the finished work: because the type presses into the paper, letterpress leaves a slight dent, a texture readers can feel with their fingertips. Others talk about the discipline the process demands. With only a limited supply of each letter, a printer must sometimes rewrite a phrase to avoid running out of the letter E.
+
+For many, though, the appeal lies in the history held by the tools themselves. Wooden type from the 1800s often carries the scratches and worn edges of the thousands of jobs it has printed. When a printer uses an old set of letters, the faint marks of past jobs sometimes appear in the ink. One printer compares this to “hearing an echo in an old building”: a reminder that someone else stood in the same place before.
+
+Critics sometimes describe letterpress as nostalgia, a hobby for people who prefer the past to the present. Its defenders reject that view. They note that many letterpress studios use modern tools alongside old ones, designing a layout on a computer and then turning it into a printing plate. The goal, they argue, is not to return to an earlier time but to keep a useful set of skills alive.
+
+Whatever the motive, the craft has found a steady audience. Wedding invitations, concert posters, and limited-edition books printed by letterpress sell for many times the price of their digital equivalents, and workshops that teach beginners often fill up months in advance.`;
+const RD2_NAT=`NATURAL SCIENCE: Passage A and Passage B are adapted from two articles about how plants respond to damage (written for this test).
+
+PASSAGE A
+When caterpillars begin to chew on a plant, the plant does more than suffer the damage. Many plants release airborne chemicals when they are eaten, and researchers have found that nearby plants can detect these chemicals. In several studies, plants exposed to the air from damaged neighbors began producing defensive compounds of their own, making their leaves harder to digest or more bitter, before any insect had touched them.
+
+Some plants also use these chemicals to call for help. Corn plants attacked by caterpillars release a blend of compounds that attracts small wasps, which lay their eggs inside the caterpillars. To many researchers, these findings suggest that plants are far more aware of their surroundings than people once believed.
+
+PASSAGE B
+Few biologists now doubt that plants respond to chemicals released by damaged neighbors. The disagreement is over what to call it. To say that plants “communicate” suggests that the damaged plant is sending a message for the benefit of others. But there is little evidence that a plant gains anything by warning its neighbors, which are often its competitors for light and water.
+
+A simpler explanation is that the chemicals help the damaged plant itself, perhaps by carrying defensive signals from one part of the plant to another through the air, and that neighbors have simply evolved to eavesdrop. In that case, the neighbors are listening, but no one is speaking to them. The difference may seem small, but it shapes which experiments researchers design and how they interpret the results.`;
+const RD2=[
+ RP(KID,RD2_LIT,'At the start of the passage, Nadia’s attitude toward taking over Saturdays is best described as:',['reluctant.','eager.','furious.','curious.'],0,'“She did not want them.”'),
+ RP(KID,RD2_LIT,'According to the passage, Nadia put a sign on Dryer 9 because the dryer:',['ran hot.','would not start.','took only new bills.','was out of order.'],0,'“Dryer 9 ran hot, so she taped a small sign to it.”'),
+ RP(CRS,RD2_LIT,'Comparing the change machine to “a picky eater” mainly emphasizes that the machine:',['rejects some bills.','is very loud.','is often empty.','works perfectly.'],0,'It “spat older ones back.”'),
+ RP(KID,RD2_LIT,'Which customer is described as never looking at her phone?',['Lucia','The young mother','Mr. Adeyemi','Nadia’s father'],0,'Lucia “never once looked at her phone.”'),
+ RP(KID,RD2_LIT,'The passage suggests that Nadia read very little of her book because she:',['was busy helping with the machines and customers.','found the book boring.','forgot to bring it.','was told not to read at work.'],0,'“Instead, she found herself fixing … explaining … keeping an eye on Mr. Adeyemi.”'),
+ RP(CRS,RD2_LIT,'The exchange about “a kind of storm” mainly serves to show:',['a small, friendly routine Nadia shares with a customer.','that Nadia dislikes crossword puzzles.','that Mr. Adeyemi is a weather expert.','that the laundromat is noisy.'],0,'She answers without looking up, and he grunts with satisfaction: an easy routine.'),
+ RP(KID,RD2_LIT,'When her father offers to take Saturdays back, Nadia:',['says she will think about it.','agrees right away.','refuses angrily.','asks for more pay.'],0,'“Nadia said she would think about it.”'),
+ RP(IKI,RD2_LIT,'The final sentence most strongly suggests that Nadia:',['has decided to keep working Saturdays.','overslept and was late.','gave the keys back to her father.','plans to sell the laundromat.'],0,'Despite her list of reasons, she opens at six again.'),
+ RP(CRS,RD2_LIT,'The list of reasons in the fifth paragraph (sleep, homework, the book) mainly serves to:',['show reasons Nadia ends up setting aside.','explain why the laundromat closed.','describe her father’s plans.','show what customers want.'],0,'She lists reasons to quit, then opens anyway.'),
+ RP(KID,RD2_SOC,'The passage mainly focuses on:',['a memory pattern and the reasons behind it.','the history of menus.','how to prepare for job interviews.','how counting affects math skills.'],0,'It defines the serial position effect, explains it, tests it and applies it.'),
+ RP(KID,RD2_SOC,'According to the passage, the primacy effect is:',['better memory for the first items on a list.','better memory for the last items on a list.','forgetting the middle items.','the ability to count backward.'],0,'“The advantage for early items is called the primacy effect.”'),
+ RP(KID,RD2_SOC,'One explanation for the primacy effect is that people:',['have more time to rehearse early items.','hear early items more loudly.','are tired by the end of a list.','care less about later items.'],0,'“People have more time to rehearse the first words.”'),
+ RP(KID,RD2_SOC,'According to the third paragraph, counting backward before recall mainly affects memory for:',['the last items.','the first items.','every item equally.','numbers only.'],0,'“The recency effect largely disappears.”'),
+ RP(IKI,RD2_SOC,'The results in the third paragraph best support the idea that:',['the primacy and recency effects depend on different memory processes.','both effects are caused by rehearsal.','short-term memory does not exist.','lists should always be read quickly.'],0,'Each change wipes out one effect but not the other, so they work differently.'),
+ RP(CRS,RD2_SOC,'The fourth paragraph mainly serves to:',['show how the effect applies in everyday situations.','describe a new experiment.','disprove the recency effect.','explain how menus are printed.'],0,'It gives classroom, interview and menu examples.'),
+ RP(CRS,RD2_SOC,'As used in the last paragraph, “make up for” most nearly means:',['compensate for.','invent.','apologize for.','decorate.'],0,'Reviewing the middle offsets its weakness.'),
+ RP(KID,RD2_SOC,'According to the passage, breaking material into shorter sections helps because it:',['creates more beginnings and endings.','removes the middle entirely.','speeds up reading.','replaces rehearsal.'],0,'Stated directly in the last paragraph.'),
+ RP(CRS,RD2_SOC,'The author’s tone in the final paragraph is best described as:',['encouraging.','alarmed.','sarcastic.','indifferent.'],0,'“None of this means the middle is hopeless … the first step toward strengthening it.”'),
+ RP(KID,RD2_HUM,'The main purpose of the passage is to:',['describe letterpress printing and why some people still practice it.','argue that digital printing should end.','explain how to repair a printing press.','review one specific poster.'],0,'It explains the method, the reasons people choose it and its audience.'),
+ RP(KID,RD2_HUM,'According to the passage, letterpress leaves a slight dent in the paper because:',['the type presses into the paper.','the ink is very thick.','the paper is wet.','the letters are made of glass.'],0,'“Because the type presses into the paper.”'),
+ RP(KID,RD2_HUM,'According to the passage, a printer may have to rewrite a phrase because:',['there is a limited supply of each letter.','the ink runs out.','the paper is too small.','the press prints only short words.'],0,'“To avoid running out of the letter E.”'),
+ RP(CRS,RD2_HUM,'The comparison to “hearing an echo in an old building” mainly suggests that old type:',['carries traces of its past use.','is too loud to use.','makes printing faster.','must be stored in old buildings.'],0,'Marks of past jobs appear in the ink.'),
+ RP(CRS,RD2_HUM,'As used in the fourth paragraph, “reject” most nearly means:',['disagree with.','throw away.','fail.','send back.'],0,'Defenders disagree with the claim that it’s just nostalgia.'),
+ RP(KID,RD2_HUM,'Defenders of letterpress argue that its goal is to:',['keep a useful set of skills alive.','return to an earlier time.','avoid computers entirely.','make printing cheaper.'],0,'Stated at the end of the fourth paragraph.'),
+ RP(KID,RD2_HUM,'According to the passage, some letterpress studios:',['design layouts on a computer and turn them into printing plates.','use only wooden type.','never plan their layouts.','copy old posters.'],0,'They “use modern tools alongside old ones.”'),
+ RP(IKI,RD2_HUM,'The last paragraph mainly provides evidence that:',['there is real demand for letterpress work.','letterpress costs less than digital printing.','workshops are rarely full.','all wedding invitations use letterpress.'],0,'High prices and full workshops show demand.'),
+ RP(CRS,RD2_HUM,'The author’s attitude toward letterpress printing is best described as:',['respectful and interested.','hostile.','dismissive.','confused.'],0,'The author explains it fairly and closely, with no mockery.'),
+ RP(KID,RD2_NAT,'According to Passage A, plants exposed to air from damaged neighbors:',['began producing defensive compounds.','died soon after.','attracted more caterpillars.','stopped growing.'],0,'Stated in the first paragraph of Passage A.'),
+ RP(KID,RD2_NAT,'According to Passage A, corn plants attacked by caterpillars release compounds that:',['attract wasps that lay eggs in caterpillars.','poison nearby corn.','make the corn grow faster.','drive away all insects.'],0,'Stated in the second paragraph of Passage A.'),
+ RP(CRS,RD2_NAT,'In Passage A, “call for help” describes plants:',['attracting insects that attack the plants’ attackers.','making a sound.','being sprayed by farmers.','warning caterpillars.'],0,'The chemicals bring in wasps that attack caterpillars.'),
+ RP(KID,RD2_NAT,'The author of Passage B states that most biologists agree that:',['plants respond to chemicals from damaged neighbors.','plants mean to warn their neighbors.','plants cannot detect chemicals.','wasps communicate with corn.'],0,'“Few biologists now doubt that plants respond…”'),
+ RP(KID,RD2_NAT,'According to Passage B, one reason to doubt that plants send warnings on purpose is that:',['neighboring plants are often competitors.','the chemicals are too weak to detect.','plants have no defenses.','wasps eat the chemicals.'],0,'A plant gains little by helping competitors.'),
+ RP(CRS,RD2_NAT,'As used in Passage B, “eavesdrop” most nearly means:',['pick up signals not meant for them.','speak loudly.','drop leaves.','protect others.'],0,'“The neighbors are listening, but no one is speaking to them.”'),
+ RP(IKI,RD2_NAT,'The author of Passage B would most likely say the studies in the first paragraph of Passage A show that neighboring plants:',['detect chemicals, though not necessarily a message meant for them.','receive a warning sent on purpose.','are not affected by the chemicals.','harm the damaged plant.'],0,'B agrees plants respond but doubts a message is being sent.'),
+ RP(IKI,RD2_NAT,'Both passages agree that:',['plants can respond to chemicals released by damaged plants.','plants deliberately help their competitors.','wasps cause most plant damage.','no experiments on plants have been done.'],0,'A describes the studies; B says few biologists doubt it.'),
+ RP(CRS,RD2_NAT,'The last sentence of Passage B mainly serves to:',['explain why the choice of words matters for research.','admit that Passage A is correct.','describe a new experiment.','summarize Passage A.'],0,'It says the wording shapes experiments and interpretation.')
+];
+
+/* ACT Practice Test 2, Science (2026-12-05). Six original passages, 40 questions. All data made up for practice. */
+const S2P1='Passage I\nResearchers asked 60 volunteers to sleep a set number of hours, then measured each person’s reaction time with the same computer test the next morning. Table 1 shows the average reaction time for each group (ms = milliseconds; lower is faster).';
+const S2T1={head:['Hours of sleep','Average reaction time (ms)'],rows:[['4','412'],['5','371'],['6','340'],['7','318'],['8','305'],['9','302']]};
+const S2P2='Passage II\nStudents timed a cart rolling down a 2.0 m ramp.\nExperiment 1: The ramp surface was smooth wood, and the ramp angle was changed.\nExperiment 2: The angle was kept at 20°, and the ramp was covered with different surfaces.';
+const S2T2={head:['Experiment','Angle','Surface','Time (s)'],rows:[['1','10°','Wood','1.52'],['1','20°','Wood','1.08'],['1','30°','Wood','0.90'],['1','40°','Wood','0.80'],['2','20°','Plastic','1.06'],['2','20°','Wood','1.08'],['2','20°','Carpet','1.41'],['2','20°','Sandpaper','1.65']]};
+const S2P3='Passage III\nThree students explain where most of Earth’s ocean water came from.\n\nStudent 1: Most of Earth’s water was delivered by comets, which are made largely of ice. Early Earth was struck by many comets.\n\nStudent 2: Most of Earth’s water came from asteroids. Many asteroids contain water locked inside minerals. The ratio of heavy hydrogen (deuterium) to ordinary hydrogen in water from these asteroids closely matches the ratio in Earth’s oceans, while water from most comets measured so far has a higher ratio.\n\nStudent 3: Earth’s water was present from the start. The dust and rock that formed Earth contained water-bearing minerals, and volcanoes later released that water as steam.';
+const S2P4='Passage IV\nA diver recorded water pressure and temperature at different depths in a lake. Pressure is given in atmospheres (atm).';
+const S2T4={head:['Depth (m)','Pressure (atm)','Temperature (°C)'],rows:[['0','1.0','22'],['10','2.0','18'],['20','3.0','12'],['30','4.0','9'],['40','5.0','7']]};
+const S2P5='Passage V\nResearchers studied how salt in water affects seed sprouting. For each trial, 100 seeds were placed on paper towels soaked in salt water and kept at 22°C for 7 days.\nExperiment 1 used radish seeds. Experiment 2 used lettuce seeds.';
+const S2T5={head:['Seed','Salt (%)','Seeds sprouted (%)'],rows:[['Radish','0','92'],['Radish','0.5','80'],['Radish','1','54'],['Radish','2','12'],['Lettuce','0','95'],['Lettuce','0.5','60'],['Lettuce','1','20'],['Lettuce','2','2']]};
+const S2P6='Passage VI\nScientists counted rabbits and foxes in a fenced nature reserve for 6 years. Foxes in the reserve feed mainly on rabbits.';
+const S2T6={head:['Year','Rabbits','Foxes'],rows:[['1','400','20'],['2','600','25'],['3','800','40'],['4','500','60'],['5','300','45'],['6','450','30']]};
+const T=(x)=>({tbl:x});
+const SC2=[
+ RP(IOD,S2P1,'As hours of sleep increased, average reaction time:',['decreased.','increased.','stayed the same.','increased, then decreased.'],0,'412 → 371 → 340 → 318 → 305 → 302.',T(S2T1)),
+ RP(IOD,S2P1,'Average reaction time after 6 hours of sleep was about how much longer than after 8 hours?',['35 ms','22 ms','340 ms','12 ms'],0,'340 − 305 = 35.',T(S2T1)),
+ RP(IOD,S2P1,'Between which two amounts of sleep did reaction time change the least?',['8 and 9 hours','4 and 5 hours','5 and 6 hours','6 and 7 hours'],0,'305 → 302 is a change of only 3 ms.',T(S2T1)),
+ RP(EMI,S2P1,'A student claims that every extra hour of sleep produces a large improvement in reaction time. Do the data support this?',['No; going from 8 to 9 hours improved it only slightly.','Yes; reaction time dropped by more than 30 ms at every step.','Yes; 9 hours gave the slowest time.','No; reaction time increased after 6 hours.'],0,'The gain from 8 to 9 hours was 3 ms.',T(S2T1)),
+ RP(IOD,S2P1,'A volunteer who slept 7.5 hours would most likely have a reaction time:',['between 305 and 318 ms.','below 300 ms.','between 340 and 371 ms.','above 412 ms.'],0,'7.5 hours falls between 7 hours (318) and 8 hours (305).',T(S2T1)),
+ RP(SIN,S2P1,'Why did the researchers use the same computer test for every volunteer?',['So differences in results came from sleep, not from the test','To make the test harder','To shorten the study','Because the volunteers asked for it'],0,'Keeping the test the same controls a variable.',T(S2T1)),
+ RP(IOD,S2P2,'In Experiment 1, as the angle increased, the time:',['decreased.','increased.','stayed the same.','increased, then decreased.'],0,'1.52 → 1.08 → 0.90 → 0.80 s.',T(S2T2)),
+ RP(SIN,S2P2,'Which variable was changed on purpose in Experiment 2?',['Surface','Angle','Ramp length','Cart'],0,'The angle stayed at 20°; only the surface changed.',T(S2T2)),
+ RP(IOD,S2P2,'Which surface gave the longest time?',['Sandpaper','Carpet','Wood','Plastic'],0,'Sandpaper: 1.65 s.',T(S2T2)),
+ RP(EMI,S2P2,'Based on Experiment 2, which surface most likely had the least friction?',['Plastic','Sandpaper','Carpet','Wood'],0,'The fastest time (1.06 s) suggests the least friction.',T(S2T2)),
+ RP(IOD,S2P2,'Based on Experiment 1, a 25° wood ramp would most likely give a time:',['between 0.90 and 1.08 s.','less than 0.80 s.','more than 1.52 s.','of exactly 1.08 s.'],0,'25° is between 20° (1.08 s) and 30° (0.90 s).',T(S2T2)),
+ RP(SIN,S2P2,'Which trial appears in both experiments?',['Wood at 20°','Wood at 10°','Carpet at 20°','Wood at 40°'],0,'Wood at 20° (1.08 s) is in both, linking the two experiments.',T(S2T2)),
+ RP(EMI,S2P2,'A student predicts that a cart on carpet at 40° will take less than 1.41 s. Do the results support this?',['Yes; steeper angles gave shorter times on wood, so carpet should be faster at 40° than at 20°.','No; carpet always gives the longest time.','No; angle has no effect on time.','Yes; carpet has less friction than wood.'],0,'The angle trend from Experiment 1 suggests a steeper ramp is faster on any surface.',T(S2T2)),
+ RP(EMI,S2P3,'Student 2’s main evidence is about:',['the ratio of heavy hydrogen to ordinary hydrogen.','how many comets hit Earth.','the size of volcanoes.','the depth of the oceans.'],0,'Student 2 compares hydrogen ratios.'),
+ RP(EMI,S2P3,'Which student says Earth’s water came from inside Earth?',['Student 3','Student 1','Student 2','None of them'],0,'Student 3: volcanoes released water from Earth’s own rock.'),
+ RP(EMI,S2P3,'Suppose a comet is found whose water has the same heavy-hydrogen ratio as Earth’s oceans. This finding would most strengthen the view of:',['Student 1.','Student 2.','Student 3.','none of the students.'],0,'It removes Student 2’s main objection to comets.'),
+ RP(EMI,S2P3,'Students 1 and 2 both claim that most of Earth’s water:',['was delivered from space.','was released by volcanoes.','was present from the start.','came from comets.'],0,'Comets and asteroids both come from space.'),
+ RP(SIN,S2P3,'Which observation would best support Student 3?',['Rocks deep inside Earth contain water-bearing minerals from when Earth formed.','Comets are made largely of ice.','Asteroids often strike the Moon.','Ocean water is salty.'],0,'Only this shows water was inside Earth’s original material.'),
+ RP(EMI,S2P3,'Student 2 would most likely argue that comets were not the main source because:',['most comet water measured has a different heavy-hydrogen ratio than Earth’s oceans.','comets are too small.','comets never hit Earth.','comets contain no water.'],0,'That is the evidence Student 2 gives.'),
+ RP(IOD,S2P3,'According to Student 1, comets are made largely of:',['ice.','iron.','rock.','gas.'],0,'Stated by Student 1.'),
+ RP(IOD,S2P4,'As depth increased, pressure:',['rose by about 1 atm every 10 m.','decreased.','stayed the same.','doubled every 10 m.'],0,'1.0 → 2.0 → 3.0 → 4.0 → 5.0.',T(S2T4)),
+ RP(IOD,S2P4,'The pressure at 25 m was most likely about:',['3.5 atm','2.5 atm','4.5 atm','25 atm'],0,'Halfway between 3.0 (20 m) and 4.0 (30 m).',T(S2T4)),
+ RP(IOD,S2P4,'What was the temperature at 30 m?',['9°C','12°C','7°C','4°C'],0,'Read the 30 m row.',T(S2T4)),
+ RP(EMI,S2P4,'If the pattern continues, the pressure at 60 m would most likely be:',['7.0 atm','6.0 atm','5.0 atm','12.0 atm'],0,'1 atm at the surface + 1 atm per 10 m × 6 = 7.0.',T(S2T4)),
+ RP(IOD,S2P4,'As depth increased, temperature:',['decreased.','increased.','stayed the same.','increased, then decreased.'],0,'22 → 18 → 12 → 9 → 7.',T(S2T4)),
+ RP(SIN,S2P4,'Which method would best collect the data in the table?',['Lowering a pressure sensor and thermometer on a marked cable','Using a ruler at the surface','Using a rain gauge','Weighing water on the shore'],0,'You need both readings at known depths.',T(S2T4)),
+ RP(IOD,S2P5,'For radish seeds, as salt increased, the percent that sprouted:',['decreased.','increased.','stayed the same.','increased, then decreased.'],0,'92 → 80 → 54 → 12.',T(S2T5)),
+ RP(IOD,S2P5,'At 1% salt, which seed type sprouted more?',['Radish','Lettuce','They were the same','Neither sprouted'],0,'Radish 54% vs. lettuce 20%.',T(S2T5)),
+ RP(EMI,S2P5,'Which seed type is more tolerant of salt?',['Radish','Lettuce','Both equally','Neither'],0,'Radish sprouted more at every salt level above 0%.',T(S2T5)),
+ RP(SIN,S2P5,'What was the purpose of the 0% salt trials?',['To serve as a control for comparison','To add extra salt','To stop the seeds from sprouting','To measure temperature'],0,'They show sprouting with no salt.',T(S2T5)),
+ RP(IOD,S2P5,'At 2% salt, the percent of radish seeds that sprouted was how many percentage points higher than for lettuce?',['10','12','2','14'],0,'12 − 2 = 10.',T(S2T5)),
+ RP(EMI,S2P5,'A farmer’s water is about 0.5% salt. Based on the results, which crop would sprout better?',['Radish','Lettuce','Both would sprout the same','Neither would sprout'],0,'At 0.5%: radish 80%, lettuce 60%.',T(S2T5)),
+ RP(SIN,S2P5,'Why did the researchers use 100 seeds in each trial instead of 1?',['To make the results more reliable','To make the seeds sprout faster','To raise the salt level','To change the temperature'],0,'Larger samples reduce the effect of any one odd seed.',T(S2T5)),
+ RP(IOD,S2P6,'In which year was the rabbit population highest?',['Year 3','Year 2','Year 4','Year 6'],0,'800 in Year 3.',T(S2T6)),
+ RP(IOD,S2P6,'In which year was the fox population highest?',['Year 4','Year 3','Year 5','Year 6'],0,'60 in Year 4.',T(S2T6)),
+ RP(EMI,S2P6,'Which idea do the data best support?',['Fox numbers rose after rabbit numbers rose and fell after rabbit numbers fell.','Foxes and rabbits do not affect each other.','Rabbit numbers rose every year.','Foxes always outnumbered rabbits.'],0,'Foxes peak a year after rabbits, then drop as rabbits decline.',T(S2T6)),
+ RP(IOD,S2P6,'From Year 3 to Year 4, the rabbit population:',['fell by 300.','rose by 300.','fell by 100.','stayed the same.'],0,'800 → 500.',T(S2T6)),
+ RP(EMI,S2P6,'Rabbits increased from Year 5 to Year 6. If the pattern continues, what would most likely happen to foxes next?',['Fox numbers would rise.','Fox numbers would drop to zero.','Fox numbers would stay at 30.','Rabbits would disappear.'],0,'In the data, more rabbits are followed by more foxes.',T(S2T6)),
+ RP(IOD,S2P6,'In Year 2, the ratio of rabbits to foxes was:',['24 : 1','20 : 1','25 : 1','30 : 1'],0,'600 ÷ 25 = 24.',T(S2T6)),
+ RP(IOD,S2P6,'From Year 5 to Year 6, the fox population:',['decreased by 15.','increased by 15.','stayed the same.','decreased by 45.'],0,'45 → 30.',T(S2T6))
+];
+
+return makeACT({id:'prep-act-practice-test-2',title:'ACT Practice Test 2',seed:20261208,en:EN2,ma:MA_2,rd:RD2,sc:SC2,minutes:175,doodles:['ACT test 2','Science optional','1–36']});
+
+})();
+const LOTTIE=`<svg viewBox="-14 -12 244 216" role="img" aria-label="Lottie the axolotl, Nice">
+    <ellipse cx="104" cy="194" rx="32" ry="4" fill="var(--shadow)" opacity=".7"/>
+    <circle cx="30" cy="170" r="4" fill="#BFE9FF" fill-opacity=".7" stroke="#6CC4EE" stroke-width="1.2" opacity="0"><animate attributeName="cy" values="172;20" dur="5s" begin="-1s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;.9;.9;0" keyTimes="0;.15;.8;1" dur="5s" begin="-1s" repeatCount="indefinite"/></circle><circle cx="176" cy="170" r="3" fill="#BFE9FF" fill-opacity=".7" stroke="#6CC4EE" stroke-width="1.2" opacity="0"><animate attributeName="cy" values="172;20" dur="5s" begin="-3.2s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;.9;.9;0" keyTimes="0;.15;.8;1" dur="5s" begin="-3.2s" repeatCount="indefinite"/></circle><circle cx="158" cy="170" r="5" fill="#BFE9FF" fill-opacity=".7" stroke="#6CC4EE" stroke-width="1.2" opacity="0"><animate attributeName="cy" values="172;20" dur="5s" begin="-4.4s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;.9;.9;0" keyTimes="0;.15;.8;1" dur="5s" begin="-4.4s" repeatCount="indefinite"/></circle>
+    <g transform="translate(0,-14) rotate(-4 100 150)"><g><animateTransform attributeName="transform" type="translate" values="0 0;0 -7;0 0" dur="3.4s" begin="-0.68s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1"/>
+      <g class="tail"><path d="M128,136 C158,128 192,116 216,90 C228,78 236,94 230,112 C220,142 192,164 160,169 C146,171 134,169 126,164 Z" fill="#FCE0E9" fill-opacity=".5"/><path d="M130,146 C160,144 194,128 222,98 C226,116 208,144 180,155 C164,161 144,161 130,157 Z" fill="#E8919F"/></g>
+      <path d="M68,168 C60,180 62,190 70,190 C78,190 86,184 90,170 Z" fill="#EFAFC0"/><path d="M112,170 C114,184 122,190 130,190 C138,190 140,180 132,168 Z" fill="#EFAFC0"/>
+      <g transform="translate(52 64) rotate(-142) scale(1)"><g><animateTransform attributeName="transform" type="rotate" values="0;7;0;-5;0" dur="3.17s" begin="-1.13s" repeatCount="indefinite"/><g stroke="#EFAFC0" stroke-width="4" stroke-linecap="round"><path d="M7,-2.7777777777777777 L11.4,-10.777777777777779"/><path d="M7,1.2222222222222223 L11.4,9.222222222222221"/><path d="M13,-3.4444444444444446 L17.4,-11.444444444444445"/><path d="M13,0.5555555555555556 L17.4,8.555555555555555"/><path d="M19,-4.111111111111111 L23.125,-11.61111111111111"/><path d="M19,-0.11111111111111116 L23.125,7.388888888888889"/><path d="M25,-4.777777777777778 L28.575,-11.277777777777779"/><path d="M25,-0.7777777777777777 L28.575,5.722222222222222"/><path d="M31,-5.444444444444445 L33.75,-10.444444444444445"/><path d="M31,-1.4444444444444446 L33.75,3.5555555555555554"/></g><path d="M0,-3.5 C12,-4.5 24,-4 36,-8 C33,-1 22,4 0,3.5 Z" fill="#E8919F"/></g></g><g transform="translate(44 84) rotate(-172) scale(0.95)"><g><animateTransform attributeName="transform" type="rotate" values="0;7;0;-5;0" dur="2.70s" begin="-1.85s" repeatCount="indefinite"/><g stroke="#EFAFC0" stroke-width="4" stroke-linecap="round"><path d="M7,-2.7777777777777777 L11.4,-10.777777777777779"/><path d="M7,1.2222222222222223 L11.4,9.222222222222221"/><path d="M13,-3.4444444444444446 L17.4,-11.444444444444445"/><path d="M13,0.5555555555555556 L17.4,8.555555555555555"/><path d="M19,-4.111111111111111 L23.125,-11.61111111111111"/><path d="M19,-0.11111111111111116 L23.125,7.388888888888889"/><path d="M25,-4.777777777777778 L28.575,-11.277777777777779"/><path d="M25,-0.7777777777777777 L28.575,5.722222222222222"/><path d="M31,-5.444444444444445 L33.75,-10.444444444444445"/><path d="M31,-1.4444444444444446 L33.75,3.5555555555555554"/></g><path d="M0,-3.5 C12,-4.5 24,-4 36,-8 C33,-1 22,4 0,3.5 Z" fill="#E8919F"/></g></g><g transform="translate(48 104) rotate(160) scale(0.85)"><g><animateTransform attributeName="transform" type="rotate" values="0;7;0;-5;0" dur="2.96s" begin="-1.08s" repeatCount="indefinite"/><g stroke="#EFAFC0" stroke-width="4" stroke-linecap="round"><path d="M7,-2.7777777777777777 L11.4,-10.777777777777779"/><path d="M7,1.2222222222222223 L11.4,9.222222222222221"/><path d="M13,-3.4444444444444446 L17.4,-11.444444444444445"/><path d="M13,0.5555555555555556 L17.4,8.555555555555555"/><path d="M19,-4.111111111111111 L23.125,-11.61111111111111"/><path d="M19,-0.11111111111111116 L23.125,7.388888888888889"/><path d="M25,-4.777777777777778 L28.575,-11.277777777777779"/><path d="M25,-0.7777777777777777 L28.575,5.722222222222222"/><path d="M31,-5.444444444444445 L33.75,-10.444444444444445"/><path d="M31,-1.4444444444444446 L33.75,3.5555555555555554"/></g><path d="M0,-3.5 C12,-4.5 24,-4 36,-8 C33,-1 22,4 0,3.5 Z" fill="#E8919F"/></g></g><g transform="translate(148 64) rotate(322) scale(1)"><g><animateTransform attributeName="transform" type="rotate" values="0;-7;0;5;0" dur="3.15s" begin="-2.36s" repeatCount="indefinite"/><g stroke="#EFAFC0" stroke-width="4" stroke-linecap="round"><path d="M7,-2.7777777777777777 L11.4,-10.777777777777779"/><path d="M7,1.2222222222222223 L11.4,9.222222222222221"/><path d="M13,-3.4444444444444446 L17.4,-11.444444444444445"/><path d="M13,0.5555555555555556 L17.4,8.555555555555555"/><path d="M19,-4.111111111111111 L23.125,-11.61111111111111"/><path d="M19,-0.11111111111111116 L23.125,7.388888888888889"/><path d="M25,-4.777777777777778 L28.575,-11.277777777777779"/><path d="M25,-0.7777777777777777 L28.575,5.722222222222222"/><path d="M31,-5.444444444444445 L33.75,-10.444444444444445"/><path d="M31,-1.4444444444444446 L33.75,3.5555555555555554"/></g><path d="M0,-3.5 C12,-4.5 24,-4 36,-8 C33,-1 22,4 0,3.5 Z" fill="#E8919F"/></g></g><g transform="translate(156 84) rotate(352) scale(0.95)"><g><animateTransform attributeName="transform" type="rotate" values="0;-7;0;5;0" dur="2.82s" begin="-1.74s" repeatCount="indefinite"/><g stroke="#EFAFC0" stroke-width="4" stroke-linecap="round"><path d="M7,-2.7777777777777777 L11.4,-10.777777777777779"/><path d="M7,1.2222222222222223 L11.4,9.222222222222221"/><path d="M13,-3.4444444444444446 L17.4,-11.444444444444445"/><path d="M13,0.5555555555555556 L17.4,8.555555555555555"/><path d="M19,-4.111111111111111 L23.125,-11.61111111111111"/><path d="M19,-0.11111111111111116 L23.125,7.388888888888889"/><path d="M25,-4.777777777777778 L28.575,-11.277777777777779"/><path d="M25,-0.7777777777777777 L28.575,5.722222222222222"/><path d="M31,-5.444444444444445 L33.75,-10.444444444444445"/><path d="M31,-1.4444444444444446 L33.75,3.5555555555555554"/></g><path d="M0,-3.5 C12,-4.5 24,-4 36,-8 C33,-1 22,4 0,3.5 Z" fill="#E8919F"/></g></g><g transform="translate(152 104) rotate(20) scale(0.85)"><g><animateTransform attributeName="transform" type="rotate" values="0;-7;0;5;0" dur="3.10s" begin="-1.97s" repeatCount="indefinite"/><g stroke="#EFAFC0" stroke-width="4" stroke-linecap="round"><path d="M7,-2.7777777777777777 L11.4,-10.777777777777779"/><path d="M7,1.2222222222222223 L11.4,9.222222222222221"/><path d="M13,-3.4444444444444446 L17.4,-11.444444444444445"/><path d="M13,0.5555555555555556 L17.4,8.555555555555555"/><path d="M19,-4.111111111111111 L23.125,-11.61111111111111"/><path d="M19,-0.11111111111111116 L23.125,7.388888888888889"/><path d="M25,-4.777777777777778 L28.575,-11.277777777777779"/><path d="M25,-0.7777777777777777 L28.575,5.722222222222222"/><path d="M31,-5.444444444444445 L33.75,-10.444444444444445"/><path d="M31,-1.4444444444444446 L33.75,3.5555555555555554"/></g><path d="M0,-3.5 C12,-4.5 24,-4 36,-8 C33,-1 22,4 0,3.5 Z" fill="#E8919F"/></g></g>
+      <path d="M100,42 C137,42 163,60 161,92 C160,111 149,121 141,127 C148,140 148,160 139,172 C128,185 72,185 61,172 C52,160 52,140 59,127 C51,121 40,111 39,92 C37,60 63,42 100,42 Z" fill="#FAD3DF"/>
+      <path d="M76,152 C76,138 124,138 124,152 C124,170 114,178 100,178 C86,178 76,170 76,152 Z" fill="#FFEFF4"/>
+      <path d="M64,62 C76,50 92,47 106,48" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none" opacity=".5"/>
+      <path d="M66,91 Q76,77 86,91" stroke="#2A1A4A" stroke-width="3.2" fill="none" stroke-linecap="round"/><path d="M114,91 Q124,77 134,91" stroke="#2A1A4A" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+      <ellipse cx="60" cy="106" rx="9" ry="5.5" fill="#F27FA0" opacity="0.8"/><ellipse cx="140" cy="106" rx="9" ry="5.5" fill="#F27FA0" opacity="0.8"/>
+      <path d="M88,106 q6,7 12,0 q6,7 12,0" stroke="#2A1A4A" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M0,-14 C7,-14 9,-4 8,4 C7,12 4,15 0,15 C-4,15 -7,12 -8,4 C-9,-4 -7,-14 0,-14 Z" fill="#EFAFC0" transform="translate(60 142) rotate(-30)"/><path d="M0,-14 C7,-14 9,-4 8,4 C7,12 4,15 0,15 C-4,15 -7,12 -8,4 C-9,-4 -7,-14 0,-14 Z" fill="#EFAFC0" transform="translate(140 142) rotate(30)"/>
+    </g></g></svg>`;
+(function(){
+const KEY='prepTest:'+TEST.id, app=document.getElementById('app');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const rich=s=>esc(s).replace(/\[([^\]]+)\]/g,'<u>$1</u>');
+let S=load();
+function blank(){return {stage:'welcome',timed:true,skip:{},sec:0,mod:0,path:[],ans:{},out:{},mk:{},cur:0,left:null,breakLeft:null}}
+function load(){try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&o.stage)return o}catch(e){}return blank()}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+/* module list for a section: SAT = m1 then m2easy/m2hard by the cut; ACT = mods in order */
+function modsOf(si){const sec=TEST.sections[si];if(sec.m1){const p=S.path[si];return [sec.m1,p==null?null:(p?sec.m2hard:sec.m2easy)]}return sec.mods}
+function modKey(si,mi){const sec=TEST.sections[si];if(sec.m1)return si+':'+(mi===0?'m1':(S.path[si]?'m2hard':'m2easy'));return si+':'+mi}
+function curMod(){return modsOf(S.sec)[S.mod]}
+function qid(i){return modKey(S.sec,S.mod)+':'+i}
+function isRight(q,v){if(v==null||v==='')return false;if(q.n!=null){const acc=[].concat(q.n);const x=num(v);return acc.some(a=>typeof a==='number'?Math.abs(x-a)<1e-3:String(a)===String(v).trim())}return v===q.a}
+function num(s){s=String(s).replace(/−/g,'-').replace(/\s/g,'');if(/^-?\d*\.?\d+\/\d*\.?\d+$/.test(s)){const [a,b]=s.split('/');return +a/+b}return s===''?NaN:+s}
+let tick=null;
+function stopTick(){if(tick){clearInterval(tick);tick=null}}
+function startTick(onEnd){stopTick();tick=setInterval(()=>{if(S.left==null)return;S.left--;const el=document.getElementById('tm');if(el){el.textContent=fmt(S.left);el.classList.toggle('low',S.left<=300)}if(S.left%5===0)save();if(S.left<=0){stopTick();onEnd()}},1000)}
+function fmt(s){s=Math.max(0,s|0);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
+function hero(){const d=TEST.doodles||['Practice test','Timed','Score estimate'];return `<div class="th-hero studyhero" aria-hidden="true"><div class="sb-board">
+ <span class="sb-d sb-d0" style="transform:rotate(-3deg)">${esc(d[0])}</span><span class="sb-d sb-d1" style="transform:rotate(2deg)">${esc(d[1])}</span><span class="sb-d sb-d2" style="transform:rotate(-1.5deg)">${esc(d[2])}</span>
+ <svg class="sb-graph" viewBox="0 0 100 100"><path d="M10 90H95M10 90V5"/><path d="M14 20C35 95 60 95 88 18"/></svg><div class="sb-lottie">${LOTTIE}</div><div class="sb-tray"><i></i></div></div></div>`}
+/* ---------- screens ---------- */
+function render(){stopTick();window.scrollTo(0,0);({welcome,module,review,brk,results})[S.stage]()}
+function welcome(){const started=Object.keys(S.ans).length>0||S.sec>0||S.mod>0;
+ app.innerHTML=`<div class="wrap">${hero()}<div class="card"><span class="pill">${esc(TEST.kindLabel)}</span><h1>${esc(TEST.title)}</h1>
+ <p class="muted">${TEST.intro}</p>
+ <table class="dom">${TEST.sections.map(s=>`<tr><td><b>${esc(s.name)}</b>${s.optional?' <span class="small muted">(optional)</span>':''}</td><td>${esc(s.summary)}</td></tr>`).join('')}</table>
+ ${TEST.sections.map((s,si)=>s.optional?`<label class="optin"><input type="checkbox" data-opt="${si}"${S.skip&&S.skip[si]?'':' checked'}${started?' disabled':''}> Include ${esc(s.name)}</label>`:'').join('')}
+ <h2 style="margin-top:16px">How do you want to practice?</h2>
+ <div class="row" id="mode"><button class="opt${S.timed?' sel':''}" data-t="1" style="flex:1 1 200px"><span class="k">⏱</span><span><b>Timed</b><br><span class="small muted">Real test timing. Best for a true score estimate.</span></span></button>
+ <button class="opt${!S.timed?' sel':''}" data-t="0" style="flex:1 1 200px"><span class="k">∞</span><span><b>Untimed</b><br><span class="small muted">No clock. Good for learning.</span></span></button></div>
+ <div class="row" style="margin-top:16px"><button class="btn" id="go">${started?'Resume test':'Start test'}</button>${started?'<button class="btn ghost" id="restart">Start over</button>':''}</div>
+ <p class="small muted" style="margin-top:12px">Tips: tap ✕ beside a choice to cross it out. Tap ☆ to mark a question for later. Your answers save as you go.</p>
+ <p class="fine">${esc(TEST.fine)}</p></div></div>`;
+ app.querySelectorAll('[data-opt]').forEach(c=>c.onchange=()=>{S.skip=S.skip||{};S.skip[c.dataset.opt]=!c.checked;save()});
+ app.querySelectorAll('#mode .opt').forEach(b=>b.onclick=()=>{if(started)return;S.timed=b.dataset.t==='1';save();welcome()});
+ app.querySelector('#go').onclick=()=>{if(!started){S.left=S.timed?curMod().min*60:null}S.stage='module';save();render()};
+ const r=app.querySelector('#restart');if(r)r.onclick=()=>{const t=S.timed;S=blank();S.timed=t;save();render()}}
+function module(){const M=curMod(),sec=TEST.sections[S.sec],n=M.q.length;if(S.cur>=n)S.cur=n-1;const i=S.cur,q=M.q[i],id=qid(i),v=S.ans[id],out=S.out[id]||[];
+ const modName=sec.m1?`Module ${S.mod+1}`:(M.name||'');
+ app.innerHTML=`<div class="bar"><div class="t">${esc(sec.name)}${modName?' · '+esc(modName):''}</div>${sec.ref?'<button class="tool" id="ref">Formulas</button>':''}
+  ${S.left!=null?`<span class="timer${S.left<=300?' low':''}${S.hideT?' hid':''}" id="tm">${fmt(S.left)}</span><button class="tool" id="ht">${S.hideT?'Show':'Hide'}</button>`:'<span class="timer">Untimed</span>'}</div>
+ <div class="wrap"><div class="card"><div class="qhead"><span class="qnum">${i+1}</span><span class="muted small">of ${n}</span><button class="mark${S.mk[id]?' on':''}" id="mk">${S.mk[id]?'★ Marked':'☆ Mark for review'}</button></div>
+ ${q.p?`<div class="passage${q.p.length>900?' long':''}">${rich(q.p)}</div>`:''}${q.notes?`<div class="notes"><b class="small">Notes</b><ul>${q.notes.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}
+ ${q.tbl?`<table class="ptbl"><tr>${q.tbl.head.map(h=>`<th>${esc(h)}</th>`).join('')}</tr>${q.tbl.rows.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</table>`:''}
+ <p class="stem">${rich(q.q)}</p>
+ ${q.n!=null?`<div class="typein"><input id="ti" inputmode="decimal" autocomplete="off" placeholder="Your answer" value="${v!=null?esc(v):''}"><span class="small muted">Type a number. Fractions like 3/4 are OK.</span></div>`
+  :q.o.map((o,k)=>`<div class="ch"><button class="opt${v===k?' sel':''}${out.includes(k)?' out':''}" data-k="${k}"><span class="k">${'ABCD'[k]}</span><span>${rich(o)}</span></button><button class="elim${out.includes(k)?' on':''}" data-e="${k}" aria-label="Cross out ${'ABCD'[k]}">✕</button></div>`).join('')}
+ </div></div>
+ <div class="nav"><button class="btn ghost" id="bk"${i===0?' disabled':''}>Back</button><button class="tool" id="gd">Question ${i+1} of ${n} ▴</button><button class="btn" id="nx">${i===n-1?'Review':'Next'}</button></div>`;
+ const pick=k=>{S.ans[id]=k;save();module()};
+ app.querySelectorAll('.opt[data-k]').forEach(b=>b.onclick=()=>pick(+b.dataset.k));
+ app.querySelectorAll('.elim').forEach(b=>b.onclick=()=>{const k=+b.dataset.e,o=S.out[id]||[];S.out[id]=o.includes(k)?o.filter(x=>x!==k):o.concat(k);if(S.ans[id]===k&&S.out[id].includes(k))delete S.ans[id];save();module()});
+ const ti=app.querySelector('#ti');if(ti)ti.oninput=()=>{const t=ti.value.trim();if(t)S.ans[id]=t;else delete S.ans[id];save()};
+ app.querySelector('#mk').onclick=()=>{S.mk[id]=!S.mk[id];save();module()};
+ app.querySelector('#bk').onclick=()=>{S.cur--;save();module()};
+ app.querySelector('#nx').onclick=()=>{if(i===n-1){S.stage='review'}else S.cur++;save();render()};
+ app.querySelector('#gd').onclick=()=>gridSheet(false);
+ const ht=app.querySelector('#ht');if(ht)ht.onclick=()=>{S.hideT=!S.hideT;save();module()};
+ const rf=app.querySelector('#ref');if(rf)rf.onclick=refSheet;
+ if(S.left!=null)startTick(endModule)}
+function gridHtml(){const M=curMod();return `<div class="grid">${M.q.map((q,k)=>{const id=qid(k);return `<button data-g="${k}" class="${S.ans[id]!=null?'ans':''}${S.mk[id]?' mk':''}${k===S.cur&&S.stage==='module'?' cur':''}">${k+1}</button>`}).join('')}</div>
+ <p class="small muted">Solid = answered. Dashed = not answered. Orange dot = marked.</p>`}
+function gridSheet(){const d=document.createElement('div');d.className='sheet';d.innerHTML=`<div class="card"><h2>Jump to a question</h2>${gridHtml()}<button class="btn ghost" id="cl">Close</button></div>`;
+ document.body.appendChild(d);d.onclick=e=>{if(e.target===d)d.remove()};d.querySelector('#cl').onclick=()=>d.remove();
+ d.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{S.cur=+b.dataset.g;S.stage='module';save();d.remove();render()})}
+function refSheet(){const d=document.createElement('div');d.className='sheet';d.innerHTML=`<div class="card"><h2>Formulas</h2><div class="ref">${TEST.reference}</div><button class="btn ghost" id="cl" style="margin-top:12px">Close</button></div>`;
+ document.body.appendChild(d);d.onclick=e=>{if(e.target===d)d.remove()};d.querySelector('#cl').onclick=()=>d.remove()}
+function review(){const M=curMod(),n=M.q.length;let blanks=0;for(let k=0;k<n;k++)if(S.ans[qid(k)]==null)blanks++;
+ app.innerHTML=`<div class="bar"><div class="t">${esc(TEST.sections[S.sec].name)} · check your work</div>${S.left!=null?`<span class="timer${S.left<=300?' low':''}" id="tm">${fmt(S.left)}</span>`:''}</div>
+ <div class="wrap"><div class="card"><h2>Check your answers</h2><p class="muted">${blanks?`You have <b>${blanks}</b> unanswered. Wrong answers cost nothing, so put a guess on every question.`:'Every question has an answer. Nice.'} Tap a number to go back. When you submit, this part locks.</p>
+ ${gridHtml()}<div class="row"><button class="btn" id="sub">Submit this part</button><button class="btn ghost" id="bk">Back to questions</button></div></div></div>`;
+ app.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{S.cur=+b.dataset.g;S.stage='module';save();render()});
+ app.querySelector('#bk').onclick=()=>{S.stage='module';save();render()};
+ app.querySelector('#sub').onclick=endModule;
+ if(S.left!=null)startTick(endModule)}
+function nextSec(){for(let k=S.sec+1;k<TEST.sections.length;k++)if(!(S.skip&&S.skip[k]))return k;return null}
+function endModule(){stopTick();const sec=TEST.sections[S.sec];
+ if(sec.m1&&S.mod===0){let r=0;sec.m1.q.forEach((q,k)=>{if(isRight(q,S.ans[S.sec+':m1:'+k]))r++});S.path[S.sec]=r>=sec.cut?1:0}
+ const mods=modsOf(S.sec);S.cur=0;
+ if(S.mod<mods.length-1){S.mod++;S.left=S.timed?curMod().min*60:null;S.stage='module'}
+ else if(nextSec()!=null){S.sec=nextSec();S.mod=0;S.stage=TEST.sections[S.sec].brk?'brk':'module';S.left=S.timed?curMod().min*60:null;S.breakLeft=(TEST.sections[S.sec].brk||0)*60}
+ else{S.stage='results';S.done=true}
+ save();render()}
+function brk(){app.innerHTML=`<div class="wrap">${hero()}<div class="card"><h1>Break time</h1><p>Stand up, stretch, drink some water. The next part is <b>${esc(TEST.sections[S.sec].name)}</b>.</p>
+ <p style="font-size:2rem;font-weight:900" id="bt">${fmt(S.breakLeft)}</p><button class="btn" id="go">Start the next part</button></div></div>`;
+ app.querySelector('#go').onclick=()=>{stopTick();S.stage='module';save();render()};
+ tick=setInterval(()=>{S.breakLeft--;const e=document.getElementById('bt');if(e)e.textContent=fmt(S.breakLeft);if(S.breakLeft<=0){stopTick();S.stage='module';save();render()}},1000)}
+/* ---------- scoring ---------- */
+function tally(){const out=TEST.sections.map((sec,si)=>{if(S.skip&&S.skip[si])return null;const mods=modsOf(si).filter(Boolean);let r=0,n=0;const dom={};const items=[];
+  mods.forEach((M,mi)=>M.q.forEach((q,k)=>{const id=modKey(si,mi)+':'+k,v=S.ans[id],ok=isRight(q,v);n++;if(ok)r++;const d=dom[q.d]||(dom[q.d]={r:0,n:0});d.n++;if(ok)d.r++;items.push({q,v,ok,mi,k})}));
+  return {sec,r,n,dom,items,hard:sec.m1?S.path[si]===1:null}}).filter(Boolean);return out}
+function estimate(t){return TEST.score(t)}
+function results(){const T=tally(),E=estimate(T);if(!S.sent){S.sent=true;save();try{window.parent.postMessage({type:'stratlearn:complete',lang:'en'},location.origin)}catch(e){}}
+ const weak=[];T.forEach(t=>Object.entries(t.dom).forEach(([d,x])=>{if(x.r/x.n<.7&&TEST.courses[d])weak.push([x.r/x.n,d,TEST.courses[d]])}));weak.sort((a,b)=>a[0]-b[0]);
+ app.innerHTML=`<div class="wrap">${hero()}<div class="card"><span class="pill">${esc(TEST.kindLabel)}</span><h1>Your results</h1>
+ <div class="score">${E.boxes.map(b=>`<div><span class="small muted">${esc(b[0])}</span><b>${esc(b[1])}</b><span class="small muted">${esc(b[2]||'')}</span></div>`).join('')}</div>
+ <p class="small muted">${esc(E.note)}</p>
+ <h2 style="margin-top:14px">By skill</h2><table class="dom"><tr><th>Skill</th><th>Right</th><th></th></tr>${T.map(t=>Object.entries(t.dom).map(([d,x])=>`<tr><td>${esc(d)}</td><td>${x.r} of ${x.n}</td><td><div class="meter"><i style="width:${Math.round(x.r/x.n*100)}%"></i></div></td></tr>`).join('')).join('')}</table>
+ ${weak.length?`<h2 style="margin-top:14px">Study next</h2><p class="small muted">Your ${Math.min(3,weak.length)===1?'weakest skill':'weakest skills'}, with the courses that teach ${weak.length===1?'it':'them'}.</p>${weak.slice(0,3).map(w=>`<p style="margin:10px 0 2px"><b>${esc(w[1])}</b></p><ul style="margin:0">${w[2].map(c=>`<li>${esc(c)}</li>`).join('')}</ul>`).join('')}`:'<p><b>Strong across the board.</b> Keep practicing with full timed tests.</p>'}
+ <div class="row" style="margin-top:14px"><button class="btn" id="fin">Finish</button><button class="btn ghost" id="rvb">Review every question</button></div>
+ <div id="rv"></div><p class="fine">${esc(TEST.fine)}</p></div></div>`;
+ app.querySelector('#fin').onclick=()=>{try{window.parent.postMessage({type:'stratlearn:finished'},location.origin)}catch(e){}};
+ app.querySelector('#rvb').onclick=()=>{const box=app.querySelector('#rv');box.innerHTML=T.map(t=>`<h2 style="margin-top:18px">${esc(t.sec.name)}</h2>`+t.items.map((x,j)=>{const q=x.q;
+   const yours=x.v==null||x.v===''?'No answer':(q.n!=null?String(x.v):'ABCD'[x.v]);const right=q.n!=null?[].concat(q.n).map(String).join(' or '):'ABCD'[q.a];
+   return `<div class="rv ${x.ok?'ok':'no'}"><div class="yo">${j+1}. ${x.ok?'Correct':'Missed'} · yours: ${esc(yours)} · answer: ${esc(right)}</div>${q.p?`<div class="passage small">${rich(q.p)}</div>`:''}<p><b>${rich(q.q)}</b></p>${q.o?`<p class="small">${q.o.map((o,k)=>`${'ABCD'[k]}) ${rich(o)}`).join('<br>')}</p>`:''}<p class="small muted">${rich(q.why)}</p></div>`}).join('')).join('')}}
+render();
+})();
+</script></body></html>
