@@ -22,7 +22,7 @@ export type LearnItem = {
 
 /** "front-desk" -> "Front desk" (pack role paths). */
 const pathLabel = (p: string) =>
-  p.replace(/-/g, " ").replace(/\bhr\b/, "HR").replace(/^./, (c) => c.toUpperCase());
+  p.replace(/-/g, " ").replace(/\bhr\b/, "HR").replace(/\b(act|sat)\b/g, (m) => m.toUpperCase()).replace(/^./, (c) => c.toUpperCase());
 
 /** Where a course card goes: straight in, or through the team switch for another team's course. */
 const playHref = (i: LearnItem) =>

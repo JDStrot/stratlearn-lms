@@ -347,7 +347,16 @@
   "prep-making-inferences",
   "prep-words-in-context",
   "prep-structure-paired-passages",
-  "prep-reading-long-passages"
+  "prep-reading-long-passages",
+  "prep-logs-sequences-complex",
+  "prep-matrices-vectors",
+  "prep-unit-circle-trig-graphs",
+  "prep-science-charts-graphs",
+  "prep-science-experiments",
+  "prep-science-conflicting-viewpoints",
+  "prep-science-pacing",
+  "prep-act-essay-planning",
+  "prep-act-essay-writing"
  ],
  "packs": [
   {
@@ -2616,6 +2625,11 @@
      "prep-area-volume",
      "prep-formula-vault"
     ],
+    "act-math-extras": [
+     "prep-logs-sequences-complex",
+     "prep-matrices-vectors",
+     "prep-unit-circle-trig-graphs"
+    ],
     "grammar": [
      "prep-sentence-boundaries",
      "prep-commas-apostrophes-dashes",
@@ -2633,6 +2647,16 @@
      "prep-words-in-context",
      "prep-structure-paired-passages",
      "prep-reading-long-passages"
+    ],
+    "act-science": [
+     "prep-science-charts-graphs",
+     "prep-science-experiments",
+     "prep-science-conflicting-viewpoints",
+     "prep-science-pacing"
+    ],
+    "act-essay": [
+     "prep-act-essay-planning",
+     "prep-act-essay-writing"
     ],
     "test-strategy": [
      "prep-pacing-timing",
