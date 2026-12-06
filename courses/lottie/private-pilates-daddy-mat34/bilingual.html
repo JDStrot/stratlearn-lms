@@ -140,6 +140,12 @@ h1{letter-spacing:-.01em} .mods .t b,.flip .f{font-weight:400}
 .exs ol,.exs ul{padding-left:22px;margin:4px 0}.exs li{margin:4px 0}
 .breath{background:var(--soft);border-radius:12px;padding:10px 12px;margin:0}
 .next{font-weight:600;color:var(--brand);margin:0}
+
+.word{display:flex;align-items:baseline;gap:12px;background:var(--brand);color:#fff;border-radius:14px;padding:10px 16px;margin:10px 0 6px}
+.word .eyebrow{color:#C5A8F5;margin:0}
+.word b{font-family:var(--head);font-size:30px;font-weight:400;line-height:1.1}
+.callit{border-left:4px solid #C5A8F5;padding:2px 0 2px 14px}
+.callit p{margin:4px 0;font-family:var(--head);font-size:20px;line-height:1.3;color:var(--brand)}
 </style></head>
 <body><main id="app"></main>
 <div id="privtag" role="note">Private training · Not for public use or sharing</div>
@@ -456,6 +462,49 @@ var EX=[
  next:'Stand tall. Class complete.'}
 ];
 
+/* The Original 34: concise spoken calls in the classical (Romana-lineage) voice.
+   Written fresh for Pilates Daddy; style modeled on Jesse's own notes from Romana's mat class.
+   Each call: short lines you say ON the movement, in order. Setup once, then 2 to 4 words on the beat. */
+var CALLS={
+1:['Lie down. Knees in, head up, eyes to your stomach.','Legs out long, arms long by your sides.','Pump! In with the air, two, three, four, five. Out with the air, two, three, four, five.','Lower your legs if you are able. Keep the stomach in and up.','Now relax. Knees in, head down.'],
+2:['Arms up. Chin to chest.','Roll up, one bone at a time.','Reach past your toes. Stomach in, away from your thighs.','Roll back down. Heels heavy.','Arms overhead. Again.'],
+3:['Legs up and over. Toes touch the mat behind you.','Open the legs. Roll down slowly, one vertebra at a time.','Close at the bottom. Lift and over again.','Arms press the mat. Powerhouse lifts.'],
+4:['One leg up to the ceiling, the other long and heavy.','Cross over, down, around, and stop at the top.','Circle the ceiling. Hips glued to the mat.','Reverse.'],
+5:['Sit up. Hug your shins, heels to your seat, head down.','Roll back. In with the air.','Roll up and balance. Out with the air.','Stay a little ball. Roll only to your shoulder blades.'],
+6:['Head up. One knee in, the other leg long.','Outside hand to the ankle, inside hand to the knee.','Switch! Switch!','Elbows wide. Body stays still.'],
+7:['Hug both knees in, head up.','Stretch! Arms and legs out long.','Circle the arms, hug the knees back in.','Stretch away from your center. Stomach down.'],
+8:['Sit tall. Legs open, feet flexed, arms forward.','Round forward, over a big ball. Three pulses, out with the air.','Stack back up. Tall, tall, tall.'],
+9:['Hold your ankles. Legs up in a V and balance.','Roll back. Roll up and balance.','Shoulders down. Stay in the stomach.','Stop at the shoulder blades.'],
+10:['Legs up, together.','Down to one side, around, and up the other.','Arms press the mat. Shoulders stay square.','Reverse. Control it.'],
+11:['Sit tall. Legs wide, arms out to the sides.','Twist. Saw off the little toe.','Out with the air, wring out the lungs.','Roll back up, untwist. Other side.'],
+12:['Turn over. Hands under the shoulders.','Push up. Chest lifts.','Arms out to the sides. Rock forward, rock back.','One long arc, head to toe.'],
+13:['On your elbows, chest lifted. Fists together.','Kick, kick! Change.','Hips press the mat. Thighs together.','Stomach lifts off the mat.'],
+14:['Cheek to the mat, hands clasped high on the back.','Kick, kick, kick!','Stretch the arms back. Chest lifts.','Other cheek. Again.'],
+15:['Lie back. Hands behind the head, legs long, feet flexed.','Roll up. Nose to knees.','Sit tall. Roll back halfway.','All the way down. Elbows wide.'],
+16:['Legs up, hips up. Hands support the hips.','Scissor! Change! Change!','Weight on your shoulder blades.','Long legs. Reach.'],
+17:['Hips up, legs up.','Ride the bicycle. Forward.','Big wheels. Long legs.','Reverse. Then roll down slowly.'],
+18:['Knees bent, feet flat. Lift the hips.','One leg up. Kick it to the ceiling.','Flex and lower. Hips stay level.','Change legs.'],
+19:['Sit tall. Legs together, arms out to the sides.','Twist. Twist. Out with the air.','Back to center. Grow taller.','Other side.'],
+20:['Legs up and over.','Shoot the legs up to the ceiling.','Balance. Roll down slowly, legs stay up.','Lower the legs. Again.'],
+21:['On your side. Head in your hand, legs a little forward.','Kick front, kick front.','Sweep it back. Long.','Hips stacked. Waist lifts off the mat.'],
+22:['Legs up at an angle. Arms reach to your toes.','Roll up into the V.','Balance. Roll down slowly.','Lift the arms. Hold the stomach in.'],
+23:['Sit back on your hands, legs up together.','Circle the legs. Down, around, and up.','Chest lifted. Shoulders down.','Reverse.'],
+24:['Turn over. Long arms, long legs.','Lift! Swim!','In with the air, five. Out with the air, five.','Reach for the far wall. Head floats.'],
+25:['Front support. Hands under the shoulders.','Push the mat away.','One leg up. Lower.','Change. Body one long piece.'],
+26:['Sit up. Hands behind you, fingers back. Lift the hips.','Kick one leg up. Lower.','Hips stay up.','Change.'],
+27:['Kneel up. One hand down, the other behind your head.','Lift the top leg. Kick front, kick back.','Long line, knee to ear.','Other side.'],
+28:['Side sit. Hand down, feet stacked.','Lift up into the side arc.','Lower and reach over.','Lift. Stretch long.'],
+29:['Sit up. Legs crossed, arms by your sides.','Roll back. Change legs.','Teaser up. Arms behind.','Fold forward. Stretch.','Roll up and again.'],
+30:['Hands through, hold the ankles. Balance.','Roll back. Clap, clap, clap.','Roll up. Clap, clap, clap.','Smile.'],
+31:['Cross the ankles, hold the feet.','Roll back. Roll forward onto the crown... gently!','Come up, change the cross.','Keep the round.'],
+32:['Turn over. Hold your ankles.','Lift the chest and the thighs.','Rock forward. Rock back.','Push the feet into the hands.'],
+33:['Legs over. One leg up to the ceiling.','Hold the other ankle.','Change. Scissor the legs.','Balance. Hold it.'],
+34:['Stand tall. Arms up.','Roll down. Walk out.','Push up! Three.','Walk back. Roll up tall.','Done. Breathe.']
+};
+EX.forEach(function(e){e.call=CALLS[e.n]});
+var WORD={1:"Pump!",2:"Peel up.",3:"Up and over.",4:"Hips still.",5:"Little ball.",6:"Switch!",7:"Stretch!",8:"Over the ball.",9:"Balance.",10:"Shoulders square.",11:"Saw!",12:"Rock.",13:"Kick, kick!",14:"Kick, kick, kick!",15:"Nose to knees.",16:"Scissor!",17:"Ride.",18:"Hips level.",19:"Grow taller.",20:"Shoot up.",21:"Kick front.",22:"Roll up.",23:"Chest lifted.",24:"Swim!",25:"Push away.",26:"Hips up.",27:"Knee to ear.",28:"Lift up.",29:"Change.",30:"Clap, clap, clap.",31:"Keep round.",32:"Rock.",33:"Change.",34:"Push up!"};
+EX.forEach(function(e){e.word=WORD[e.n]});
+
 /* Pilates Daddy · course 2: The Original 34 (classical mat). PRIVATE, Jesse only (2026-12-06).
    No figure imagery yet (Jesse: go without for now). Exercise data in mat34-data.js (EX). */
 var COURSE={
@@ -478,6 +527,8 @@ function exs(a,b){return EX.slice(a-1,b)}
 function cards(list){return list.map(function(e){return {t:'ex',e:e}})}
 function cueCards(list){var out=[];list.forEach(function(e){out.push([e.cues[0][0],'<b>'+e.name+'</b><br>'+e.cues[0][1]])});return out}
 function orderStep(list,h){return {t:'order',h:h||'Put these in classical order',items:list.map(function(e){return e.n+'. '+e.name}).map(function(s){return s.replace(/^\d+\. /,'')}),why:'Order: '+list.map(function(e){return e.n+' '+e.name}).join(' · ')}}
+function wordCards(list){return list.map(function(e){return ['"'+e.word+'"','<b>'+e.name+'</b><br>'+e.call.join(' ')]})}
+function callRecall(list){return {t:'recall',q:'Call these out loud, Romana style: set it up once, then short words on the beat.',hint:list.map(function(e){return e.name}).join(', '),a:list.map(function(e){return '<b>'+e.name+':</b> '+e.call.join(' ')}).join('<br><br>')}}
 function transRecall(list){return {t:'recall',q:'How do you transition out of each of these?',hint:list.map(function(e){return e.name}).join(', '),a:list.map(function(e){return '<b>'+e.name+' →</b> '+e.next}).join('<br>')}}
 
 var MODULES=[
@@ -486,9 +537,14 @@ var MODULES=[
    why:'The Hundred is a circulation and breathing warm-up. It sets the curl, the scoop and the breath rhythm the rest of the order depends on.'},
   {t:'read',h:'How to use this course',body:'<p>Joseph Pilates published 34 mat exercises in a set order in <i>Return to Life Through Contrology</i> (1945). The order is part of the method: each exercise prepares the body for the next, and the transitions keep the work flowing.</p><p>Every exercise card gives you:</p><ul><li><b>Goal</b>: what it is for.</li><li><b>Setup and movement</b>: how to do it.</li><li><b>Breath</b>: the classical pattern (schools vary a little; never hold the breath).</li><li><b>Cues and why</b>: words that work, and the anatomy behind them.</li><li><b>Form checks</b>: what goes wrong.</li><li><b>Modifications</b>: easier or safer options.</li><li><b>Transition</b>: how to move into the next exercise.</li></ul><p>The level tag shows where the exercise is usually taught first: Beginner, Intermediate or Advanced.</p>'},
   {t:'read',h:'The principles behind every exercise',body:'<p>Teachers after Joseph Pilates summed up his method in six principles. Use them as a checklist for any exercise:</p>',
-   terms:[['Centering','Everything starts from the powerhouse.'],['Concentration','Full attention on each movement.'],['Control','No momentum, no flopping.'],['Precision','Exact shapes and placements.'],['Breath','Full, rhythmic breathing that drives the movement.'],['Flow','Smooth movement and transitions, one exercise into the next.']]}],
+   terms:[['Centering','Everything starts from the powerhouse.'],['Concentration','Full attention on each movement.'],['Control','No momentum, no flopping.'],['Precision','Exact shapes and placements.'],['Breath','Full, rhythmic breathing that drives the movement.'],['Flow','Smooth movement and transitions, one exercise into the next.']]},
+  {t:'read',h:'How to cue: say less, on the beat',body:'<p>Romana Kryzanowska, who taught alongside Joseph Pilates and led classical teacher training for decades, cued in a few vivid words. Her classes ran on rhythm and voice, not lectures. Your own notes from her mat class:</p><div class="callit"><p>"Get down gracefully on your mat."</p><p>"Spines are flat, stomach is in and up, and powerhouse is firm."</p><p>Hundred: "In with the air, out with the air."</p><p>"Now relax out, one long piece."</p></div><p>Every card in this course has a <b>Romana cue</b> (one to three words) and a short <b>Call it</b> script in that voice.</p>',
+   terms:[['Talk less','Set it up once, then cue in one to three words. Jay Grimes, who trained with Joseph Pilates: teachers talk too much.'],['One focus','Pick the one thing that matters most this rep. One correction per exercise, or none.'],['On the beat','Say the cue just before the movement, in the rhythm of the exercise.'],['Say what to do','"Hips press the mat," not "don\'t lift your hips."'],['Look outside the body','Targets outside the body ("push the mat away," "reach for the far wall") help people learn faster than muscle names.'],['Plain words','Body parts and directions, not anatomy terms. Save anatomy for the why.'],['Shrink it','Teach a concept once, then reuse the short word: Powerhouse. Scoop. One long piece.'],['Change it if it fails','If a cue does not land after two tries, say it a new way.'],['Beginners need more','Detail early, then fewer and broader words as skill grows.']]},
+  {t:'mc',kind:'Coach\'s eye',q:'A client lifts the hips in Swimming. Which cue fits classical, concise cueing best?',opts:['"Don\'t lift your hips, you\'re using your lower back."','"Hips press the mat."','"Engage your gluteus maximus and multifidus."'],a:1,why:'Short, positive, and points at something outside the body (the mat).'},
+  {t:'mc',q:'When do you give a correction?',opts:['Constantly, every rep','Just before the movement, one thing at a time, every few reps','Only after the class'],a:1,why:'On the beat, one focus, with space for the client to work it out.'}],
  cards(exs(1,5)),
  [{t:'flip',h:'Which exercise is this cue from?',intro:'Say the exercise, then flip.',cards:cueCards(exs(1,5))},
+  {t:'flip',h:'Romana cue: which exercise?',intro:'One to three words. Name the exercise, then flip to hear the full call.',cards:wordCards(exs(1,5))},callRecall(exs(1,5)),
   {t:'mc',q:'In the Hundred, what is the breath pattern?',opts:['Inhale 5 pumps, exhale 5 pumps, 10 cycles','Inhale 2, exhale 2, 25 cycles','Hold the breath for 10 pumps'],a:0,why:'5 in, 5 out, 10 cycles = 100 pumps.'},
   {t:'mc',kind:'Coach\'s eye',q:'In Rolling Back, the client thuds and can\'t get back up. Most likely cause?',opts:['They opened the ball shape or have a flat spot in the low back','Their feet are too close to the seat','They are breathing too much'],a:0,why:'Keep the same round shape the whole time. A flat spot stops the roll.'},
   orderStep(exs(1,5)),transRecall(exs(1,5))])},
@@ -497,6 +553,7 @@ var MODULES=[
  [{t:'read',h:'Why these five belong together',body:'<p>After the warm-up, the order holds the curl (One and Double Leg Stretch), then releases the back (Spine Stretch), then adds balance and rolling (Rocker) and finally rotation with the legs (Corkscrew). Flexion, stretch, balance, rotation: a pattern you will see again and again.</p>'}],
  cards(exs(6,10)),
  [{t:'flip',h:'Which exercise is this cue from?',cards:cueCards(exs(6,10))},
+  {t:'flip',h:'Romana cue: which exercise?',intro:'One to three words. Name the exercise, then flip to hear the full call.',cards:wordCards(exs(6,10))},callRecall(exs(6,10)),
   {t:'sort',h:'Which level is usually first taught?',bins:['Beginner','Intermediate'],items:exs(6,10).map(function(e){return [e.name,e.lvl==='B'?0:1]})},
   {t:'mc',kind:'Coach\'s eye',q:'In Double Leg Stretch the head drops back every time the arms go overhead. Best fix?',opts:['Keep the gaze at the belly and reach the arms forward instead of overhead','Lift the legs higher','Hold the breath'],a:0,why:'The head follows the arms. Keep the eyes on the belly and shorten the arm reach until the curl can hold.'},
   orderStep(exs(6,10)),transRecall(exs(6,10))])},
@@ -505,6 +562,7 @@ var MODULES=[
  [{t:'read',h:'The first time you turn over',body:'<p>After ten exercises of mostly flexion, the order rotates (Saw) and then turns you onto your belly for extension (Swan, One Leg Kick, Double Kick). Then it brings you back into a deep curl (Neck Pull). Joseph Pilates balanced every direction of the spine.</p>'}],
  cards(exs(11,15)),
  [{t:'flip',h:'Which exercise is this cue from?',cards:cueCards(exs(11,15))},
+  {t:'flip',h:'Romana cue: which exercise?',intro:'One to three words. Name the exercise, then flip to hear the full call.',cards:wordCards(exs(11,15))},callRecall(exs(11,15)),
   {t:'mc',q:'In the Saw, what happens first?',opts:['Reach forward, then twist','Twist, then reach forward and saw','Lift the hips'],a:1,why:'Rotate first, then flex forward. Sit bones stay down.'},
   {t:'mc',q:'Double Kick breath and rhythm?',opts:['Exhale for three kicks, inhale to lift the chest and reach back','Inhale for the kicks, hold for the lift','Breathe once per kick'],a:0,why:'Kick, kick, kick on the exhale, then inhale to open the chest.'},
   orderStep(exs(11,15)),transRecall(exs(11,15))])},
@@ -513,6 +571,7 @@ var MODULES=[
  [{t:'read',h:'Inversions and the neck',body:'<p>Scissors, Bicycle and Jack Knife put weight up on the shoulders. The rule for all of them: <b>weight on the shoulder blades and upper arms, never the neck</b>, and no momentum.</p><p>These are advanced. Many people (osteoporosis, neck or disc problems, pregnancy) should use the lying-down modifications or skip them.</p>'}],
  cards(exs(16,20)),
  [{t:'flip',h:'Which exercise is this cue from?',cards:cueCards(exs(16,20))},
+  {t:'flip',h:'Romana cue: which exercise?',intro:'One to three words. Name the exercise, then flip to hear the full call.',cards:wordCards(exs(16,20))},callRecall(exs(16,20)),
   {t:'mc',kind:'Coach\'s eye',q:'In Shoulder Bridge the hips drop on the side of the lifted leg. What do you cue?',opts:['"Kick higher."','"Push through the standing heel and keep the hips level."','"Point the standing foot."'],a:1,why:'The standing glute and hamstring hold the pelvis level.'},
   {t:'mc',q:'Which modification fits Scissors and Bicycle for someone with a sensitive neck?',opts:['Do them lying flat with the hips on the mat','Do them faster','Put a block under the head'],a:0,why:'Remove the inversion; the hip work stays.'},
   orderStep(exs(16,20)),transRecall(exs(16,20))])},
@@ -521,6 +580,7 @@ var MODULES=[
  [{t:'read',h:'Lateral, balance, extension',body:'<p>Side Kick works the body on its side (frontal-plane stability while the leg moves front and back). Teaser is the classic balance test of the powerhouse. Hip Twist adds rotation of the legs from a supported seat. Swimming finishes with fast extension on the belly.</p>'}],
  cards(exs(21,24)),
  [{t:'flip',h:'Which exercise is this cue from?',cards:cueCards(exs(21,24))},
+  {t:'flip',h:'Romana cue: which exercise?',intro:'One to three words. Name the exercise, then flip to hear the full call.',cards:wordCards(exs(21,24))},callRecall(exs(21,24)),
   {t:'mc',kind:'Coach\'s eye',q:'In Teaser the client collapses and grips the hip flexors. Best first modification?',opts:['Tabletop Teaser (knees bent)','Do it faster','Arms overhead the whole time'],a:0,why:'Bent knees shorten the lever so the abdominals can lead.'},
   {t:'mc',q:'Swimming breath?',opts:['Inhale 5 counts, exhale 5 counts','Hold the breath','One breath per flutter'],a:0,why:'Same 5 and 5 rhythm as the Hundred.'},
   orderStep(exs(21,24)),transRecall(exs(21,24))])},
@@ -529,6 +589,7 @@ var MODULES=[
  [{t:'read',h:'Holding your own body weight',body:'<p>This block moves from front support (Leg Pull Front) to back support (Leg Pull) to side support (Side Kick Kneeling, Side Bend). The shoulder girdle and the powerhouse carry you. Then the Boomerang ties rolling, teaser and stretch into one flowing move.</p><p>Key anatomy: <b>serratus anterior</b> keeps the shoulder blades on the ribs in every support position.</p>'}],
  cards(exs(25,29)),
  [{t:'flip',h:'Which exercise is this cue from?',cards:cueCards(exs(25,29))},
+  {t:'flip',h:'Romana cue: which exercise?',intro:'One to three words. Name the exercise, then flip to hear the full call.',cards:wordCards(exs(25,29))},callRecall(exs(25,29)),
   {t:'mc',kind:'Coach\'s eye',q:'In Leg Pull Front the shoulders collapse between the hands. Cue?',opts:['"Push the mat away."','"Squeeze the shoulder blades together."','"Drop your head."'],a:0,why:'Pushing away engages serratus anterior and stops the collapse.'},
   {t:'mc',q:'Side Bend works mostly in which plane?',opts:['Sagittal','Frontal','Transverse'],a:1,why:'Side bending is frontal plane.'},
   orderStep(exs(25,29)),transRecall(exs(25,29))])},
@@ -537,6 +598,7 @@ var MODULES=[
  [{t:'read',h:'Ending with control and joy',body:'<p>The last five go from playful rolling (Seal, Crab) to a deep extension (Rocking), a balance on the shoulders (Control Balance) and finally standing up for the Push Up. Class starts on the mat and ends on your feet.</p>'}],
  cards(exs(30,34)),
  [{t:'flip',h:'Which exercise is this cue from?',cards:cueCards(exs(30,34))},
+  {t:'flip',h:'Romana cue: which exercise?',intro:'One to three words. Name the exercise, then flip to hear the full call.',cards:wordCards(exs(30,34))},callRecall(exs(30,34)),
   {t:'mc',q:'In the Seal, how many claps in each position?',opts:['1','3','5'],a:1,why:'Three claps at the top, three at the back (common classical version).'},
   {t:'mc',q:'The classical mat ends in which position?',opts:['Lying down','Seated','Standing, after the Push Up'],a:2,why:'Roll down, walk out, push up, walk back and roll up to stand.'},
   orderStep(exs(30,34)),transRecall(exs(30,34))])},
@@ -549,12 +611,13 @@ var MODULES=[
  {t:'sort',h:'Beginner or not?',intro:'Which of these belong in a typical beginner mat class?',bins:['Beginner','Later'],items:[['The Hundred',0],['Roll Over',1],['One Leg Circle',0],['Rolling Like a Ball',0],['Swan Dive',1],['Spine Stretch',0],['Jack Knife',1],['The Seal',0]]},
  {t:'mc',kind:'Coach\'s eye',q:'You skip Roll Over for a beginner. How do you move from Roll Up to One Leg Circle?',opts:['Finish the Roll Up lying down, lift one leg to the ceiling and start the circle','Stand up and lie down again','Do a Swan in between'],a:0,why:'Skipping keeps the order. Join the neighbors with the simplest clean transition.'},
  {t:'recall',q:'Say all 34 in order, out loud. Then check.',hint:'Ten at a time: warm-up five, abdominal flow, twist and extend…',a:'<ol style="columns:2;margin:0;padding-left:22px">'+EX.map(function(e){return '<li>'+e.name+'</li>'}).join('')+'</ol>'},
+ {t:'try',h:'Teach the first ten with Romana cues',time:'10 min',steps:['Set up the Hundred in one sentence, then cue it only in short words on the beat.','Go through exercises 1 to 10 out loud, using each card\'s Romana cue and call.','Each time you catch yourself explaining, cut it to three words or fewer.'],feel:'Fewer words give the body room to work. Your voice and rhythm do the rest.'},
  {t:'try',h:'Flow the first ten',time:'10 min',steps:['Do exercises 1 to 10 in order at a beginner level.','Do each transition without stopping or resetting.','Say the name of the next exercise out loud during each transition.'],feel:'The transitions are part of the workout. If you stop between exercises, the heart rate drops and the flow is lost.'}
 ]}
 ];
 
 /* ===== review deck ===== */
-var CARDS=EX.map(function(e){return [e.n+'. '+e.name,'<b>Breath:</b> '+e.breath+'<br><b>Cue:</b> '+e.cues[0][0]+'<br><b>Next:</b> '+e.next]});
+var CARDS=EX.map(function(e){return [e.n+'. '+e.name,'<b>Romana cue:</b> '+e.word+'<br><b>Breath:</b> '+e.breath+'<br><b>Cue:</b> '+e.cues[0][0]+'<br><b>Next:</b> '+e.next]});
 
 /* ===== final check ===== */
 function nameOf(n){return EX[n-1].name}
@@ -588,10 +651,14 @@ var EXAM=[
  {q:'Transition out of the Saw?',opts:['Turn over onto the belly for the Swan Dive','Lie down for the Hundred','Stand up'],a:0,why:'11 Saw → 12 Swan Dive.'},
  {q:'Transition out of Rolling Back?',opts:['Roll back once more and set down onto the back, one knee in for One Leg Stretch','Stand for the Push Up','Turn onto your side'],a:0,why:'5 Rolling Back → 6 One Leg Stretch.'},
  {q:'A beginner is not ready for Roll Over. What do you do?',opts:['Skip it and keep the rest of the order','Move it to the end','Swap it for a Swan'],a:0,why:'Skip what is not ready; never shuffle.'},
+ {q:'Which cue follows classical, concise cueing best?',opts:['"Hips press the mat."','"Stop arching your lower back so much."','"Fire your multifidus."'],a:0,why:'Short, positive and pointed at something outside the body.'},
+ {q:'How many things should you correct at once?',opts:['One','Three','Everything you see'],a:0,why:'One focus per exercise, on the beat.'},
  {q:'Which principle means "no momentum"?',opts:['Control','Flow','Centering'],a:0,why:'Control: every move is placed, not thrown.'}
 ];
 
 var SHEET='<h3>The Original 34 in order</h3><ol style="columns:2;padding-left:22px">'+EX.map(function(e){return '<li><b>'+e.name+'</b> <span class="muted">('+LVL[e.lvl]+')</span></li>'}).join('')+'</ol>'+
+ '<h3>Romana cues</h3><ol style="columns:2;padding-left:22px">'+EX.map(function(e){return '<li>'+e.name+': <b>'+e.word+'</b></li>'}).join('')+'</ol>'+
+ '<h3>How to cue</h3><ul><li>Set it up once, then one to three words on the beat.</li><li>One focus per exercise.</li><li>Say what to do, not what is wrong.</li><li>Point outside the body: the mat, the wall, the ceiling.</li><li>Plain words; anatomy is for the why.</li><li>If a cue fails twice, change it.</li></ul>'+
  '<h3>Breath and key cue</h3><ul>'+EX.map(function(e){return '<li><b>'+e.n+'. '+e.name+':</b> '+e.breath+' Cue: '+e.cues[0][0]+'</li>'}).join('')+'</ul>'+
  '<h3>Rules for every exercise</h3><ul><li>Powerhouse first, then the limbs.</li><li>Weight on the shoulder blades, never the neck.</li><li>Range is set by control.</li><li>Skip what is not ready; never shuffle the order.</li><li>Never hold the breath.</li></ul>';
 </script>
@@ -673,10 +740,12 @@ R.read=function(s){
 R.ex=function(s){var e=s.e;
   function sec(t,b){return '<div class="exs"><div class="eyebrow">'+t+'</div>'+b+'</div>'}
   return '<div class="card excard"><div class="exhead"><span class="exn">'+e.n+'</span><div><div class="eyebrow">'+e.n+' of '+EX.length+' · '+LVL[e.lvl]+' · '+e.reps+'</div><h2>'+e.name+'</h2></div></div>'+
+   (e.word?'<div class="word"><span class="eyebrow">Romana cue</span><b>'+e.word+'</b></div>':'')+
    '<p class="exgoal">'+e.goal+'</p>'+
    sec('Setup','<p>'+e.setup+'</p>')+
    sec('Movement','<ol>'+e.move.map(function(m){return '<li>'+m+'</li>'}).join('')+'</ol>')+
    sec('Breath','<p class="breath">'+e.breath+'</p>')+
+   (e.call?sec('Call it (classical style)','<div class="callit">'+e.call.map(function(c){return '<p>'+c+'</p>'}).join('')+'</div>'):'')+
    sec('Cues and why','<table class="lens">'+e.cues.map(function(c){return '<tr><th>'+c[0]+'</th><td>'+c[1]+'</td></tr>'}).join('')+'</table>')+
    sec('Form checks','<ul>'+e.form.map(function(m){return '<li>'+m+'</li>'}).join('')+'</ul>')+
    sec('Modifications','<ul>'+e.mods.map(function(m){return '<li>'+m+'</li>'}).join('')+'</ul>')+
