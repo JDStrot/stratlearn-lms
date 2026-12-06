@@ -126,7 +126,8 @@ export async function startCheckout(_prev: BuyState, f: FormData): Promise<BuySt
       {
         mode: "payment",
         // Card covers Apple Pay and Google Pay too. Instant, so access starts right away.
-        payment_method_types: ["card"],
+        // Stripe dropped payment_method_types for Checkout (API 2026-09-30); this is its replacement.
+        allowed_payment_method_types: ["card"],
         customer_email: parentEmail,
         client_reference_id: order.id,
         // Student details for Stripe: first name, last initial and plan only. Email and
