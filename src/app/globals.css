@@ -234,7 +234,8 @@ a {
 .on-dark h2 em {
   color: var(--lilac);
 }
-.on-dark a {
+/* Text links only: buttons keep their own colors (a lilac link color made .btn-light text invisible). */
+.on-dark a:not(.btn) {
   color: var(--lilac);
 }
 .on-dark .eyebrow {
@@ -250,7 +251,7 @@ a {
   color: var(--plum);
 }
 .on-dark .card em,
-.on-dark .card a,
+.on-dark .card a:not(.btn),
 .on-dark .card .eyebrow {
   color: var(--violet);
 }
