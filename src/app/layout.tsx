@@ -14,6 +14,8 @@ const sans = DM_Sans({ subsets: ["latin"], weight: ["400", "500"], variable: "--
 export const metadata: Metadata = {
   title: "STRATLEARN · My learning",
   description: "Quick, friendly training for your team, from The Strategic Learning Co.",
+  // Stop iPhones turning number ranges (400–1600) and PINs into phone links.
+  formatDetection: { telephone: false },
 };
 
 export const viewport: Viewport = {
