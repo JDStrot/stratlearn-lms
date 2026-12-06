@@ -1,26 +1,27 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Pilates Anatomy · Pilates Daddy</title><meta name="robots" content="noindex,nofollow">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;1,500;1,600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=League+Spartan:wght@500;600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
 <style>/* Pilates Daddy course player. All brand values live in :root so the
    Pilates Daddy brand guidelines can be dropped in without touching layout.
    PLACEHOLDER brand values until Jesse supplies the guidelines. */
 :root{
   /* Pilates Daddy style guide (Logo Kit 4): Deep Purple #400265, Purple #6B39B1,
-     Deep Lavender #C5A8F5, Lavender #E9E0FF. Brand body font is Clother (licensed, not on the web);
-     Jost is the closest free web match. Headlines: Playfair Display, echoing the logo serif. */
+     Deep Lavender #C5A8F5, Lavender #E9E0FF. Fonts match stratlearn.co (Jesse 2026-12-06):
+     Instrument Serif headlines, DM Sans body, League Spartan uppercase for buttons and labels. */
   --bg:#F7F3FF; --card:#FFFFFF; --ink:#1E0B2C; --muted:#5D4F6B; --line:#E3D8F7;
   --brand:#400265; --brand-ink:#FFFFFF; --accent:#6B39B1; --deep-lav:#C5A8F5; --soft:#E9E0FF;
   --good:#2F7A55; --bad:#B54434;
-  --head:"Playfair Display",Georgia,serif;
-  --body:"Jost","Futura","Century Gothic",system-ui,sans-serif;
+  --head:"Instrument Serif",Georgia,serif;
+  --body:"DM Sans",system-ui,-apple-system,sans-serif;
+  --label:"League Spartan","DM Sans",sans-serif;
   --r:18px;
 }
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--body);-webkit-text-size-adjust:100%}
 button{font:inherit;color:inherit;cursor:pointer}
 #app{max-width:760px;margin:0 auto;padding:18px 16px 120px}
-h1,h2,h3{font-family:var(--head);font-weight:600;line-height:1.15;margin:0 0 .4em}
+h1,h2,h3{font-family:var(--head);font-weight:400;line-height:1.15;margin:0 0 .4em}
 h1{font-size:clamp(30px,6vw,44px)} h2{font-size:clamp(22px,4.4vw,30px)} h3{font-size:19px}
 p{margin:.5em 0}
 .eyebrow{font:700 12px/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
@@ -123,6 +124,11 @@ h1,h2,h3{color:var(--brand)} .hero h1{color:var(--deep-lav)}
 .mods .num{background:var(--soft);color:var(--brand)}
 .why{border-left-color:var(--good)}
 @media (prefers-reduced-motion:reduce){.spot.pulse{animation:none}.flip .in{transition:none}.step{animation:none}}
+
+.eyebrow,.btn,.brandmark,.link,.chip,.lens th,.flip .f small,#privtag{font-family:var(--label)}
+.eyebrow,.btn{text-transform:uppercase;letter-spacing:.12em;font-weight:600}
+.btn{font-size:13.5px}
+h1{letter-spacing:-.01em} .mods .t b,.flip .f{font-weight:400}
 </style></head>
 <body><main id="app"></main>
 <div id="privtag" role="note">Private training · Not for public use or sharing</div>
