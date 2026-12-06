@@ -146,6 +146,20 @@ h1{letter-spacing:-.01em} .mods .t b,.flip .f{font-weight:400}
 .word b{font-family:var(--head);font-size:30px;font-weight:400;line-height:1.1}
 .callit{border-left:4px solid #C5A8F5;padding:2px 0 2px 14px}
 .callit p{margin:4px 0;font-family:var(--head);font-size:20px;line-height:1.3;color:var(--brand)}
+
+.word.reveal{width:100%;border:0;cursor:pointer;text-align:left;font:inherit}
+.word.reveal .val{display:none}.word.reveal.on .val{display:inline}.word.reveal.on .hid{display:none}
+.word.reveal .hid{font-family:var(--label);font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#E9E0FF}
+.callit .ph{margin:10px 0 2px;color:var(--accent)}
+.callit p.in{animation:callin .35s ease}
+@keyframes callin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.btn.small{padding:9px 16px;font-size:12px}
+.pacer{display:flex;align-items:center;gap:18px;margin-top:12px;padding:14px;border:1px solid var(--line);border-radius:16px;background:#fff}
+.orb{flex:0 0 auto;width:88px;height:88px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 35% 35%,#E9E0FF,#C5A8F5 60%,#6B39B1);transform:scale(.55);transition:transform 1s linear,background .4s}
+.orb.out{background:radial-gradient(circle at 35% 35%,#C5A8F5,#6B39B1 60%,#400265)}
+.orb span{font-family:var(--head);font-size:30px;color:#fff}
+.pacinfo{flex:1;min-width:0}.pacw{min-height:22px;margin-bottom:8px}
+.pacbar{height:6px;border-radius:6px;background:var(--soft);overflow:hidden;margin-bottom:10px}.pacbar i{display:block;height:100%;width:0;background:var(--accent);transition:width .6s linear}
 </style></head>
 <body><main id="app"></main>
 <div id="privtag" role="note">Private training · Not for public use or sharing</div>
@@ -155,7 +169,7 @@ h1{letter-spacing:-.01em} .mods .t b,.flip .f{font-weight:400}
 var COURSE={
   id:'private-pilates-daddy-anatomy', brand:'Pilates Daddy', series:'Pilates Daddy · Course 1',
   title:'Pilates Anatomy', minutes:45, pass:80,
-  intro:'The anatomy that actually shows up on the mat and the Reformer. Every structure is tied to real exercises, real cues and the faults you will see, so you can feel it in your own body and explain it to anyone.',
+  intro:'The anatomy that actually shows up on the mat. Every structure is tied to real exercises, real cues and the faults you will see, so you can feel it in your own body and explain it to anyone.',
   goals:[
     'Name the planes and joint actions inside any Pilates exercise',
     'Find neutral spine and neutral pelvis, and know when to imprint',
@@ -173,23 +187,23 @@ var MODULES=[
  {t:'mc',kind:'Take a guess first',q:'In the Saw, you twist to reach toward the opposite foot. Which plane is the twist in?',opts:['Sagittal','Frontal','Transverse'],a:2,
   why:'Twisting is rotation, and rotation happens in the <b>transverse</b> plane. Guessing before you learn makes the answer stick better, even when the guess is wrong.'},
  {t:'read',h:'Start from anatomical position',body:'<p>Every anatomy word is measured from one starting shape: standing tall, feet forward, arms by your sides, palms facing forward. That is <b>anatomical position</b>. It does not matter if you are lying on the mat. The words stay the same.</p><p>Pilates also names the body\'s <b>orientation</b>, which is how you are placed against gravity. Orientation changes which muscles have to work.</p>',
-  terms:[['Supine','Lying on your back: Hundred, Roll Up, Footwork.'],['Prone','Lying on your front: Swan, Swimming, Single Leg Kick.'],['Side-lying','On your side: Side Kick series.'],['Seated','Sitting up: Spine Stretch Forward, Saw, Spine Twist.'],['Kneeling','On the knees: Kneeling Arm series on the Reformer.'],['Quadruped','Hands and knees: Cat Stretch, prep for Leg Pull.']]},
+  terms:[['Supine','Lying on your back: Hundred, Roll Up, Leg Circles.'],['Prone','Lying on your front: Swan, Swimming, Single Leg Kick.'],['Side-lying','On your side: Side Kick series.'],['Seated','Sitting up: Spine Stretch Forward, Saw, Spine Twist.'],['Kneeling','On the knees: Side Kick Kneeling, Mermaid.'],['Quadruped','Hands and knees: Cat Stretch, prep for Leg Pull.']]},
  {t:'read',h:'Direction words you will hear in cues',body:'<p>These pairs show up in every anatomy book and in many cues. Learn them as opposites.</p>',
   terms:[['Anterior / posterior','Front / back. "Anterior pelvic tilt" = the front of the pelvis tips forward.'],['Superior / inferior','Toward the head / toward the feet.'],['Medial / lateral','Toward the midline / away from it. Lateral breathing = breath into the sides.'],['Proximal / distal','Closer to / farther from the trunk. Move from proximal to distal: center first, then limbs.'],['Superficial / deep','Near the skin / farther in. Transversus abdominis is the deepest abdominal.'],['Ipsilateral / contralateral','Same side / opposite side. Criss-Cross uses both.']]},
- {t:'read',h:'The three planes',body:'<p>A plane is the flat surface a movement travels along. If you can name the plane, you can usually name the joint action.</p><ul><li><b>Sagittal</b> splits you into left and right. Moves go forward and back: flexion and extension. Hundred, Roll Up, Swan, Footwork, Teaser.</li><li><b>Frontal</b> splits you into front and back. Moves go side to side: abduction, adduction and side bending. Side Kick up and down, Mermaid, Side Bend.</li><li><b>Transverse</b> splits you into top and bottom. Moves turn: rotation. Saw, Spine Twist, Criss-Cross, Corkscrew.</li></ul><p>Most classical work lives in the sagittal plane. That is why Pilates teachers add rotation and side bending on purpose.</p>'},
+ {t:'read',h:'The three planes',body:'<p>A plane is the flat surface a movement travels along. If you can name the plane, you can usually name the joint action.</p><ul><li><b>Sagittal</b> splits you into left and right. Moves go forward and back: flexion and extension. Hundred, Roll Up, Swan, Teaser.</li><li><b>Frontal</b> splits you into front and back. Moves go side to side: abduction, adduction and side bending. Side Kick up and down, Mermaid, Side Bend.</li><li><b>Transverse</b> splits you into top and bottom. Moves turn: rotation. Saw, Spine Twist, Criss-Cross, Corkscrew.</li></ul><p>Most classical work lives in the sagittal plane. That is why Pilates teachers add rotation and side bending on purpose.</p>'},
  {t:'sort',h:'Which plane is the main movement in?',bins:['Sagittal','Frontal','Transverse'],items:[
    ['Roll Up',0,'Spine flexes forward, then extends back down.'],
    ['Mermaid (side reach)',1,'Side bending is frontal plane.'],
    ['Spine Twist',2,'Rotation of the trunk.'],
    ['Swan',0,'Spine extension, forward and back.'],
    ['Side Kick: leg lifts up and down',1,'Hip abduction and adduction.'],
-   ['Reformer Footwork',0,'Hips, knees and ankles bend and straighten.'],
+   ['Shoulder Bridge',0,'Hip extension lifts the pelvis.'],
    ['Criss-Cross',2,'Trunk rotation while the legs flex and extend.']],
   why:'Some exercises mix planes (Single Leg Circles, Corkscrew). We call those multiplanar.'},
  {t:'read',h:'Joint actions, in plain words',body:'<p>Joints do a small set of things. Pair each action with its opposite.</p>',
-  terms:[['Flexion / extension','Bend / straighten, usually closing or opening the front angle. Roll Up = spinal flexion. Swan = spinal extension.'],['Abduction / adduction','Away from / toward the midline. Side Kick lift = hip abduction. Squeezing the Magic Circle between the legs = adduction.'],['Internal / external rotation','Turning in / out around the bone\'s long axis. Pilates V stance = hip external rotation.'],['Lateral flexion','Side bending of the spine. Mermaid, Side Bend.'],['Circumduction','A cone-shaped circle that blends all of the above. Single Leg Circles.'],['Plantar flexion / dorsiflexion','Point / flex the foot. Footwork on toes vs heels.']]},
+  terms:[['Flexion / extension','Bend / straighten, usually closing or opening the front angle. Roll Up = spinal flexion. Swan = spinal extension.'],['Abduction / adduction','Away from / toward the midline. Side Kick lift = hip abduction. Squeezing the Magic Circle between the legs = adduction.'],['Internal / external rotation','Turning in / out around the bone\'s long axis. Pilates V stance = hip external rotation.'],['Lateral flexion','Side bending of the spine. Mermaid, Side Bend.'],['Circumduction','A cone-shaped circle that blends all of the above. Single Leg Circles.'],['Plantar flexion / dorsiflexion','Point / flex the foot. Pointed feet in Teaser, flexed in Spine Stretch.']]},
  {t:'read',h:'How muscles work: three kinds of contraction',body:'<p>A muscle can work while it shortens, lengthens or stays the same length. Pilates trains all three, and the lengthening kind is where control lives.</p><ul><li><b>Concentric</b> (shortening): abdominals curling you up in the Roll Up.</li><li><b>Eccentric</b> (lengthening under load): abdominals lowering you back down, one vertebra at a time. This is usually the harder, more controlled half.</li><li><b>Isometric</b> (holding): abdominals holding the head and shoulders up in the Hundred.</li></ul><p>Two more words: the <b>prime mover</b> (agonist) does the job, and the <b>stabilizer</b> holds the rest still so the job can happen. In Pilates the stabilizers matter as much as the movers.</p>'},
- {t:'read',h:'Open chain and closed chain',body:'<p>If the hand or foot is free to move through space, it is <b>open chain</b>. If it pushes against something that does not move away freely, it is <b>closed chain</b>.</p><ul><li>Open chain: Single Leg Circles, Side Kicks, the arms in the Hundred.</li><li>Closed chain: Reformer Footwork (feet on the bar), Plank and Long Stretch (hands on the bar), Elephant.</li></ul><p>Closed chain work loads joints from end to end and builds stability around them. Open chain work tests whether the trunk can stay still while a limb moves. Pilates calls that skill <b>dissociation</b>.</p>'},
+ {t:'read',h:'Open chain and closed chain',body:'<p>If the hand or foot is free to move through space, it is <b>open chain</b>. If it pushes against something that does not move away freely, it is <b>closed chain</b>.</p><ul><li>Open chain: Single Leg Circles, Side Kicks, the arms in the Hundred.</li><li>Closed chain: Leg Pull Front and Push Up (hands on the mat), Shoulder Bridge (feet on the mat).</li></ul><p>Closed chain work loads joints from end to end and builds stability around them. Open chain work tests whether the trunk can stay still while a limb moves. Pilates calls that skill <b>dissociation</b>.</p>'},
  {t:'mc',q:'In the Roll Up, which contraction controls the roll back down to the mat?',opts:['Concentric abdominals','Eccentric abdominals','Isometric hip flexors'],a:1,
   why:'Lowering against gravity while the abdominals lengthen is <b>eccentric</b>. If someone drops the last part of the roll down, their eccentric control ran out.'},
  {t:'try',h:'Feel the three planes',time:'2 min',steps:['Stand tall. Nod your head yes three times. That is the sagittal plane.','Tip your ear toward your shoulder, both sides. That is the frontal plane.','Shake your head no three times. That is the transverse plane.','Now lift one arm forward, then out to the side, then circle it.'],
@@ -221,7 +235,7 @@ var MODULES=[
    ['The upper-back lift in Swan',1,'Extend through the thoracic spine so the low back does not hinge.'],
    ['The small chin nod before the Hundred',0,'A gentle nod at the top of the neck, the start of the curl.'],
    ['Pelvic Curl (bridge) peel up from the tailbone',2,'Articulation starts in the lumbar spine.']]},
- {t:'read',h:'Articulation: one bone at a time',body:'<p><b>Articulation</b> is moving the spine segment by segment instead of as one stiff block. It spreads movement through every level, so no single spot takes all the bending.</p><p>You see it in the Roll Up, Roll Down, Pelvic Curl, Rolling Like a Ball, Roll Over, Short Spine on the Reformer and the Cadillac Roll Back.</p><p>Where people "skip" a section, there is usually a stiff segment, often the low thoracic or lumbar spine. The fix is slower movement and a smaller range, not more speed.</p>'},
+ {t:'read',h:'Articulation: one bone at a time',body:'<p><b>Articulation</b> is moving the spine segment by segment instead of as one stiff block. It spreads movement through every level, so no single spot takes all the bending.</p><p>You see it in the Roll Up, Roll Down, Pelvic Curl, Rolling Like a Ball, Roll Over and the Neck Pull.</p><p>Where people "skip" a section, there is usually a stiff segment, often the low thoracic or lumbar spine. The fix is slower movement and a smaller range, not more speed.</p>'},
  {t:'read',h:'The muscles of the back',body:'<p>Three groups control the spine from behind.</p>',
   terms:[['Erector spinae','Long muscles beside the spine. Extend the spine (Swan, Swimming) and control the spine when you bend forward.'],['Multifidus','Deep, short muscles that span a few vertebrae. Stiffen each level so articulation stays smooth. Part of the deep core.'],['Quadratus lumborum (QL)','Deep in the low back between the ribs and pelvis. Side bends and hikes the hip. Works hard in Side Bend and on the down side in Side Kicks.']]},
  {t:'mc',q:'A client does the Saw and their pelvis twists with them. What is the best cue?',opts:['"Twist further toward the foot."','"Keep both sit bones heavy and turn from the ribs."','"Arch your low back as you turn."'],a:1,
@@ -248,7 +262,7 @@ var MODULES=[
  {t:'sort',h:'Neutral or imprint?',intro:'For a typical beginner to intermediate body.',bins:['Neutral','Imprint'],items:[
    ['Pelvic Curl start position (feet on mat)',0,'Feet down, lumbar supported: work from neutral, then articulate.'],
    ['Hundred with legs extended at 45 degrees',1,'Long legs pull the pelvis into an arch; imprint keeps the low back steady.'],
-   ['Reformer Footwork',0,'Feet on the bar, closed chain: neutral pelvis.'],
+   ['Shoulder Bridge leg kicks',0,'Feet on the mat, closed chain: neutral pelvis.'],
    ['Double Leg Stretch, legs reaching low',1,'Long lever legs; imprint unless control is excellent.'],
    ['Single Leg Circles, bottom leg long on the mat',0,'Neutral and very still; the circle must not rock the pelvis.']]},
  {t:'hot',h:'The hip joint',img:'hip',w:240,intro:'A ball (head of the femur) in a deep socket (acetabulum). Stable and very mobile.',spots:[
@@ -257,8 +271,8 @@ var MODULES=[
    {x:17,y:55,n:'Greater trochanter',d:'The bony bump on the side of the upper thigh. The glute med and the deep hip rotators attach here, which is why it matters in Side Kicks and Pilates V.'},
    {x:33,y:85,n:'Femur (thigh bone)',d:'Longest bone in the body. In leg circles the femur moves in the socket while the pelvis stays still.'}]},
  {t:'read',h:'The hip muscles, by job',body:'<p>Group hip muscles by what they do. Then any exercise is easy to read.</p>',
-  terms:[['Hip flexors','Iliopsoas (psoas + iliacus), rectus femoris, TFL, sartorius. Lift the leg in front. Psoas is the only muscle that links the spine to the leg.'],['Hip extensors','Gluteus maximus and hamstrings. Push the leg back. Swan prep legs, Single Leg Kick, Shoulder Bridge, Reformer Footwork push out.'],['Hip abductors','Gluteus medius and minimus (with TFL). Lift the leg out to the side and keep the pelvis level on one leg.'],['Hip adductors','Inner thigh group. Squeeze the Magic Circle, hold the legs together in the Hundred and Teaser.'],['Deep six lateral rotators','Piriformis and five small partners behind the hip. Turn the thigh out. They create Pilates V.'],['Pelvic floor','A sling from pubic bone to tailbone. Base of the deep core (Lesson 4).']]},
- {t:'read',h:'Hip flexor takeover',body:'<p>In the Roll Up, Teaser and sit-ups, the hip flexors can lift the trunk by pulling the pelvis toward the thighs instead of the abdominals curling the spine. Signs: feet pop off the mat, the low back arches, the person "jerks" up, the front of the hip feels tight.</p><p><b>Fixes:</b> bend the knees a little, curl the head and ribs first (the abdominals start the move), use a strap or the Cadillac roll-back bar, slow the descent, and keep it smaller until the abdominals can lead.</p>'},
+  terms:[['Hip flexors','Iliopsoas (psoas + iliacus), rectus femoris, TFL, sartorius. Lift the leg in front. Psoas is the only muscle that links the spine to the leg.'],['Hip extensors','Gluteus maximus and hamstrings. Push the leg back. Swan prep legs, Single Leg Kick, Shoulder Bridge.'],['Hip abductors','Gluteus medius and minimus (with TFL). Lift the leg out to the side and keep the pelvis level on one leg.'],['Hip adductors','Inner thigh group. Squeeze the Magic Circle, hold the legs together in the Hundred and Teaser.'],['Deep six lateral rotators','Piriformis and five small partners behind the hip. Turn the thigh out. They create Pilates V.'],['Pelvic floor','A sling from pubic bone to tailbone. Base of the deep core (Lesson 4).']]},
+ {t:'read',h:'Hip flexor takeover',body:'<p>In the Roll Up, Teaser and sit-ups, the hip flexors can lift the trunk by pulling the pelvis toward the thighs instead of the abdominals curling the spine. Signs: feet pop off the mat, the low back arches, the person "jerks" up, the front of the hip feels tight.</p><p><b>Fixes:</b> bend the knees a little, curl the head and ribs first (the abdominals start the move), hold the backs of the thighs or use a strap, slow the descent, and keep it smaller until the abdominals can lead.</p>'},
  {t:'mc',q:'In Single Leg Circles the pelvis rocks side to side as the leg crosses the body. What is the anatomy behind the fix "make the circle smaller"?',opts:['The hip socket is too shallow to circle','The trunk stabilizers cannot hold the pelvis still against the leg\'s weight beyond a certain range','The hamstrings are too strong'],a:1,
   why:'This is a dissociation test: femur moves, pelvis stays. Shrink the circle to the range where the abdominals and hip stabilizers can hold the pelvis still, then grow it.'},
  {t:'try',h:'Find the neutral triangle',time:'2 min',steps:['Lie on your back, knees bent, feet flat.','Place the heels of your hands on your two ASIS points and your fingertips toward your pubic bone, making a triangle.','Tilt the pelvis so the fingertips go higher than the palms (posterior tilt), then lower (anterior tilt).','Find level: palms and fingertips on one flat plane.','Now float one foot up to tabletop without the triangle tipping.'],
@@ -276,7 +290,7 @@ var MODULES=[
    {x:50,y:72,n:'Linea alba',d:'The white line of connective tissue down the middle, where the abdominal layers meet. If it stretches and the belly "domes" when curling up, use smaller curls and draw in first.'},
    {x:34,y:66,n:'External obliques',d:'On the sides, fibers run down and in like hands in front pockets. Rotate the trunk to the opposite side and hold the front ribs down.'},
    {x:32,y:47,n:'Serratus anterior',d:'Finger-like slips on the ribs. Holds the shoulder blade flat to the ribcage (Lesson 6).'},
-   {x:37,y:31,n:'Pectoralis major',d:'Chest muscle. Pushes the arms forward and across. Works in Push-Ups and Reformer Chest Expansion holds.'},
+   {x:37,y:31,n:'Pectoralis major',d:'Chest muscle. Pushes the arms forward and across. Works in the Push Up and Leg Pull Front.'},
    {x:15,y:30,n:'Deltoid',d:'Cap of the shoulder. Lifts the arm. Reaching arms in the Hundred keep it working the whole time.'}]},
  {t:'read',h:'Four abdominal layers',body:'<p>From outside to inside:</p>',
   terms:[['1. Rectus abdominis','Vertical. Spinal flexion. Hundred curl, Roll Up, Teaser.'],['2. External obliques','Diagonal, down and in. Rotation to the opposite side, side bending, ribs down. Criss-Cross, Saw.'],['3. Internal obliques','Diagonal, up and in, under the externals. Rotation to the same side, side bending.'],['4. Transversus abdominis','Horizontal wrap. Compresses and narrows the waist, stiffens the trunk before limbs move. "Draw the navel in."']]},
@@ -305,7 +319,7 @@ var MODULES=[
  {t:'read',h:'Breathing out',img:'breathOut',w:260,cap:'Exhale: the diaphragm relaxes upward; the ribs narrow.',body:'<p>On the <b>exhale</b>, the diaphragm relaxes and rises, and the ribs fall and narrow. A quiet exhale is passive. A strong, full exhale is active: the abdominals (especially TrA and the obliques) and internal intercostals squeeze air out.</p><p>That is why a deep exhale naturally deepens the scoop. Pilates uses the exhale to help the abdominals work at the hardest point of a move.</p>'},
  {t:'read',h:'Lateral (ribcage) breathing',body:'<p>Pilates breathing sends the breath <b>into the sides and back of the ribcage</b> while the lower abdominals stay drawn in. This lets you:</p><ul><li>keep the trunk stable and the canister pressurized while still breathing fully,</li><li>move the thoracic spine and ribs, which are often stiff,</li><li>avoid holding your breath when a move is hard.</li></ul><p><b>Pattern of thumb:</b> exhale on the effort, inhale to prepare or to return. Exhale to curl into flexion (Roll Up, Chest Lift). Inhale to lift into extension (Swan rise), because the inhale lifts and opens the chest. Patterns differ between schools; the main rule is: never hold your breath.</p>'},
  {t:'read',h:'The breath map of the Hundred',body:'<p>The Hundred is a breathing exercise first.</p><ul><li>Curl up and hold (isometric abdominals).</li><li>Pump the arms. <b>Inhale for 5 pumps, exhale for 5 pumps.</b> 10 sets = 100.</li><li>Percussive breath: in with the air, out with the air. It warms the body and drives circulation, which is why it is the classical opener.</li></ul><p>What to watch: the belly should not push up on the inhale, the ribs should not flare, and the neck should stay soft. If the neck takes over, lower the head and keep pumping.</p>'},
- {t:'read',h:'Ribs down, not rigid',body:'<p>When the arms go overhead (Roll Up start, Teaser arms, Reformer Overhead), the front ribs tend to pop up and the back arches. That is <b>rib flare</b>.</p><p>The fix is anatomy, not willpower: exhale and let the <b>external obliques</b> draw the front ribs down toward the hip bones. Then lift the arms only as high as the ribs can stay down. Shoulder mobility and rib control are separate skills; train both.</p><p>The <b>pelvic floor</b> moves with the diaphragm: it lowers gently on the inhale and rises on the exhale. Pairing a gentle pelvic floor lift with the exhale is a natural fit.</p>'},
+ {t:'read',h:'Ribs down, not rigid',body:'<p>When the arms go overhead (Roll Up start, Teaser arms), the front ribs tend to pop up and the back arches. That is <b>rib flare</b>.</p><p>The fix is anatomy, not willpower: exhale and let the <b>external obliques</b> draw the front ribs down toward the hip bones. Then lift the arms only as high as the ribs can stay down. Shoulder mobility and rib control are separate skills; train both.</p><p>The <b>pelvic floor</b> moves with the diaphragm: it lowers gently on the inhale and rises on the exhale. Pairing a gentle pelvic floor lift with the exhale is a natural fit.</p>'},
  {t:'order',h:'Order one breath in a Chest Lift',intro:'Tap the steps in the order they happen.',items:['Inhale wide into the back and sides of the ribs to prepare','Exhale and draw the lower belly in','Keep exhaling as the head and shoulders curl up, ribs sliding toward the hips','Inhale to hold the curl without the belly pushing up','Exhale and roll down with control'],
   why:'Prepare on the inhale, move on the exhale, never hold the breath.'},
  {t:'mc',q:'A client\'s belly pushes up into a ridge every time they inhale during the Hundred. What is the anatomy?',opts:['The diaphragm pushes down and the deep abdominals are not holding, so the belly takes the pressure','Their lungs are too small','The pelvic floor is too strong'],a:0,
@@ -330,22 +344,22 @@ var MODULES=[
   terms:[['Elevation / depression','Shrug up / slide down. Upper trapezius elevates. Lower trapezius depresses.'],['Protraction / retraction','Glide apart around the ribs / squeeze together. Serratus anterior protracts. Rhomboids and middle trapezius retract.'],['Upward / downward rotation','Tilt so the socket faces up (arms overhead) / back down. Needed for every overhead reach.'],['Scapulohumeral rhythm','For every 3 degrees of arm lift, about 2 come from the arm and 1 from the shoulder blade rotating. If the blade can\'t rotate, the shoulder pinches.']]},
  {t:'hot',h:'The back of the shoulders',img:'torsoB',w:620,intro:'Back view of the trunk muscles.',spots:[
    {x:38,y:16,n:'Upper trapezius',d:'Neck to shoulder top. Elevates the shoulder blade. Often overworks: the "shoulders creep to ears" muscle in Swan and the Hundred.'},
-   {x:41,y:36,n:'Middle trapezius (with rhomboids underneath)',d:'Pulls the shoulder blades together. Reformer Rowing and Chest Expansion.'},
+   {x:41,y:36,n:'Middle trapezius (with rhomboids underneath)',d:'Pulls the shoulder blades together. Holds the chest open in Swan and Double Kick.'},
    {x:44,y:54,n:'Lower trapezius',d:'Draws the shoulder blades down and helps rotate them up. The muscle behind "slide the shoulder blades down your back".'},
    {x:28,y:35,n:'Infraspinatus (rotator cuff)',d:'One of four rotator cuff muscles. Turns the arm out and keeps the ball centered in its socket.'},
-   {x:33,y:72,n:'Latissimus dorsi',d:'Widest back muscle, from pelvis and spine to the upper arm. Pulls the arm down and back: Reformer pulling straps, Hundred arm pumps, the press-down in Teaser on the Cadillac.'},
+   {x:33,y:72,n:'Latissimus dorsi',d:'Widest back muscle, from pelvis and spine to the upper arm. Pulls the arm down and back: Hundred arm pumps, arms pressing the mat in Roll Over and Corkscrew, reaching back in Double Kick.'},
    {x:17,y:28,n:'Deltoid (back)',d:'Back of the shoulder cap. Takes the arm back and helps hold it in Leg Pull and Reverse Plank work.'}]},
- {t:'read',h:'Serratus anterior: the plank muscle',body:'<p>Serratus anterior wraps from the ribs, under the shoulder blade, to its inner edge. It holds the shoulder blade <b>flat against the ribs</b> and pushes it forward around them.</p><p>In Plank, Long Stretch, Leg Pull Front, Elephant and Push-Ups, the body hangs between the hands. If serratus doesn\'t hold, the shoulder blades <b>wing</b> (stick out) and the chest sinks between them.</p><p><b>Cue:</b> "push the floor away" or "make your upper back wide". Avoid over-squeezing the shoulder blades together in a plank.</p>'},
- {t:'read',h:'The rotator cuff: SITS',body:'<p>Four small muscles from the shoulder blade to the top of the arm bone. Together they keep the ball <b>centered in its shallow socket</b> while bigger muscles move the arm.</p><ul><li><b>S</b>upraspinatus: starts lifting the arm out to the side.</li><li><b>I</b>nfraspinatus: turns the arm out.</li><li><b>T</b>eres minor: turns the arm out.</li><li><b>S</b>ubscapularis: turns the arm in.</li></ul><p>Pilates arm work with springs (Reformer arm series, Cadillac arm springs) trains the cuff gently through range.</p>'},
+ {t:'read',h:'Serratus anterior: the plank muscle',body:'<p>Serratus anterior wraps from the ribs, under the shoulder blade, to its inner edge. It holds the shoulder blade <b>flat against the ribs</b> and pushes it forward around them.</p><p>In Plank, Leg Pull Front, Side Bend and Push-Ups, the body hangs between the hands. If serratus doesn\'t hold, the shoulder blades <b>wing</b> (stick out) and the chest sinks between them.</p><p><b>Cue:</b> "push the floor away" or "make your upper back wide". Avoid over-squeezing the shoulder blades together in a plank.</p>'},
+ {t:'read',h:'The rotator cuff: SITS',body:'<p>Four small muscles from the shoulder blade to the top of the arm bone. Together they keep the ball <b>centered in its shallow socket</b> while bigger muscles move the arm.</p><ul><li><b>S</b>upraspinatus: starts lifting the arm out to the side.</li><li><b>I</b>nfraspinatus: turns the arm out.</li><li><b>T</b>eres minor: turns the arm out.</li><li><b>S</b>ubscapularis: turns the arm in.</li></ul><p>Mat work that loads the arms (Leg Pull Front, Push Up, Side Bend) trains the cuff to hold the shoulder steady.</p>'},
  {t:'read',h:'"Shoulders down" without overdoing it',body:'<p>Classical cue: "slide the shoulder blades down your back". The aim is to stop the upper trapezius from hiking the shoulders up.</p><p>But over-depressing pulls the shoulder blades down so far they <b>can\'t rotate upward</b>, which makes overhead arms pinch. The better target is a <b>stable, neutral shoulder blade</b>: collarbones wide, neck long, blades resting flat on the ribs, free to rotate when the arms lift.</p>'},
  {t:'sort',h:'Which muscle is the main player?',bins:['Serratus anterior','Lower trapezius','Latissimus dorsi','Upper trapezius'],items:[
    ['Stopping the shoulder blades from winging in Plank',0],
-   ['Pulling the Reformer straps down to your sides',2],
+   ['Pressing the arms into the mat in Roll Over',2],
    ['Shoulders creeping up toward the ears in Swan',3],
    ['Drawing the shoulder blades down as the chest lifts in Swan',1]],
   why:'Serratus = flat blades in weight bearing. Lats = pull down. Upper trap = shrug (usually too much). Lower trap = down and stable.'},
- {t:'mc',q:'During Long Stretch on the Reformer the client\'s shoulder blades stick out and the chest sags. Best cue?',opts:['"Squeeze your shoulder blades together."','"Push the bar away and make your upper back wide."','"Lift your hips higher."'],a:1,
-  why:'Winging in weight bearing is a <b>serratus anterior</b> problem. Pushing the bar away protracts and flattens the blades onto the ribs.'},
+ {t:'mc',q:'During Leg Pull Front the client\'s shoulder blades stick out and the chest sags. Best cue?',opts:['"Squeeze your shoulder blades together."','"Push the mat away and make your upper back wide."','"Lift your hips higher."'],a:1,
+  why:'Winging in weight bearing is a <b>serratus anterior</b> problem. Pushing the mat away protracts and flattens the blades onto the ribs.'},
  {t:'try',h:'Find serratus in a wall push',time:'2 min',steps:['Stand facing a wall, hands on it at shoulder height, arms straight.','Without bending your elbows, let your chest sink toward the wall so the shoulder blades squeeze together.','Now push the wall away so the chest moves back and the shoulder blades spread around your ribs.','Repeat slowly 8 times.'],
   feel:'The push-away is serratus anterior. You should feel it on the sides of your ribs under the armpits.'},
  {t:'recall',q:'Name the six scapular movements and the four rotator cuff muscles.',a:'<b>Scapula:</b> elevation, depression, protraction, retraction, upward rotation, downward rotation.<br><b>Rotator cuff (SITS):</b> supraspinatus, infraspinatus, teres minor, subscapularis.'}
@@ -356,31 +370,31 @@ var MODULES=[
  {t:'mc',kind:'Take a guess first',q:'In Pilates V stance, where should the turnout come from?',opts:['Twisting at the knees','Rotating at the hips','Rolling the feet out'],a:1,
   why:'Turnout comes from <b>external rotation at the hip</b>, driven by the deep six rotators. The knees and feet just follow the thigh.'},
  {t:'hot',h:'Front of the legs',img:'legF',w:220,intro:'Front view of both legs.',spots:[
-   {x:26,y:24,n:'Quadriceps',d:'Four muscles on the front of the thigh. Straighten the knee. One of them (rectus femoris) also flexes the hip. Pushing out in Footwork.'},
+   {x:26,y:24,n:'Quadriceps',d:'Four muscles on the front of the thigh. Straighten the knee. One of them (rectus femoris) also flexes the hip. Straightens the leg in Shoulder Bridge kicks and Side Kick.'},
    {x:42,y:20,n:'Adductors (inner thigh)',d:'Pull the legs together. The Magic Circle squeeze, legs together in Teaser, the "zip" in Pilates V.'},
    {x:26,y:46,n:'Kneecap (patella)',d:'Sits in front of the knee, inside the quad tendon. Should track in line with the second toe.'},
    {x:33,y:63,n:'Shin (tibia)',d:'The main lower-leg bone. The front shin muscle (tibialis anterior) lifts the foot into a flex.'},
-   {x:24,y:95,n:'Foot',d:'26 bones. Point = plantar flexion; flex = dorsiflexion. Footwork trains the foot as much as the legs.'}]},
+   {x:24,y:95,n:'Foot',d:'26 bones. Point = plantar flexion; flex = dorsiflexion. Pointing and flexing on the mat trains the foot as much as the legs.'}]},
  {t:'hot',h:'Back of the legs',img:'legB',w:230,intro:'Back view of both legs.',spots:[
-   {x:24,y:12,n:'Gluteus maximus',d:'The main hip extensor. Drives Shoulder Bridge, Swan legs and the push in Footwork. Gripping it hard in every move makes the pelvis tuck.'},
+   {x:24,y:12,n:'Gluteus maximus',d:'The main hip extensor. Drives Shoulder Bridge, Swan legs and the Single Leg Kick. Gripping it hard in every move makes the pelvis tuck.'},
    {x:30,y:35,n:'Hamstrings',d:'Three muscles from the sit bone to below the knee. Extend the hip and bend the knee. Tight hamstrings limit Spine Stretch Forward, Roll Up and Teaser.'},
-   {x:27,y:60,n:'Calf (gastrocnemius and soleus)',d:'Point the foot. Heel lowers and raises in Footwork and Running on the Reformer.'},
-   {x:33,y:82,n:'Achilles tendon',d:'Joins the calf to the heel. Stretched in Footwork heel lowers.'}]},
- {t:'read',h:'The knee: a hinge that likes alignment',body:'<p>The knee mostly bends and straightens. It has only a little rotation, and only when bent. Ligaments inside and on the sides hold it, and two menisci cushion it.</p><ul><li><b>Track:</b> the kneecap lines up with the second toe in Footwork, squats and lunges.</li><li><b>Hyperextension:</b> some people\'s knees lock back past straight. In Footwork, straighten fully but stop at straight, using the quads and hamstrings together. Locking pushes the load into ligaments.</li><li><b>Pilates V:</b> the knees stay over the toes because the rotation came from the hip.</li></ul>'},
+   {x:27,y:60,n:'Calf (gastrocnemius and soleus)',d:'Point the foot. Points the feet in the Hundred, Teaser and Swimming; rises onto the toes in the Push Up.'},
+   {x:33,y:82,n:'Achilles tendon',d:'Joins the calf to the heel. Stretched when you flex the foot in Spine Stretch and Saw.'}]},
+ {t:'read',h:'The knee: a hinge that likes alignment',body:'<p>The knee mostly bends and straightens. It has only a little rotation, and only when bent. Ligaments inside and on the sides hold it, and two menisci cushion it.</p><ul><li><b>Track:</b> the kneecap lines up with the second toe in Shoulder Bridge, squats and lunges.</li><li><b>Hyperextension:</b> some people\'s knees lock back past straight. In Shoulder Bridge kicks and Side Kick, straighten fully but stop at straight, using the quads and hamstrings together. Locking pushes the load into ligaments.</li><li><b>Pilates V:</b> the knees stay over the toes because the rotation came from the hip.</li></ul>'},
  {t:'read',h:'Pilates V and the deep six',body:'<p>Classical Pilates stance: heels together, toes a small fist-width apart. The <b>deep six lateral rotators</b> (piriformis, gemellus superior and inferior, obturator internus and externus, quadratus femoris) sit behind the hip and turn the thigh out from the socket.</p><p>Pair it with the inner thighs squeezing toward each other and the back of the legs engaging, and you have the "wrap and zip" of Pilates stance: it connects the legs to the powerhouse.</p><p>Small V, not a ballet turnout. If the knees twist or the feet roll in, the V is too wide.</p>'},
- {t:'read',h:'The feet on the Footwork bar',body:'<p>Reformer Footwork is closed chain leg work. Each foot position changes the emphasis:</p>',
-  terms:[['Toes (Pilates V)','Balls of the feet, heels together. Deep rotators, adductors, calves holding high heels.'],['Arches','Bar under the arches, parallel. Middle of the foot; good for knee tracking.'],['Heels','Bar under the heels, feet flexed. More hamstrings and glutes on the push.'],['Heel lowers / raises','Legs straight, drop heels under the bar, lift high. Calves eccentric and concentric, Achilles stretch.'],['Prances','Alternate heels through the foot. Foot articulation and calf control.'],['Tendon stretch (wide or narrow)','Inner and outer leg balance; track knees over toes.']]},
+ {t:'read',h:'Feet on the mat',body:'<p>The mat uses three foot shapes. Each one changes what the legs do:</p>',
+  terms:[['Point','Long through the top of the foot, toes reaching. Calves work; used in the Hundred, Teaser, Swimming. Point from the ankle, not by curling the toes.'],['Flex','Heel reaches away, toes toward the knees. Stretches the calves and hamstrings; used in Spine Stretch, Saw, Neck Pull, Side Kick.'],['Pilates V','Heels together, toes a small fist apart. Deep rotators and adductors hold the legs together; used in the Hundred, Roll Up, Teaser.'],['Feet flat, hip wide','Closed chain. Used in Shoulder Bridge: push through the heels to bring in glutes and hamstrings.']]},
  {t:'sort',h:'Which muscle group leads?',bins:['Quadriceps','Hamstrings','Glutes','Calves','Adductors'],items:[
-   ['Straightening the knees as the carriage goes out in Footwork',0],
+   ['Straightening the knee in the Shoulder Bridge kick',0],
    ['Squeezing the Magic Circle between the ankles',4],
-   ['Heel raises on the Footwork bar',3],
+   ['Rising onto the toes in the Push Up walk-out',3],
    ['Lifting the hips in Shoulder Bridge',2],
    ['Limiting how far you reach in Spine Stretch Forward',1]]},
- {t:'mc',q:'In Footwork the knees snap back and lock every time the legs straighten. What do you cue?',opts:['"Push harder."','"Stop at straight; keep the backs of the legs working."','"Bend your knees more at the end."'],a:1,
+ {t:'mc',q:'In Shoulder Bridge kicks and Side Kick the knee snaps back and locks every time the leg straightens. What do you cue?',opts:['"Push harder."','"Stop at straight; keep the backs of the legs working."','"Bend your knees more at the end."'],a:1,
   why:'Hyperextension loads the ligaments. Co-contracting the hamstrings with the quads stops the knee at straight, so the muscles carry the load.'},
  {t:'try',h:'Find Pilates V from the hip',time:'2 min',steps:['Stand with heels together and feet parallel.','Without moving your feet, gently turn your thighs out until you feel the back of the hips work.','Now let the toes open a small fist-width as the thighs turn.','Lightly zip the inner thighs and heels together and stand tall.'],
   feel:'The work is high in the back of the hip, not in the knees. If your knees twist, reduce the V.'},
- {t:'recall',q:'Where does the turnout in Pilates V come from, and which three foot positions are in basic Footwork?',a:'Turnout comes from <b>external rotation at the hip</b> (deep six rotators), not the knee or foot.<br>Footwork positions include <b>toes in Pilates V, arches, heels</b> (plus heel lowers, prances and tendon stretch).'}
+ {t:'recall',q:'Where does the turnout in Pilates V come from, and which three foot shapes does the mat use?',a:'Turnout comes from <b>external rotation at the hip</b> (deep six rotators), not the knee or foot.<br>The mat uses <b>point, flex and Pilates V</b> (plus feet flat for Shoulder Bridge).'}
 ]},
 
 /* ================= 8. ANATOMY LENS ================= */
@@ -392,8 +406,8 @@ var MODULES=[
  {t:'lens',h:'Swan',rows:[['Orientation','Prone'],['Plane','Sagittal'],['Spine','Extension, mostly thoracic'],['Movers','Erector spinae and multifidus; glutes and hamstrings for the legs'],['Stabilizers','Abdominals lift off the mat to support the low back; lower trapezius and serratus set the shoulders'],['Fault → fix','Low back pinches → lengthen first, lift the belly, lift less. Shoulders up by the ears → slide the blades down, press lightly through the hands, look slightly down.']]},
  {t:'lens',h:'Saw',rows:[['Orientation','Seated, legs wide'],['Plane','Transverse (twist) then sagittal (reach forward)'],['Spine','Rotation, then flexion'],['Movers','Obliques rotate; abdominals and erectors control the forward reach'],['Stabilizers','Both sit bones heavy; adductors and hamstrings anchor the legs'],['Fault → fix','Pelvis turns → keep the sit bones level and turn from the ribs. Rounding before twisting → sit taller first, then twist, then reach.']]},
  {t:'lens',h:'Side Kick (front and back)',rows:[['Orientation','Side-lying'],['Plane','Sagittal for the kick front and back'],['Spine','Neutral, long'],['Movers','Hip flexors kick front; glutes and hamstrings sweep back'],['Stabilizers','Obliques and QL keep the waist lifted off the mat; glute med holds the top leg at hip height'],['Fault → fix','Rolling forward or back → stack the hips and shoulders, make the kick smaller. Low back arches on the back kick → shorter range, abs on.']]},
- {t:'lens',h:'Teaser',rows:[['Orientation','Supine to a V-sit balance'],['Plane','Sagittal'],['Spine','Flexion lower spine; long upper spine'],['Movers','Abdominals curl the trunk; hip flexors hold the legs up'],['Stabilizers','Adductors zipped; lats and lower trap reach the arms without lifting the shoulders'],['Fault → fix','Collapses back or grips hip flexors → bend the knees (tabletop Teaser), one leg down, or Cadillac assist.']]},
- {t:'lens',h:'Long Stretch (Reformer)',rows:[['Orientation','Plank, hands on the bar, feet on the headrest'],['Plane','Sagittal (shoulder flexion and extension)'],['Spine','Neutral'],['Movers','Shoulder flexors and lats move the carriage'],['Stabilizers','Serratus holds the blades flat; abdominals and glutes keep a straight line'],['Fault → fix','Sagging hips → abdominals and glutes on, shorter range. Winging → push the bar away, upper back wide.']]},
+ {t:'lens',h:'Teaser',rows:[['Orientation','Supine to a V-sit balance'],['Plane','Sagittal'],['Spine','Flexion lower spine; long upper spine'],['Movers','Abdominals curl the trunk; hip flexors hold the legs up'],['Stabilizers','Adductors zipped; lats and lower trap reach the arms without lifting the shoulders'],['Fault → fix','Collapses back or grips hip flexors → bend the knees (tabletop Teaser), one leg down, or hands behind the thighs.']]},
+ {t:'lens',h:'Leg Pull Front',rows:[['Orientation','Front support (plank), hands on the mat'],['Plane','Sagittal (hip extension of the lifted leg)'],['Spine','Neutral'],['Movers','Glutes and hamstrings lift the leg'],['Stabilizers','Serratus holds the blades flat; abdominals and the standing-leg glute keep a straight line'],['Fault → fix','Sagging hips → abdominals and glutes on, smaller lift. Winging → push the mat away, upper back wide.']]},
  {t:'mc',kind:'Coach\'s eye',q:'During Double Leg Stretch, the low back lifts off the mat every time the legs reach out. What is happening and what do you change?',opts:['Hamstrings are tight; stretch them first','Long legs pull the pelvis into anterior tilt faster than the abdominals can hold it: reach the legs higher and imprint','The arms are too heavy; keep them still'],a:1,
   why:'Leg weight acts as a long lever on the pelvis. Raise the angle of the legs until the abdominals can hold the pelvis steady.'},
  {t:'mc',kind:'Coach\'s eye',q:'In Shoulder Bridge the client feels it mostly in the hamstrings and they cramp. What is the likely fix?',opts:['Feet closer to the hips, and drive through the heels while thinking "lift from the glutes"','Feet further away and push through the toes','Hold the breath to push harder'],a:0,
@@ -408,12 +422,12 @@ var MODULES=[
 
 /* ===== review deck (all lessons) ===== */
 var CARDS=[
- ['Sagittal plane','Forward and back. Flexion and extension. Hundred, Roll Up, Swan, Footwork.'],
+ ['Sagittal plane','Forward and back. Flexion and extension. Hundred, Roll Up, Swan.'],
  ['Frontal plane','Side to side. Abduction, adduction, side bending. Mermaid, Side Kick lift.'],
  ['Transverse plane','Turning. Rotation. Saw, Spine Twist, Criss-Cross.'],
  ['Eccentric contraction','Muscle lengthens under load. Rolling down with control.'],
  ['Isometric contraction','Muscle holds. The curl in the Hundred.'],
- ['Closed chain','Hand or foot pushes on something fixed. Footwork, Plank, Long Stretch.'],
+ ['Closed chain','Hand or foot pushes on something fixed. Shoulder Bridge, Leg Pull Front, Push Up.'],
  ['Spine regions','Cervical 7, thoracic 12, lumbar 5, sacrum, coccyx.'],
  ['Neutral spine','The natural curves present: not flattened, not exaggerated.'],
  ['Lumbar rotation','Very little, about 5 to 10 degrees total. Rotate from the thoracic spine.'],
@@ -438,7 +452,7 @@ var CARDS=[
  ['Rotator cuff (SITS)','Supraspinatus, infraspinatus, teres minor, subscapularis.'],
  ['Scapulohumeral rhythm','About 2:1, arm to shoulder blade, when lifting the arm.'],
  ['Knee tracking','Kneecap in line with the second toe.'],
- ['Hyperextended knees in Footwork','Stop at straight; hamstrings and quads co-contract.'],
+ ['Hyperextended knees','Stop at straight; hamstrings and quads co-contract.'],
  ['Pilates V','Heels together, small V, turnout from the hip.'],
  ['Anatomy lens','Orientation, plane, spine, movers, stabilizers, fault and fix.']
 ];
@@ -447,7 +461,7 @@ var CARDS=[
 var EXAM=[
  {q:'Which exercise mainly moves in the frontal plane?',opts:['Swan','Mermaid side bend','Saw'],a:1,why:'Side bending is frontal plane. Swan is sagittal, Saw is transverse.'},
  {q:'Rolling down from a Roll Up with control is which contraction of the abdominals?',opts:['Concentric','Eccentric','Isometric'],a:1,why:'The abdominals lengthen while controlling gravity: eccentric.'},
- {q:'Reformer Footwork is an example of:',opts:['Open chain work','Closed chain work','Isolated rotation'],a:1,why:'The feet push against the bar: closed chain.'},
+ {q:'Shoulder Bridge (feet on the mat) is an example of:',opts:['Open chain work','Closed chain work','Isolated rotation'],a:1,why:'The feet push against the mat: closed chain.'},
  {q:'A client rotates in the Spine Twist by twisting the pelvis and low back. Why is that a problem?',opts:['The lumbar spine has very little rotation, so the twist should come from the thoracic spine','The pelvis should tilt forward','Twisting is only for the neck'],a:0,why:'Lumbar facets block rotation. Anchor the pelvis and turn from the ribcage.'},
  {q:'How many vertebrae are in the thoracic spine?',opts:['5','7','12'],a:2,why:'Cervical 7, thoracic 12, lumbar 5.'},
  {q:'Which landmarks define neutral pelvis when lying on your back?',opts:['Both ASIS and the pubic bone','Belly button and sternum','Sit bones and knees'],a:0,why:'ASIS and pubic bone level, like a flat tray.'},
@@ -460,11 +474,11 @@ var EXAM=[
  {q:'During an inhale, the diaphragm:',opts:['Relaxes and rises','Contracts and flattens down','Does not move'],a:1,why:'It contracts and moves down, drawing air in.'},
  {q:'In Pilates lateral breathing, the breath goes mainly:',opts:['Into the belly, pushing it out','Into the sides and back of the ribs','Into the upper chest and shoulders'],a:1,why:'Lower belly stays engaged; ribs widen to the sides and back.'},
  {q:'Arms reach overhead and the front ribs pop up. Which muscles help draw them down?',opts:['External obliques','Upper trapezius','Hip flexors'],a:0,why:'External obliques pull the front ribs toward the pelvis.'},
- {q:'In Plank on the Reformer, the shoulder blades wing out. Which muscle needs to do more?',opts:['Serratus anterior','Upper trapezius','Biceps'],a:0,why:'Serratus holds the blades flat on the ribs. Cue "push the bar away".'},
+ {q:'In Leg Pull Front, the shoulder blades wing out. Which muscle needs to do more?',opts:['Serratus anterior','Upper trapezius','Biceps'],a:0,why:'Serratus holds the blades flat on the ribs. Cue "push the mat away".'},
  {q:'Which muscle is the main culprit when shoulders creep up to the ears?',opts:['Lower trapezius','Upper trapezius','Latissimus dorsi'],a:1,why:'Upper trapezius elevates the shoulder blades.'},
- {q:'Pulling the Reformer straps down to your sides is mainly which muscle?',opts:['Latissimus dorsi','Pectoralis minor','Gluteus medius'],a:0,why:'Lats pull the arm down and back.'},
+ {q:'Pressing the arms into the mat in Roll Over is mainly which muscle?',opts:['Latissimus dorsi','Pectoralis minor','Gluteus medius'],a:0,why:'Lats pull the arm down and back.'},
  {q:'Why is "shoulders way down" sometimes a bad cue for overhead arms?',opts:['It blocks the upward rotation the shoulder blade needs','It makes the lats too weak','It stops breathing'],a:0,why:'The blade must rotate upward for overhead reach. Aim for stable, not jammed down.'},
- {q:'In Footwork the knees lock back past straight. What do you cue?',opts:['Push harder into the lock','Stop at straight and keep the backs of the legs working','Turn the feet out wide'],a:1,why:'Co-contraction stops the knee at straight and keeps load off the ligaments.'},
+ {q:'In Shoulder Bridge kicks the knee locks back past straight. What do you cue?',opts:['Push harder into the lock','Stop at straight and keep the backs of the legs working','Turn the feet out wide'],a:1,why:'Co-contraction stops the knee at straight and keeps load off the ligaments.'},
  {q:'In Shoulder Bridge the hamstrings cramp. What helps most?',opts:['Feet farther from the hips','Feet closer to the hips and lift from the glutes','Point the toes'],a:1,why:'Feet closer lets the glutes share more of hip extension.'},
  {q:'Rolling Like a Ball: the client can\'t roll back up. What helps?',opts:['An even C-curve with no flat spots, rolling only to the shoulder blades, exhale to return','Opening the legs wide','Throwing the head forward'],a:0,why:'A flat lumbar spot stops the roll; keep the curve even and use the exhale.'},
  {q:'In Swan the low back pinches. Which cue helps most?',opts:['Lift higher and faster','Lengthen first, lift the belly off the mat and extend more through the upper back','Squeeze the glutes as hard as possible and look up'],a:1,why:'Spread extension into the thoracic spine and support the low back with the abdominals.'},
@@ -472,14 +486,14 @@ var EXAM=[
  {q:'Which is the only bony joint connecting the arm to the trunk?',opts:['Glenohumeral','Sternoclavicular','Acromioclavicular'],a:1,why:'Collarbone to breastbone: the sternoclavicular joint.'}
 ];
 
-var SHEET='<h3>Planes</h3><ul><li><b>Sagittal</b> forward/back: flexion, extension. Hundred, Roll Up, Swan, Footwork.</li><li><b>Frontal</b> side to side: abduction, adduction, side bend. Mermaid, Side Kick lift.</li><li><b>Transverse</b> turning: rotation. Saw, Spine Twist, Criss-Cross.</li></ul>'+
-'<h3>Contractions</h3><ul><li>Concentric = shortening. Eccentric = lengthening with control. Isometric = holding.</li><li>Closed chain: Footwork, Plank. Open chain: Leg Circles, Side Kicks.</li></ul>'+
+var SHEET='<h3>Planes</h3><ul><li><b>Sagittal</b> forward/back: flexion, extension. Hundred, Roll Up, Swan.</li><li><b>Frontal</b> side to side: abduction, adduction, side bend. Mermaid, Side Kick lift.</li><li><b>Transverse</b> turning: rotation. Saw, Spine Twist, Criss-Cross.</li></ul>'+
+'<h3>Contractions</h3><ul><li>Concentric = shortening. Eccentric = lengthening with control. Isometric = holding.</li><li>Closed chain: Shoulder Bridge, Leg Pull Front. Open chain: Leg Circles, Side Kicks.</li></ul>'+
 '<h3>Spine</h3><ul><li>Cervical 7 (forward curve), thoracic 12 (backward), lumbar 5 (forward), sacrum, coccyx.</li><li>Neutral = natural curves. Rotate from the thoracic spine; lumbar barely rotates.</li><li>Articulate one bone at a time; slow down at stiff spots.</li></ul>'+
 '<h3>Pelvis and hips</h3><ul><li>Neutral: both ASIS + pubic bone level.</li><li>Imprint: gentle posterior tilt by the deep abs, for long legs off the mat.</li><li>Hip flexors take over Roll Up and Teaser when the abs fade: bend knees, curl head first.</li><li>Deep six = turnout for Pilates V.</li></ul>'+
 '<h3>Powerhouse</h3><ul><li>Rectus abdominis (curl), external obliques (opposite-side turn, ribs down), internal obliques (same-side turn), TrA (wrap, "navel to spine").</li><li>Canister: diaphragm, pelvic floor, TrA, multifidus.</li><li>Scoop ≠ suck in so hard you can\'t breathe. Doming = make it smaller.</li></ul>'+
 '<h3>Breath</h3><ul><li>Inhale: diaphragm flattens down, ribs widen. Exhale: diaphragm rises, abs help.</li><li>Lateral breathing into sides and back of ribs.</li><li>Exhale on effort/flexion; inhale to prepare or to lift into extension. Never hold the breath.</li><li>Hundred: 5 in, 5 out, 10 sets.</li></ul>'+
 '<h3>Shoulders</h3><ul><li>Scapula: elevation/depression, protraction/retraction, upward/downward rotation.</li><li>Serratus = flat blades in plank. Lower trap = down and stable. Upper trap = shrug (watch it). Lats = pull down.</li><li>Rotator cuff SITS. Rhythm about 2:1.</li></ul>'+
-'<h3>Legs and feet</h3><ul><li>Quads straighten the knee; hamstrings bend the knee and extend the hip; glutes extend the hip; adductors zip.</li><li>Knee tracks over the second toe; stop at straight.</li><li>Footwork: toes in V, arches, heels, heel lowers, prances, tendon stretch.</li></ul>'+
+'<h3>Legs and feet</h3><ul><li>Quads straighten the knee; hamstrings bend the knee and extend the hip; glutes extend the hip; adductors zip.</li><li>Knee tracks over the second toe; stop at straight.</li><li>Feet: point, flex, Pilates V, feet flat for Shoulder Bridge.</li></ul>'+
 '<h3>Anatomy lens</h3><ul><li>Orientation · Plane · Spine · Movers · Stabilizers · Fault and fix.</li></ul>';
 </script>
 <script>/* Pilates Daddy course player (not Lottie). Reads COURSE, MODULES, EXAM, SHEET, IMG from course data.
@@ -530,6 +544,7 @@ function foot(){
 }
 function setReady(){ready=true;var b=document.getElementById('next');if(b)b.disabled=false}
 function step(){
+  if(typeof stopPace==='function')stopPace();
   var s=cur.steps[idx];ready=!NEEDS[s.t];
   var mi=MODULES.indexOf(cur);
   app.innerHTML=top('<button class="link" onclick="PD.home()">All lessons</button>')+
@@ -560,16 +575,38 @@ R.read=function(s){
 R.ex=function(s){var e=s.e;
   function sec(t,b){return '<div class="exs"><div class="eyebrow">'+t+'</div>'+b+'</div>'}
   return '<div class="card excard"><div class="exhead"><span class="exn">'+e.n+'</span><div><div class="eyebrow">'+e.n+' of '+EX.length+' · '+LVL[e.lvl]+' · '+e.reps+'</div><h2>'+e.name+'</h2></div></div>'+
-   (e.word?'<div class="word"><span class="eyebrow">Romana cue</span><b>'+e.word+'</b></div>':'')+
+   (e.word?'<button class="word reveal" id="wordbtn" aria-expanded="false"><span class="eyebrow">Romana cue</span><b class="hid">Tap to reveal</b><b class="val">'+e.word+'</b></button>':'')+
    '<p class="exgoal">'+e.goal+'</p>'+
    sec('Setup','<p>'+e.setup+'</p>')+
    sec('Movement','<ol>'+e.move.map(function(m){return '<li>'+m+'</li>'}).join('')+'</ol>')+
-   sec('Breath','<p class="breath">'+e.breath+'</p>')+
-   (e.call?sec('Call it (classical style)','<div class="callit">'+e.call.map(function(c){return '<p>'+c+'</p>'}).join('')+'</div>'):'')+
+   sec('Breath','<p class="breath">'+e.breath+'</p>'+(e.br?'<div class="pacer"><div class="orb" id="orb"><span id="orbc"></span></div><div class="pacinfo"><div class="pacw" id="pacw">Breathe with the circle</div><div class="pacbar"><i id="pacbar"></i></div><button class="btn small" id="pacgo">Start breathing</button></div></div>':''))+
+   (e.calls?sec('Call it (classical style)','<p class="muted" style="margin:0 0 8px">Say each line out loud, then tap for the next.</p><div class="callit" id="callit"></div><div class="row" style="gap:8px;margin-top:10px"><button class="btn small" id="callnext">Call the first line</button><button class="btn ghost small" id="callall">Show all</button></div>'):'')+
    sec('Cues and why','<table class="lens">'+e.cues.map(function(c){return '<tr><th>'+c[0]+'</th><td>'+c[1]+'</td></tr>'}).join('')+'</table>')+
    sec('Form checks','<ul>'+e.form.map(function(m){return '<li>'+m+'</li>'}).join('')+'</ul>')+
    sec('Modifications','<ul>'+e.mods.map(function(m){return '<li>'+m+'</li>'}).join('')+'</ul>')+
    sec('Transition','<p class="next">→ '+e.next+'</p>')+'</div>';
+};
+var PACE=null;
+function stopPace(){if(PACE){clearInterval(PACE);PACE=null}}
+AFTER.ex=function(s){var e=s.e;stopPace();
+  var wb=document.getElementById('wordbtn');if(wb)wb.onclick=function(){wb.classList.toggle('on');wb.setAttribute('aria-expanded',wb.classList.contains('on'))};
+  /* call-it step-through */
+  var box=document.getElementById('callit');
+  if(box){var lines=[],k=0,nb=document.getElementById('callnext');
+    [['set','Set up'],['move','Move (loop these)'],['end','Finish']].forEach(function(p){e.calls[p[0]].forEach(function(t,i){lines.push({ph:p[1],first:i===0,t:t})})});
+    function add(){var L=lines[k++];if(L.first)box.insertAdjacentHTML('beforeend','<div class="eyebrow ph">'+L.ph+'</div>');box.insertAdjacentHTML('beforeend','<p class="in">'+L.t+'</p>');
+      nb.textContent=k<lines.length?'Next line':'Done';if(k>=lines.length){nb.disabled=true;document.getElementById('callall').style.display='none'}}
+    nb.onclick=function(){if(k<lines.length)add()};
+    document.getElementById('callall').onclick=function(){while(k<lines.length)add()};}
+  /* breath pacer */
+  var go=document.getElementById('pacgo');
+  if(go){var orb=document.getElementById('orb'),oc=document.getElementById('orbc'),pw=document.getElementById('pacw'),pb=document.getElementById('pacbar');
+    var pat=e.br,maxCyc=e.n===1?10:6,ph=0,c=0,cyc=0,on=false;
+    function render(){var P=pat[ph];var f=(c+1)/P[1];var sc=P[0]==='in'?0.55+0.45*f:1-0.45*f;
+      orb.style.transform='scale('+sc.toFixed(3)+')';orb.className='orb '+P[0];oc.textContent=c+1;
+      pw.innerHTML='<b>'+(P[0]==='in'?'Inhale':'Exhale')+'</b> · '+P[2];pb.style.width=Math.round((cyc+ (ph+f)/pat.length)/maxCyc*100)+'%'}
+    function tick(){c++;if(c>=pat[ph][1]){c=0;ph++;if(ph>=pat.length){ph=0;cyc++;if(cyc>=maxCyc){stopPace();on=false;go.textContent='Again';pw.innerHTML='<b>Done.</b> '+(e.n===1?'That was 100.':'Relax.');pb.style.width='100%';orb.style.transform='scale(.55)';oc.textContent='';ph=0;c=0;cyc=0;return}}}render()}
+    go.onclick=function(){if(on){stopPace();on=false;go.textContent='Resume';return}on=true;go.textContent='Pause';orb.style.transitionDuration=(e.n===1?0.6:1)+'s';render();PACE=setInterval(tick,e.n===1?600:1000)}}
 };
 R.lens=function(s){
   return '<div class="eyebrow">Anatomy lens</div><h2>'+s.h+'</h2>'+(s.intro?'<p>'+s.intro+'</p>':'')+
