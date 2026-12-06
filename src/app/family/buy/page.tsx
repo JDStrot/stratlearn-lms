@@ -50,7 +50,7 @@ export default async function Buy({ searchParams }: { searchParams: Promise<{ pl
             <ul className="sparkle-list flex max-w-md flex-col gap-2 text-[1.02rem]">
               <li>Self-paced lessons in math, grammar, reading and test strategy</li>
               <li>Full practice tests with score estimates</li>
-              <li>{ACCESS_DAYS / 365 === 1 ? "One year" : `${ACCESS_DAYS} days`} of access, one payment, no auto-renewal</li>
+              <li>{ACCESS_DAYS / 365 === 1 ? "One year" : `${ACCESS_DAYS} days`} of access, one-time payment, not a membership, no recurring fees</li>
               <li>You see their progress and practice test scores</li>
               <li>For students 13 and older</li>
               <li>{CHARITY.percent}% of proceeds goes to <a href={CHARITY.url} target="_blank" rel="noreferrer">{CHARITY.name}</a></li>

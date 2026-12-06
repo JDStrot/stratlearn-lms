@@ -73,7 +73,7 @@ export function BuyForm({
             </button>
           ))}
         </div>
-        <p className="mt-2 text-sm text-muted">One-time payment for 1 year. No auto-renewal.</p>
+        <p className="mt-2 text-sm text-muted">One-time purchase for 1 year, not a membership. No recurring fees. All sales are final.</p>
         <p className="mt-1 text-sm text-plum">
           ♥ {charity.percent}% of proceeds goes to{" "}
           <a href={charity.url} target="_blank" rel="noreferrer">{charity.name}</a>.

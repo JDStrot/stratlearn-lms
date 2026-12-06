@@ -136,13 +136,15 @@ export default function Terms() {
         </li>
         <li>
           <strong>What you get.</strong> Access to the paths you bought (SAT, ACT or both) for one year from purchase, for
-          one student. Access can&apos;t be moved to another student. Renewing before the year ends adds a year on top.
-          Purchases are one-time payments and never renew automatically.
+          one student. Access can&apos;t be moved to another student. Each purchase is a one-time payment, not a
+          membership or subscription: there are no recurring fees, nothing renews or charges automatically, and access
+          simply ends after one year. We email you before it ends; to keep going, you can buy another year (renewing
+          before the year ends adds a year on top).
         </li>
         <li>
-          <strong>Refunds.</strong> If you&apos;re not happy, ask within [7] days of purchase for a full refund. After that,
-          purchases aren&apos;t refundable, except where the law requires. A refund ends the access it paid for; your
-          student&apos;s records stay until you delete them.
+          <strong>No refunds.</strong> All purchases are final and are not refundable, except when a student turns out to
+          be under 13 (see above) or where the law requires a refund. If a refund is made, it ends the access it paid for;
+          your student&apos;s records stay until you delete them.
         </li>
         <li>
           <strong>Giving back.</strong> STRATLEARN gives 10% of proceeds (the amount paid, less refunds) from every SAT and

@@ -9,12 +9,14 @@ import { STATUS_LABEL, isLate, type Status } from "@/lib/status";
 import { loadTeam, teamStatus } from "@/app/admin/data";
 import { statusRows, toCsv } from "@/app/admin/(console)/reports/rows";
 import { addBusinessDays } from "@/lib/trainer";
+import { sendRenewalReminders } from "@/lib/family";
 
 /**
  * Runs once a day (vercel.json, 14:00 UTC = 6-7 AM Pacific):
  *  1. reminds workers (who have an email) about training due soon or late
  *  2. tells managers about training that's been overdue too long
  *  3. emails scheduled training reports
+ *  5. Family (test prep): emails the parent before and when a student's year ends
  *  4. Ask a trainer: reminds the trainer about a question after 1 business
  *     day, and tells managers after 2 (or right away when no trainer is set)
  * Every message is written to notification_log, so nobody gets the same
@@ -39,6 +41,15 @@ export async function GET(req: NextRequest) {
   // Family orders: the student's first PIN is kept only 24 hours (for the thank-you page). Errors are fine before the 2026-12-06 migration.
   await db.from("family_orders").update({ starter_pin: null }).not("starter_pin", "is", null).lt("paid_at", new Date(Date.now() - DAY).toISOString());
 
+  // Family (test prep): renewal reminders to the parent only (30 days before access ends, and when it ends).
+  let familyRenewals = 0;
+  try {
+    familyRenewals = await sendRenewalReminders();
+  } catch (e) {
+    console.error("family renewal reminders", e);
+    await reportError({ source: "cron", message: `Family renewal reminders failed: ${e instanceof Error ? e.message : String(e)}`, path: "/api/cron/daily" });
+  }
+
   for (const org of orgs ?? []) {
     // Family (test prep) teams: no reminder, escalation or report emails. Students only get sign-in and course emails.
     if ((org as { account_type?: string }).account_type === "family") continue;
@@ -49,7 +60,7 @@ export async function GET(req: NextRequest) {
       await reportError({ source: "cron", message: `Daily job failed for team ${org.join_code}: ${e instanceof Error ? e.message : String(e)}`, path: "/api/cron/daily" });
     }
   }
-  return NextResponse.json({ ok: true, summary });
+  return NextResponse.json({ ok: true, summary, familyRenewals });
 }
 
 type Org = { id: string; name: string; join_code: string; notify_settings?: unknown; records_settings?: unknown };

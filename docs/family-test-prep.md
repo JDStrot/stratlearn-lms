@@ -1,8 +1,10 @@
 # Family accounts: SAT and ACT prep for parents to buy
 
 Parents buy, students learn. Prices: SAT $99, ACT $99, both $149 (adding the
-second test later is $50, so both still come to $149). One-time payment,
-1 year of access, no auto-renewal. 10% of proceeds goes to Students Without
+second test later is $50, so both still come to $149). One-time purchase, not a
+membership: 1 year of access, no recurring fees, nothing charged automatically.
+No refunds (Jesse, 2026-12-06), except a student found to be under 13 or where
+the law requires. 10% of proceeds goes to Students Without
 Limits (swolremote.org).
 
 ## How it works
@@ -30,7 +32,10 @@ Limits (swolremote.org).
 6. The parent's page, `/family` (sign in with an emailed link): progress,
    practice test scores, new PIN, QR code, student email, renew or add a test,
    add another student, download the student's data, delete the student.
-7. Owner portal > Family sales: sales by month and the 10% owed to the charity.
+7. Access ends by itself after a year (assignments.expires_at). The daily job
+   emails the parent (never the student) about 30 days before, and again when
+   it ends, with a link to the family page to buy another year.
+8. Owner portal > Family sales: sales by month and the 10% owed to the charity.
 
 ## Under-18 rules (every Family team)
 
