@@ -129,6 +129,17 @@ h1,h2,h3{color:var(--brand)} .hero h1{color:var(--deep-lav)}
 .eyebrow,.btn{text-transform:uppercase;letter-spacing:.12em;font-weight:600}
 .btn{font-size:13.5px}
 h1{letter-spacing:-.01em} .mods .t b,.flip .f{font-weight:400}
+
+.excard{padding:22px 20px}
+.exhead{display:flex;gap:14px;align-items:center;margin-bottom:6px}
+.exn{flex:0 0 52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--brand);color:#fff;font:400 26px/1 var(--head)}
+.exhead h2{margin:0}
+.exgoal{font-size:17px;color:var(--ink);margin:6px 0 4px}
+.exs{border-top:1px solid var(--line);padding-top:12px;margin-top:12px}
+.exs .eyebrow{margin-bottom:6px}
+.exs ol,.exs ul{padding-left:22px;margin:4px 0}.exs li{margin:4px 0}
+.breath{background:var(--soft);border-radius:12px;padding:10px 12px;margin:0}
+.next{font-weight:600;color:var(--brand);margin:0}
 </style></head>
 <body><main id="app"></main>
 <div id="privtag" role="note">Private training · Not for public use or sharing</div>
@@ -539,6 +550,18 @@ var R={};
 R.read=function(s){
   return (s.kicker?'<div class="eyebrow">'+s.kicker+'</div>':'')+'<h2>'+s.h+'</h2>'+(s.img?'<div class="figure">'+img(s.img,s.w)+(s.cap?'<div class="cap">'+s.cap+'</div>':'')+'</div>':'')+
   '<div>'+s.body+'</div>'+(s.terms?'<div class="terms">'+s.terms.map(function(t){return '<div><b>'+t[0]+'</b><br>'+t[1]+'</div>'}).join('')+'</div>':'');
+};
+R.ex=function(s){var e=s.e;
+  function sec(t,b){return '<div class="exs"><div class="eyebrow">'+t+'</div>'+b+'</div>'}
+  return '<div class="card excard"><div class="exhead"><span class="exn">'+e.n+'</span><div><div class="eyebrow">'+e.n+' of '+EX.length+' · '+LVL[e.lvl]+' · '+e.reps+'</div><h2>'+e.name+'</h2></div></div>'+
+   '<p class="exgoal">'+e.goal+'</p>'+
+   sec('Setup','<p>'+e.setup+'</p>')+
+   sec('Movement','<ol>'+e.move.map(function(m){return '<li>'+m+'</li>'}).join('')+'</ol>')+
+   sec('Breath','<p class="breath">'+e.breath+'</p>')+
+   sec('Cues and why','<table class="lens">'+e.cues.map(function(c){return '<tr><th>'+c[0]+'</th><td>'+c[1]+'</td></tr>'}).join('')+'</table>')+
+   sec('Form checks','<ul>'+e.form.map(function(m){return '<li>'+m+'</li>'}).join('')+'</ul>')+
+   sec('Modifications','<ul>'+e.mods.map(function(m){return '<li>'+m+'</li>'}).join('')+'</ul>')+
+   sec('Transition','<p class="next">→ '+e.next+'</p>')+'</div>';
 };
 R.lens=function(s){
   return '<div class="eyebrow">Anatomy lens</div><h2>'+s.h+'</h2>'+(s.intro?'<p>'+s.intro+'</p>':'')+
