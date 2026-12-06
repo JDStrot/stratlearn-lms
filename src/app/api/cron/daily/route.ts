@@ -36,6 +36,9 @@ export async function GET(req: NextRequest) {
   const emailOf = new Map((users?.users ?? []).map((u) => [u.id, u.email ?? ""]));
   const summary: Record<string, { reminders: number; escalations: number; report: boolean; questions: number }> = {};
 
+  // Family orders: the student's first PIN is kept only 24 hours (for the thank-you page). Errors are fine before the 2026-12-06 migration.
+  await db.from("family_orders").update({ starter_pin: null }).not("starter_pin", "is", null).lt("paid_at", new Date(Date.now() - DAY).toISOString());
+
   for (const org of orgs ?? []) {
     // Family (test prep) teams: no reminder, escalation or report emails. Students only get sign-in and course emails.
     if ((org as { account_type?: string }).account_type === "family") continue;

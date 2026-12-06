@@ -30,7 +30,7 @@ export const ADD_ON_CENTS = 5000;
 export const ACCESS_DAYS = 365;
 export const MIN_AGE = 13;
 /** Terms + Privacy version the parent agrees to. Change it when those pages change. */
-export const POLICY_VERSION = "2026-12-05 draft";
+export const POLICY_VERSION = "2026-12-06 draft";
 
 /** Jesse (2026-12-05): 10% of proceeds from every family purchase goes to this charity. */
 export const CHARITY = { name: "Students Without Limits", url: "https://swolremote.org", percent: 10 };
@@ -173,6 +173,7 @@ export async function syncStudentAccess(learnerId: string, orgId: string) {
 
 export type FamilyOrder = {
   id: string;
+  starter_pin?: string | null;
   created_at: string;
   status: string;
   product: Product;
@@ -324,6 +325,9 @@ export async function fulfilOrder(orderId: string, paymentIntent: string | null)
   if (order.student_first) {
     pin = randomPin(4);
     await db.rpc("set_learner_pin", { p_learner_id: learnerId, p_pin: pin });
+    // Kept for 24 hours so the thank-you page can show it even when the webhook got here first.
+    // Separate update: before the 2026-12-06 migration this column doesn't exist, and that's fine.
+    await db.from("family_orders").update({ starter_pin: pin }).eq("id", orderId);
   }
   await db.from("family_orders").update({ status: "fulfilled", fulfilled_at: new Date().toISOString() }).eq("id", orderId);
   await db.from("admin_events").insert({ org_id: orgId, action: "family.order", details: { order: orderId, product: order.product, amount_cents: order.amount_cents } });
@@ -334,6 +338,13 @@ export async function fulfilOrder(orderId: string, paymentIntent: string | null)
     console.error("family order emails", e);
   }
   return { state: "done", orgId, learnerId, pin };
+}
+
+/** How long the first PIN stays on the thank-you page and in "Email these to me". */
+export const STARTER_PIN_HOURS = 24;
+export function starterPin(order: FamilyOrder): string | null {
+  const at = new Date(order.paid_at ?? order.created_at).getTime();
+  return order.starter_pin && Date.now() - at < STARTER_PIN_HOURS * 3_600_000 ? order.starter_pin : null;
 }
 
 /** A refund in Stripe ends the access that order paid for (records stay). */
@@ -423,4 +434,35 @@ async function sendOrderEmails(order: FamilyOrder, ends: Partial<Record<Test, Da
       ].join("\n"),
     });
   }
+}
+
+/**
+ * "Email these to me" on the thank-you page: the student's sign-in link, team
+ * code, name and (for the first 24 hours) PIN, sent to the parent only.
+ */
+export async function emailSignInDetails(order: FamilyOrder): Promise<"sent" | "not_set_up" | "failed"> {
+  const db = supabaseAdmin();
+  const [{ data: student }, { data: org }] = await Promise.all([
+    db.from("learners").select("display_name, username, email, qr_token").eq("id", order.learner_id ?? "").maybeSingle(),
+    db.from("organizations").select("join_code").eq("id", order.org_id ?? "").maybeSingle(),
+  ]);
+  if (!student || !org) return "failed";
+  const first = student.display_name.split(/\s+/)[0];
+  const pin = starterPin(order);
+  const text = [
+    `HOW ${first.toUpperCase()} SIGNS IN`,
+    "",
+    `1. Easiest: open this link on ${first}'s phone or computer. It signs them in and keeps them signed in:`,
+    `   ${SITE}/q/${student.qr_token}`,
+    `2. Or go to ${SITE} and enter:`,
+    `   Team code: ${org.join_code}`,
+    `   Name: ${student.username}`,
+    pin ? `   PIN: ${pin}` : "   PIN: the one in your receipt email, or make a new one on your family page.",
+    "",
+    "Please keep the link and PIN private. You can make a new PIN any time on your family page:",
+    `${SITE}/family`,
+    "",
+    "STRATLEARN",
+  ].join("\n");
+  return sendEmail({ to: [order.parent_email], subject: `How ${first} signs in to STRATLEARN`, text });
 }

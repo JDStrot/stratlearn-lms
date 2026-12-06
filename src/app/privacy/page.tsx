@@ -127,7 +127,7 @@ export default function Privacy() {
         <li>
           <strong>We collect as little as possible.</strong> From the parent: name, email, and payment confirmation (card
           details go straight to our payment processor, Stripe; we never see or store full card numbers). From the
-          student: first name, last name or initial, birth year (to make sure they are 13 or older), an optional email,
+          student: first name, last initial, birth year (to make sure they are 13 or older), an optional email,
           and their course progress, scores, time spent and certificates. We don&apos;t collect a student&apos;s phone
           number, address, photo, school or school ID.
         </li>

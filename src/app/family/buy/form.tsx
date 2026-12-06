@@ -107,8 +107,8 @@ export function BuyForm({
               <input name="studentFirst" required maxLength={40} autoComplete="off" className="field" />
             </label>
             <label className="flex flex-col gap-1.5">
-              <span className="text-sm text-muted">Last name <span className="text-muted">(or initial)</span></span>
-              <input name="studentLast" maxLength={40} autoComplete="off" className="field" />
+              <span className="text-sm text-muted">Last initial</span>
+              <input name="studentLast" required maxLength={1} pattern="[A-Za-zÀ-ÿ]" title="One letter" autoComplete="off" autoCapitalize="characters" className="field" />
             </label>
             <label className="flex flex-col gap-1.5">
               <span className="text-sm text-muted">Birth year</span>
