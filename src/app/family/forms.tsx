@@ -52,7 +52,7 @@ export function DeleteStudent({ student, first }: { student: string; first: stri
       <input type="hidden" name="student" value={student} />
       <p className="text-[0.95rem]">
         Delete {first}&apos;s account and all their progress, scores and certificates. This can&apos;t be undone, and
-        remaining access is not refunded automatically.
+        remaining access is not refunded.
       </p>
       <label className="flex flex-wrap items-center gap-2 text-sm">
         Type DELETE to confirm

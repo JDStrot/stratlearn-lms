@@ -152,7 +152,7 @@ export async function startCheckout(_prev: BuyState, f: FormData): Promise<BuySt
               unit_amount: amount,
               product_data: {
                 name: `${PRODUCTS[product].name}, 1 year`,
-                description: `One-time payment for ${who}. Self-paced lessons and full practice tests. No auto-renewal.`,
+                description: `One-time payment for ${who}. Self-paced lessons and full practice tests. Not a membership: no recurring fees. All sales are final.`,
               },
             },
           },

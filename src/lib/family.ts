@@ -384,7 +384,7 @@ async function sendOrderEmails(order: FamilyOrder, ends: Partial<Record<Test, Da
     "",
     "RECEIPT",
     `${PRODUCTS[order.product].name} for ${student.display_name}`,
-    `Paid: ${money(order.amount_cents)} (one-time, no auto-renewal)`,
+    `Paid: ${money(order.amount_cents)} (one-time purchase, not a membership; no recurring fees; all sales final)`,
     `Order: ${order.id.slice(0, 8).toUpperCase()}`,
     access,
     `${CHARITY.percent}% of proceeds (${money(charityCents(order.amount_cents))} from this order) goes to ${CHARITY.name} (${CHARITY.url}).`,
@@ -465,4 +465,78 @@ export async function emailSignInDetails(order: FamilyOrder): Promise<"sent" | "
     "STRATLEARN",
   ].join("\n");
   return sendEmail({ to: [order.parent_email], subject: `How ${first} signs in to STRATLEARN`, text });
+}
+
+// ---------------------------------------------------------------------------
+// Renewal reminders (daily job). Parent only; nothing is ever charged automatically.
+// ---------------------------------------------------------------------------
+
+const RENEW_NOTICE_DAYS = 30;
+
+/**
+ * Emails the parent twice per path: about 30 days before a student's access
+ * ends, and once just after it ends. Each email links to the family page,
+ * where they can buy another year. Logged in notification_log so each is sent once.
+ */
+export async function sendRenewalReminders(now = new Date()) {
+  const db = supabaseAdmin();
+  const DAY = 86_400_000;
+  const { data: families } = await db.from("family_accounts").select("org_id, parent_email, parent_name");
+  let sent = 0;
+  for (const fam of families ?? []) {
+    const { data: kids } = await db.from("learners").select("id, display_name").eq("org_id", fam.org_id);
+    for (const kid of kids ?? []) {
+      const ends = await studentAccess(kid.id);
+      const soon: Test[] = [];
+      const ended: Test[] = [];
+      for (const t of ["sat", "act"] as Test[]) {
+        const end = ends[t]?.getTime();
+        if (!end) continue;
+        if (end > now.getTime() && end - now.getTime() <= RENEW_NOTICE_DAYS * DAY) soon.push(t);
+        else if (end <= now.getTime() && now.getTime() - end <= 3 * DAY) ended.push(t);
+      }
+      for (const [kind, tests] of [["family_renew_soon", soon], ["family_access_ended", ended]] as const) {
+        if (!tests.length) continue;
+        // One email per student, per kind, per end date (a renewal moves the end date, so the next year gets its own).
+        const tag = `${kind}:${tests.map((t) => `${t}@${ends[t]!.toISOString().slice(0, 10)}`).join(",")}`;
+        const { count } = await db
+          .from("notification_log")
+          .select("id", { count: "exact", head: true })
+          .eq("org_id", fam.org_id)
+          .eq("learner_id", kid.id)
+          .eq("kind", tag);
+        if (count) continue;
+        const first = kid.display_name.split(/\s+/)[0];
+        const parentFirst = (fam.parent_name ?? "").trim().split(/\s+/)[0];
+        const list = tests.map((t) => `${t.toUpperCase()} prep: ${kind === "family_renew_soon" ? "ends" : "ended"} ${day(ends[t])}`);
+        const which = tests.map((t) => t.toUpperCase()).join(" and ");
+        const text = [
+          `Hi${parentFirst ? ` ${parentFirst}` : ""},`,
+          "",
+          kind === "family_renew_soon"
+            ? `A heads-up: ${first}'s ${which} prep access ends soon.`
+            : `${first}'s ${which} prep year is over, so the courses are now closed. Their progress and practice test scores are saved.`,
+          "",
+          ...list,
+          "",
+          "Nothing renews and you won't be charged. This was a one-time purchase, not a membership.",
+          `If ${first} wants another year, you can buy one on your family page (sign in with this email):`,
+          `${SITE}/family`,
+          kind === "family_renew_soon" ? "Buying before the end date adds a full year on top, so no days are lost." : "",
+          "",
+          "STRATLEARN",
+        ]
+          .filter((l, i, a) => !(l === "" && a[i - 1] === ""))
+          .join("\n");
+        const status = await sendEmail({
+          to: [fam.parent_email],
+          subject: kind === "family_renew_soon" ? `${first}'s ${which} prep ends ${day(ends[tests[0]])}` : `${first}'s ${which} prep year has ended`,
+          text,
+        });
+        await db.from("notification_log").insert({ org_id: fam.org_id, kind: tag, learner_id: kid.id, sent_to: fam.parent_email, status });
+        if (status === "sent") sent++;
+      }
+    }
+  }
+  return sent;
 }
