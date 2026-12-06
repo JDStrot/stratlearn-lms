@@ -140,6 +140,12 @@ h1{letter-spacing:-.01em} .mods .t b,.flip .f{font-weight:400}
 .exs ol,.exs ul{padding-left:22px;margin:4px 0}.exs li{margin:4px 0}
 .breath{background:var(--soft);border-radius:12px;padding:10px 12px;margin:0}
 .next{font-weight:600;color:var(--brand);margin:0}
+
+.word{display:flex;align-items:baseline;gap:12px;background:var(--brand);color:#fff;border-radius:14px;padding:10px 16px;margin:10px 0 6px}
+.word .eyebrow{color:#C5A8F5;margin:0}
+.word b{font-family:var(--head);font-size:30px;font-weight:400;line-height:1.1}
+.callit{border-left:4px solid #C5A8F5;padding:2px 0 2px 14px}
+.callit p{margin:4px 0;font-family:var(--head);font-size:20px;line-height:1.3;color:var(--brand)}
 </style></head>
 <body><main id="app"></main>
 <div id="privtag" role="note">Private training · Not for public use or sharing</div>
@@ -298,7 +304,7 @@ var MODULES=[
  {t:'read',h:'Breathing in',img:'breathIn',w:300,cap:'Inhale: the diaphragm (purple line) contracts and moves down; the ribs lift and widen.',body:'<p>On the <b>inhale</b>, the diaphragm contracts and flattens down, and the muscles between the ribs (external intercostals) lift and widen the ribcage like a bucket handle rising. The lungs fill.</p><p>Because the diaphragm pushes down on the organs, something has to give. In normal breathing the belly expands. In Pilates breathing we keep the abdominals gently engaged, so the breath goes <b>wide into the sides and back of the ribs</b> instead.</p>'},
  {t:'read',h:'Breathing out',img:'breathOut',w:260,cap:'Exhale: the diaphragm relaxes upward; the ribs narrow.',body:'<p>On the <b>exhale</b>, the diaphragm relaxes and rises, and the ribs fall and narrow. A quiet exhale is passive. A strong, full exhale is active: the abdominals (especially TrA and the obliques) and internal intercostals squeeze air out.</p><p>That is why a deep exhale naturally deepens the scoop. Pilates uses the exhale to help the abdominals work at the hardest point of a move.</p>'},
  {t:'read',h:'Lateral (ribcage) breathing',body:'<p>Pilates breathing sends the breath <b>into the sides and back of the ribcage</b> while the lower abdominals stay drawn in. This lets you:</p><ul><li>keep the trunk stable and the canister pressurized while still breathing fully,</li><li>move the thoracic spine and ribs, which are often stiff,</li><li>avoid holding your breath when a move is hard.</li></ul><p><b>Pattern of thumb:</b> exhale on the effort, inhale to prepare or to return. Exhale to curl into flexion (Roll Up, Chest Lift). Inhale to lift into extension (Swan rise), because the inhale lifts and opens the chest. Patterns differ between schools; the main rule is: never hold your breath.</p>'},
- {t:'read',h:'The breath map of the Hundred',body:'<p>The Hundred is a breathing exercise first.</p><ul><li>Curl up and hold (isometric abdominals).</li><li>Pump the arms. <b>Inhale for 5 pumps, exhale for 5 pumps.</b> 10 sets = 100.</li><li>Percussive breath: sniff in, puff out. It warms the body and drives circulation, which is why it is the classical opener.</li></ul><p>What to watch: the belly should not push up on the inhale, the ribs should not flare, and the neck should stay soft. If the neck takes over, lower the head and keep pumping.</p>'},
+ {t:'read',h:'The breath map of the Hundred',body:'<p>The Hundred is a breathing exercise first.</p><ul><li>Curl up and hold (isometric abdominals).</li><li>Pump the arms. <b>Inhale for 5 pumps, exhale for 5 pumps.</b> 10 sets = 100.</li><li>Percussive breath: in with the air, out with the air. It warms the body and drives circulation, which is why it is the classical opener.</li></ul><p>What to watch: the belly should not push up on the inhale, the ribs should not flare, and the neck should stay soft. If the neck takes over, lower the head and keep pumping.</p>'},
  {t:'read',h:'Ribs down, not rigid',body:'<p>When the arms go overhead (Roll Up start, Teaser arms, Reformer Overhead), the front ribs tend to pop up and the back arches. That is <b>rib flare</b>.</p><p>The fix is anatomy, not willpower: exhale and let the <b>external obliques</b> draw the front ribs down toward the hip bones. Then lift the arms only as high as the ribs can stay down. Shoulder mobility and rib control are separate skills; train both.</p><p>The <b>pelvic floor</b> moves with the diaphragm: it lowers gently on the inhale and rises on the exhale. Pairing a gentle pelvic floor lift with the exhale is a natural fit.</p>'},
  {t:'order',h:'Order one breath in a Chest Lift',intro:'Tap the steps in the order they happen.',items:['Inhale wide into the back and sides of the ribs to prepare','Exhale and draw the lower belly in','Keep exhaling as the head and shoulders curl up, ribs sliding toward the hips','Inhale to hold the curl without the belly pushing up','Exhale and roll down with control'],
   why:'Prepare on the inhale, move on the exhale, never hold the breath.'},
@@ -554,10 +560,12 @@ R.read=function(s){
 R.ex=function(s){var e=s.e;
   function sec(t,b){return '<div class="exs"><div class="eyebrow">'+t+'</div>'+b+'</div>'}
   return '<div class="card excard"><div class="exhead"><span class="exn">'+e.n+'</span><div><div class="eyebrow">'+e.n+' of '+EX.length+' · '+LVL[e.lvl]+' · '+e.reps+'</div><h2>'+e.name+'</h2></div></div>'+
+   (e.word?'<div class="word"><span class="eyebrow">Romana cue</span><b>'+e.word+'</b></div>':'')+
    '<p class="exgoal">'+e.goal+'</p>'+
    sec('Setup','<p>'+e.setup+'</p>')+
    sec('Movement','<ol>'+e.move.map(function(m){return '<li>'+m+'</li>'}).join('')+'</ol>')+
    sec('Breath','<p class="breath">'+e.breath+'</p>')+
+   (e.call?sec('Call it (classical style)','<div class="callit">'+e.call.map(function(c){return '<p>'+c+'</p>'}).join('')+'</div>'):'')+
    sec('Cues and why','<table class="lens">'+e.cues.map(function(c){return '<tr><th>'+c[0]+'</th><td>'+c[1]+'</td></tr>'}).join('')+'</table>')+
    sec('Form checks','<ul>'+e.form.map(function(m){return '<li>'+m+'</li>'}).join('')+'</ul>')+
    sec('Modifications','<ul>'+e.mods.map(function(m){return '<li>'+m+'</li>'}).join('')+'</ul>')+
