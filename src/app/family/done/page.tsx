@@ -5,7 +5,8 @@ import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { supabaseAdmin } from "@/lib/supabase/admin";
 import { getCheckoutSession, stripeReady } from "@/lib/stripe";
-import { CHARITY, PRODUCTS, charityCents, fulfilOrder, money, studentAccess, testsOf, type FamilyOrder } from "@/lib/family";
+import { CHARITY, PRODUCTS, charityCents, fulfilOrder, money, starterPin, studentAccess, testsOf, type FamilyOrder } from "@/lib/family";
+import { EmailMeButton } from "./email-me";
 import { siteOrigin } from "@/lib/origin";
 
 export const metadata = { title: "STRATLEARN · You're all set", robots: { index: false } };
@@ -48,19 +49,24 @@ export default async function Done({ searchParams }: { searchParams: Promise<{ s
   }
   if (result.state === "gone") return <Shell><Problem /></Shell>;
 
-  const [{ data: student }, { data: org }, ends] = await Promise.all([
+  const [{ data: student }, { data: org }, ends, { data: latest }] = await Promise.all([
     db.from("learners").select("display_name, username, email, qr_token").eq("id", result.learnerId).maybeSingle(),
     db.from("organizations").select("join_code").eq("id", result.orgId).maybeSingle(),
     studentAccess(result.learnerId),
+    db.from("family_orders").select("*").eq("id", order.id).maybeSingle(),
   ]);
   if (!student || !org) return <Shell><Problem /></Shell>;
   const first = student.display_name.split(/\s+/)[0];
   const until = (d?: Date) => d?.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
   const isNew = !!order.student_first;
-  // The sign-in QR shows here only on the day of purchase; after that it lives on the family page.
+  // The sign-in QR and PIN show here only on the day of purchase; after that they live on the family page.
   const fresh = Date.now() - new Date(order.paid_at ?? order.created_at).getTime() < 86_400_000;
+  // The PIN: from this request if it did the setup, else the copy kept for 24 hours (the webhook got here first).
+  const pin = result.pin ?? starterPin((latest ?? order) as FamilyOrder);
   const link = `${await siteOrigin()}/q/${student.qr_token}`;
-  const qr = isNew && fresh ? await QRCode.toDataURL(link, { margin: 1, width: 360, color: { dark: "#2b1745" } }) : null;
+  // With a student email, they got a sign-in link; without one, the parent hands over a QR code and PIN.
+  const handOver = isNew && !student.email;
+  const qr = handOver && fresh ? await QRCode.toDataURL(link, { margin: 1, width: 360, color: { dark: "#2b1745" } }) : null;
 
   return (
     <Shell>
@@ -72,7 +78,17 @@ export default async function Done({ searchParams }: { searchParams: Promise<{ s
         receipt{isNew ? " and sign-in details" : ""} to {order.parent_email}.
       </p>
 
-      {isNew && (
+      {isNew && student.email && (
+        <div className="card mt-4 flex flex-col gap-3 p-6 text-ink sm:p-8">
+          <h2 className="text-2xl text-plum">How {first} signs in</h2>
+          <p>
+            We sent a sign-in link to <strong>{student.email}</strong>. {first} taps it to start. Next time, they go to{" "}
+            <strong>learn.stratlearn.co</strong>, tap &quot;Email me a link&quot; and enter that email.
+          </p>
+        </div>
+      )}
+
+      {handOver && (
         <div className="card mt-4 grid gap-6 p-6 text-ink sm:grid-cols-[auto_1fr] sm:p-8">
           {qr && (
             <figure className="flex flex-col items-center gap-2">
@@ -82,16 +98,21 @@ export default async function Done({ searchParams }: { searchParams: Promise<{ s
           )}
           <div className="flex flex-col gap-3">
             <h2 className="text-2xl text-plum">How {first} signs in</h2>
-            {student.email ? (
-              <p>We sent a sign-in link to <strong>{student.email}</strong>. Next time, they tap &quot;Email me a link&quot;.</p>
+            <p>Scan the QR code with {first}&apos;s phone. It signs them in and keeps them signed in.</p>
+            {pin ? (
+              <p className="flex flex-wrap items-baseline gap-x-3">
+                <span>{first}&apos;s PIN:</span>
+                <strong className="text-3xl tracking-[0.3em] text-plum">{pin}</strong>
+              </p>
             ) : (
-              <p>Scan the QR code on {first}&apos;s phone. It signs them in and keeps them signed in.</p>
+              <p>{first}&apos;s PIN is in your receipt email.</p>
             )}
             <p className="text-[0.95rem]">
-              Or at <strong>learn.stratlearn.co</strong>: team code <strong>{org.join_code}</strong>, name <strong>{student.username}</strong>,
-              {result.pin ? <> PIN <strong className="tracking-widest">{result.pin}</strong>.</> : " and the PIN in your email."}
+              On a computer, go to <strong>learn.stratlearn.co</strong> and enter team code <strong>{org.join_code}</strong>, name{" "}
+              <strong>{student.username}</strong> and the PIN.
             </p>
-            {result.pin && <p className="text-sm text-muted">The PIN shows only here and in your email. You can make a new one any time.</p>}
+            <EmailMeButton session={session.id} />
+            <p className="text-sm text-muted">Keep the QR code and PIN private. You can make a new PIN any time on your family page.</p>
           </div>
         </div>
       )}

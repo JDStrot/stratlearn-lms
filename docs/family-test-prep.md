@@ -9,8 +9,9 @@ Limits (swolremote.org).
 
 1. The website's buttons link to the order page here:
    `https://learn.stratlearn.co/family/buy?plan=sat` (or `act`, `both`).
+   The sales page is https://stratlearn.co/test-prep (site repo, `src/pages/test-prep.astro`).
 2. The parent fills one short form: their name and email, the student's first
-   name, last name or initial, birth year, optional email, and a consent
+   name, last initial, birth year, optional email, and a consent
    checkbox. Students under 13 are stopped before payment (COPPA).
 3. Stripe Checkout (card, Apple Pay, Google Pay).
 4. After payment (the webhook, or the thank-you page, whichever is first):
@@ -19,7 +20,13 @@ Limits (swolremote.org).
    - the SAT path, ACT path or both are assigned, ending in 1 year,
    - the parent gets a receipt with the sign-in link, team code, username and PIN,
    - the student (if an email was given) gets a sign-in link.
-5. The thank-you page shows a QR code to scan on the student's phone.
+5. The thank-you page says "You're all set." With a student email, it says a
+   sign-in link was sent to them. Without one, it shows a QR code and the 4-digit
+   PIN to hand the student, plus an "Email these to me" button (sends the link,
+   team code, name and PIN to the parent's email only). The first PIN is kept
+   for 24 hours for this (`family_orders.starter_pin`), then the daily job clears it.
+   Stripe gets the order id, plan, student first name and last initial as
+   metadata; the student's email and birth year stay in the order record.
 6. The parent's page, `/family` (sign in with an emailed link): progress,
    practice test scores, new PIN, QR code, student email, renew or add a test,
    add another student, download the student's data, delete the student.
@@ -36,7 +43,8 @@ can export and delete. A Stripe refund ends the access it paid for.
 ## Setup (once)
 
 1. **Database:** run `supabase/migrations/20261205000002_family_accounts.sql`
-   in the Supabase SQL editor (safe to run twice).
+   and then `20261206000001_family_starter_pin.sql` in the Supabase SQL editor
+   (both safe to run twice).
 2. **Stripe webhook:** Stripe > Developers > Webhooks > Add endpoint.
    URL `https://learn.stratlearn.co/api/stripe/webhook`. Events:
    `checkout.session.completed`, `checkout.session.async_payment_succeeded`,

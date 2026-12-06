@@ -7,13 +7,15 @@ import { supabaseAdmin } from "@/lib/supabase/admin";
 import { supabaseServer } from "@/lib/supabase/server";
 import { checkStamp } from "@/lib/spam";
 import { siteOrigin } from "@/lib/origin";
-import { createCheckoutSession, stripeReady } from "@/lib/stripe";
+import { createCheckoutSession, getCheckoutSession, stripeReady } from "@/lib/stripe";
 import { randomPin } from "@/lib/staff";
 import {
   MIN_AGE,
   POLICY_VERSION,
   PRODUCTS,
   ageFromBirthYear,
+  emailSignInDetails,
+  type FamilyOrder,
   isProduct,
   priceFor,
   studentAccess,
@@ -61,7 +63,8 @@ export async function startCheckout(_prev: BuyState, f: FormData): Promise<BuySt
     ? null
     : {
         first: str(f, "studentFirst").slice(0, 40),
-        last: str(f, "studentLast").slice(0, 40),
+        // Last initial only: collect as little as possible about students (Jesse, 2026-12-06).
+        last: str(f, "studentLast").normalize("NFC").slice(0, 1).toUpperCase(),
         email: str(f, "studentEmail").toLowerCase(),
         birthYear: Number(str(f, "birthYear")),
       };
@@ -126,7 +129,17 @@ export async function startCheckout(_prev: BuyState, f: FormData): Promise<BuySt
         payment_method_types: ["card"],
         customer_email: parentEmail,
         client_reference_id: order.id,
-        metadata: { order_id: order.id, kind: "family_test_prep" },
+        // Student details for Stripe: first name, last initial and plan only. Email and
+        // birth year stay in our order record, so less of a minor's data leaves the app.
+        metadata: {
+          order_id: order.id,
+          kind: "family_test_prep",
+          plan: product,
+          student_first: student?.first || undefined,
+          student_last_initial: student?.last || undefined,
+          student_has_email: student ? (student.email ? "yes" : "no") : undefined,
+          renewal_for_student: learnerId ?? undefined,
+        },
         payment_intent_data: {
           metadata: { order_id: order.id, kind: "family_test_prep" },
           description: `${PRODUCTS[product].name} (1 year) for ${who}`,
@@ -203,6 +216,8 @@ export async function newStudentPin(_prev: ParentState, f: FormData): Promise<Pa
   const pin = randomPin(4);
   const { error } = await supabaseAdmin().rpc("set_learner_pin", { p_learner_id: own.student.id, p_pin: pin });
   if (error) return { error: "Couldn't make a new PIN. Please try again." };
+  // The first PIN on the thank-you page no longer works either.
+  await supabaseAdmin().from("family_orders").update({ starter_pin: null }).eq("learner_id", own.student.id);
   await supabaseAdmin().from("admin_events").insert({ org_id: own.parent.orgId, action: "family.pin_reset", details: { learner_id: own.student.id } });
   return { ok: "New PIN made. The old one no longer works.", pin };
 }
@@ -238,6 +253,7 @@ export async function deleteStudent(_prev: ParentState, f: FormData): Promise<Pa
     .from("family_orders")
     .update({ student_first: null, student_last: null, student_email: null, student_birth_year: null })
     .eq("learner_id", student.id);
+  await db.from("family_orders").update({ starter_pin: null }).eq("learner_id", student.id);
   const { error } = await db.from("learners").delete().eq("id", student.id);
   if (error) return { error: "Couldn't delete just now. Please try again or contact us." };
   if (student.auth_user_id) {
@@ -248,4 +264,49 @@ export async function deleteStudent(_prev: ParentState, f: FormData): Promise<Pa
   await db.from("admin_events").insert({ org_id: parent.orgId, action: "family.student_deleted", details: { by: parent.email } });
   revalidatePath("/family");
   return { ok: "Deleted. Their data is gone from the app now, and from backups within 30 days." };
+}
+
+// ---------------------------------------------------------------------------
+// Thank-you page
+// ---------------------------------------------------------------------------
+
+export type ResendState = { error?: string; ok?: string };
+
+/**
+ * "Email these to me": sends the student's sign-in link, QR link, team code,
+ * name and PIN to the parent's email on the order (never anywhere else).
+ * Proven by the Stripe Checkout session id from the thank-you page's URL.
+ */
+export async function emailMeSignIn(_prev: ResendState, f: FormData): Promise<ResendState> {
+  const id = str(f, "session");
+  if (!stripeReady() || !/^cs_[A-Za-z0-9_]+$/.test(id)) return { error: "We couldn't find that order." };
+  let session;
+  try {
+    session = await getCheckoutSession(id);
+  } catch {
+    return { error: "We couldn't find that order." };
+  }
+  if (session.payment_status !== "paid") return { error: "Your payment hasn't come through yet." };
+  const db = supabaseAdmin();
+  const { data } = await db
+    .from("family_orders")
+    .select("*")
+    .eq("id", session.metadata?.order_id ?? session.client_reference_id ?? "")
+    .maybeSingle();
+  const order = data as FamilyOrder | null;
+  if (!order || order.stripe_session_id !== session.id || order.status !== "fulfilled" || !order.learner_id) {
+    return { error: "We couldn't find that order." };
+  }
+  // A few sends an hour is plenty.
+  const { count } = await db
+    .from("admin_events")
+    .select("id", { count: "exact", head: true })
+    .eq("org_id", order.org_id)
+    .eq("action", "family.sign_in_emailed")
+    .gte("created_at", new Date(Date.now() - 3_600_000).toISOString());
+  if ((count ?? 0) >= 3) return { error: "We've sent these a few times already. Please check your inbox and spam folder." };
+  const sent = await emailSignInDetails(order);
+  if (sent !== "sent") return { error: "We couldn't send the email just now. Your receipt email has the same details." };
+  await db.from("admin_events").insert({ org_id: order.org_id, action: "family.sign_in_emailed", details: { order: order.id } });
+  return { ok: `Sent to ${order.parent_email}.` };
 }
