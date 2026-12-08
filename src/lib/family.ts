@@ -37,6 +37,14 @@ export const CHARITY = { name: "Students Without Limits", url: "https://swolremo
 /** The charity's share of one payment, in cents (refunded orders give nothing). */
 export const charityCents = (paidCents: number) => Math.round((paidCents * CHARITY.percent) / 100);
 
+/**
+ * Jesse (2026-12-08): Shannon Schwarz runs sales of the test prep program and
+ * earns 50% of every family sale made through the order page from this date,
+ * figured after the charity's 10%. Paid out by hand; shown in Owner > Family sales.
+ */
+export const SELLER = { name: "Shannon Schwarz", percent: 50, from: "2026-12-08" };
+export const sellerCents = (paidCents: number) => Math.round(((paidCents - charityCents(paidCents)) * SELLER.percent) / 100);
+
 export const money = (cents: number) => `$${(cents / 100).toFixed(cents % 100 ? 2 : 0)}`;
 export const isProduct = (v: unknown): v is Product => v === "sat" || v === "act" || v === "both";
 export const testsOf = (p: Product): Test[] => (p === "both" ? ["sat", "act"] : [p]);
@@ -377,19 +385,30 @@ async function sendOrderEmails(order: FamilyOrder, ends: Partial<Record<Test, Da
   const access = testsOf(order.product).map((t) => `${t.toUpperCase()} prep: until ${day(ends[t])}`).join("\n");
   const link = `${SITE}/q/${student.qr_token}`;
 
-  const lines = [
-    `Hi${parentFirst ? ` ${parentFirst}` : ""},`,
-    "",
-    `Thank you! ${first}'s ${PRODUCTS[order.product].short} prep is ready.`,
-    "",
-    "RECEIPT",
-    `${PRODUCTS[order.product].name} for ${student.display_name}`,
-    `Paid: ${money(order.amount_cents)} (one-time purchase, not a membership; no recurring fees; all sales final)`,
-    `Order: ${order.id.slice(0, 8).toUpperCase()}`,
-    access,
-    `${CHARITY.percent}% of proceeds (${money(charityCents(order.amount_cents))} from this order) goes to ${CHARITY.name} (${CHARITY.url}).`,
-    "",
-  ];
+  const comp = order.amount_cents === 0;
+  const lines = comp
+    ? [
+        `Hi${parentFirst ? ` ${parentFirst}` : ""},`,
+        "",
+        `Welcome! ${first}'s ${PRODUCTS[order.product].short} prep is ready, courtesy of STRATLEARN (no charge).`,
+        "",
+        `${PRODUCTS[order.product].name} for ${student.display_name}`,
+        access,
+        "",
+      ]
+    : [
+        `Hi${parentFirst ? ` ${parentFirst}` : ""},`,
+        "",
+        `Thank you! ${first}'s ${PRODUCTS[order.product].short} prep is ready.`,
+        "",
+        "RECEIPT",
+        `${PRODUCTS[order.product].name} for ${student.display_name}`,
+        `Paid: ${money(order.amount_cents)} (one-time purchase, not a membership; no recurring fees; all sales final)`,
+        `Order: ${order.id.slice(0, 8).toUpperCase()}`,
+        access,
+        `${CHARITY.percent}% of proceeds (${money(charityCents(order.amount_cents))} from this order) goes to ${CHARITY.name} (${CHARITY.url}).`,
+        "",
+      ];
   if (pin) {
     lines.push(
       `HOW ${first.toUpperCase()} SIGNS IN`,
@@ -408,7 +427,9 @@ async function sendOrderEmails(order: FamilyOrder, ends: Partial<Record<Test, Da
     `Courses finished and practice test scores: ${SITE}/family`,
     `(Sign in with this email address. We'll send you a link, no password.)`,
     "",
-    `As ${first}'s parent or guardian, you agreed to our Terms (${SITE}/terms) and Privacy Policy (${SITE}/privacy). You can download or delete ${first}'s data any time on your family page.`,
+    comp
+      ? `As ${first}'s parent or guardian, by using STRATLEARN you agree to our Terms (${SITE}/terms) and Privacy Policy (${SITE}/privacy). You can download or delete ${first}'s data any time on your family page.`
+      : `As ${first}'s parent or guardian, you agreed to our Terms (${SITE}/terms) and Privacy Policy (${SITE}/privacy). You can download or delete ${first}'s data any time on your family page.`,
     "",
     "Questions? Just reply to this email.",
     "",
