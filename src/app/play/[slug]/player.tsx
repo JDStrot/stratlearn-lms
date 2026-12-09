@@ -248,7 +248,7 @@ function FinishScreen({
           aria-labelledby="finish-title"
           className="card w-full max-w-md overflow-hidden text-center shadow-soft"
         >
-          <CourseArt slug={slug} className="aspect-[16/10]" />
+          <CourseArt slug={slug} es={es} className="aspect-[16/10]" />
           <div className="flex flex-col gap-4 p-6 sm:p-8">
             <p className="eyebrow">✦ {es ? "Curso completado" : "Course complete"}</p>
             <h1 id="finish-title" className="text-3xl">

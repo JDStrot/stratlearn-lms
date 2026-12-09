@@ -1,0 +1,1547 @@
+{
+"harassment-prevention": {
+"star": "L",
+"en": "Know what harassment looks like, how to stop it, and how to report it.",
+"es": "Aprende cómo se ve el acoso, cómo frenarlo y cómo reportarlo."
+},
+"harassment-prevention-ca": {
+"star": "L",
+"en": "Spot harassment, speak up safely, and know your rights under California law.",
+"es": "Reconoce el acoso, habla con seguridad y conoce tus derechos bajo la ley de California."
+},
+"harassment-prevention-ca-supervisors": {
+"star": "L",
+"en": "Prevent harassment on your team and respond the right way under California law.",
+"es": "Previene el acoso en tu equipo y responde bien según la ley de California."
+},
+"harassment-prevention-ny": {
+"star": "L",
+"en": "Spot harassment, speak up, and know your rights under New York law.",
+"es": "Reconoce el acoso, habla y conoce tus derechos bajo la ley de Nueva York."
+},
+"harassment-prevention-nyc": {
+"star": "L",
+"en": "Spot harassment, step in as a bystander, and know your rights in New York City.",
+"es": "Reconoce el acoso, intervén como testigo y conoce tus derechos en la ciudad de Nueva York."
+},
+"harassment-prevention-il": {
+"star": "L",
+"en": "Spot harassment, speak up, and know your rights under Illinois law.",
+"es": "Reconoce el acoso, habla y conoce tus derechos bajo la ley de Illinois."
+},
+"harassment-prevention-ct": {
+"star": "L",
+"en": "Spot harassment, speak up, and know your rights under Connecticut law.",
+"es": "Reconoce el acoso, habla y conoce tus derechos bajo la ley de Connecticut."
+},
+"harassment-prevention-refresher": {
+"star": "L",
+"en": "A quick yearly refresh on spotting, stopping and reporting harassment.",
+"es": "Un repaso rápido cada año para reconocer, frenar y reportar el acoso."
+},
+"workplace-violence": {
+"star": "H",
+"en": "Spot the warning signs, calm things down, and get to safety when it counts.",
+"es": "Reconoce las señales, calma la situación y ponte a salvo cuando importa."
+},
+"workplace-violence-ca": {
+"star": "H",
+"en": "Know California's workplace violence plan, warning signs, and how to report.",
+"es": "Conoce el plan de violencia laboral de California, las señales y cómo reportar."
+},
+"workplace-violence-ny-retail": {
+"star": "H",
+"en": "Stay safe in New York stores: warning signs, de-escalation, and your rights.",
+"es": "Mantente a salvo en tiendas de Nueva York: señales, cómo calmar y tus derechos."
+},
+"osha-rights": {
+"star": "L",
+"en": "Know your right to a safe job, how to raise a concern, and where to get help.",
+"es": "Conoce tu derecho a un trabajo seguro, cómo dar una queja y dónde pedir ayuda."
+},
+"hazard-communication": {
+"star": "H",
+"en": "Read chemical labels and safety data sheets so you know what you're working with.",
+"es": "Lee etiquetas y hojas de seguridad para saber con qué químicos trabajas."
+},
+"emergency-action-plans": {
+"star": "H",
+"en": "Know the alarms, the exits, and where to meet when something goes wrong.",
+"es": "Conoce las alarmas, las salidas y el punto de reunión en una emergencia."
+},
+"fire-safety": {
+"star": "H",
+"en": "Stop small fires fast, use an extinguisher right, and know when to just get out.",
+"es": "Apaga fuegos pequeños rápido, usa bien el extintor y sabe cuándo salir."
+},
+"slips-trips-falls": {
+"star": "H",
+"en": "Spot slippery floors and trip hazards and fix them before someone gets hurt.",
+"es": "Detecta pisos resbalosos y obstáculos y arréglalos antes de que alguien se lastime."
+},
+"safe-lifting-ergonomics": {
+"star": "H",
+"en": "Lift, carry and reach the smart way so your back lasts the whole shift.",
+"es": "Levanta, carga y alcanza de forma inteligente para cuidar tu espalda todo el turno."
+},
+"ppe": {
+"star": "H",
+"en": "Pick the right gear for the job, wear it right, and know when it's worn out.",
+"es": "Elige el equipo correcto, úsalo bien y sabe cuándo ya está gastado."
+},
+"bloodborne-pathogens": {
+"star": "H",
+"en": "Protect yourself from blood and body fluids and know what to do after a splash.",
+"es": "Protégete de la sangre y los fluidos y sabe qué hacer después de una salpicadura."
+},
+"code-of-conduct": {
+"star": "L",
+"en": "Make good calls at work: honesty, conflicts of interest, gifts and speaking up.",
+"es": "Toma buenas decisiones: honestidad, conflictos de interés, regalos y alzar la voz."
+},
+"cybersecurity-phishing": {
+"star": "H",
+"en": "Spot fake emails and texts before you click, and report them fast.",
+"es": "Detecta correos y mensajes falsos antes de hacer clic y repórtalos rápido."
+},
+"data-privacy": {
+"star": "H",
+"en": "Keep customer and coworker info safe, and share only what's needed.",
+"es": "Protege los datos de clientes y compañeros y comparte solo lo necesario."
+},
+"screening-new-clients": {
+"star": "L",
+"en": "Ask the right health questions before a client's first workout.",
+"es": "Haz las preguntas de salud correctas antes del primer entrenamiento del cliente."
+},
+"coaching-beginners-disabilities": {
+"star": "L",
+"en": "Welcome beginners and members with disabilities and coach every body with confidence.",
+"es": "Recibe a principiantes y personas con discapacidad y entrena a todos con confianza."
+},
+"preventing-client-injuries": {
+"star": "H",
+"en": "Set up safe workouts, watch form, and stop small problems before they become injuries.",
+"es": "Arma rutinas seguras, cuida la técnica y frena problemas antes de que sean lesiones."
+},
+"fitness-emergency-response": {
+"star": "H",
+"en": "Know what to do when a member collapses, gets hurt, or needs help fast.",
+"es": "Sabe qué hacer si un socio se desmaya, se lastima o necesita ayuda rápido."
+},
+"scope-of-practice-fitness": {
+"star": "L",
+"en": "Know where a trainer's job ends and when to refer a client to a pro.",
+"es": "Sabe dónde termina tu trabajo de entrenador y cuándo referir a un profesional."
+},
+"hands-on-cues-consent": {
+"star": "L",
+"en": "Ask before you touch, offer other cues, and respect every answer.",
+"es": "Pide permiso antes de tocar, ofrece otras señales y respeta cada respuesta."
+},
+"inclusive-coaching-every-body": {
+"star": "L",
+"en": "Coach every size, age and ability so everyone feels they belong.",
+"es": "Entrena a todas las tallas, edades y capacidades para que todos se sientan parte."
+},
+"professional-boundaries-fitness": {
+"star": "L",
+"en": "Stay friendly and professional with clients, online and in the gym.",
+"es": "Sé amable y profesional con tus clientes, en línea y en el gimnasio."
+},
+"gym-tours-trials-first-visit": {
+"star": "L",
+"en": "Turn a first visit or free trial into a great first impression.",
+"es": "Convierte una primera visita o prueba gratis en una gran primera impresión."
+},
+"membership-sales-no-pressure": {
+"star": "L",
+"en": "Help people pick the right membership without pushy sales tricks.",
+"es": "Ayuda a elegir la membresía correcta sin trucos de venta agresivos."
+},
+"gym-cancellations-freezes": {
+"star": "L",
+"en": "Handle cancel and freeze requests kindly, clearly and by the rules.",
+"es": "Atiende cancelaciones y pausas con amabilidad, claridad y según las reglas."
+},
+"billing-disputes-refunds": {
+"star": "L",
+"en": "Calm a billing problem, find the facts, and fix it fairly.",
+"es": "Calma un problema de cobro, revisa los hechos y resuélvelo de forma justa."
+},
+"member-retention-first-90-days": {
+"star": "L",
+"en": "Help new members build a habit so they stay past their first 90 days.",
+"es": "Ayuda a los socios nuevos a crear el hábito para que sigan después de 90 días."
+},
+"customer-service-basics": {
+"star": "L",
+"en": "Greet, listen and help so every customer leaves happy.",
+"es": "Saluda, escucha y ayuda para que cada cliente se vaya contento."
+},
+"customer-goes-off": {
+"star": "L",
+"en": "Stay calm and keep yourself safe when a customer loses it.",
+"es": "Mantén la calma y cuídate cuando un cliente pierde el control."
+},
+"card-payment-safety": {
+"star": "H",
+"en": "Spot card skimmers and payment scams and keep customer cards safe.",
+"es": "Detecta lectores falsos y estafas de pago y protege las tarjetas de los clientes."
+},
+"gym-equipment-floor-safety": {
+"star": "H",
+"en": "Keep the gym floor safe: spacing, weights, cables and loose gear.",
+"es": "Mantén seguro el piso del gimnasio: espacios, pesas, cables y equipo suelto."
+},
+"equipment-checks-repair-reports": {
+"star": "H",
+"en": "Check machines daily, tag what's broken, and report it the right way.",
+"es": "Revisa las máquinas cada día, marca lo dañado y repórtalo bien."
+},
+"pool-hot-tub-sauna-safety": {
+"star": "H",
+"en": "Keep the pool, hot tub and sauna safe and know what to do in an emergency.",
+"es": "Mantén seguros la piscina, el jacuzzi y el sauna y sabe qué hacer en una emergencia."
+},
+"locker-room-privacy": {
+"star": "L",
+"en": "Protect members' privacy in the locker room, including the no-phones rule.",
+"es": "Protege la privacidad en los vestidores, incluida la regla de no usar teléfonos."
+},
+"kids-club-child-watch": {
+"star": "H",
+"en": "Keep kids safe in child watch: check-in, pickup, ratios and emergencies.",
+"es": "Cuida a los niños en la guardería: entrada, recogida, proporciones y emergencias."
+},
+"opening-closing-alone": {
+"star": "H",
+"en": "Open and close the gym alone safely, from the door check to the last light.",
+"es": "Abre y cierra el gimnasio solo con seguridad, de la puerta a la última luz."
+},
+"gym-cleaning-sanitation": {
+"star": "H",
+"en": "Clean and disinfect the gym the right way, with the right products.",
+"es": "Limpia y desinfecta el gimnasio de la forma y con los productos correctos."
+},
+"food-safety-allergens": {
+"star": "H",
+"en": "Keep food safe from germs and allergens, from delivery to the plate.",
+"es": "Mantén la comida libre de gérmenes y alérgenos, de la entrega al plato."
+},
+"food-handler-hygiene": {
+"star": "H",
+"en": "Wash hands right, use gloves well, and know when to stay home sick.",
+"es": "Lávate bien las manos, usa bien los guantes y sabe cuándo quedarte en casa enfermo."
+},
+"food-allergy-orders": {
+"star": "H",
+"en": "Take allergy orders seriously, prevent cross-contact, and serve them safely.",
+"es": "Toma en serio los pedidos con alergias, evita el contacto cruzado y sirve con seguridad."
+},
+"kitchen-knife-burn-safety": {
+"star": "H",
+"en": "Handle knives, hot pans and steam without cuts or burns.",
+"es": "Maneja cuchillos, sartenes calientes y vapor sin cortes ni quemaduras."
+},
+"cleaning-chemical-safety": {
+"star": "H",
+"en": "Read the label, never mix cleaners, and protect your eyes and skin.",
+"es": "Lee la etiqueta, nunca mezcles limpiadores y protege tus ojos y tu piel."
+},
+"alcohol-id-checks": {
+"star": "L",
+"en": "Check IDs the right way and know when to stop serving.",
+"es": "Revisa identificaciones correctamente y sabe cuándo dejar de servir."
+},
+"wage-hour-basics": {
+"star": "L",
+"en": "Understand your pay, breaks, overtime and how to log your time right.",
+"es": "Entiende tu pago, descansos, horas extra y cómo registrar bien tus horas."
+},
+"harassment-prevention-il-restaurants": {
+"star": "L",
+"en": "Spot and stop harassment in Illinois restaurants and bars, from guests or coworkers.",
+"es": "Reconoce y frena el acoso en restaurantes y bares de Illinois, de clientes o compañeros."
+},
+"security-theft-awareness": {
+"star": "H",
+"en": "Spot theft and suspicious behavior and respond without putting yourself at risk.",
+"es": "Detecta robos y conductas sospechosas y responde sin ponerte en riesgo."
+},
+"leading-friends": {
+"star": "L",
+"en": "Go from coworker to lead without losing your friends or your fairness.",
+"es": "Pasa de compañero a líder sin perder a tus amigos ni tu justicia."
+},
+"running-a-great-shift": {
+"star": "L",
+"en": "Plan the shift, run the floor, and hand off a clean store.",
+"es": "Planea el turno, dirige el piso y entrega todo en orden."
+},
+"setting-expectations": {
+"star": "L",
+"en": "Tell your team exactly what good looks like, so nobody has to guess.",
+"es": "Dile a tu equipo cómo se ve un buen trabajo, para que nadie tenga que adivinar."
+},
+"training-on-the-job": {
+"star": "L",
+"en": "Teach a new coworker step by step: show, try, check, repeat.",
+"es": "Enseña a un compañero nuevo paso a paso: mostrar, probar, revisar, repetir."
+},
+"giving-feedback": {
+"star": "L",
+"en": "Give feedback that's clear, kind and actually changes things.",
+"es": "Da comentarios claros, amables y que de verdad cambian las cosas."
+},
+"recognizing-good-work": {
+"star": "L",
+"en": "Notice good work and say thanks in a way that sticks.",
+"es": "Nota el buen trabajo y da las gracias de forma que se quede."
+},
+"delegating-tasks": {
+"star": "L",
+"en": "Hand off tasks clearly so your team grows and you don't burn out.",
+"es": "Delega tareas con claridad para que tu equipo crezca y tú no te agotes."
+},
+"accountability-talks": {
+"star": "L",
+"en": "Talk about lateness, no-shows and slipping work in a fair, calm way.",
+"es": "Habla de tardanzas, faltas y bajo rendimiento de forma justa y tranquila."
+},
+"safety-huddle": {
+"star": "L",
+"en": "Run a quick five-minute safety talk your crew will actually listen to.",
+"es": "Dirige una charla de seguridad de cinco minutos que tu equipo sí escuche."
+},
+"injury-report": {
+"star": "L",
+"en": "Help a hurt worker first, then report and follow up the right way.",
+"es": "Primero ayuda al trabajador herido y luego reporta y da seguimiento bien."
+},
+"anatomy-basics-trainers": {
+"star": "L",
+"en": "Learn the body basics every trainer needs: bones, muscles and how they move.",
+"es": "Aprende lo básico del cuerpo para entrenadores: huesos, músculos y cómo se mueven."
+},
+"lower-body-anatomy": {
+"star": "L",
+"en": "Learn the hips, legs and feet and how they work in every squat and step.",
+"es": "Aprende caderas, piernas y pies y cómo trabajan en cada sentadilla y paso."
+},
+"upper-body-anatomy": {
+"star": "L",
+"en": "Learn the shoulders, arms and back and how to keep them strong and safe.",
+"es": "Aprende hombros, brazos y espalda y cómo mantenerlos fuertes y seguros."
+},
+"core-and-spine": {
+"star": "L",
+"en": "Learn how the core and spine work together to support every move.",
+"es": "Aprende cómo el core y la columna trabajan juntos en cada movimiento."
+},
+"joints-and-movement": {
+"star": "L",
+"en": "Learn how joints move and how to train them safely.",
+"es": "Aprende cómo se mueven las articulaciones y cómo entrenarlas con seguridad."
+},
+"posture-muscle-balance": {
+"star": "L",
+"en": "Spot posture habits and muscle imbalances and help clients even things out.",
+"es": "Detecta hábitos de postura y desequilibrios musculares y ayuda a corregirlos."
+},
+"heart-lungs-exercise": {
+"star": "L",
+"en": "See how the heart and lungs respond to exercise and what warning signs to watch.",
+"es": "Mira cómo responden el corazón y los pulmones al ejercicio y qué señales vigilar."
+},
+"overtraining-rhabdo": {
+"star": "H",
+"en": "Spot overtraining and rhabdo early and know when to stop and get help.",
+"es": "Detecta a tiempo el sobreentrenamiento y la rabdomiólisis y sabe cuándo parar y pedir ayuda."
+},
+"concussion-head-injury": {
+"star": "H",
+"en": "Spot a possible concussion, stop the activity, and get the right help.",
+"es": "Reconoce una posible conmoción, detén la actividad y busca la ayuda correcta."
+},
+"body-positive-gym": {
+"star": "L",
+"en": "Talk about bodies and goals in a way that lifts people up.",
+"es": "Habla de cuerpos y metas de forma que anime a las personas."
+},
+"eating-disorder-warning-signs": {
+"star": "L",
+"en": "Notice warning signs, start a caring talk, and refer to the right help.",
+"es": "Nota las señales, empieza una charla con cuidado y refiere a la ayuda correcta."
+},
+"social-media-trainers": {
+"star": "L",
+"en": "Post, promote and message clients online without crossing lines.",
+"es": "Publica, promociona y escribe a clientes en línea sin cruzar límites."
+},
+"building-client-base": {
+"star": "L",
+"en": "Find, win and keep personal training clients without being pushy.",
+"es": "Encuentra, gana y conserva clientes de entrenamiento personal sin presionar."
+},
+"pregnant-postpartum-clients": {
+"star": "L",
+"en": "Train clients safely through pregnancy and after birth, with a doctor's OK.",
+"es": "Entrena con seguridad durante el embarazo y después del parto, con permiso médico."
+},
+"training-older-adults": {
+"star": "L",
+"en": "Coach older adults for strength, balance and confidence.",
+"es": "Entrena a adultos mayores para ganar fuerza, equilibrio y confianza."
+},
+"teaching-to-the-beat": {
+"star": "L",
+"en": "Match moves to the music and lead a class that stays on the beat.",
+"es": "Combina los movimientos con la música y dirige una clase siempre a ritmo."
+},
+"cueing-class-design": {
+"star": "L",
+"en": "Plan a great class and give cues people can follow the first time.",
+"es": "Planea una gran clase y da indicaciones que se entiendan a la primera."
+},
+"music-licensing-fitness": {
+"star": "L",
+"en": "Know which music you can legally play in class and how to stay covered.",
+"es": "Sabe qué música puedes usar legalmente en clase y cómo estar cubierto."
+},
+"electrical-safety": {
+"star": "H",
+"en": "Spot electrical hazards, stay clear of live parts, and know what to do in a shock.",
+"es": "Detecta riesgos eléctricos, aléjate de partes con corriente y sabe qué hacer ante una descarga."
+},
+"lockout-tagout": {
+"star": "H",
+"en": "Shut machines down, lock them out, and prove they're safe before you work.",
+"es": "Apaga las máquinas, bloquéalas y comprueba que están seguras antes de trabajar."
+},
+"heat-illness-prevention": {
+"star": "H",
+"en": "Beat the heat with water, rest and shade, and help a coworker who is overheating.",
+"es": "Vence el calor con agua, descanso y sombra, y ayuda a un compañero con calor extremo."
+},
+"first-aid-cpr": {
+"star": "H",
+"en": "Know the first steps for cuts, burns, choking and CPR until help arrives.",
+"es": "Conoce los primeros pasos ante cortes, quemaduras, atragantamiento y RCP hasta que llegue ayuda."
+},
+"ladder-safety": {
+"star": "H",
+"en": "Pick the right ladder, set it up right, and keep three points of contact.",
+"es": "Elige la escalera correcta, colócala bien y mantén tres puntos de apoyo."
+},
+"hearing-conservation": {
+"star": "H",
+"en": "Know when noise is too loud and protect your hearing for life.",
+"es": "Sabe cuándo el ruido es demasiado y protege tu oído para toda la vida."
+},
+"respiratory-protection": {
+"star": "H",
+"en": "Choose, fit and care for your respirator so it really protects you.",
+"es": "Elige, ajusta y cuida tu respirador para que de verdad te proteja."
+},
+"fall-protection": {
+"star": "H",
+"en": "Guard edges, holes and heights, and use fall protection the right way.",
+"es": "Protege bordes, huecos y alturas, y usa bien el equipo contra caídas."
+},
+"forklift-safety": {
+"star": "H",
+"en": "Check, drive and park a forklift safely around people and racks.",
+"es": "Revisa, maneja y estaciona un montacargas con seguridad cerca de personas y estantes."
+},
+"spill-response": {
+"star": "H",
+"en": "Block, clean up and report spills safely, big or small.",
+"es": "Contén, limpia y reporta derrames con seguridad, grandes o pequeños."
+},
+"hand-power-tools": {
+"star": "H",
+"en": "Use hand and power tools safely, with the right guard and grip.",
+"es": "Usa herramientas manuales y eléctricas con seguridad, con la guarda y el agarre correctos."
+},
+"office-ergonomics": {
+"star": "H",
+"en": "Set up your desk, chair and screen so your body feels good all day.",
+"es": "Ajusta tu escritorio, silla y pantalla para que tu cuerpo se sienta bien todo el día."
+},
+"severe-weather": {
+"star": "H",
+"en": "Know where to go and what to do in storms, floods, quakes and more.",
+"es": "Sabe a dónde ir y qué hacer en tormentas, inundaciones, sismos y más."
+},
+"working-alone": {
+"star": "H",
+"en": "Stay safe and connected when you're the only one on the job.",
+"es": "Mantente seguro y comunicado cuando trabajas solo."
+},
+"active-shooter": {
+"star": "H",
+"en": "Know how to run, hide or fight, and what to do when police arrive.",
+"es": "Sabe cómo huir, esconderte o defenderte, y qué hacer cuando llegue la policía."
+},
+"infection-prevention": {
+"star": "H",
+"en": "Stop germs from spreading with clean hands and clean surfaces.",
+"es": "Evita que los gérmenes se propaguen con manos y superficies limpias."
+},
+"unconscious-bias": {
+"star": "L",
+"en": "Notice quick judgments and make fairer calls about people.",
+"es": "Nota los juicios rápidos y toma decisiones más justas sobre las personas."
+},
+"inclusive-language": {
+"star": "L",
+"en": "Choose words that include everyone, and fix it gracefully when you slip.",
+"es": "Elige palabras que incluyan a todos y corrígete con gracia si te equivocas."
+},
+"disability-etiquette": {
+"star": "L",
+"en": "Help people with disabilities with respect, without guessing or taking over.",
+"es": "Ayuda a personas con discapacidad con respeto, sin suponer ni tomar el control."
+},
+"religion-at-work": {
+"star": "L",
+"en": "Respect different faiths and beliefs at work, including time off and dress.",
+"es": "Respeta las distintas creencias en el trabajo, incluidos días libres y vestimenta."
+},
+"workplace-bullying": {
+"star": "L",
+"en": "Spot bullying, push back safely, and know where to get help.",
+"es": "Reconoce el acoso laboral, defiéndete con seguridad y sabe dónde pedir ayuda."
+},
+"bystander-intervention": {
+"star": "L",
+"en": "Step in safely when something feels wrong, using small moves that work.",
+"es": "Intervén con seguridad cuando algo se siente mal, con pasos pequeños que funcionan."
+},
+"digital-harassment-remote": {
+"star": "L",
+"en": "Keep chats, calls and DMs respectful, and know what to do when they aren't.",
+"es": "Mantén chats, llamadas y mensajes con respeto, y sabe qué hacer si no lo son."
+},
+"mental-health-basics": {
+"star": "L",
+"en": "Notice how you're doing, try simple tools, and know where to get support.",
+"es": "Nota cómo estás, prueba herramientas sencillas y sabe dónde buscar apoyo."
+},
+"stress-anxiety-coping": {
+"star": "L",
+"en": "Quick tools to calm your body and mind when stress hits mid-shift.",
+"es": "Herramientas rápidas para calmar cuerpo y mente cuando llega el estrés en el turno."
+},
+"passwords-mfa": {
+"star": "H",
+"en": "Make strong passwords, turn on two-step login, and keep your accounts safe.",
+"es": "Crea contraseñas fuertes, activa la verificación en dos pasos y protege tus cuentas."
+},
+"social-engineering": {
+"star": "H",
+"en": "Spot tricksters who sweet-talk or tailgate their way in, and stop them politely.",
+"es": "Detecta a quienes engañan o se cuelan para entrar y detenlos con amabilidad."
+},
+"deepfake-scams": {
+"star": "H",
+"en": "Spot fake voices and videos asking for money or info, and check before you act.",
+"es": "Detecta voces y videos falsos que piden dinero o datos, y verifica antes de actuar."
+},
+"new-hire-orientation": {
+"star": "L",
+"en": "Everything you need for your first days: who's who, rules, safety and help.",
+"es": "Todo para tus primeros días: quién es quién, reglas, seguridad y ayuda."
+},
+"drugs-alcohol-fentanyl": {
+"star": "H",
+"en": "Know the rules on drugs and alcohol, spot an overdose, and get help fast.",
+"es": "Conoce las reglas sobre drogas y alcohol, reconoce una sobredosis y busca ayuda rápido."
+},
+"retaliation-speaking-up": {
+"star": "L",
+"en": "Speak up about problems and know you're protected from payback.",
+"es": "Habla de los problemas y sabe que estás protegido contra represalias."
+},
+"reasonable-accommodations": {
+"star": "L",
+"en": "Know how to ask for job changes for health, disability or faith, and what happens next.",
+"es": "Sabe cómo pedir ajustes por salud, discapacidad o fe, y qué pasa después."
+},
+"active-listening": {
+"star": "L",
+"en": "Hear what people really mean, and show them you got it.",
+"es": "Escucha lo que la gente realmente quiere decir y demuéstrales que entendiste."
+},
+"coworker-conflict": {
+"star": "L",
+"en": "Talk through a clash with a coworker and find a way forward together.",
+"es": "Habla de un choque con un compañero y encuentren juntos una solución."
+},
+"time-management": {
+"star": "L",
+"en": "Show up on time, ready to go, and get more done with less stress.",
+"es": "Llega a tiempo, listo para trabajar, y logra más con menos estrés."
+},
+"teamwork-busy-shift": {
+"star": "L",
+"en": "Work as one team when it's slammed: call it out, jump in, back each other up.",
+"es": "Trabaja en equipo cuando hay mucha gente: avisa, ayuda y apóyense."
+},
+"problem-solving": {
+"star": "L",
+"en": "Fix problems on the spot with a simple think, try, check method.",
+"es": "Resuelve problemas al momento con un método sencillo: piensa, prueba, revisa."
+},
+"clear-texts-emails": {
+"star": "L",
+"en": "Write work texts and emails that are short, clear and friendly.",
+"es": "Escribe mensajes y correos de trabajo cortos, claros y amables."
+},
+"taking-feedback": {
+"star": "L",
+"en": "Hear feedback without getting defensive, and use it to grow.",
+"es": "Recibe comentarios sin ponerte a la defensiva y úsalos para crecer."
+},
+"owning-a-mistake": {
+"star": "L",
+"en": "Own a mistake fast, fix what you can, and rebuild trust.",
+"es": "Reconoce un error rápido, arregla lo que puedas y recupera la confianza."
+},
+"calling-out": {
+"star": "L",
+"en": "Call out the right way, and show up so your team can count on you.",
+"es": "Avisa bien cuando faltes y cumple para que tu equipo cuente contigo."
+},
+"talking-to-your-boss": {
+"star": "L",
+"en": "Bring up questions, problems and ideas with your boss with confidence.",
+"es": "Habla con tu jefe sobre preguntas, problemas e ideas con confianza."
+},
+"first-job": {
+"star": "L",
+"en": "Paychecks, schedules, breaks and workplace rules, explained simply.",
+"es": "Cheques de pago, horarios, descansos y reglas del trabajo, explicados fácil."
+},
+"burnout-bad-days": {
+"star": "L",
+"en": "Notice burnout early and get through bad days with simple resets.",
+"es": "Detecta el agotamiento a tiempo y supera los días malos con pausas sencillas."
+},
+"accessible-rooms-service-animals": {
+"star": "L",
+"en": "Help guests with disabilities and service animals the right way.",
+"es": "Atiende bien a huéspedes con discapacidad y animales de servicio."
+},
+"aerial-scissor-lifts": {
+"star": "H",
+"en": "Inspect, set up and drive aerial and scissor lifts without tipping or falling.",
+"es": "Inspecciona, prepara y maneja plataformas elevadoras sin volcar ni caer."
+},
+"ai-at-work": {
+"star": "L",
+"en": "Use AI tools to work faster while keeping private info safe and checking facts.",
+"es": "Usa herramientas de IA para trabajar más rápido, cuidando datos privados y verificando."
+},
+"animal-bites-zoonotic": {
+"star": "H",
+"en": "Avoid bites and scratches and stop germs that pass from animals to people.",
+"es": "Evita mordidas y rasguños y frena los gérmenes que pasan de animales a personas."
+},
+"asbestos-awareness": {
+"star": "H",
+"en": "Know where asbestos hides, what not to disturb, and who to tell.",
+"es": "Sabe dónde se esconde el asbesto, qué no tocar y a quién avisar."
+},
+"banquet-setup-teardown": {
+"star": "H",
+"en": "Move tables, chairs and carts safely when setting up or breaking down events.",
+"es": "Mueve mesas, sillas y carritos con seguridad al montar o desmontar eventos."
+},
+"beauty-tester-hygiene": {
+"star": "H",
+"en": "Keep makeup testers clean and safe for every shopper.",
+"es": "Mantén los probadores de maquillaje limpios y seguros para cada cliente."
+},
+"bed-bugs-spot-report": {
+"star": "H",
+"en": "Spot the signs of bed bugs, keep them from spreading, and report them fast.",
+"es": "Reconoce señales de chinches, evita que se propaguen y repórtalas rápido."
+},
+"behind-the-bar-safety": {
+"star": "H",
+"en": "Work behind the bar safely: glass, gas lines, ice and wet floors.",
+"es": "Trabaja seguro en la barra: vidrio, gas, hielo y pisos mojados."
+},
+"big-sale-crowds": {
+"star": "H",
+"en": "Keep shoppers and staff safe when big sale days bring big crowds.",
+"es": "Mantén seguros a clientes y personal cuando los días de oferta traen multitudes."
+},
+"bloodborne-pathogens-yearly": {
+"star": "H",
+"en": "A quick yearly refresh on staying safe around blood and body fluids.",
+"es": "Un repaso rápido cada año para estar seguro cerca de sangre y fluidos."
+},
+"box-cutter-safety": {
+"star": "H",
+"en": "Cut boxes open the safe way and keep your hands out of the blade's path.",
+"es": "Abre cajas de forma segura y mantén las manos lejos de la cuchilla."
+},
+"cannabis-id-limits": {
+"star": "L",
+"en": "Check IDs and track purchase limits at the cannabis counter.",
+"es": "Revisa identificaciones y controla los límites de compra en el mostrador de cannabis."
+},
+"cannabis-product-rules": {
+"star": "L",
+"en": "Know the rules for cannabis products, labels and packaging.",
+"es": "Conoce las reglas de productos, etiquetas y empaques de cannabis."
+},
+"caregiving-work-life": {
+"star": "L",
+"en": "Balance your job and caring for family, and know what support you can ask for.",
+"es": "Equilibra tu trabajo y el cuidado de tu familia, y sabe qué apoyo puedes pedir."
+},
+"cargo-loading-securing": {
+"star": "H",
+"en": "Load and tie down cargo so nothing shifts, falls or hurts anyone.",
+"es": "Carga y asegura la mercancía para que nada se mueva, caiga o lastime a nadie."
+},
+"cash-handling-basics": {
+"star": "L",
+"en": "Count, give change and close out your drawer accurately every time.",
+"es": "Cuenta, da cambio y cierra tu caja con exactitud cada vez."
+},
+"catering-event-food-safety": {
+"star": "H",
+"en": "Keep food safe at events: hot stays hot, cold stays cold, and allergens stay labeled.",
+"es": "Mantén la comida segura en eventos: lo caliente caliente, lo frío frío y los alérgenos marcados."
+},
+"chainsaw-safety-basics": {
+"star": "H",
+"en": "Gear up, start and cut with a chainsaw safely, and watch for kickback.",
+"es": "Equípate, arranca y corta con motosierra con seguridad, y cuídate del rebote."
+},
+"child-care-medicines-allergies": {
+"star": "H",
+"en": "Give medicines safely and keep children with allergies protected.",
+"es": "Da medicinas con seguridad y protege a los niños con alergias."
+},
+"child-care-safe-sleep": {
+"star": "L",
+"en": "Follow safe sleep rules for babies and know how to prevent shaken baby harm.",
+"es": "Sigue las reglas de sueño seguro para bebés y previene el síndrome del bebé sacudido."
+},
+"child-care-safe-spaces-emergencies": {
+"star": "H",
+"en": "Keep child care spaces safe and know your plan when an emergency hits.",
+"es": "Mantén seguros los espacios de cuidado infantil y conoce tu plan de emergencia."
+},
+"child-care-transporting-children": {
+"star": "H",
+"en": "Buckle up, count heads, and never leave a child behind in a vehicle.",
+"es": "Abrocha cinturones, cuenta a los niños y nunca dejes a uno en el vehículo."
+},
+"coaching-leadership-style": {
+"star": "L",
+"en": "Lead by helping each person grow, one question at a time.",
+"es": "Dirige ayudando a cada persona a crecer, una pregunta a la vez."
+},
+"coaching-your-crew": {
+"star": "L",
+"en": "Coach your crew in quick, everyday moments that build skills.",
+"es": "Guía a tu equipo en momentos rápidos del día a día que desarrollan habilidades."
+},
+"cold-stress": {
+"star": "H",
+"en": "Dress for the cold, spot frostbite and hypothermia, and warm up safely.",
+"es": "Vístete para el frío, reconoce congelación e hipotermia y caliéntate con seguridad."
+},
+"compressed-gas-cylinders": {
+"star": "H",
+"en": "Store, move and use gas cylinders safely, with caps on and chains tight.",
+"es": "Guarda, mueve y usa cilindros de gas con seguridad, con tapa y cadena puestas."
+},
+"confined-spaces": {
+"star": "H",
+"en": "Know what makes a space confined and never go in without a permit and a plan.",
+"es": "Sabe qué hace un espacio confinado y nunca entres sin permiso ni plan."
+},
+"conveyor-safety": {
+"star": "H",
+"en": "Work around conveyors safely: no reaching in, and know where the stop is.",
+"es": "Trabaja seguro cerca de bandas transportadoras: no metas la mano y conoce el paro."
+},
+"cooling-reheating-hot-holding": {
+"star": "H",
+"en": "Cool, reheat and hold food at safe temperatures so no one gets sick.",
+"es": "Enfría, recalienta y mantén la comida a temperaturas seguras para que nadie enferme."
+},
+"customer-device-privacy": {
+"star": "H",
+"en": "Keep customer phones, data and accounts private when you help them.",
+"es": "Protege los teléfonos, datos y cuentas de los clientes cuando los ayudas."
+},
+"cutting-mixing-stations": {
+"star": "H",
+"en": "Use cutting and mixing machines safely, with guards on and hands clear.",
+"es": "Usa máquinas de cortar y mezclar con seguridad, con guardas puestas y manos lejos."
+},
+"cybersecurity-managers": {
+"star": "H",
+"en": "Lead your team on cyber safety and handle a security scare the right way.",
+"es": "Guía a tu equipo en ciberseguridad y maneja bien un incidente de seguridad."
+},
+"damaged-leaking-packages": {
+"star": "H",
+"en": "Handle damaged or leaking packages safely and report them right away.",
+"es": "Maneja paquetes dañados o con fugas con seguridad y repórtalos de inmediato."
+},
+"deli-bakery-equipment": {
+"star": "H",
+"en": "Run slicers, mixers and ovens safely in the deli and bakery.",
+"es": "Usa rebanadoras, batidoras y hornos con seguridad en la salchichonería y panadería."
+},
+"dementia-care-basics": {
+"star": "L",
+"en": "Care for people with dementia with patience, calm words and safety.",
+"es": "Cuida a personas con demencia con paciencia, palabras tranquilas y seguridad."
+},
+"democratic-leadership-style": {
+"star": "L",
+"en": "Lead by bringing your team into decisions, and know when to decide yourself.",
+"es": "Dirige involucrando a tu equipo en las decisiones, y sabe cuándo decidir tú."
+},
+"directive-leadership-style": {
+"star": "L",
+"en": "Give clear direction when it matters most, without bossing people around.",
+"es": "Da instrucciones claras cuando más importa, sin mandonear."
+},
+"dish-room-safety": {
+"star": "H",
+"en": "Stay safe in the dish room: hot water, chemicals, glass and wet floors.",
+"es": "Mantente seguro en el área de lavado: agua caliente, químicos, vidrio y pisos mojados."
+},
+"documenting-discipline": {
+"star": "L",
+"en": "Write things down, discipline fairly, and handle letting someone go with care.",
+"es": "Documenta, aplica disciplina justa y maneja un despido con cuidado."
+},
+"dog-bites-field-safety": {
+"star": "H",
+"en": "Read dog body language and stay safe on yards, porches and routes.",
+"es": "Lee el lenguaje de los perros y mantente seguro en patios, porches y rutas."
+},
+"drive-thru-safety": {
+"star": "H",
+"en": "Work the drive-thru window safely, from cars and cash to angry drivers.",
+"es": "Trabaja seguro en la ventanilla de autoservicio, con autos, dinero y conductores enojados."
+},
+"driver-vehicle-safety": {
+"star": "H",
+"en": "Check your vehicle, drive alert, and stay safe on every work trip.",
+"es": "Revisa tu vehículo, maneja atento y mantente seguro en cada viaje de trabajo."
+},
+"drug-theft-diversion": {
+"star": "H",
+"en": "Spot signs of drug theft and protect medicines the right way.",
+"es": "Detecta señales de robo de medicamentos y protégelos correctamente."
+},
+"eating-well-on-shift": {
+"star": "L",
+"en": "Eat well on any shift with easy snacks, water and smart timing.",
+"es": "Come bien en cualquier turno con bocadillos fáciles, agua y buen horario."
+},
+"employment-law-supervisors": {
+"star": "L",
+"en": "The employment law basics every supervisor needs before making a call.",
+"es": "Lo básico de la ley laboral que todo supervisor necesita antes de decidir."
+},
+"english-at-work": {
+"star": "L",
+"en": "Everyday English phrases for greeting, helping and working with your team.",
+"es": "Frases en inglés para saludar, ayudar y trabajar con tu equipo."
+},
+"entering-guest-rooms": {
+"star": "H",
+"en": "Knock, announce and enter guest rooms safely, and know when to step back out.",
+"es": "Toca, anúnciate y entra a las habitaciones con seguridad, y sabe cuándo salir."
+},
+"equipment-around-shoppers": {
+"star": "H",
+"en": "Run forklifts and lifts safely on the sales floor while shoppers are around.",
+"es": "Usa montacargas y elevadores con seguridad en la tienda cuando hay clientes."
+},
+"espresso-hot-drink-safety": {
+"star": "H",
+"en": "Make espresso and hot drinks without burns from steam, water or milk.",
+"es": "Prepara espresso y bebidas calientes sin quemarte con vapor, agua o leche."
+},
+"explaining-changes": {
+"star": "L",
+"en": "Explain a change to your team so they understand the why and get on board.",
+"es": "Explica un cambio a tu equipo para que entiendan el porqué y se sumen."
+},
+"falling-stock-top-shelves": {
+"star": "H",
+"en": "Stock top shelves safely so nothing falls on you or a shopper.",
+"es": "Surte los estantes altos con seguridad para que nada te caiga a ti ni a un cliente."
+},
+"filling-out-work-forms": {
+"star": "L",
+"en": "Fill out job forms like the W-4 and I-9 with confidence.",
+"es": "Llena formularios de trabajo como el W-4 y el I-9 con confianza."
+},
+"find-your-leadership-style": {
+"star": "L",
+"en": "Take a quick quiz to find your natural leadership style.",
+"es": "Haz un quiz rápido para descubrir tu estilo natural de liderazgo."
+},
+"fire-safety-yearly": {
+"star": "H",
+"en": "A quick yearly refresh on preventing fires and getting out safely.",
+"es": "Un repaso rápido cada año para prevenir incendios y salir a salvo."
+},
+"fitting-room-privacy": {
+"star": "L",
+"en": "Keep fitting rooms private and safe for every shopper.",
+"es": "Mantén los probadores privados y seguros para cada cliente."
+},
+"food-truck-safety": {
+"star": "H",
+"en": "Cook and serve safely in a food truck: gas, heat, tight spaces and traffic.",
+"es": "Cocina y sirve seguro en un camión de comida: gas, calor, espacios chicos y tráfico."
+},
+"forklift-battery-charging": {
+"star": "H",
+"en": "Charge and change forklift batteries without burns, sparks or spills.",
+"es": "Carga y cambia baterías de montacargas sin quemaduras, chispas ni derrames."
+},
+"forklift-yearly": {
+"star": "H",
+"en": "A quick yearly refresh to keep your forklift driving sharp and safe.",
+"es": "Un repaso rápido cada año para manejar el montacargas con seguridad."
+},
+"fryer-hot-oil-safety": {
+"star": "H",
+"en": "Use, filter and clean fryers without hot oil burns or fires.",
+"es": "Usa, filtra y limpia freidoras sin quemaduras ni incendios por aceite."
+},
+"gas-station-fuel-safety": {
+"star": "H",
+"en": "Keep the pumps safe: spills, sparks, fuel fires and emergency shutoff.",
+"es": "Mantén seguras las bombas: derrames, chispas, incendios y paro de emergencia."
+},
+"getting-promoted": {
+"star": "L",
+"en": "Show you're ready for the next step and ask for the promotion.",
+"es": "Demuestra que estás listo para el siguiente paso y pide el ascenso."
+},
+"greeting-seating-guests": {
+"star": "L",
+"en": "Welcome guests warmly and seat them smoothly, even on busy nights.",
+"es": "Recibe a los clientes con calidez y siéntalos sin problemas, aun en noches llenas."
+},
+"grief-and-loss": {
+"star": "L",
+"en": "Get through grief at work and support a coworker who is grieving.",
+"es": "Sobrelleva el duelo en el trabajo y apoya a un compañero en duelo."
+},
+"grocery-food-safety": {
+"star": "H",
+"en": "Keep cold food cold, raw meat apart, and the grocery aisles safe to eat from.",
+"es": "Mantén frío lo frío, la carne cruda aparte y los alimentos del súper seguros."
+},
+"group-chat-drama": {
+"star": "L",
+"en": "Keep the work group chat useful, kind, and drama free.",
+"es": "Mantén el chat del trabajo útil, amable y sin drama."
+},
+"handling-a-complaint": {
+"star": "L",
+"en": "Handle a worker's complaint fairly, privately and by the book.",
+"es": "Atiende la queja de un trabajador de forma justa, privada y según las reglas."
+},
+"harassment-prevention-chicago": {
+"star": "L",
+"en": "Spot harassment, step in as a bystander, and know your rights in Chicago.",
+"es": "Reconoce el acoso, intervén como testigo y conoce tus derechos en Chicago."
+},
+"harassment-prevention-chicago-supervisors": {
+"star": "L",
+"en": "Prevent harassment, coach bystanders, and respond right as a Chicago supervisor.",
+"es": "Previene el acoso, guía a testigos y responde bien como supervisor en Chicago."
+},
+"harassment-prevention-co": {
+"star": "L",
+"en": "Spot harassment, speak up, and know your rights under Colorado law.",
+"es": "Reconoce el acoso, habla y conoce tus derechos bajo la ley de Colorado."
+},
+"harassment-prevention-dc": {
+"star": "L",
+"en": "Spot and stop harassment from guests or coworkers as a DC tipped worker.",
+"es": "Reconoce y frena el acoso de clientes o compañeros como trabajador con propinas en DC."
+},
+"harassment-prevention-de": {
+"star": "L",
+"en": "Spot harassment, speak up, and know your rights under Delaware law.",
+"es": "Reconoce el acoso, habla y conoce tus derechos bajo la ley de Delaware."
+},
+"harassment-prevention-ma": {
+"star": "L",
+"en": "Spot harassment, speak up, and know your rights under Massachusetts law.",
+"es": "Reconoce el acoso, habla y conoce tus derechos bajo la ley de Massachusetts."
+},
+"harassment-prevention-me": {
+"star": "L",
+"en": "Spot harassment, speak up, and know your rights under Maine law.",
+"es": "Reconoce el acoso, habla y conoce tus derechos bajo la ley de Maine."
+},
+"harassment-prevention-nj": {
+"star": "L",
+"en": "Spot harassment, speak up, and know your rights under New Jersey law.",
+"es": "Reconoce el acoso, habla y conoce tus derechos bajo la ley de Nueva Jersey."
+},
+"harassment-prevention-or": {
+"star": "L",
+"en": "Spot harassment, speak up, and know your rights under Oregon law.",
+"es": "Reconoce el acoso, habla y conoce tus derechos bajo la ley de Oregón."
+},
+"harassment-prevention-ri": {
+"star": "L",
+"en": "Spot harassment, speak up, and know your rights under Rhode Island law.",
+"es": "Reconoce el acoso, habla y conoce tus derechos bajo la ley de Rhode Island."
+},
+"harassment-prevention-vt": {
+"star": "L",
+"en": "Spot harassment, speak up, and know your rights under Vermont law.",
+"es": "Reconoce el acoso, habla y conoce tus derechos bajo la ley de Vermont."
+},
+"harassment-prevention-wa": {
+"star": "L",
+"en": "Stay safe from harassment when you work alone, with Washington's rules and panic buttons.",
+"es": "Protégete del acoso cuando trabajas solo, con las reglas y botones de pánico de Washington."
+},
+"hazard-communication-yearly": {
+"star": "H",
+"en": "A quick yearly refresh on chemical labels, data sheets and safe handling.",
+"es": "Un repaso rápido cada año sobre etiquetas, hojas de seguridad y manejo de químicos."
+},
+"hazmat-general-awareness": {
+"star": "H",
+"en": "Recognize hazmat labels and placards and handle shipments by DOT rules.",
+"es": "Reconoce etiquetas y placas de materiales peligrosos y maneja envíos según el DOT."
+},
+"hearing-conservation-yearly": {
+"star": "H",
+"en": "A quick yearly refresh on noise, hearing tests and wearing ear protection right.",
+"es": "Un repaso rápido cada año sobre ruido, pruebas de oído y uso correcto de protección."
+},
+"helping-a-coworker": {
+"star": "L",
+"en": "Notice when a coworker is struggling and know how to reach out.",
+"es": "Nota cuando un compañero la está pasando mal y sabe cómo acercarte."
+},
+"helping-older-shoppers": {
+"star": "L",
+"en": "Help older shoppers with patience, clear words and a little extra time.",
+"es": "Ayuda a clientes mayores con paciencia, palabras claras y un poco más de tiempo."
+},
+"hipaa-basics": {
+"star": "H",
+"en": "Keep patient health info private: what you can share, with whom, and how.",
+"es": "Protege la información de salud de los pacientes: qué compartir, con quién y cómo."
+},
+"hiring-fairly": {
+"star": "L",
+"en": "Interview and hire fairly, with the right questions and no bias.",
+"es": "Entrevista y contrata de forma justa, con las preguntas correctas y sin sesgos."
+},
+"hot-work-welding": {
+"star": "H",
+"en": "Weld, cut and grind safely with permits, fire watch and the right gear.",
+"es": "Suelda, corta y esmerila con seguridad, con permisos, vigilancia de fuego y equipo correcto."
+},
+"hotel-laundry-safety": {
+"star": "H",
+"en": "Stay safe in hotel laundry: hot machines, heavy carts, chemicals and sharps.",
+"es": "Mantente seguro en la lavandería del hotel: máquinas calientes, carros pesados, químicos y objetos filosos."
+},
+"housekeeping-clear-exits": {
+"star": "H",
+"en": "Keep walkways and exits clear so everyone can get out fast.",
+"es": "Mantén pasillos y salidas libres para que todos puedan salir rápido."
+},
+"housekeeping-injury-prevention": {
+"star": "H",
+"en": "Clean rooms without strains: smart lifting, pushing, bending and pacing.",
+"es": "Limpia habitaciones sin lastimarte: levanta, empuja y agáchate con cuidado y a buen ritmo."
+},
+"human-trafficking-awareness": {
+"star": "L",
+"en": "Spot the signs of human trafficking and report them safely.",
+"es": "Reconoce las señales de trata de personas y repórtalas con seguridad."
+},
+"human-trafficking-hotels-ca": {
+"star": "L",
+"en": "Spot trafficking signs at hotels and motels and report them under California law.",
+"es": "Reconoce señales de trata en hoteles y moteles y repórtalas según la ley de California."
+},
+"iipp-california": {
+"star": "L",
+"en": "Know how your California workplace finds, fixes and reports safety hazards.",
+"es": "Conoce cómo tu trabajo en California encuentra, corrige y reporta riesgos."
+},
+"insider-fraud-theft": {
+"star": "L",
+"en": "Spot fraud and theft from the inside and report it the right way.",
+"es": "Detecta fraudes y robos internos y repórtalos correctamente."
+},
+"keeping-pests-out": {
+"star": "H",
+"en": "Spot signs of pests and keep them out with simple daily habits.",
+"es": "Detecta señales de plagas y mantenlas fuera con hábitos diarios sencillos."
+},
+"last-mile-delivery-safety": {
+"star": "H",
+"en": "Stay safe on delivery routes: driving, parking, steps, dogs and weather.",
+"es": "Mantente seguro en las rutas de entrega: manejo, estacionamiento, escalones, perros y clima."
+},
+"leading-through-crisis": {
+"star": "L",
+"en": "Lead your team calmly through an emergency or a hard day.",
+"es": "Guía a tu equipo con calma en una emergencia o un día difícil."
+},
+"lift-evaluator-kit": {
+"star": "L",
+"en": "Run fair, consistent forklift and lift driving evaluations.",
+"es": "Haz evaluaciones justas y consistentes de manejo de montacargas y elevadores."
+},
+"lithium-battery-safety": {
+"star": "H",
+"en": "Store, sell and handle lithium batteries safely and act fast if one smokes.",
+"es": "Guarda, vende y maneja baterías de litio con seguridad y actúa rápido si una echa humo."
+},
+"loading-dock-safety": {
+"star": "H",
+"en": "Work the dock safely: trailers, dock plates, pallet jacks and edges.",
+"es": "Trabaja seguro en el andén: tráileres, rampas, patines y bordes."
+},
+"lockout-tagout-yearly": {
+"star": "H",
+"en": "A quick yearly refresh on locking out machines before you work on them.",
+"es": "Un repaso rápido cada año sobre bloquear máquinas antes de trabajar en ellas."
+},
+"loneliness-connection": {
+"star": "L",
+"en": "Feel less alone at work and build real connections with your team.",
+"es": "Siéntete menos solo en el trabajo y crea conexiones reales con tu equipo."
+},
+"machine-guarding": {
+"star": "H",
+"en": "Keep guards in place and hands clear of moving machine parts.",
+"es": "Mantén las guardas en su lugar y las manos lejos de las partes en movimiento."
+},
+"mandated-reporter": {
+"star": "L",
+"en": "Spot signs of abuse or neglect and know exactly how to report it.",
+"es": "Reconoce señales de abuso o negligencia y sabe exactamente cómo reportarlas."
+},
+"mandated-reporter-ca": {
+"star": "L",
+"en": "Spot signs of abuse or neglect and know exactly how to report it under California law.",
+"es": "Reconoce señales de abuso o negligencia y sabe exactamente cómo reportarlas según la ley de California."
+},
+"mandated-reporter-childcare": {
+"star": "L",
+"en": "Spot signs of abuse or neglect and know exactly how to report it as a child care provider.",
+"es": "Reconoce señales de abuso o negligencia y sabe exactamente cómo reportarlas como proveedor de cuidado infantil."
+},
+"mandated-reporter-ct": {
+"star": "L",
+"en": "Spot signs of abuse or neglect and know exactly how to report it under Connecticut law.",
+"es": "Reconoce señales de abuso o negligencia y sabe exactamente cómo reportarlas según la ley de Connecticut."
+},
+"mandated-reporter-eldercare": {
+"star": "L",
+"en": "Spot signs of elder abuse or neglect and know exactly how to report it.",
+"es": "Reconoce señales de abuso o negligencia de adultos mayores y sabe cómo reportarlas."
+},
+"mandated-reporter-faith": {
+"star": "L",
+"en": "Spot signs of abuse or neglect and know exactly how to report it as a faith leader or volunteer.",
+"es": "Reconoce señales de abuso o negligencia y sabe exactamente cómo reportarlas como líder religioso o voluntario."
+},
+"mandated-reporter-fl": {
+"star": "L",
+"en": "Spot signs of abuse or neglect and know exactly how to report it under Florida law.",
+"es": "Reconoce señales de abuso o negligencia y sabe exactamente cómo reportarlas según la ley de Florida."
+},
+"mandated-reporter-healthcare": {
+"star": "L",
+"en": "Spot signs of abuse or neglect and know exactly how to report it as a health care worker.",
+"es": "Reconoce señales de abuso o negligencia y sabe exactamente cómo reportarlas como trabajador de salud."
+},
+"mandated-reporter-hr": {
+"star": "L",
+"en": "Spot signs of abuse or neglect and know exactly how to report it as an HR professional.",
+"es": "Reconoce señales de abuso o negligencia y sabe exactamente cómo reportarlas como profesional de recursos humanos."
+},
+"mandated-reporter-il": {
+"star": "L",
+"en": "Spot signs of abuse or neglect and know exactly how to report it under Illinois law.",
+"es": "Reconoce señales de abuso o negligencia y sabe exactamente cómo reportarlas según la ley de Illinois."
+},
+"mandated-reporter-ny": {
+"star": "L",
+"en": "Spot signs of abuse or neglect and know exactly how to report it under New York law.",
+"es": "Reconoce señales de abuso o negligencia y sabe exactamente cómo reportarlas según la ley de Nueva York."
+},
+"mandated-reporter-oh": {
+"star": "L",
+"en": "Spot signs of abuse or neglect and know exactly how to report it under Ohio law.",
+"es": "Reconoce señales de abuso o negligencia y sabe exactamente cómo reportarlas según la ley de Ohio."
+},
+"mandated-reporter-pa": {
+"star": "L",
+"en": "Spot signs of abuse or neglect and know exactly how to report it under Pennsylvania law.",
+"es": "Reconoce señales de abuso o negligencia y sabe exactamente cómo reportarlas según la ley de Pensilvania."
+},
+"mandated-reporter-supervisors": {
+"star": "L",
+"en": "Support staff who must report abuse, and handle reports the right way.",
+"es": "Apoya al personal que debe reportar abuso y maneja los reportes correctamente."
+},
+"mandated-reporter-teachers": {
+"star": "L",
+"en": "Spot signs of abuse or neglect and know exactly how to report it as a teacher or school staff member.",
+"es": "Reconoce señales de abuso o negligencia y sabe exactamente cómo reportarlas como maestro o personal escolar."
+},
+"mandated-reporter-tx": {
+"star": "L",
+"en": "Spot signs of abuse or neglect and know exactly how to report it under Texas law.",
+"es": "Reconoce señales de abuso o negligencia y sabe exactamente cómo reportarlas según la ley de Texas."
+},
+"mandated-reporter-yearly": {
+"star": "L",
+"en": "A quick yearly refresh on spotting and reporting abuse or neglect.",
+"es": "Un repaso rápido cada año para reconocer y reportar abuso o negligencia."
+},
+"mandated-reporter-youth": {
+"star": "L",
+"en": "Spot signs of abuse or neglect and know exactly how to report it as a coach or youth worker.",
+"es": "Reconoce señales de abuso o negligencia y sabe exactamente cómo reportarlas como entrenador o trabajador con jóvenes."
+},
+"mobile-wifi-safety": {
+"star": "H",
+"en": "Use your phone and public Wi-Fi without giving away your info.",
+"es": "Usa tu teléfono y el wifi público sin regalar tu información."
+},
+"money-basics": {
+"star": "L",
+"en": "Read your paycheck, build a simple budget, and start saving a little.",
+"es": "Lee tu cheque de pago, arma un presupuesto sencillo y empieza a ahorrar un poco."
+},
+"money-stress": {
+"star": "L",
+"en": "Take a breath, make a plan, and get your money back on track.",
+"es": "Respira, haz un plan y vuelve a poner tus finanzas en orden."
+},
+"moving-more-at-work": {
+"star": "L",
+"en": "Easy ways to move more and feel better during your workday.",
+"es": "Formas fáciles de moverte más y sentirte mejor durante tu jornada."
+},
+"mower-trimmer-safety": {
+"star": "H",
+"en": "Mow and trim safely: guards, gear, flying debris and slopes.",
+"es": "Corta pasto y orilla con seguridad: guardas, equipo, objetos que salen volando y pendientes."
+},
+"organized-retail-theft": {
+"star": "H",
+"en": "Spot organized theft crews and respond safely without chasing anyone.",
+"es": "Detecta bandas de robo organizado y responde con seguridad sin perseguir a nadie."
+},
+"pallet-jacks-carts": {
+"star": "H",
+"en": "Push, pull and steer pallet jacks and carts without strains or crashes.",
+"es": "Empuja, jala y dirige patines y carritos sin lastimarte ni chocar."
+},
+"pallet-racking-safety": {
+"star": "H",
+"en": "Load racks right, spot damage, and keep the aisles safe.",
+"es": "Carga bien los racks, detecta daños y mantén seguros los pasillos."
+},
+"panic-buttons-guest-harassment": {
+"star": "L",
+"en": "Use your panic button and stay safe if a guest harasses you.",
+"es": "Usa tu botón de pánico y mantente a salvo si un huésped te acosa."
+},
+"performance-checkin": {
+"star": "L",
+"en": "Run a first performance check-in that's clear, fair and encouraging.",
+"es": "Haz una primera revisión de desempeño clara, justa y motivadora."
+},
+"pesticide-label-basics": {
+"star": "H",
+"en": "Read a pesticide label and follow it to protect you, others and the planet.",
+"es": "Lee la etiqueta de un pesticida y síguela para protegerte a ti, a otros y al planeta."
+},
+"pharmacy-counter-privacy": {
+"star": "L",
+"en": "Protect patient privacy at the pharmacy counter, out loud and on screen.",
+"es": "Protege la privacidad de los pacientes en el mostrador de la farmacia, en voz y en pantalla."
+},
+"phones-socials": {
+"star": "L",
+"en": "Use your phone and social media in ways that don't cost you your job.",
+"es": "Usa tu teléfono y redes sociales sin poner en riesgo tu trabajo."
+},
+"preventing-resident-falls": {
+"star": "H",
+"en": "Help residents move safely and stop falls before they happen.",
+"es": "Ayuda a los residentes a moverse seguros y evita caídas antes de que pasen."
+},
+"protection-plans-honestly": {
+"star": "L",
+"en": "Offer protection plans honestly so customers trust what you sell.",
+"es": "Ofrece planes de protección con honestidad para que confíen en lo que vendes."
+},
+"pseudoephedrine-sales": {
+"star": "L",
+"en": "Follow the ID, logbook and limit rules for pseudoephedrine sales.",
+"es": "Sigue las reglas de identificación, registro y límites para vender pseudoefedrina."
+},
+"ransomware-reporting": {
+"star": "H",
+"en": "Spot ransomware and report a security incident fast, before it spreads.",
+"es": "Detecta el ransomware y reporta un incidente rápido, antes de que se propague."
+},
+"reasonable-suspicion-dot": {
+"star": "L",
+"en": "Spot signs of drug or alcohol use and follow DOT steps for testing.",
+"es": "Reconoce señales de consumo de drogas o alcohol y sigue los pasos del DOT para pruebas."
+},
+"renting-credit-scams": {
+"star": "L",
+"en": "Rent a place, build credit, and dodge common money scams.",
+"es": "Renta un lugar, construye tu crédito y evita estafas comunes de dinero."
+},
+"resident-rights-abuse-prevention": {
+"star": "L",
+"en": "Protect residents' rights and dignity and help prevent abuse.",
+"es": "Protege los derechos y la dignidad de los residentes y ayuda a prevenir el abuso."
+},
+"respect-boundaries": {
+"star": "L",
+"en": "Respect boundaries at work and know what to do if someone crosses one.",
+"es": "Respeta los límites en el trabajo y sabe qué hacer si alguien los cruza."
+},
+"respiratory-protection-yearly": {
+"star": "H",
+"en": "A quick yearly refresh on choosing, fitting and caring for your respirator.",
+"es": "Un repaso rápido cada año para elegir, ajustar y cuidar tu respirador."
+},
+"responsible-alcohol-service": {
+"star": "L",
+"en": "Serve alcohol responsibly: check IDs, spot too much, and cut off kindly.",
+"es": "Sirve alcohol con responsabilidad: revisa identificaciones, detecta el exceso y corta con amabilidad."
+},
+"resume-and-raise": {
+"star": "L",
+"en": "Build a résumé that stands out and ask for the raise you've earned.",
+"es": "Arma un currículum que destaque y pide el aumento que te ganaste."
+},
+"robbery-response": {
+"star": "H",
+"en": "Stay calm, comply, and stay safe during and after a robbery.",
+"es": "Mantén la calma, coopera y mantente a salvo durante y después de un robo."
+},
+"room-keys-guest-privacy": {
+"star": "H",
+"en": "Protect room keys and guest info so only the right person gets in.",
+"es": "Protege las llaves y los datos de los huéspedes para que solo entre quien debe."
+},
+"safe-patient-handling": {
+"star": "H",
+"en": "Move and lift patients safely with the right help and equipment.",
+"es": "Mueve y levanta pacientes con seguridad, con la ayuda y el equipo correctos."
+},
+"safe-supervision-students": {
+"star": "L",
+"en": "Keep students safe with active supervision, headcounts and clear rules.",
+"es": "Mantén seguros a los estudiantes con supervisión activa, conteos y reglas claras."
+},
+"saying-no-boundaries": {
+"star": "L",
+"en": "Say no kindly, set boundaries, and handle conflict without blowing up.",
+"es": "Di que no con amabilidad, pon límites y maneja conflictos sin explotar."
+},
+"scaffold-safety": {
+"star": "H",
+"en": "Climb, work on and inspect scaffolds safely, with guardrails and solid footing.",
+"es": "Sube, trabaja e inspecciona andamios con seguridad, con barandales y base firme."
+},
+"scheduling-fairly": {
+"star": "L",
+"en": "Build fair schedules that follow the rules and keep your team happy.",
+"es": "Arma horarios justos que cumplen las reglas y mantienen contento a tu equipo."
+},
+"screen-time-balance": {
+"star": "L",
+"en": "Find a healthier balance with your phone and screens, on and off the clock.",
+"es": "Encuentra un mejor equilibrio con tu teléfono y pantallas, dentro y fuera del trabajo."
+},
+"sensitive-sales-talk": {
+"star": "L",
+"en": "Handle sensitive sales talks with care, privacy and respect.",
+"es": "Maneja conversaciones de venta delicadas con cuidado, privacidad y respeto."
+},
+"servant-leadership-style": {
+"star": "L",
+"en": "Lead by serving your team first, and watch them step up.",
+"es": "Dirige sirviendo primero a tu equipo y míralos crecer."
+},
+"serving-floor-safety": {
+"star": "H",
+"en": "Carry trays, dodge spills and move through a busy dining room safely.",
+"es": "Lleva charolas, evita derrames y muévete seguro en un comedor lleno."
+},
+"sharps-needlestick-safety": {
+"star": "H",
+"en": "Handle and toss needles and sharps safely, and know what to do after a stick.",
+"es": "Maneja y desecha agujas y objetos filosos con seguridad, y sabe qué hacer tras un piquete."
+},
+"side-hustles-taxes": {
+"star": "L",
+"en": "Handle side gig money and file your first tax return with confidence.",
+"es": "Maneja el dinero de trabajos extra y presenta tu primera declaración de impuestos con confianza."
+},
+"silica-lead-awareness": {
+"star": "H",
+"en": "Know where silica and lead dust come from and how to keep them out of your lungs.",
+"es": "Sabe de dónde vienen el polvo de sílice y plomo y cómo mantenerlo fuera de tus pulmones."
+},
+"sleep-shift-work": {
+"star": "L",
+"en": "Sleep better on any schedule and keep your mood steady between shifts.",
+"es": "Duerme mejor con cualquier horario y mantén tu ánimo estable entre turnos."
+},
+"snap-wic-checkout": {
+"star": "L",
+"en": "Ring up SNAP and WIC purchases correctly and with respect.",
+"es": "Cobra compras con SNAP y WIC correctamente y con respeto."
+},
+"spanish-at-work": {
+"star": "L",
+"en": "Everyday Spanish phrases to greet, help and work with your team.",
+"es": "Frases en español para saludar, ayudar y trabajar con tu equipo."
+},
+"store-animal-handling": {
+"star": "H",
+"en": "Handle and care for store animals safely, for them and for you.",
+"es": "Maneja y cuida a los animales de la tienda con seguridad, para ellos y para ti."
+},
+"struck-by-caught-in": {
+"star": "H",
+"en": "Stay clear of moving vehicles, falling objects and pinch points.",
+"es": "Mantente lejos de vehículos en movimiento, objetos que caen y puntos de atrapamiento."
+},
+"switching-leadership-styles": {
+"star": "L",
+"en": "Switch your leadership style to fit the person and the moment.",
+"es": "Cambia tu estilo de liderazgo según la persona y el momento."
+},
+"takeout-delivery-orders": {
+"star": "L",
+"en": "Pack takeout and delivery orders right, safe and on time.",
+"es": "Empaca pedidos para llevar y a domicilio bien, seguros y a tiempo."
+},
+"team-burnout": {
+"star": "L",
+"en": "Spot burnout on your team early and help people recharge.",
+"es": "Detecta el agotamiento en tu equipo a tiempo y ayuda a recargar energía."
+},
+"ticks-bugs-plants": {
+"star": "H",
+"en": "Avoid ticks, stings and poison plants outdoors, and know what to do if you're hit.",
+"es": "Evita garrapatas, picaduras y plantas venenosas al aire libre, y sabe qué hacer si te pasa."
+},
+"tips-and-tip-pools": {
+"star": "L",
+"en": "Know how tips and tip pools work and what the law says about them.",
+"es": "Conoce cómo funcionan las propinas y los fondos comunes, y qué dice la ley."
+},
+"title-ix-employees": {
+"star": "L",
+"en": "Know your Title IX duties as a school employee and how to report.",
+"es": "Conoce tus deberes del Título IX como empleado escolar y cómo reportar."
+},
+"tobacco-vape-lottery-age": {
+"star": "L",
+"en": "Check ages right for tobacco, vapes and lottery, every single time.",
+"es": "Revisa bien la edad para tabaco, vapeadores y lotería, cada vez."
+},
+"trenching-excavation": {
+"star": "H",
+"en": "Stay safe in trenches: cave-in protection, ladders and spoil piles.",
+"es": "Mantente seguro en zanjas: protección contra derrumbes, escaleras y montones de tierra."
+},
+"unloading-trailers-containers": {
+"star": "H",
+"en": "Unload trailers and containers safely: shifted loads, heat and heavy boxes.",
+"es": "Descarga tráileres y contenedores con seguridad: cargas movidas, calor y cajas pesadas."
+},
+"upset-people-languages": {
+"star": "L",
+"en": "Calm upset people even when you don't share a language.",
+"es": "Calma a personas molestas aunque no hablen el mismo idioma."
+},
+"using-your-benefits": {
+"star": "L",
+"en": "Understand your benefits and EAP and actually use them.",
+"es": "Entiende tus beneficios y tu programa de ayuda al empleado, y úsalos."
+},
+"valet-bell-desk-safety": {
+"star": "H",
+"en": "Park cars, lift bags and work the curb safely at the valet and bell desk.",
+"es": "Estaciona autos, carga maletas y trabaja seguro en el valet y la recepción de equipaje."
+},
+"visionary-leadership-style": {
+"star": "L",
+"en": "Lead with a clear picture of where your team is headed.",
+"es": "Dirige con una visión clara de hacia dónde va tu equipo."
+},
+"walk-in-coolers-freezers": {
+"star": "H",
+"en": "Work safely in walk-in coolers and freezers: cold, slips and never getting locked in.",
+"es": "Trabaja seguro en cámaras frías: frío, resbalones y nunca quedar encerrado."
+},
+"warehouse-quotas-rights": {
+"star": "L",
+"en": "Know your rights about warehouse quotas, breaks and speaking up.",
+"es": "Conoce tus derechos sobre cuotas, descansos y alzar la voz en el almacén."
+},
+"wildfire-smoke": {
+"star": "H",
+"en": "Protect your lungs on smoky days with masks, breaks and indoor air.",
+"es": "Protege tus pulmones en días de humo con mascarillas, descansos y aire limpio."
+},
+"working-across-generations": {
+"star": "L",
+"en": "Work well with every generation on your team, from Gen Z to boomers.",
+"es": "Trabaja bien con todas las generaciones de tu equipo, de la Gen Z a los boomers."
+},
+"working-around-forklifts": {
+"star": "H",
+"en": "Stay safe on foot around forklifts: eye contact, lanes and blind spots.",
+"es": "Mantente seguro a pie cerca de montacargas: contacto visual, carriles y puntos ciegos."
+},
+"workplace-violence-healthcare": {
+"star": "H",
+"en": "Spot warning signs, de-escalate, and stay safe with patients and visitors.",
+"es": "Reconoce señales, calma situaciones y mantente seguro con pacientes y visitantes."
+}
+}
