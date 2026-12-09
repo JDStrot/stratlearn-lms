@@ -12,7 +12,7 @@ ICONFAM = {'#2F6FDE':'haz','#FFC531':'pink','#159E96':'haz','#FF8A3D':'teal','#7
 AXES = ['axo-happy','axo-starstruck','axo-woohoo','axo-hello','axo-idea','axo-nice','axo-laugh','axo-bubbly','axo-hug']
 CALMAX = ['axo-calm','axo-hello','axo-nice','axo-happy']
 LILY='''<ellipse cx="0" cy="6" rx="58" ry="16" fill="#3E8E50"/><ellipse cx="0" cy="1" rx="58" ry="16" fill="#5DBB6B"/>
-<path d="M0,1 L52,-6 L54,8Z" fill="BGC"/><path d="M-40,-3 q18,-8 38,-9" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none" opacity=".45"/>
+<path d="M0,3 L60,-8 L60,15Z" fill="BGC"/><path d="M-40,-3 q18,-8 38,-9" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none" opacity=".45"/>
 <g transform="translate(-44 -6)"><path d="M0,0 C-7,-5 -7,-14 0,-19 C7,-14 7,-5 0,0Z" fill="#F4A6BD"/><path d="M0,0 C-11,-2 -16,-9 -11,-14 C-5,-12 -1,-6 0,0Z M0,0 C11,-2 16,-9 11,-14 C5,-12 1,-6 0,0Z" fill="#FAD3DF"/></g>'''
 strip = lambda s: re.sub(r'<animate[^>]*?(/>|>.*?</animate(Transform|Motion)?>)', '', s, flags=re.S)
 def uniq(svg, n):  # make ids unique per card so defs don't collide
