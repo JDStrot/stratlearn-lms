@@ -1,5 +1,7 @@
 #!/usr/bin/env node
-// Makes the card picture for each course from its own Lottie title screen.
+// Makes the card picture for TEST PREP and PRIVATE courses from their title screen.
+// Lottie courses use the new solid color cards instead (scripts/course-cards),
+// so this script skips them unless you name them.
 //
 // Opens courses/lottie/<slug>/bilingual.html in a headless browser, finds the
 // title art (.th-hero), freezes its animations with eyes open, and saves
@@ -21,7 +23,9 @@ const ROOT = fileURLToPath(new URL("../", import.meta.url));
 const COURSES = join(ROOT, "courses/lottie");
 const OUT = join(ROOT, "public/course-art");
 
-const slugs = process.argv.slice(2).length ? process.argv.slice(2) : (await readdir(COURSES)).sort();
+const slugs = process.argv.slice(2).length
+  ? process.argv.slice(2)
+  : (await readdir(COURSES)).filter((s) => s.startsWith("prep-") || s.startsWith("private-")).sort();
 await mkdir(OUT, { recursive: true });
 
 const browser = await chromium.launch();

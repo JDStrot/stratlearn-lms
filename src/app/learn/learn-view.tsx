@@ -1,6 +1,10 @@
 import Link from "next/link";
 import type { Course } from "@/lib/learner";
 import { CourseArt } from "./course-art";
+import blurbs from "@/lib/course-blurbs.json";
+
+/** One plain sentence about a Lottie course, shown under its card (EN + ES). */
+const BLURBS: Record<string, { en: string; es: string }> = blurbs;
 import { LocalDate } from "@/components/local-date";
 import { XpPearl } from "@/components/xp-pearl";
 import { nextRank, rankFor, rankName } from "@/lib/xp-ranks";
@@ -65,6 +69,7 @@ export function LearnView({
     .sort(([a], [b]) => Number(a === "") - Number(b === "") || a.localeCompare(b))
     .map(([path, list]) => [path, list.sort((x, y) => x.position - y.position).map((x) => x.item)] as const);
   const title = (c: Course) => (es && c.title_es) || c.title;
+  const blurb = (c: Course) => BLURBS[c.slug]?.[es ? "es" : "en"];
   const date = (d: string) => <LocalDate iso={d} lang={es ? "es" : "en"} opts={{ month: "short", day: "numeric" }} />;
 
   return (
@@ -150,6 +155,8 @@ export function LearnView({
                   >
                     <CourseArt
                       slug={course.slug}
+                      es={es}
+                      title={blurb(course) ? title(course) : undefined}
                       className="aspect-[16/10] border-b border-line"
                     />
                     <div className="flex flex-1 flex-col gap-4 p-6">
@@ -167,7 +174,12 @@ export function LearnView({
                           </span>
                         ) : null}
                       </div>
-                      <h3 className="text-[1.7rem]">{title(course)}</h3>
+                      {blurb(course) ? (
+                        // The course name is in the card art; the sentence says what it's about.
+                        <p className="text-[1.05rem] leading-snug">{blurb(course)}</p>
+                      ) : (
+                        <h3 className="text-[1.7rem]">{title(course)}</h3>
+                      )}
                       <span className="btn btn-primary btn-sm mt-auto self-start">
                         {es ? "Empezar" : "Start"}
                       </span>
@@ -223,7 +235,7 @@ export function LearnView({
                           href={playHref(item)}
                           className="card card-hover flex h-full items-center gap-4 p-3 pr-4 text-ink no-underline"
                         >
-                          <CourseArt slug={course.slug} className="h-[60px] w-24 shrink-0 rounded-[10px]" />
+                          <CourseArt slug={course.slug} es={es} className="h-[60px] w-24 shrink-0 rounded-[10px]" />
                           <span className="flex min-w-0 flex-1 flex-col gap-1">
                             <span className="font-medium leading-snug">{title(course)}</span>
                             <span className="text-sm text-muted">
@@ -277,6 +289,7 @@ export function LearnView({
                     <span className="relative shrink-0">
                       <CourseArt
                         slug={course.slug}
+                        es={es}
                         className="h-[60px] w-24 rounded-[10px]"
                       />
                       <span
