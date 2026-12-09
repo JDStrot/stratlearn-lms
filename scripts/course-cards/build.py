@@ -11,8 +11,8 @@ ICONFAM = {'#2F6FDE':'haz','#FFC531':'pink','#159E96':'haz','#FF8A3D':'teal','#7
            '#E8505B':'teal','#5B2A86':'pink','#0F7C8C':'haz','#8FA3D9':'teal','#EFE4D2':'teal','#FFE3A3':'teal','#C9B8F0':'teal','#A9D8EE':'haz','#F4C7B4':'teal','#4E6FAE':'haz','#6E5BA8':'pink','#2E7D7A':'haz','#B0656B':'teal','#D9A441':'teal'}
 AXES = ['axo-happy','axo-starstruck','axo-woohoo','axo-hello','axo-idea','axo-nice','axo-laugh','axo-bubbly','axo-hug']
 CALMAX = ['axo-calm','axo-hello','axo-nice','axo-happy']
-LILY='''<ellipse cx="0" cy="6" rx="58" ry="16" fill="#3E8E50"/><ellipse cx="0" cy="1" rx="58" ry="16" fill="#5DBB6B"/>
-<path d="M0,3 L60,-8 L60,15Z" fill="BGC"/><path d="M-40,-3 q18,-8 38,-9" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none" opacity=".45"/>
+LILY='''<path d="M0,3 L42.7,-4.83 A58,16 0 1,0 51.58,13.32Z" fill="#3E8E50"/><path d="M0,3 L51.38,-6.42 A58,16 0 1,0 43.27,11.65Z" fill="#5DBB6B"/>
+<path d="M-40,-3 q18,-8 38,-9" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none" opacity=".45"/>
 <g transform="translate(-44 -6)"><path d="M0,0 C-7,-5 -7,-14 0,-19 C7,-14 7,-5 0,0Z" fill="#F4A6BD"/><path d="M0,0 C-11,-2 -16,-9 -11,-14 C-5,-12 -1,-6 0,0Z M0,0 C11,-2 16,-9 11,-14 C5,-12 1,-6 0,0Z" fill="#FAD3DF"/></g>'''
 strip = lambda s: re.sub(r'<animate[^>]*?(/>|>.*?</animate(Transform|Motion)?>)', '', s, flags=re.S)
 def uniq(svg, n):  # make ids unique per card so defs don't collide
