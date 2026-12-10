@@ -7,8 +7,8 @@ import { startCheckout, type BuyState } from "../actions";
 type Product = "sat" | "act" | "both";
 
 const PLANS: { id: Product; title: string; blurb: string }[] = [
-  { id: "sat", title: "SAT", blurb: "Digital SAT lessons, Desmos tips, 2 full practice tests" },
-  { id: "act", title: "ACT", blurb: "ACT lessons incl. Science and Essay, 2 full practice tests" },
+  { id: "sat", title: "SAT", blurb: "Digital SAT lessons, Desmos tips, 4 full practice tests" },
+  { id: "act", title: "ACT", blurb: "ACT lessons incl. Science and Essay, 4 full practice tests" },
   { id: "both", title: "SAT + ACT", blurb: "Not sure which test? Get both." },
 ];
 

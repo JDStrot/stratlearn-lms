@@ -9,14 +9,15 @@ import { STATUS_LABEL, isLate, type Status } from "@/lib/status";
 import { loadTeam, teamStatus } from "@/app/admin/data";
 import { statusRows, toCsv } from "@/app/admin/(console)/reports/rows";
 import { addBusinessDays } from "@/lib/trainer";
-import { sendRenewalReminders } from "@/lib/family";
+import { sendRenewalReminders, syncAllFamilyStudents } from "@/lib/family";
 
 /**
  * Runs once a day (vercel.json, 14:00 UTC = 6-7 AM Pacific):
  *  1. reminds workers (who have an email) about training due soon or late
  *  2. tells managers about training that's been overdue too long
  *  3. emails scheduled training reports
- *  5. Family (test prep): emails the parent before and when a student's year ends
+ *  5. Family (test prep): gives paid students any courses added to the pack
+ *     since they bought, and emails the parent before and when a student's year ends
  *  4. Ask a trainer: reminds the trainer about a question after 1 business
  *     day, and tells managers after 2 (or right away when no trainer is set)
  * Every message is written to notification_log, so nobody gets the same
@@ -41,6 +42,15 @@ export async function GET(req: NextRequest) {
   // Family orders: the student's first PIN is kept only 24 hours (for the thank-you page). Errors are fine before the 2026-12-06 migration.
   await db.from("family_orders").update({ starter_pin: null }).not("starter_pin", "is", null).lt("paid_at", new Date(Date.now() - DAY).toISOString());
 
+  // Family (test prep): new courses in the pack (e.g. more practice tests) reach students who already paid.
+  let familyStudents = 0;
+  try {
+    familyStudents = await syncAllFamilyStudents();
+  } catch (e) {
+    console.error("family course sync", e);
+    await reportError({ source: "cron", message: `Family course sync failed: ${e instanceof Error ? e.message : String(e)}`, path: "/api/cron/daily" });
+  }
+
   // Family (test prep): renewal reminders to the parent only (30 days before access ends, and when it ends).
   let familyRenewals = 0;
   try {
@@ -60,7 +70,7 @@ export async function GET(req: NextRequest) {
       await reportError({ source: "cron", message: `Daily job failed for team ${org.join_code}: ${e instanceof Error ? e.message : String(e)}`, path: "/api/cron/daily" });
     }
   }
-  return NextResponse.json({ ok: true, summary, familyRenewals });
+  return NextResponse.json({ ok: true, summary, familyRenewals, familyStudents });
 }
 
 type Org = { id: string; name: string; join_code: string; notify_settings?: unknown; records_settings?: unknown };
