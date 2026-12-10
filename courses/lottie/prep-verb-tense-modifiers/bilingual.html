@@ -166,7 +166,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .card.res-bad{border-color:var(--bad);box-shadow:0 6px 0 var(--bad)}
 .card .verdict{font-size:14px;font-weight:800}
 .swbtns{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.swcount{text-align:center;color:var(--muted);font-weight:800;font-size:14px}
+.swcount{text-align:center;color:var(--muted);font-weight:800;font-size:14px}.deck.swdone{height:auto;display:flex;flex-direction:column;align-items:stretch;place-items:stretch;width:100%;gap:8px;margin:4px 0 6px}.swrow{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#fff;border:2px solid var(--good);border-radius:14px;padding:10px 14px;font-weight:700;text-align:left}.swrow.no{border-color:var(--bad)}.swrow b{font-size:13px;white-space:nowrap;color:var(--good)}.swrow.no b{color:var(--bad)}.swbtns[hidden]{display:none!important}.swhint{display:none;grid-column:1/-1;text-align:center;color:var(--muted);font-size:13px;font-weight:700;margin:0}@media (hover:hover) and (pointer:fine){.swhint{display:block}.deck .card:last-child{cursor:grab}}
 
 /* Spot scene */
 .scene{position:relative;border-radius:18px;overflow:hidden;border:2px solid var(--line);background:var(--wall);touch-action:manipulation}
@@ -921,10 +921,10 @@ function renderStep(){
     <div class="foot band" id="foot"></div>`;
   document.getElementById('quit').onclick=askQuit;
   const stage=document.getElementById('stage'), foot=document.getElementById('foot');
-  if(st.retry)stage.insertAdjacentHTML('beforeend',`<div class="kicker" style="color:var(--flame)">Let’s try this one again</div>`);
   const T=TYPES[st.t];
   P.cur={st,api:null};
   P.cur.api=T(st,stage,ready=>setReady(ready));
+  if(st.retry)stage.insertAdjacentHTML('afterbegin',`<div class="kicker" style="color:var(--flame)">Let’s try this one again</div>`);
   if(P.cur.api.info){foot.innerHTML=`<button class="btn" id="cont">${P.cur.api.label||'Continue'}</button>`;
     const b=document.getElementById('cont');b.disabled=!!P.cur.api.locked;b.onclick=()=>{sfx.tap();advance(true,true)};}
   else if(P.cur.api.auto){foot.innerHTML=`<button class="btn" id="chk" disabled>${P.cur.api.label||'Check'}</button>${P.cur.api.extra||''}`;P.cur.api.bindFoot&&P.cur.api.bindFoot(foot)}
@@ -1048,14 +1048,15 @@ TYPES.pick=(st,el,ready)=>{
   return {check(){bs.forEach(b=>{b.disabled=true;const o=+b.dataset.o;if(o===st.a)b.classList.add('right');else if(o===sel)b.classList.add('wrong')});return {ok:sel===st.a,why:st.why}}};
 };
 TYPES.swipe=(st,el,ready)=>{
-  let i=0, wrong=0;
+  let i=0, wrong=0; const res=[];
   el.innerHTML=`<div class="kicker">Swipe to sort</div><h2 class="q">${esc(st.q)}</h2>
     <div class="deck" id="deck"></div><div class="swcount" id="swc"></div>
-    <div class="swbtns"><button class="btn sea" id="sl">← ${esc(st.left)}</button><button class="btn" id="sr">${esc(st.right)} →</button></div>`;
+    <div class="swbtns"><button class="btn sea" id="sl">← ${esc(st.left)}</button><button class="btn" id="sr">${esc(st.right)} →</button><p class="swhint">Tip: drag the card, click a button, or use the ← → arrow keys.</p></div>`;
   const deck=el.querySelector('#deck'), swc=el.querySelector('#swc');
   function draw(){
-    deck.innerHTML=st.items.slice(i,i+3).map(([txt,icon],k)=>`<div class="card ${k?'back'+k:''}" style="z-index:${5-k}"><div class="ic ${k?'':'p'}">${ico(icon)}</div><div>${esc(txt)}</div><div class="verdict"></div></div>`).reverse().join('');
-    swc.textContent=i<st.items.length?`${i+1} of ${st.items.length}`:'All sorted!';
+    if(i>=st.items.length){deck.classList.add('swdone');deck.innerHTML=res.map(([n,ok])=>`<div class="swrow ${ok?'ok':'no'}"><span>${ok?'':'✗ '}${esc(st.items[n][0])}</span><b>${ok?'✓ ':''}${esc(st.items[n][2]?st.right:st.left)}</b></div>`).join('')}
+    else deck.innerHTML=st.items.slice(i,i+3).map(([txt,icon],k)=>`<div class="card ${k?'back'+k:''}" style="z-index:${5-k}"><div class="ic ${k?'':'p'}">${ico(icon)}</div><div>${esc(txt)}</div><div class="verdict"></div></div>`).reverse().join('');
+    swc.textContent=i<st.items.length?`${i+1} of ${st.items.length}`:'All sorted! Now press Check.';
     const top=deck.querySelector('.card:last-child'); if(top&&i<st.items.length)drag(top);
   }
   let busy=false;
@@ -1063,7 +1064,7 @@ TYPES.swipe=(st,el,ready)=>{
     if(busy||i>=st.items.length)return;busy=true;
     const top=deck.querySelector('.card:last-child'), ok=st.items[i][2]===side, ans=side?st.right:st.left, corr=st.items[i][2]?st.right:st.left;
     top.classList.add(ok?'res-good':'res-bad');top.querySelector('.verdict').innerHTML=ok?`<span style="color:var(--good)">${esc(ans)} ✓</span>`:`<span style="color:var(--bad)">It’s a ${esc(corr.toLowerCase())}</span>`;
-    ok?sfx.good():(sfx.bad(),wrong++);
+    res.push([i,ok]);ok?sfx.good():(sfx.bad(),wrong++);
     setTimeout(()=>{top.style.transform=`translateX(${side?420:-420}px) rotate(${side?20:-20}deg)`;top.style.opacity=0;
       setTimeout(()=>{i++;busy=false;draw();if(i>=st.items.length){el.querySelector('.swbtns').hidden=true;ready(true)}},260)},ok?350:900);
   }
@@ -1074,6 +1075,8 @@ TYPES.swipe=(st,el,ready)=>{
     card.onpointercancel=()=>{card.style.transition='';card.style.transform='';x0=null;dx=0};
   }
   el.querySelector('#sl').onclick=()=>choose(0);el.querySelector('#sr').onclick=()=>choose(1);
+  const kh=e=>{if(!el.isConnected){document.removeEventListener('keydown',kh);return}if(e.key==='ArrowLeft'){e.preventDefault();choose(0)}else if(e.key==='ArrowRight'){e.preventDefault();choose(1)}};
+  document.addEventListener('keydown',kh);
   draw();
   return {auto:1,label:'Check',bindFoot(){document.getElementById('chk').onclick=()=>feedback(wrong===0,wrong?`You missed ${wrong}. ${st.why}`:st.why)}};
 };
