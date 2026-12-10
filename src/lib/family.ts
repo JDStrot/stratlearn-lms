@@ -21,12 +21,12 @@ export type Product = "sat" | "act" | "both";
 export type Test = "sat" | "act";
 
 export const PRODUCTS: Record<Product, { name: string; short: string; cents: number }> = {
-  sat: { name: "STRATLEARN SAT Prep", short: "SAT", cents: 9900 },
-  act: { name: "STRATLEARN ACT Prep", short: "ACT", cents: 9900 },
-  both: { name: "STRATLEARN SAT + ACT Prep", short: "SAT + ACT", cents: 14900 },
+  sat: { name: "STRATLEARN SAT Prep", short: "SAT", cents: 14900 },
+  act: { name: "STRATLEARN ACT Prep", short: "ACT", cents: 14900 },
+  both: { name: "STRATLEARN SAT + ACT Prep", short: "SAT + ACT", cents: 24900 },
 };
-/** Adding the second test to a student who already has the first: both come to $149. */
-export const ADD_ON_CENTS = 5000;
+/** Adding the second test to a student who already has the first: both come to $249. */
+export const ADD_ON_CENTS = 10000;
 export const ACCESS_DAYS = 365;
 export const MIN_AGE = 13;
 /** Terms + Privacy version the parent agrees to. Change it when those pages change. */
@@ -50,8 +50,8 @@ export const isProduct = (v: unknown): v is Product => v === "sat" || v === "act
 export const testsOf = (p: Product): Test[] => (p === "both" ? ["sat", "act"] : [p]);
 
 /** Courses that only fit one test. Everything else (math, grammar, reading, strategy) is in both paths. */
-const SAT_ONLY = new Set(["prep-how-sat-works", "prep-desmos-power-moves", "prep-sat-practice-test-1", "prep-sat-practice-test-2"]);
-const ACT_ONLY = new Set(["prep-how-act-works", "prep-act-practice-test-1", "prep-act-practice-test-2"]);
+const SAT_ONLY = new Set(["prep-how-sat-works", "prep-desmos-power-moves", "prep-sat-practice-test-1", "prep-sat-practice-test-2", "prep-sat-practice-test-3", "prep-sat-practice-test-4"]);
+const ACT_ONLY = new Set(["prep-how-act-works", "prep-act-practice-test-1", "prep-act-practice-test-2", "prep-act-practice-test-3", "prep-act-practice-test-4"]);
 /** Order on the student's home screen. */
 const PATH_ORDER = ["start-here", "math", "act-math-extras", "grammar", "reading", "act-science", "act-essay", "test-strategy", "practice-tests"];
 
@@ -173,6 +173,26 @@ export async function syncStudentAccess(learnerId: string, orgId: string) {
     if (error) throw new Error(`assign test prep: ${error.message}`);
   }
   return ends;
+}
+
+/**
+ * Daily job: re-runs syncStudentAccess for every Family student, so courses
+ * added to the pack later (such as SAT and ACT Practice Tests 3 and 4,
+ * 2026-12-10) reach students who already paid. Safe to repeat: it only adds
+ * missing assignments and fixes end dates.
+ */
+export async function syncAllFamilyStudents() {
+  const db = supabaseAdmin();
+  const { data: families } = await db.from("family_accounts").select("org_id");
+  let students = 0;
+  for (const fam of families ?? []) {
+    const { data: kids } = await db.from("learners").select("id").eq("org_id", fam.org_id);
+    for (const kid of kids ?? []) {
+      await syncStudentAccess(kid.id, fam.org_id);
+      students++;
+    }
+  }
+  return students;
 }
 
 // ---------------------------------------------------------------------------

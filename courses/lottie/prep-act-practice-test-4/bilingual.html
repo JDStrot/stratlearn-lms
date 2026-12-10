@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ACT Practice Test 4</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Nunito:wght@500;700;800;900&display=swap');
+/* Full practice test player (SAT and ACT prep, 2026-12-05). Original questions only. Study-mode look. */
+:root{--ink:#1D3445;--muted:#5B7080;--teal:#1C9C9A;--teal-d:#137C7A;--line:#D7E2EE;--paper:#FBFCFE;--good:#2E9D5B;--bad:#D9534F;--warn:#E7A23B}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%}
+body{font-family:Nunito,system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:#F4F8FC;
+ background-image:linear-gradient(rgba(120,160,200,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(120,160,200,.16) 1px,transparent 1px);background-size:22px 22px}
+button{font:inherit;cursor:pointer}
+.wrap{max-width:760px;margin:0 auto;padding:16px 14px 120px}
+.card{background:#fff;border-radius:18px;box-shadow:0 2px 0 rgba(0,0,0,.05),0 10px 30px -22px rgba(20,40,60,.5);padding:18px}
+h1{font-size:1.6rem;margin:6px 0 6px;font-weight:900}h2{font-size:1.15rem;margin:0 0 8px;font-weight:800}
+p{line-height:1.5}.muted{color:var(--muted)}.small{font-size:.86rem}
+.btn{border:0;border-radius:999px;padding:13px 22px;font-weight:800;background:var(--teal);color:#fff;box-shadow:0 3px 0 var(--teal-d)}
+.btn.ghost{background:#fff;color:var(--teal-d);box-shadow:inset 0 0 0 2px var(--teal)}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.pill{display:inline-block;padding:4px 10px;border-radius:999px;background:#EAF4F4;color:var(--teal-d);font-weight:800;font-size:.78rem}
+/* hero (same chalkboard as the courses) */
+.studyhero{width:100%;aspect-ratio:16/10;margin:0 0 14px;border-radius:14px;background:#8A5A35;padding:10px;box-shadow:0 14px 26px -18px rgba(30,40,20,.6)}
+.sb-board{position:relative;width:100%;height:100%;border-radius:6px;overflow:hidden;background:#2B4537;background-image:radial-gradient(ellipse at 25% 20%,rgba(255,255,255,.09),transparent 55%),radial-gradient(ellipse at 75% 80%,rgba(255,255,255,.06),transparent 50%)}
+.sb-d{position:absolute;left:6%;font-family:Caveat,'Comic Sans MS',cursive;font-weight:700;color:#F4F1E6;font-size:clamp(17px,5.4vw,30px);line-height:1;white-space:nowrap;opacity:.95;transform-origin:left center}
+.sb-d0{top:12%;color:#F6D776}.sb-d1{top:38%}.sb-d2{top:63%;color:#BFE6F2}
+.sb-graph{position:absolute;right:5%;top:8%;width:22%;fill:none;stroke:rgba(244,241,230,.55);stroke-width:3;stroke-linecap:round}
+.sb-lottie{position:absolute;right:2%;bottom:9%;width:36%}.sb-lottie svg{width:100%;height:auto;display:block}
+.sb-tray{position:absolute;left:0;right:0;bottom:0;height:7%;background:#6E4527}.sb-tray i{position:absolute;left:18%;top:-30%;width:9%;height:60%;background:#F4F1E6;border-radius:3px}
+/* test bar */
+.bar{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);padding:10px 14px;display:flex;align-items:center;gap:10px}
+.bar .t{font-weight:900;font-size:.95rem;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.timer{font-weight:900;font-variant-numeric:tabular-nums;background:#EEF5FA;border-radius:10px;padding:6px 10px;min-width:72px;text-align:center}
+.timer.low{background:#FDECEA;color:var(--bad)}.timer.hid{color:transparent;text-shadow:none}
+.tool{border:0;background:#EEF5FA;border-radius:10px;padding:6px 10px;font-weight:800;color:var(--ink);font-size:.82rem}
+.qhead{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.qnum{background:var(--ink);color:#fff;border-radius:8px;padding:4px 10px;font-weight:900}
+.mark{margin-left:auto;border:0;background:none;color:var(--muted);font-weight:800}.mark.on{color:#C47B00}
+.passage{background:#FFFDF6;border:1px solid #EFE6CF;border-radius:12px;padding:12px 14px;line-height:1.6;margin-bottom:12px;white-space:pre-line}
+.passage u{text-decoration-thickness:2px;text-underline-offset:3px;text-decoration-color:var(--teal)}
+.notes{background:#FFF9DB;border-radius:12px;padding:8px 14px;margin-bottom:12px}.notes ul{margin:4px 0;padding-left:18px}.notes li{margin:3px 0}
+.ptbl{border-collapse:collapse;margin:0 0 12px;font-size:.92rem;background:#fff}.ptbl th,.ptbl td{border:1px solid var(--line);padding:6px 10px;text-align:center}.ptbl th{background:#EAF2FA}
+.stem{font-weight:800;font-size:1.04rem;line-height:1.5;margin:0 0 12px}
+.ch{display:flex;align-items:stretch;gap:8px;margin:8px 0}
+.opt{flex:1;display:flex;gap:10px;align-items:flex-start;text-align:left;background:#fff;border:2px solid var(--line);border-radius:14px;padding:11px 12px;color:var(--ink);line-height:1.4}
+.opt .k{flex:none;width:26px;height:26px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-weight:900;font-size:.8rem}
+.opt.sel{border-color:var(--teal);background:#EAF7F6}.opt.sel .k{background:var(--teal);border-color:var(--teal);color:#fff}
+.opt.out{opacity:.45;text-decoration:line-through}
+.elim{flex:none;width:40px;border:0;border-radius:12px;background:#F1F4F7;color:var(--muted);font-weight:900}
+.elim.on{background:#FDECEA;color:var(--bad)}
+.typein{display:flex;gap:10px;align-items:center}.typein input{font:inherit;font-size:1.2rem;font-weight:800;width:170px;padding:10px 12px;border:2px solid var(--line);border-radius:12px}
+.nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:flex;gap:10px;align-items:center;justify-content:space-between;z-index:5}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(42px,1fr));gap:8px;margin:12px 0}
+.grid button{border:2px dashed #B9C8D6;background:#fff;border-radius:10px;padding:8px 0;font-weight:900;color:var(--ink);position:relative}
+.grid button.ans{border:2px solid var(--teal);background:#EAF7F6}.grid button.cur{outline:3px solid var(--ink)}
+.grid button.mk::after{content:"";position:absolute;top:-5px;right:-5px;width:12px;height:12px;border-radius:50%;background:#E7A23B}
+.sheet{position:fixed;inset:0;background:rgba(20,30,40,.45);display:flex;align-items:flex-end;justify-content:center;z-index:9}
+.sheet .card{width:100%;max-width:760px;max-height:85vh;overflow:auto;border-radius:20px 20px 0 0}
+.ref{font-size:.92rem;line-height:1.6}.ref b{display:inline-block;min-width:9em}
+.passage.long{max-height:46vh;overflow:auto}
+.optin{display:flex;gap:8px;align-items:center;margin-top:10px;font-weight:700}.optin input{width:20px;height:20px}
+.score{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
+.score div{background:#F4F8FC;border-radius:14px;padding:12px;text-align:center}.score b{display:block;font-size:1.8rem;font-weight:900}
+.score div:first-child{grid-column:1/-1;background:#E6F4F1}.score div:first-child b{font-size:2.4rem;color:#14796F}
+.dom{width:100%;border-collapse:collapse;font-size:.92rem}.dom td,.dom th{padding:7px 6px;border-bottom:1px solid var(--line);text-align:left}
+.meter{height:8px;border-radius:99px;background:#E6EEF5;overflow:hidden;min-width:70px}.meter i{display:block;height:100%;background:var(--teal)}
+.rv{border-left:4px solid var(--line);padding:6px 0 6px 12px;margin:12px 0}.rv.ok{border-color:var(--good)}.rv.no{border-color:var(--bad)}
+.rv .yo{font-size:.86rem;font-weight:800}.rv.ok .yo{color:var(--good)}.rv.no .yo{color:var(--bad)}
+.fine{font-size:.78rem;color:var(--muted);margin-top:18px;line-height:1.45}
+@media (prefers-color-scheme:dark){body{background-color:#132029;color:#E8EEF2;background-image:linear-gradient(rgba(140,170,200,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(140,170,200,.08) 1px,transparent 1px)}
+ .card,.bar,.nav,.opt,.grid button{background:#1C2B36;color:#E8EEF2}.passage{background:#24333E;border-color:#33444F;color:#E8EEF2}.notes{background:#3A3415;color:#F3EBC5}
+ .muted,.mark{color:#9DB0BE}.timer,.tool{background:#26394A;color:#E8EEF2}.opt.sel{background:#1E3F42}.score div{background:#22323D}.score div:first-child{background:#173A38}.score div:first-child b{color:#7FD8CB}.ptbl{background:#1C2B36}.ptbl th{background:#26394A}
+ .typein input{background:#1C2B36;color:#E8EEF2}.btn.ghost{background:#1C2B36}.elim{background:#26394A}}
+</style></head><body>
+<div id="app"></div>
+<script>
+const TEST=(()=>{
+/* Shared ACT practice test helpers. Write every answer at index 0 (or c for U items); SHUF places them.
+   U(d,p,t,c,why,q?) = underlined-part item: p holds {u}; t = 4 versions; c = right one. The page shows one
+   version underlined and offers NO CHANGE first, like the real ACT English test. */
+const R4=(d,q,o,a,why,x)=>Object.assign({d,q,o,a,why},x||{});
+const RP=(d,p,q,o,a,why,x)=>Object.assign({d,p,q,o,a,why},x||{});
+const U=(d,p,t,c,why,q)=>({d,p,t,c,why,q:q||'Choose the best version of the underlined part. Pick NO CHANGE if it is already best.'});
+const SHUF=(seed)=>{let s=seed;const rnd=()=>{s=(s*1103515245+12345)%2147483648;return s/2147483648};let bag=[];
+ const pos=()=>{if(!bag.length){bag=[0,1,2,3];for(let i=3;i>0;i--){const j=Math.floor(rnd()*(i+1));[bag[i],bag[j]]=[bag[j],bag[i]]}}return bag.pop()};
+ const mix=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+ return arr=>arr.map(q=>{
+  if(q.t){const k=pos();const wrong=q.t.map((x,i)=>i).filter(i=>i!==q.c);const u=k===0?q.c:wrong[Math.floor(rnd()*wrong.length)];
+   let rest=mix(q.t.map((x,i)=>i).filter(i=>i!==u));if(k!==0){rest=rest.filter(i=>i!==q.c);rest.splice(k-1,0,q.c)}
+   return {d:q.d,q:q.q,why:q.why,p:q.p.replace('{u}','['+q.t[u]+']'),o:['NO CHANGE'].concat(rest.map(i=>q.t[i])),a:k}}
+  if(!q.o)return q;const k=pos();const rest=mix(q.o.filter((_,i)=>i!==q.a));rest.splice(k,0,q.o[q.a]);return Object.assign({},q,{o:rest,a:k})})};
+/* rough raw-to-scale curve (1-36) */
+const ACT36=t=>{const x=t.r/t.n,pts=[[0,1],[.25,12],[.5,19],[.75,26],[.9,31],[1,36]];for(let i=1;i<pts.length;i++)if(x<=pts[i][0]){const[a,b]=pts[i-1],[c,d]=pts[i];return Math.round(b+(d-b)*(x-a)/(c-a))}return 36};
+const ACT_COURSES={
+ 'Production of Writing':['Transitions','Add, Delete or Move: Writer’s Goals'],
+ 'Knowledge of Language':['Saying It Shorter: Concision and Word Choice'],
+ 'Conventions of Standard English':['Sentence Boundaries','Commas, Apostrophes and Dashes','Agreement: Subjects, Verbs and Pronouns','Verb Tense and Modifiers'],
+ 'Number and Quantity':['Exponents and Radicals','Logs, Sequences and Complex Numbers','Matrices and Vectors'],
+ 'Algebra':['Linear Equations and Slope','Systems of Equations','Inequalities and Absolute Value','Quadratics'],
+ 'Functions':['Functions and Graph Shifts','Exponential Growth and Decay','Logs, Sequences and Complex Numbers'],
+ 'Geometry':['Lines, Angles and Triangles','Right Triangles and Trig','Circles','Area and Volume','Unit Circle and Trig Graphs'],
+ 'Statistics and Probability':['Statistics: Mean, Median and Spread','Probability and Two-Way Tables'],
+ 'Integrating Essential Skills':['Ratios, Percents and Unit Conversions'],
+ 'Key Ideas and Details':['Main Idea and Purpose','Finding the Evidence','Making Inferences'],
+ 'Craft and Structure':['Words in Context','Structure and Paired Passages'],
+ 'Integration of Knowledge and Ideas':['Structure and Paired Passages','Reading Long Passages Faster'],
+ 'Interpretation of Data':['Reading Science Charts and Graphs','Science Section Pacing'],
+ 'Scientific Investigation':['How Experiments Are Set Up'],
+ 'Evaluation of Models, Inferences and Results':['Conflicting Viewpoints','How Experiments Are Set Up']
+};
+const POW='Production of Writing',KLA='Knowledge of Language',CSE='Conventions of Standard English';
+const NQ='Number and Quantity',ALG='Algebra',FUN='Functions',GEO='Geometry',SP='Statistics and Probability',IES='Integrating Essential Skills';
+const KID='Key Ideas and Details',CRS='Craft and Structure',IKI='Integration of Knowledge and Ideas';
+const IOD='Interpretation of Data',SIN='Scientific Investigation',EMI='Evaluation of Models, Inferences and Results';
+function makeACT(o){const sh=SHUF(o.seed);
+ return {id:o.id,minutes:o.minutes||175,title:o.title,kindLabel:'ACT practice test',
+  intro:'A full-length practice test built like the ACT: English, Math, a 10-minute break, Reading, then optional Science. Every question has four choices and there is no penalty for guessing. Take it timed if you can, in one sitting, with a calculator ready for Math. The optional ACT essay is not part of this test; practice it in the essay courses.',
+  fine:'Original practice questions written by STRATLEARN. People, places and studies in the passages are made up unless they are general knowledge. Score estimates are rough and are not official ACT scores. ACT is a registered trademark of ACT Education Corp., which is not affiliated with and does not endorse this product.',
+  doodles:o.doodles||['English · Math · Reading','Science optional','1–36'],
+  reference:'',courses:ACT_COURSES,
+  sections:[
+   {name:'English',summary:'50 questions · 35 minutes',mods:[{name:'',min:35,q:sh(o.en)}]},
+   {name:'Math',summary:'45 questions · 50 minutes · calculator allowed',mods:[{name:'',min:50,q:sh(o.ma)}]},
+   {name:'Reading',summary:'36 questions · 40 minutes',brk:10,mods:[{name:'',min:40,q:sh(o.rd)}]},
+   {name:'Science',summary:'40 questions · 40 minutes',optional:true,mods:[{name:'',min:40,q:sh(o.sc)}]}
+  ],
+  score(T){const by={};T.forEach(t=>by[t.sec.name]=ACT36(t));const c=Math.round(((by.English||1)+(by.Math||1)+(by.Reading||1))/3);
+   const b=[['Composite',String(c),'average of English, Math and Reading'],['English',String(by.English)],['Math',String(by.Math)],['Reading',String(by.Reading)]];
+   if(by.Science!=null){b.push(['Science',String(by.Science)]);b.push(['STEM',String(Math.round((by.Math+by.Science)/2)),'average of Math and Science'])}
+   return {boxes:b,note:'This is a rough estimate on the 1 to 36 scale. Real ACT scores come from a scale set for each test form, so your official scores could be higher or lower. Science counts toward the STEM score but not the composite.'}}
+ }}
+
+/* ACT Practice Test 4, English (2026-12-10). Five original passages, 10 questions each. */
+const EN4=[
+ /* Passage I: The Seed Library */
+ U(CSE,'At the Maple Street community center, a set of old card-catalog drawers {u} something unusual: seeds.',['holds','hold','holding','have held'],0,'The subject is “a set” (singular): holds.'),
+ U(CSE,'Gardeners can “check out” packets of tomato, squash, and sunflower seeds for {u}',['free.','free,','free;','free:'],0,'The sentence ends here.'),
+ U(POW,'The only rule is that borrowers try to save seeds from their harvest and bring some back. {u} the library has more varieties every year.',['As a result,','However,','For example,','Instead,'],0,'Returned seeds cause the collection to grow.'),
+ U(CSE,'Many of the varieties are old family {u} that have been grown in the area for generations.',['seeds','seed’s','seeds’','seed'],0,'Plural, not possessive.'),
+ U(KLA,'One donor, a farmer named Ruth Ellis, gave beans her grandmother brought from Tennessee in {u}',['1931.','the year of 1931 in time.','1931, which was a year.','the year 1931, long ago in the past.'],0,'Just the year. The others add needless words.'),
+ U(CSE,'Volunteers sort the returned seeds, label {u} and store them in a cool, dry closet.',['them,','them','them;','it,'],0,'A comma separates the series of actions; “them” refers to the seeds.'),
+ RP(POW,'Volunteers sort the returned seeds, label them, and store them in a cool, dry closet.','The writer is considering adding: “Seeds stored this way can stay alive for several years.” Should the writer add it?',['Yes, because it explains why the seeds are kept cool and dry.','Yes, because it describes Ruth Ellis’s farm.','No, because it contradicts the rule about returning seeds.','No, because it is about a different library.'],0,'It explains the storage method just described.'),
+ U(CSE,'Last spring, the library {u} classes on how to save seeds from peppers and melons.',['offered','offers','will offer','offering'],0,'“Last spring” is past: offered.'),
+ U(KLA,'Organizers hope the program will help {u} plant varieties that might otherwise disappear.',['protect','protecting the protection of','protectively','protector of'],0,'After “help,” the base verb: protect.'),
+ RP(POW,'(The essay describes how a seed library works and why it matters.)','Suppose the writer’s goal was to explain how a community project preserves something from the past. Does the essay meet that goal?',['Yes, because it shows how the library keeps old family seed varieties alive.','Yes, because it lists the hours of the community center.','No, because it is only about card catalogs.','No, because it never mentions old varieties.'],0,'Old family varieties are preserved through the library.'),
+ /* Passage II: The Mapmaker of the Sky */
+ U(CSE,'In the early 1900s, astronomer Henrietta Swan Leavitt worked at the Harvard College {u} measuring the brightness of stars on glass photographic plates.',['Observatory,','Observatory','Observatory;','Observatory.'],0,'A comma introduces the describing phrase “measuring the brightness….”'),
+ U(CSE,'The work was slow and {u} paid little.',['it','they','them','its'],0,'“It” refers to “the work.”'),
+ U(POW,'Leavitt studied a type of star that grows brighter and dimmer in a regular rhythm. {u} she noticed that the brighter stars of this type took longer to complete one cycle.',['Over time,','For instance,','Nevertheless,','In contrast,'],0,'The discovery came gradually as she studied.'),
+ U(CSE,'This pattern gave astronomers a way to measure distances to faraway {u}',['galaxies.','galaxy’s.','galaxies’.','galaxys.'],0,'Plural of galaxy: galaxies.'),
+ U(KLA,'Before Leavitt’s discovery, astronomers had no reliable {u} to measure such great distances.',['method','method or way or means','methodical method','method that was a way'],0,'One word is enough.'),
+ U(CSE,'Years later, Edwin Hubble used her discovery to show that the universe is far larger than {u} thought.',['scientists had','scientist’s had','scientists has','scientists’ had'],0,'Plural subject, past perfect: scientists had.'),
+ RP(POW,'Years later, Edwin Hubble used her discovery to show that the universe is far larger than scientists had thought.','Which choice, added here, would best emphasize how important Leavitt’s work was?',['Hubble himself said that Leavitt deserved a share of the credit.','Hubble was born in Missouri.','The glass plates were stored in wooden boxes.','Leavitt liked music.'],0,'Hubble’s praise underlines her importance.'),
+ U(CSE,'Leavitt died in 1921, before {u} work received the attention it deserved.',['her','their','its','she'],0,'Possessive referring to Leavitt: her.'),
+ U(KLA,'Today, a crater on the Moon {u} her name.',['bears','bares','bear','baring'],0,'“Bears” (carries) is the right word; “bares” means uncovers.'),
+ RP(POW,'(The essay describes Leavitt’s job, her discovery, and how it was used.)','If the writer deleted the second paragraph’s sentence “The work was slow and it paid little,” the essay would lose:',['a detail about the difficult conditions of Leavitt’s job.','the main explanation of Leavitt’s discovery.','information about Edwin Hubble.','the date of Leavitt’s death.'],0,'It describes her working conditions.'),
+ /* Passage III: Learning to Drive */
+ U(CSE,'My father taught me to drive in the parking lot of a closed {u} on Sunday mornings.',['mall','malls','mall’s','malls’'],0,'One mall, not possessive.'),
+ U(KLA,'He was patient, which surprised me, because at home he {u} easily annoyed.',['was','is being','were','be'],0,'Past tense, singular subject: was.'),
+ U(CSE,'He never raised his {u} even when I drove over a curb.',['voice,','voice','voice;','voice:'],0,'A comma sets off the following “even when” clause.'),
+ U(POW,'He would just say, “Okay. Let’s try that again.” {u} I tried it again, and again, until the car went where I wanted.',['So','But','Although','Unless'],0,'The next action follows from his words.'),
+ U(CSE,'One morning, he told me to drive us out of the lot and onto the real {u}',['road.','road,','road;','roads’.'],0,'End of the sentence.'),
+ U(CSE,'My hands were {u} on the wheel.',['sweating','sweat','sweats','to sweat'],0,'“Were sweating” (past progressive).'),
+ RP(POW,'My hands were sweating on the wheel.','The writer is considering adding: “The car was a blue sedan with a dent in the back door.” Should the writer add it?',['No, because it distracts from the writer’s nervous moment.','Yes, because it explains why the writer was nervous.','Yes, because it describes the father.','No, because it contradicts the earlier paragraph.'],0,'A car description breaks the tension of the moment.'),
+ U(CSE,'We drove to the bakery, bought two {u} and drove home.',['croissants,','croissants','croissant’s,','croissants;'],0,'A comma in a series of actions.'),
+ U(KLA,'When we pulled into the driveway, my father said nothing; he just {u} and got out of the car.',['smiled','smiling','smiles','had smile'],0,'Past tense, parallel with “said.”'),
+ RP(POW,'(The essay tells about the writer learning to drive with a patient father.)','Which choice would best conclude the essay by tying back to the father’s words?',['Years later, whenever I get something wrong, I still hear him: “Okay. Let’s try that again.”','I passed my driving test on a Tuesday.','The bakery closed a few years later.','Cars are expensive to maintain.'],0,'It returns to his repeated phrase.'),
+ /* Passage IV: Lightning Bugs */
+ U(CSE,'On summer nights in much of North America, fireflies {u} the fields with tiny blinking lights.',['fill','fills','filling','has filled'],0,'Plural subject: fill.'),
+ U(CSE,'The light is made by a chemical reaction in the {u} abdomen.',['insect’s','insects','insects’s','insect'],0,'Singular possessive: insect’s.'),
+ U(POW,'Unlike a light bulb, which wastes much of its energy as heat, a firefly’s light produces almost no {u}',['heat.','heat, which is warmth.','heat or warmth.','heat that would be hot.'],0,'Say it once.'),
+ U(POW,'Each species has its own flash pattern. {u} one species flashes once every few seconds, while another gives quick double flashes.',['For example,','However,','Therefore,','Instead,'],0,'Examples of different patterns follow.'),
+ U(CSE,'Males flash while {u} and females answer from the grass.',['flying,','flying','flown,','fly,'],0,'A comma before “and” joins two full clauses.'),
+ U(CSE,'In a few places, such as the Great Smoky Mountains, thousands of fireflies {u} in rhythm with one another.',['flash','flashes','flashing','has flashed'],0,'Plural subject “thousands of fireflies”: flash.'),
+ RP(POW,'In a few places, such as the Great Smoky Mountains, thousands of fireflies flash together at the same time.','Which revision makes the sentence most concise without losing meaning?',['thousands of fireflies flash at the same time.','thousands of fireflies flash together jointly at the same time.','thousands of fireflies together flash at one same time.','thousands of fireflies, at the same time, flash together at once.'],0,'“Together” and “at the same time” repeat each other.'),
+ U(CSE,'Scientists worry that fireflies are becoming less common, possibly because of bright outdoor lights and the loss of {u} habitats.',['their','there','they’re','its'],0,'Possessive plural: their.'),
+ U(KLA,'Turning off porch lights at night is one simple way to {u}',['help.','helps.','helping.','helped.'],0,'After “to,” the base verb: help.'),
+ RP(POW,'(The essay explains how fireflies make light, why they flash, and why they may be declining.)','Which title best fits the essay?',['The Language of Light','How to Catch a Firefly','Summer Camping Tips','The History of Light Bulbs'],0,'Fireflies use flashes to communicate.'),
+ /* Passage V: The Bus Driver */
+ U(CSE,'For twenty-two years, Mr. Okafor drove the number 9 {u} the route that runs from the river to the hospital.',['bus,','bus','bus;','bus.'],0,'A comma introduces the phrase that renames the route.'),
+ U(KLA,'He knew most of his riders by name and {u} who would need extra time to climb the steps.',['knew','knowing','known','knows'],0,'Parallel with “knew most of his riders”: knew.'),
+ U(CSE,'On rainy days, he kept a box of spare umbrellas behind his seat for anyone who {u} forgotten one.',['had','have','has had','having'],0,'Past perfect fits the past setting: had forgotten.'),
+ U(POW,'When he retired, riders planned a surprise. {u} they decorated the bus with balloons and signs.',['On his last day,','In contrast,','Otherwise,','Similarly,'],0,'Gives the time of the surprise.'),
+ U(CSE,'A group of students who had ridden with him since kindergarten {u} a card signed by more than two hundred people.',['gave him','gave he','giving him','give to he'],0,'Past tense verb with object pronoun “him.”'),
+ U(CSE,'Mr. Okafor read every {u} then he thanked the riders one by one.',['name;','name','name,','name, and,'],0,'Two complete sentences: semicolon.'),
+ RP(POW,'Mr. Okafor read every name; then he thanked the riders one by one.','The writer wants to add a detail showing how much the moment meant to Mr. Okafor. Which choice best does this?',['He had to stop twice to wipe his eyes.','The card was blue and white.','The bus had 40 seats.','The route is about nine miles long.'],0,'Wiping his eyes shows emotion.'),
+ U(KLA,'Now a new driver takes the number 9, but riders still {u} about the man with the umbrellas.',['talk','talks','talked about talking','talking'],0,'Plural subject, present tense: talk.'),
+ U(CSE,'Some of them say the route {u} quite the same without him.',['isn’t','aren’t','weren’t','not'],0,'Singular subject “the route”: isn’t.'),
+ RP(POW,'(The essay describes a bus driver and how his riders honored him.)','Suppose the writer’s goal was to show how one person’s small kindnesses affected a community. Does the essay meet that goal?',['Yes, because it shows his habits and how riders responded when he retired.','Yes, because it explains bus schedules.','No, because it is about the hospital.','No, because it never says what he did for riders.'],0,'Umbrellas, knowing names, extra time → the riders’ big send-off.')
+];
+
+/* ACT Practice Test 4, Math (2026-12-10). 45 original questions, four choices each, roughly easy to hard. */
+const MA_4=[
+ R4(IES,'A restaurant bill is $60. Ella leaves an 18% tip. How much is the tip?',['$10.80','$18.00','$6.00','$70.80'],0,'0.18 × 60 = 10.80.'),
+ R4(ALG,'If 9 − 2x = 1, what is the value of x?',['4','−4','5','8'],0,'−2x = −8, so x = 4.'),
+ R4(IES,'A recipe needs 3/4 cup of sugar per batch. How many cups of sugar are needed for 6 batches?',['4.5','3.75','6.75','8'],0,'6 × 0.75 = 4.5.'),
+ R4(ALG,'Which expression is equivalent to 5x − 2(x − 6)?',['3x + 12','3x − 12','3x − 6','7x + 12'],0,'5x − 2x + 12 = 3x + 12.'),
+ R4(NQ,'What is the value of (−3)³?',['−27','27','−9','9'],0,'(−3)(−3)(−3) = −27.'),
+ R4(GEO,'What is the area of a trapezoid with bases 6 and 10 and height 5?',['40','80','30','160'],0,'½(6 + 10)(5) = 40.'),
+ R4(FUN,'If f(x) = x² + 2x, what is f(3)?',['15','12','9','11'],0,'9 + 6 = 15.'),
+ R4(SP,'What is the range of 18, 4, 27, 9, 15?',['23','27','14.6','15'],0,'27 − 4 = 23.'),
+ R4(ALG,'Which values of x satisfy |x − 4| = 9?',['13 and −5','−13 and 5','13 only','9 and −9'],0,'x − 4 = 9 or x − 4 = −9.'),
+ R4(IES,'A train travels at 75 miles per hour. How far does it travel in 2 hours and 24 minutes?',['180 miles','168 miles','150 miles','193 miles'],0,'2.4 hours × 75 = 180.'),
+ R4(GEO,'Two vertical angles are formed by intersecting lines. One measures (3x + 10)° and the other measures 70°. What is x?',['20','30','26.7','60'],0,'Vertical angles are equal: 3x + 10 = 70, x = 20.'),
+ R4(ALG,'What is the slope of a line perpendicular to y = −4x + 1?',['1/4','−1/4','4','−4'],0,'Negative reciprocal of −4.'),
+ R4(SP,'A number cube is rolled once. What is the probability of rolling a number less than 3?',['1/3','1/2','1/6','2/3'],0,'1 or 2: 2 of 6 = 1/3.'),
+ R4(ALG,'Which expression is equivalent to (2x − 5)²?',['4x² − 20x + 25','4x² − 25','4x² + 25','4x² − 10x + 25'],0,'(2x)² − 2(2x)(5) + 25.'),
+ R4(NQ,'Which is equal to 8^(2/3)?',['4','16','2','5.33'],0,'Cube root of 8 is 2; 2² = 4.'),
+ R4(GEO,'The legs of a right triangle are 9 and 12. What is the hypotenuse?',['15','21','108','√21'],0,'√(81 + 144) = √225 = 15.'),
+ R4(FUN,'The graph of y = f(x) is shifted down 5 units. Which equation describes the new graph?',['y = f(x) − 5','y = f(x − 5)','y = f(x + 5)','y = f(x) + 5'],0,'Subtracting 5 outside the function shifts it down.'),
+ R4(IES,'A store marks up a $40 item by 35%. What is the new price?',['$54','$75','$14','$52'],0,'40 × 1.35 = 54.'),
+ R4(ALG,'What is the solution to the system y = x − 2 and 3x + y = 14?',['(4, 2)','(2, 4)','(3, 1)','(5, 3)'],0,'3x + x − 2 = 14, so x = 4 and y = 2.'),
+ R4(GEO,'What is the midpoint of the segment from (−4, 7) to (6, −1)?',['(1, 3)','(2, 6)','(5, −4)','(1, 4)'],0,'((−4 + 6)/2, (7 − 1)/2) = (1, 3).'),
+ R4(NQ,'If i² = −1, what is i⁶?',['−1','1','i','−i'],0,'i⁴ = 1, so i⁶ = i² = −1.'),
+ R4(SP,'The mean of 5 numbers is 20. Four of the numbers are 12, 18, 25, and 30. What is the fifth number?',['15','20','85','10'],0,'Sum = 100; 100 − 85 = 15.'),
+ R4(ALG,'Which inequality is equivalent to 6 − 4x < 2x − 18?',['x > 4','x < 4','x > −4','x < −4'],0,'24 < 6x, so x > 4.'),
+ R4(FUN,'A car worth $25,000 loses 12% of its value each year. Which expression gives its value after t years?',['25,000(0.88)ᵗ','25,000(0.12)ᵗ','25,000 − 0.12t','25,000(1.12)ᵗ'],0,'Keep 88% each year.'),
+ R4(GEO,'A cylinder has radius 4 and height 10. What is its volume?',['160π','80π','40π','400π'],0,'π(16)(10) = 160π.'),
+ R4(ALG,'The length of a rectangle is 3 more than twice its width. The perimeter is 54. What is the width?',['8','12','19','9'],0,'2(2w + 3) + 2w = 54, so 6w + 6 = 54 and w = 8.'),
+ R4(NQ,'What is the 6th term of the geometric sequence 3, 6, 12, 24, …?',['96','48','192','72'],0,'3 × 2⁵ = 96.'),
+ R4(GEO,'In right triangle XYZ, angle Z = 90°, XZ = 7, and YZ = 24. What is sin X?',['24/25','7/25','7/24','24/7'],0,'Hypotenuse = 25. Opposite X is YZ = 24. sin X = 24/25.'),
+ R4(FUN,'If f(x) = 4x + 1 and g(x) = x − 3, what is f(g(5))?',['9','21','18','17'],0,'g(5) = 2; f(2) = 9.'),
+ R4(ALG,'What are the solutions to 2x² − 8 = 0?',['2 and −2','4 and −4','2 only','√8 and −√8'],0,'x² = 4.'),
+ R4(GEO,'Which is the equation of a circle with center (3, −1) and radius 5?',['(x − 3)² + (y + 1)² = 25','(x + 3)² + (y − 1)² = 25','(x − 3)² + (y + 1)² = 5','(x − 3)² + (y − 1)² = 25'],0,'(x − h)² + (y − k)² = r².'),
+ R4(NQ,'If log₂(x) = 5, what is x?',['32','10','25','2.5'],0,'2⁵ = 32.'),
+ R4(SP,'A restaurant offers 4 appetizers, 6 main dishes, and 3 desserts. How many different 3-course meals (one of each) are possible?',['72','13','24','36'],0,'4 × 6 × 3 = 72.'),
+ R4(ALG,'The line through (1, k) and (4, 9) is parallel to y = 2x + 7. What is k?',['3','5','1','15'],0,'(9 − k)/3 = 2, so 9 − k = 6 and k = 3.'),
+ R4(GEO,'A regular hexagon has interior angles that each measure:',['120°','108°','135°','60°'],0,'(6 − 2) × 180 ÷ 6 = 120.'),
+ R4(NQ,'Matrix A has rows (1, 2) and (3, 4). What is 3A?',['rows (3, 6) and (9, 12)','rows (4, 5) and (6, 7)','rows (3, 2) and (3, 4)','rows (1, 6) and (9, 4)'],0,'Multiply every entry by 3.'),
+ R4(FUN,'What is the range of f(x) = −(x − 1)² + 6?',['y ≤ 6','y ≥ 6','y ≤ 1','all real numbers'],0,'The parabola opens down with vertex (1, 6), so its highest value is 6.'),
+ R4(GEO,'What is the exact value of cos(300°)?',['1/2','−1/2','√3/2','−√3/2'],0,'300° is in quadrant IV with reference angle 60°; cosine is positive: 1/2.'),
+ R4(ALG,'If 3^(x − 1) = 27^x, what is x?',['−1/2','1/2','−1','2'],0,'27^x = 3^(3x). So x − 1 = 3x, −1 = 2x, x = −1/2.'),
+ R4(SP,'A bag has 3 red and 5 blue chips. Two chips are drawn without replacement. What is the probability that both are red?',['3/28','9/64','3/8','1/4'],0,'(3/8)(2/7) = 6/56 = 3/28.'),
+ R4(GEO,'An arc of a circle with radius 9 has a central angle of 80°. What is the length of the arc?',['4π','8π','18π','2π'],0,'(80/360) × 2π(9) = 4π.'),
+ R4(FUN,'The quadratic f(x) = x² + bx + c has zeros at x = 2 and x = −6. What is c?',['−12','12','4','−4'],0,'f(x) = (x − 2)(x + 6) = x² + 4x − 12.'),
+ R4(NQ,'What is the sum of the integers from 1 to 50?',['1,275','1,250','2,550','1,225'],0,'50 × 51 ÷ 2 = 1,275.'),
+ R4(ALG,'For which value of c does x² − 8x + c = 0 have no real solutions?',['17','16','15','0'],0,'Need 64 − 4c < 0, so c > 16. Only 17 works.'),
+ R4(GEO,'On the unit circle, sin θ = −√3/2 and cos θ = 1/2. What is θ, in radians, if 0 ≤ θ < 2π?',['5π/3','4π/3','π/3','2π/3'],0,'Quadrant IV with reference angle π/3: 5π/3.')
+];
+
+/* ACT Practice Test 4, Reading (2026-12-10). Four original passages, 9 questions each; Passage IV is a paired set. */
+const RD4_LIT=`LITERARY NARRATIVE: This passage is adapted from a short story about two brothers and a broken radio (written for this test).
+
+The radio had belonged to our grandfather, and for as long as I could remember it had sat on the top shelf of the hall closet, silent. It was the size of a bread box, with a wooden case and a round dial that glowed orange when it worked, which it had not done since before I was born.
+
+My brother Eli decided to fix it the summer he turned fourteen. I was eleven and thought it was a waste of time. “It’s older than Dad,” I told him. “Nobody even listens to the radio.”
+
+Eli did not argue. He never argued. He just carried the radio to the garage, spread a towel over the workbench, and began taking it apart, laying each screw in a muffin tin so he would remember where it went.
+
+I meant to stay away. But the garage was cooler than the house, and Eli had a way of muttering to himself while he worked that made me curious. “Capacitor,” he would say, holding up something that looked like a tiny soda can. “Probably dried out.” I started handing him tools. Then I started asking what they were for.
+
+It took him the whole summer. He ordered parts online and waited weeks for them to arrive. Twice he put the radio back together and nothing happened, and twice he took it apart again without complaint.
+
+On the last Saturday of August, he plugged it in one more time. For a moment there was nothing. Then the dial began to glow, faintly at first, then a warm, steady orange, and through a hiss of static came a voice reading the baseball scores.
+
+Neither of us said anything. We just sat on the garage floor and listened until the game came on, and then we listened to the game.`;
+const RD4_SOC=`SOCIAL SCIENCE: This passage is adapted from an article about tipping (written for this test).
+
+In some countries, leaving a tip at a restaurant is expected; in others, it can seem strange or even rude. Economists have long been puzzled by tipping, because it seems to break a basic rule of their field: people are generally expected to avoid paying more than they must.
+
+One explanation is that tipping solves a problem of quality. A restaurant owner cannot watch every server at every table. By letting customers reward good service directly, the owner gives servers a reason to work hard. Critics of this idea point out, however, that studies have found only a weak link between the quality of service and the size of tips. Customers tend to tip about the same percentage whether the service is excellent or merely adequate.
+
+A second explanation focuses on social pressure. Many people tip because they would feel uncomfortable not doing so, especially when the server is standing nearby. Research supports this view: people tend to tip more at restaurants they visit often, where they expect to see the same server again, but they also tip at restaurants they will never return to, which suggests that habit and guilt play a role alongside self-interest.
+
+In recent years, tipping has spread beyond restaurants. Screens at coffee shops, bakeries, and even self-checkout kiosks now suggest tips of 15, 20, or 25 percent. Some customers welcome the chance to support low-paid workers. Others describe “tip fatigue,” a sense of being asked too often, in too many places, for reasons that are not always clear.
+
+Whatever its origins, tipping shows how much of economic life is shaped not only by prices, but by customs and feelings.`;
+const RD4_HUM=`HUMANITIES: This passage is adapted from an essay about learning a musical instrument as an adult (written for this test).
+
+I bought my first cello at forty-two. The man at the music shop asked whether it was for my child, and when I said no, he paused just long enough for me to notice.
+
+Children learn instruments with a kind of fearlessness that adults have mostly lost. A child who plays a wrong note shrugs and tries again. When I played a wrong note, which was often, I heard it as a judgment. My teacher, a patient woman in her seventies named Mrs. Lindgren, noticed this in our second lesson. “You are listening to yourself like a critic,” she said. “Listen like a student.”
+
+It took me months to understand what she meant. A critic listens to decide whether something is good. A student listens to find out what to do next. The wrong note is the same either way, but what it means is different. For the critic it is a verdict; for the student it is information.
+
+There are advantages to starting late. I practice because I want to, not because anyone makes me. I understand, in a way I would not have at ten, how small daily efforts add up over a year. And I have found that the cello gives me something my work does not: a task with no deadline, where the only measure of progress is my own ear.
+
+I will never be a great cellist. I have stopped minding. Last month, for the first time, I played a short piece from beginning to end without stopping, and Mrs. Lindgren, who rarely gives praise, said only, “Again.” I understood that it was a compliment.`;
+const RD4_NAT=`NATURAL SCIENCE: Passage A and Passage B are adapted from two articles about honeybee decline (written for this test).
+
+PASSAGE A
+Beekeepers in many countries have reported losing large numbers of colonies over the past two decades. One major cause is the varroa mite, a tiny parasite that feeds on bees and spreads viruses through the hive. A colony with a heavy mite load can collapse within a single season. Beekeepers fight the mites with treatments, but the mites can develop resistance, and some treatments also stress the bees. Researchers are breeding bees that groom mites off one another or detect and remove infested young, traits that could reduce the need for chemicals.
+
+PASSAGE B
+The decline of honeybees has drawn attention, but some scientists argue that the focus on a single species can hide a larger problem. Wild bees, of which there are thousands of species, pollinate many crops and wild plants, and they face threats of their own, including the loss of flowering habitat and the use of certain pesticides. Unlike honeybees, wild bees are not managed by beekeepers, so their losses can go unnoticed. Protecting hedgerows, roadside wildflowers, and patches of uncut grass, these scientists argue, would help wild bees and honeybees alike.`;
+const RD4=[
+ RP(KID,RD4_LIT,'At the beginning of the story, the narrator thinks that fixing the radio is:',['a waste of time.','an exciting challenge.','their father’s job.','impossible without help.'],0,'“I was eleven and thought it was a waste of time.”'),
+ RP(KID,RD4_LIT,'Eli lays each screw in a muffin tin so that he can:',['remember where each screw goes.','clean the screws.','sell the screws later.','keep the narrator from touching them.'],0,'“So he would remember where it went.”'),
+ RP(CRS,RD4_LIT,'The statement “He never argued” mainly reveals that Eli is:',['quiet and determined.','angry with the narrator.','unsure of himself.','bored by the radio.'],0,'He doesn’t argue; he just gets to work.'),
+ RP(KID,RD4_LIT,'According to the passage, what first draws the narrator into the garage?',['The cool air and Eli’s muttering','A request from Eli for help','An order from their father','A wish to listen to the radio'],0,'“The garage was cooler … Eli had a way of muttering … that made me curious.”'),
+ RP(KID,RD4_LIT,'The narrator’s attitude changes over the summer from:',['doubtful to involved.','excited to bored.','helpful to annoyed.','curious to afraid.'],0,'From “waste of time” to handing tools and asking questions.'),
+ RP(KID,RD4_LIT,'How many times did Eli reassemble the radio without success?',['Two','One','Three','Four'],0,'“Twice he put the radio back together and nothing happened.”'),
+ RP(CRS,RD4_LIT,'The description of the dial glowing “faintly at first, then a warm, steady orange” mainly serves to:',['build a feeling of slow success.','show that the radio is broken again.','describe a fire in the garage.','explain how radios work.'],0,'The gradual glow mirrors the slow repair finally working.'),
+ RP(IKI,RD4_LIT,'The final paragraph suggests that the brothers:',['share a quiet moment of satisfaction together.','argue about which station to choose.','are disappointed by the baseball scores.','decide to sell the radio.'],0,'They sit and listen without saying anything.'),
+ RP(KID,RD4_LIT,'Which detail shows that the radio had not worked for a long time?',['It had not worked since before the narrator was born.','It had a wooden case.','It was the size of a bread box.','It belonged to their grandfather.'],0,'“Which it had not done since before I was born.”'),
+ RP(KID,RD4_SOC,'The passage is mainly about:',['different explanations for why people tip.','how to calculate a tip.','why restaurants should end tipping.','the history of coffee shops.'],0,'It weighs quality, social pressure and custom.'),
+ RP(KID,RD4_SOC,'According to the passage, economists are puzzled by tipping because it seems to:',['involve paying more than people must.','lower restaurant prices.','reduce service quality.','be required by law.'],0,'It breaks the rule of avoiding paying more than necessary.'),
+ RP(KID,RD4_SOC,'The “problem of quality” explanation holds that tipping:',['lets customers reward good service that owners can’t always watch.','makes food taste better.','helps owners set menu prices.','encourages customers to return.'],0,'Owners can’t watch every table; tips reward service directly.'),
+ RP(KID,RD4_SOC,'According to the passage, studies found that tip size:',['is only weakly linked to service quality.','depends mostly on service quality.','is always 25 percent.','is higher for adequate service.'],0,'“Only a weak link between the quality of service and the size of tips.”'),
+ RP(KID,RD4_SOC,'The fact that people tip at restaurants they will never return to suggests that:',['habit and guilt also influence tipping.','tipping improves future service.','people tip only for good food.','restaurants require tips.'],0,'The passage says this suggests habit and guilt play a role.'),
+ RP(CRS,RD4_SOC,'As used in the fourth paragraph, “tip fatigue” refers to:',['a tired feeling from being asked to tip too often.','workers being tired after long shifts.','tips that get smaller over time.','a rule about tip amounts.'],0,'“A sense of being asked too often, in too many places.”'),
+ RP(KID,RD4_SOC,'According to the passage, which of these now suggest tips?',['Screens at coffee shops and self-checkout kiosks','Only full-service restaurants','Banks and post offices','Gas stations'],0,'Named in the fourth paragraph.'),
+ RP(CRS,RD4_SOC,'The author’s purpose in the final paragraph is to:',['draw a broader point about how customs shape economic life.','argue that tipping should be banned.','recommend a standard tip amount.','summarize one research study.'],0,'“Shaped not only by prices, but by customs and feelings.”'),
+ RP(IKI,RD4_SOC,'The author’s overall approach to the topic is best described as:',['balanced, presenting several explanations and their limits.','strongly opposed to tipping.','focused on a single personal experience.','written to sell restaurant software.'],0,'Explanations, critiques and mixed reactions are all presented.'),
+ RP(KID,RD4_HUM,'The narrator began learning the cello at what age?',['Forty-two','Ten','Seventy','Fourteen'],0,'“I bought my first cello at forty-two.”'),
+ RP(CRS,RD4_HUM,'The music shop owner’s pause most likely suggests that he:',['was surprised that an adult was starting the cello.','did not have any cellos.','was angry with the narrator.','did not hear the answer.'],0,'He assumed it was for a child.'),
+ RP(KID,RD4_HUM,'According to the narrator, children differ from adults in that children:',['are less bothered by wrong notes.','practice more carefully.','prefer the cello to other instruments.','listen like critics.'],0,'“A child who plays a wrong note shrugs and tries again.”'),
+ RP(KID,RD4_HUM,'Mrs. Lindgren’s advice “Listen like a student” means the narrator should:',['treat mistakes as information about what to do next.','stop listening while playing.','listen only to recordings.','judge each note harshly.'],0,'A student listens “to find out what to do next.”'),
+ RP(CRS,RD4_HUM,'In the third paragraph, the contrast between “verdict” and “information” mainly emphasizes that:',['the same mistake can be seen as a judgment or as a guide.','wrong notes should be ignored.','critics are always wrong.','students should become critics.'],0,'The note is the same; its meaning depends on the listener.'),
+ RP(KID,RD4_HUM,'Which is NOT named as an advantage of starting the cello as an adult?',['Having a teacher who gives lots of praise','Practicing because one wants to','Understanding how small efforts add up','Having a task with no deadline'],0,'Mrs. Lindgren “rarely gives praise.” The others are listed.'),
+ RP(KID,RD4_HUM,'The narrator says that the cello offers something the narrator’s job does not, namely:',['a task with no deadline, measured only by the narrator’s own ear.','a regular paycheck.','a chance to perform in public.','a way to meet new friends.'],0,'Stated directly in the fourth paragraph.'),
+ RP(IKI,RD4_HUM,'The narrator understood Mrs. Lindgren’s “Again” as a compliment most likely because:',['Mrs. Lindgren rarely praises, so asking for more showed approval.','Mrs. Lindgren wanted the narrator to stop.','the piece was played badly.','Mrs. Lindgren was in a hurry.'],0,'From a teacher who rarely praises, “Again” signals she liked it.'),
+ RP(IKI,RD4_HUM,'Which statement best expresses a main idea of the passage?',['Learning as an adult can be rewarding once one stops judging every mistake.','Adults should not learn instruments.','The cello is harder than other instruments.','Only children can become great musicians.'],0,'The narrator learns to listen like a student and finds joy in progress.'),
+ RP(KID,RD4_NAT,'According to Passage A, the varroa mite harms colonies by:',['feeding on bees and spreading viruses.','eating the honey.','destroying flowers.','blocking the hive entrance.'],0,'“Feeds on bees and spreads viruses through the hive.”'),
+ RP(KID,RD4_NAT,'Passage A states that mite treatments are limited because:',['mites can develop resistance and some treatments stress bees.','they are illegal in most countries.','they kill all wild bees.','beekeepers refuse to use them.'],0,'Both problems are named.'),
+ RP(KID,RD4_NAT,'The bee traits described at the end of Passage A could help by:',['reducing the need for chemical treatments.','making bees larger.','increasing honey sweetness.','attracting more mites.'],0,'“Traits that could reduce the need for chemicals.”'),
+ RP(KID,RD4_NAT,'According to Passage B, wild bee losses can go unnoticed because:',['wild bees are not managed by beekeepers.','wild bees do not pollinate crops.','there are only a few kinds of wild bees.','wild bees live underground only.'],0,'“Unlike honeybees, wild bees are not managed by beekeepers.”'),
+ RP(CRS,RD4_NAT,'As used in Passage B, the phrase “hide a larger problem” suggests that:',['attention to honeybees may draw attention away from wild bees.','honeybees hide from predators.','the problem is not real.','scientists keep secrets.'],0,'Focus on one species can obscure wider losses.'),
+ RP(KID,RD4_NAT,'Which action does Passage B recommend?',['Protecting hedgerows, roadside wildflowers and uncut grass','Banning beekeeping','Breeding mite-resistant bees','Importing honeybees from other countries'],0,'Named in the last sentence of Passage B.'),
+ RP(IKI,RD4_NAT,'Both passages agree that:',['bees face serious threats.','mites are the only cause of bee decline.','wild bees are more important than honeybees.','pesticides have no effect on bees.'],0,'A describes mites; B describes habitat loss and pesticides.'),
+ RP(IKI,RD4_NAT,'Which best describes a difference between the passages?',['Passage A focuses on one threat to managed honeybees, while Passage B widens the focus to wild bees.','Passage A is about wild bees, while Passage B is about mites.','Passage A argues bees are not declining, while Passage B says they are.','Passage A recommends planting wildflowers, while Passage B recommends chemicals.'],0,'A: varroa mites in honeybee hives. B: wild bees and habitat.'),
+ RP(IKI,RD4_NAT,'The authors of Passage B would most likely view the bee-breeding research in Passage A as:',['useful for honeybees but not enough on its own to protect bees in general.','harmful to all bees.','the complete solution to bee decline.','unrelated to bees.'],0,'It helps managed honeybees but does nothing for wild bees’ habitat.')
+];
+
+/* ACT Practice Test 4, Science (2026-12-10). Six original passages, 40 questions. All data made up for practice. */
+const S4P1='Passage I\nA student measured the temperature of 500 mL of water in four different cups, starting at 80°C, every 10 minutes in a room kept at 20°C.';
+const S4T1={head:['Time (min)','Paper cup (°C)','Ceramic mug (°C)','Steel travel mug (°C)','Foam cup (°C)'],rows:[['0','80','80','80','80'],['10','66','69','78','75'],['20','55','60','76','70'],['30','47','53','74','66'],['40','41','47','72','62']]};
+const S4P2='Passage II\nStudents studied how the length of a pendulum affects its period (the time for one complete back-and-forth swing).\nExperiment 1: The mass was 100 g, and the length was changed.\nExperiment 2: The length was 1.00 m, and the mass was changed.';
+const S4T2={head:['Experiment','Length (m)','Mass (g)','Period (s)'],rows:[['1','0.25','100','1.0'],['1','0.50','100','1.4'],['1','1.00','100','2.0'],['1','2.00','100','2.8'],['2','1.00','50','2.0'],['2','1.00','200','2.0'],['2','1.00','400','2.0']]};
+const S4P3='Passage III\nTwo students explain why the Moon appears larger when it is near the horizon than when it is high in the sky.\n\nStudent 1: The effect is an illusion created by the brain. When the Moon is near the horizon, we see it next to trees, buildings and hills, and the brain judges it to be far away and therefore large. Photographs show that the Moon’s image is the same size in both positions.\n\nStudent 2: The air near the horizon acts like a lens. Light from the Moon passes through more air when the Moon is low, and this bends the light and magnifies the Moon’s image. That is why the Moon also looks more orange near the horizon.';
+const S4P4='Passage IV\nA scientist measured the pH and the number of fish species in five lakes.';
+const S4T4={head:['Lake','pH','Fish species','Average depth (m)'],rows:[['A','7.2','14','12'],['B','6.5','11','8'],['C','5.8','6','15'],['D','5.2','2','10'],['E','4.6','0','9']]};
+const S4P5='Passage V\nResearchers tested how fertilizer amount affects corn yield in 20 identical field plots. Each fertilizer amount was used on 4 plots, and the average yield is shown.';
+const S4T5={head:['Fertilizer (kg per plot)','Average yield (kg of corn per plot)'],rows:[['0','42'],['2','58'],['4','70'],['6','74'],['8','73']]};
+const S4P6='Passage VI\nA class tested three kinds of insulation for a model house. Each model was heated to 30°C inside a 10°C room, and the inside temperature was recorded after 60 minutes.\nExperiment 1: Each insulation was 2 cm thick.\nExperiment 2: Wool insulation was tested at different thicknesses.';
+const S4T6={head:['Experiment','Insulation','Thickness (cm)','Temperature after 60 min (°C)'],rows:[['1','None','0','12'],['1','Cardboard','2','17'],['1','Wool','2','22'],['1','Foam','2','24'],['2','Wool','1','18'],['2','Wool','3','25'],['2','Wool','4','27']]};
+const T=(x)=>({tbl:x});
+const SC4=[
+ RP(IOD,S4P1,'After 20 minutes, which cup held the warmest water?',['Steel travel mug','Foam cup','Ceramic mug','Paper cup'],0,'76°C in the steel mug.',T(S4T1)),
+ RP(IOD,S4P1,'How much did the water in the paper cup cool in the first 40 minutes?',['39°C','41°C','34°C','8°C'],0,'80 − 41 = 39.',T(S4T1)),
+ RP(IOD,S4P1,'For the paper cup, the water cooled fastest during which 10-minute interval?',['0–10 min','10–20 min','20–30 min','30–40 min'],0,'14°C drop in the first 10 minutes, the biggest.',T(S4T1)),
+ RP(EMI,S4P1,'Based on the data, rank the cups from best to worst at keeping water hot.',['Steel, foam, ceramic, paper','Paper, ceramic, foam, steel','Foam, steel, ceramic, paper','Steel, ceramic, foam, paper'],0,'At 40 min: steel 72, foam 62, ceramic 47, paper 41.',T(S4T1)),
+ RP(IOD,S4P1,'If the measurements continued, the paper cup’s water would most likely approach which temperature?',['20°C','0°C','41°C','80°C'],0,'Water cools toward the room temperature, 20°C.',T(S4T1)),
+ RP(SIN,S4P1,'Which of the following was kept the same for every cup?',['The starting water temperature','The cup material','The rate of cooling','The final temperature'],0,'All started at 80°C.',T(S4T1)),
+ RP(IOD,S4P2,'In Experiment 1, as the length increased, the period:',['increased.','decreased.','stayed the same.','decreased, then increased.'],0,'1.0 → 1.4 → 2.0 → 2.8.',T(S4T2)),
+ RP(IOD,S4P2,'In Experiment 2, as the mass increased, the period:',['stayed the same.','increased.','decreased.','doubled each time.'],0,'2.0 s for every mass.',T(S4T2)),
+ RP(EMI,S4P2,'According to Experiment 1, when the length is multiplied by 4, the period is:',['multiplied by 2.','multiplied by 4.','divided by 2.','unchanged.'],0,'0.25 m → 1.0 s; 1.00 m → 2.0 s. Length ×4, period ×2.',T(S4T2)),
+ RP(IOD,S4P2,'A pendulum with a length of 1.50 m and mass of 100 g would most likely have a period of about:',['2.4 s','1.7 s','3.0 s','2.0 s'],0,'Between 2.0 s (1.00 m) and 2.8 s (2.00 m).',T(S4T2)),
+ RP(SIN,S4P2,'Which variable was held constant in Experiment 2?',['Length','Mass','Period','Number of trials'],0,'Length stayed at 1.00 m.',T(S4T2)),
+ RP(EMI,S4P2,'A student predicts that a heavier pendulum swings faster. Do the results support this?',['No; the period was the same for all masses.','Yes; the 400 g mass had the shortest period.','Yes; the 50 g mass had the longest period.','No; heavier masses swung more slowly.'],0,'Mass had no effect on the period.',T(S4T2)),
+ RP(SIN,S4P2,'Why did the students change only one variable in each experiment?',['So any change in the period could be linked to that one variable','So the pendulum would swing faster','To use fewer masses','Because the period cannot be measured otherwise'],0,'Changing one variable at a time shows which one matters.',T(S4T2)),
+ RP(EMI,S4P3,'Student 1 and Student 2 disagree mainly about:',['what causes the Moon to look larger near the horizon.','whether the Moon orbits Earth.','whether the Moon is ever near the horizon.','what the Moon is made of.'],0,'They give different causes.'),
+ RP(EMI,S4P3,'Which evidence does Student 1 use?',['Photographs showing the Moon’s image is the same size','The Moon’s orange color near the horizon','Measurements of air temperature','The distance from Earth to the Moon'],0,'Student 1 cites photographs.'),
+ RP(EMI,S4P3,'If a photograph showed the Moon’s image noticeably larger near the horizon, this would most likely support:',['Student 2.','Student 1.','both students.','neither student.'],0,'Student 2 says the air magnifies the image, which would show up in a photo.'),
+ RP(EMI,S4P3,'Student 2 links the Moon’s larger size to:',['light bending as it passes through more air.','trees and buildings nearby.','the brain judging distance.','the Moon moving closer to Earth.'],0,'The air acts like a lens.'),
+ RP(EMI,S4P3,'Which observation would most challenge Student 1?',['A camera records a larger Moon image near the horizon.','People who view the horizon Moon through a tube say it looks smaller.','The Moon looks the same size in photos at both positions.','The Moon looks large over the ocean too.'],0,'Student 1 says the image size is the same; a larger image in a photo contradicts that.'),
+ RP(EMI,S4P3,'Both students would most likely agree that:',['the Moon looks larger to viewers near the horizon.','the Moon’s actual size changes during the night.','the illusion is caused by trees.','the Moon is closer at the horizon.'],0,'They both explain why it appears larger.'),
+ RP(EMI,S4P3,'A person views the horizon Moon through a cardboard tube that hides trees and buildings, and the Moon looks smaller. This result supports:',['Student 1, because removing nearby objects changes how large the Moon seems.','Student 2, because the tube bends light.','Student 2, because the air is thinner in the tube.','neither student.'],0,'Hiding the landscape changing perceived size fits the brain-illusion explanation.'),
+ RP(IOD,S4P4,'As pH decreased from Lake A to Lake E, the number of fish species:',['decreased.','increased.','stayed the same.','increased, then decreased.'],0,'14 → 11 → 6 → 2 → 0.',T(S4T4)),
+ RP(IOD,S4P4,'Which lake had the most acidic water?',['Lake E','Lake A','Lake C','Lake B'],0,'Lowest pH = most acidic: 4.6.',T(S4T4)),
+ RP(EMI,S4P4,'Is there a clear relationship between average depth and number of fish species?',['No; the deepest lake does not have the most species.','Yes; deeper lakes always have more species.','Yes; shallower lakes always have more species.','No; all lakes are the same depth.'],0,'Lake C is deepest (15 m) but has only 6 species.',T(S4T4)),
+ RP(IOD,S4P4,'A lake with a pH of 6.0 would most likely have about how many fish species?',['7–10','12–14','0–1','15–20'],0,'Between 5.8 (6) and 6.5 (11).',T(S4T4)),
+ RP(EMI,S4P4,'Which conclusion is best supported by the data?',['Lakes with lower pH had fewer fish species.','Deeper lakes are more acidic.','Fish make lake water acidic.','pH has no link to fish species.'],0,'Clear trend between pH and species.',T(S4T4)),
+ RP(SIN,S4P4,'To test whether acidity directly causes fewer fish species, the scientist should:',['change the pH in matched test ponds and track the fish species.','measure more lake depths.','count fish in one lake only.','measure water color.'],0,'A controlled experiment can test cause.',T(S4T4)),
+ RP(IOD,S4P5,'Which fertilizer amount produced the highest average yield?',['6 kg','8 kg','4 kg','2 kg'],0,'74 kg at 6 kg.',T(S4T5)),
+ RP(IOD,S4P5,'By how much did yield increase from 0 to 2 kg of fertilizer?',['16 kg','58 kg','12 kg','4 kg'],0,'58 − 42 = 16.',T(S4T5)),
+ RP(EMI,S4P5,'Which statement best describes the effect of adding fertilizer beyond 4 kg?',['Yield increased only a little, then leveled off or dropped slightly.','Yield doubled.','Yield fell sharply.','Yield increased faster than before.'],0,'70 → 74 → 73.',T(S4T5)),
+ RP(SIN,S4P5,'Why did the researchers use 4 plots for each fertilizer amount?',['To reduce the effect of random differences between plots','To use more fertilizer','To make the corn grow faster','To test different seeds'],0,'Repeated trials make the averages more reliable.',T(S4T5)),
+ RP(EMI,S4P5,'A farmer wants a high yield while using as little fertilizer as possible. Based on the data, which amount is the best choice?',['4 kg','0 kg','8 kg','2 kg'],0,'4 kg gives 70 kg; going to 6 kg adds only 4 kg of corn.',T(S4T5)),
+ RP(SIN,S4P5,'Which plots served as the control group?',['Plots with 0 kg of fertilizer','Plots with 8 kg of fertilizer','Plots with 4 kg of fertilizer','There was no control group.'],0,'No fertilizer is the baseline.',T(S4T5)),
+ RP(IOD,S4P5,'The yield at 5 kg of fertilizer would most likely be about:',['72 kg','65 kg','78 kg','58 kg'],0,'Between 70 (4 kg) and 74 (6 kg).',T(S4T5)),
+ RP(IOD,S4P6,'In Experiment 1, which insulation kept the model warmest?',['Foam','Wool','Cardboard','None'],0,'24°C with foam.',T(S4T6)),
+ RP(IOD,S4P6,'In Experiment 2, as wool thickness increased, the temperature after 60 minutes:',['increased.','decreased.','stayed the same.','decreased, then increased.'],0,'1 cm: 18°C, 3 cm: 25°C, 4 cm: 27°C (and 22°C at 2 cm in Experiment 1).',T(S4T6)),
+ RP(EMI,S4P6,'How much warmer was the model with 2 cm of wool than the model with no insulation?',['10°C','22°C','5°C','12°C'],0,'22 − 12 = 10.',T(S4T6)),
+ RP(EMI,S4P6,'Based on both experiments, about how thick would wool need to be to match 2 cm of foam?',['Between 2 and 3 cm','Less than 1 cm','Exactly 4 cm','More than 4 cm'],0,'Foam 2 cm = 24°C. Wool 2 cm = 22°C, 3 cm = 25°C.',T(S4T6)),
+ RP(SIN,S4P6,'Why was the “None” model included?',['To show how much heat was lost with no insulation for comparison','To test wool at 0 cm','To heat the room','To measure foam thickness'],0,'It is the control.',T(S4T6)),
+ RP(IOD,S4P6,'If the models were left for 120 minutes, the model with no insulation would most likely be closest to:',['10°C','30°C','20°C','0°C'],0,'It cools toward room temperature, 10°C.',T(S4T6)),
+ RP(EMI,S4P6,'A student claims that thicker wool always keeps the model warmer. Do the Experiment 2 data support this claim within the thicknesses tested?',['Yes; temperature rose with each increase in thickness.','No; 3 cm was warmer than 4 cm.','No; 1 cm was the warmest.','Yes, but only from 1 cm to 2 cm.'],0,'Every thicker layer gave a warmer result.',T(S4T6))
+];
+
+return makeACT({id:'prep-act-practice-test-4',title:'ACT Practice Test 4',seed:20261217,en:EN4,ma:MA_4,rd:RD4,sc:SC4,minutes:175,doodles:['ACT test 4','Science optional','1–36']});
+
+})();
+const LOTTIE=`<svg viewBox="-14 -12 244 216" role="img" aria-label="Lottie the axolotl, Nice">
+    <ellipse cx="104" cy="194" rx="32" ry="4" fill="var(--shadow)" opacity=".7"/>
+    <circle cx="30" cy="170" r="4" fill="#BFE9FF" fill-opacity=".7" stroke="#6CC4EE" stroke-width="1.2" opacity="0"><animate attributeName="cy" values="172;20" dur="5s" begin="-1s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;.9;.9;0" keyTimes="0;.15;.8;1" dur="5s" begin="-1s" repeatCount="indefinite"/></circle><circle cx="176" cy="170" r="3" fill="#BFE9FF" fill-opacity=".7" stroke="#6CC4EE" stroke-width="1.2" opacity="0"><animate attributeName="cy" values="172;20" dur="5s" begin="-3.2s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;.9;.9;0" keyTimes="0;.15;.8;1" dur="5s" begin="-3.2s" repeatCount="indefinite"/></circle><circle cx="158" cy="170" r="5" fill="#BFE9FF" fill-opacity=".7" stroke="#6CC4EE" stroke-width="1.2" opacity="0"><animate attributeName="cy" values="172;20" dur="5s" begin="-4.4s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;.9;.9;0" keyTimes="0;.15;.8;1" dur="5s" begin="-4.4s" repeatCount="indefinite"/></circle>
+    <g transform="translate(0,-14) rotate(-4 100 150)"><g><animateTransform attributeName="transform" type="translate" values="0 0;0 -7;0 0" dur="3.4s" begin="-0.68s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1"/>
+      <g class="tail"><path d="M128,136 C158,128 192,116 216,90 C228,78 236,94 230,112 C220,142 192,164 160,169 C146,171 134,169 126,164 Z" fill="#FCE0E9" fill-opacity=".5"/><path d="M130,146 C160,144 194,128 222,98 C226,116 208,144 180,155 C164,161 144,161 130,157 Z" fill="#E8919F"/></g>
+      <path d="M68,168 C60,180 62,190 70,190 C78,190 86,184 90,170 Z" fill="#EFAFC0"/><path d="M112,170 C114,184 122,190 130,190 C138,190 140,180 132,168 Z" fill="#EFAFC0"/>
+      <g transform="translate(52 64) rotate(-142) scale(1)"><g><animateTransform attributeName="transform" type="rotate" values="0;7;0;-5;0" dur="3.17s" begin="-1.13s" repeatCount="indefinite"/><g stroke="#EFAFC0" stroke-width="4" stroke-linecap="round"><path d="M7,-2.7777777777777777 L11.4,-10.777777777777779"/><path d="M7,1.2222222222222223 L11.4,9.222222222222221"/><path d="M13,-3.4444444444444446 L17.4,-11.444444444444445"/><path d="M13,0.5555555555555556 L17.4,8.555555555555555"/><path d="M19,-4.111111111111111 L23.125,-11.61111111111111"/><path d="M19,-0.11111111111111116 L23.125,7.388888888888889"/><path d="M25,-4.777777777777778 L28.575,-11.277777777777779"/><path d="M25,-0.7777777777777777 L28.575,5.722222222222222"/><path d="M31,-5.444444444444445 L33.75,-10.444444444444445"/><path d="M31,-1.4444444444444446 L33.75,3.5555555555555554"/></g><path d="M0,-3.5 C12,-4.5 24,-4 36,-8 C33,-1 22,4 0,3.5 Z" fill="#E8919F"/></g></g><g transform="translate(44 84) rotate(-172) scale(0.95)"><g><animateTransform attributeName="transform" type="rotate" values="0;7;0;-5;0" dur="2.70s" begin="-1.85s" repeatCount="indefinite"/><g stroke="#EFAFC0" stroke-width="4" stroke-linecap="round"><path d="M7,-2.7777777777777777 L11.4,-10.777777777777779"/><path d="M7,1.2222222222222223 L11.4,9.222222222222221"/><path d="M13,-3.4444444444444446 L17.4,-11.444444444444445"/><path d="M13,0.5555555555555556 L17.4,8.555555555555555"/><path d="M19,-4.111111111111111 L23.125,-11.61111111111111"/><path d="M19,-0.11111111111111116 L23.125,7.388888888888889"/><path d="M25,-4.777777777777778 L28.575,-11.277777777777779"/><path d="M25,-0.7777777777777777 L28.575,5.722222222222222"/><path d="M31,-5.444444444444445 L33.75,-10.444444444444445"/><path d="M31,-1.4444444444444446 L33.75,3.5555555555555554"/></g><path d="M0,-3.5 C12,-4.5 24,-4 36,-8 C33,-1 22,4 0,3.5 Z" fill="#E8919F"/></g></g><g transform="translate(48 104) rotate(160) scale(0.85)"><g><animateTransform attributeName="transform" type="rotate" values="0;7;0;-5;0" dur="2.96s" begin="-1.08s" repeatCount="indefinite"/><g stroke="#EFAFC0" stroke-width="4" stroke-linecap="round"><path d="M7,-2.7777777777777777 L11.4,-10.777777777777779"/><path d="M7,1.2222222222222223 L11.4,9.222222222222221"/><path d="M13,-3.4444444444444446 L17.4,-11.444444444444445"/><path d="M13,0.5555555555555556 L17.4,8.555555555555555"/><path d="M19,-4.111111111111111 L23.125,-11.61111111111111"/><path d="M19,-0.11111111111111116 L23.125,7.388888888888889"/><path d="M25,-4.777777777777778 L28.575,-11.277777777777779"/><path d="M25,-0.7777777777777777 L28.575,5.722222222222222"/><path d="M31,-5.444444444444445 L33.75,-10.444444444444445"/><path d="M31,-1.4444444444444446 L33.75,3.5555555555555554"/></g><path d="M0,-3.5 C12,-4.5 24,-4 36,-8 C33,-1 22,4 0,3.5 Z" fill="#E8919F"/></g></g><g transform="translate(148 64) rotate(322) scale(1)"><g><animateTransform attributeName="transform" type="rotate" values="0;-7;0;5;0" dur="3.15s" begin="-2.36s" repeatCount="indefinite"/><g stroke="#EFAFC0" stroke-width="4" stroke-linecap="round"><path d="M7,-2.7777777777777777 L11.4,-10.777777777777779"/><path d="M7,1.2222222222222223 L11.4,9.222222222222221"/><path d="M13,-3.4444444444444446 L17.4,-11.444444444444445"/><path d="M13,0.5555555555555556 L17.4,8.555555555555555"/><path d="M19,-4.111111111111111 L23.125,-11.61111111111111"/><path d="M19,-0.11111111111111116 L23.125,7.388888888888889"/><path d="M25,-4.777777777777778 L28.575,-11.277777777777779"/><path d="M25,-0.7777777777777777 L28.575,5.722222222222222"/><path d="M31,-5.444444444444445 L33.75,-10.444444444444445"/><path d="M31,-1.4444444444444446 L33.75,3.5555555555555554"/></g><path d="M0,-3.5 C12,-4.5 24,-4 36,-8 C33,-1 22,4 0,3.5 Z" fill="#E8919F"/></g></g><g transform="translate(156 84) rotate(352) scale(0.95)"><g><animateTransform attributeName="transform" type="rotate" values="0;-7;0;5;0" dur="2.82s" begin="-1.74s" repeatCount="indefinite"/><g stroke="#EFAFC0" stroke-width="4" stroke-linecap="round"><path d="M7,-2.7777777777777777 L11.4,-10.777777777777779"/><path d="M7,1.2222222222222223 L11.4,9.222222222222221"/><path d="M13,-3.4444444444444446 L17.4,-11.444444444444445"/><path d="M13,0.5555555555555556 L17.4,8.555555555555555"/><path d="M19,-4.111111111111111 L23.125,-11.61111111111111"/><path d="M19,-0.11111111111111116 L23.125,7.388888888888889"/><path d="M25,-4.777777777777778 L28.575,-11.277777777777779"/><path d="M25,-0.7777777777777777 L28.575,5.722222222222222"/><path d="M31,-5.444444444444445 L33.75,-10.444444444444445"/><path d="M31,-1.4444444444444446 L33.75,3.5555555555555554"/></g><path d="M0,-3.5 C12,-4.5 24,-4 36,-8 C33,-1 22,4 0,3.5 Z" fill="#E8919F"/></g></g><g transform="translate(152 104) rotate(20) scale(0.85)"><g><animateTransform attributeName="transform" type="rotate" values="0;-7;0;5;0" dur="3.10s" begin="-1.97s" repeatCount="indefinite"/><g stroke="#EFAFC0" stroke-width="4" stroke-linecap="round"><path d="M7,-2.7777777777777777 L11.4,-10.777777777777779"/><path d="M7,1.2222222222222223 L11.4,9.222222222222221"/><path d="M13,-3.4444444444444446 L17.4,-11.444444444444445"/><path d="M13,0.5555555555555556 L17.4,8.555555555555555"/><path d="M19,-4.111111111111111 L23.125,-11.61111111111111"/><path d="M19,-0.11111111111111116 L23.125,7.388888888888889"/><path d="M25,-4.777777777777778 L28.575,-11.277777777777779"/><path d="M25,-0.7777777777777777 L28.575,5.722222222222222"/><path d="M31,-5.444444444444445 L33.75,-10.444444444444445"/><path d="M31,-1.4444444444444446 L33.75,3.5555555555555554"/></g><path d="M0,-3.5 C12,-4.5 24,-4 36,-8 C33,-1 22,4 0,3.5 Z" fill="#E8919F"/></g></g>
+      <path d="M100,42 C137,42 163,60 161,92 C160,111 149,121 141,127 C148,140 148,160 139,172 C128,185 72,185 61,172 C52,160 52,140 59,127 C51,121 40,111 39,92 C37,60 63,42 100,42 Z" fill="#FAD3DF"/>
+      <path d="M76,152 C76,138 124,138 124,152 C124,170 114,178 100,178 C86,178 76,170 76,152 Z" fill="#FFEFF4"/>
+      <path d="M64,62 C76,50 92,47 106,48" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none" opacity=".5"/>
+      <path d="M66,91 Q76,77 86,91" stroke="#2A1A4A" stroke-width="3.2" fill="none" stroke-linecap="round"/><path d="M114,91 Q124,77 134,91" stroke="#2A1A4A" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+      <ellipse cx="60" cy="106" rx="9" ry="5.5" fill="#F27FA0" opacity="0.8"/><ellipse cx="140" cy="106" rx="9" ry="5.5" fill="#F27FA0" opacity="0.8"/>
+      <path d="M88,106 q6,7 12,0 q6,7 12,0" stroke="#2A1A4A" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M0,-14 C7,-14 9,-4 8,4 C7,12 4,15 0,15 C-4,15 -7,12 -8,4 C-9,-4 -7,-14 0,-14 Z" fill="#EFAFC0" transform="translate(60 142) rotate(-30)"/><path d="M0,-14 C7,-14 9,-4 8,4 C7,12 4,15 0,15 C-4,15 -7,12 -8,4 C-9,-4 -7,-14 0,-14 Z" fill="#EFAFC0" transform="translate(140 142) rotate(30)"/>
+    </g></g></svg>`;
+(function(){
+const KEY='prepTest:'+TEST.id, app=document.getElementById('app');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const rich=s=>esc(s).replace(/\[([^\]]+)\]/g,'<u>$1</u>');
+let S=load();
+function blank(){return {stage:'welcome',timed:true,skip:{},sec:0,mod:0,path:[],ans:{},out:{},mk:{},cur:0,left:null,breakLeft:null}}
+function load(){try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&o.stage)return o}catch(e){}return blank()}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+/* module list for a section: SAT = m1 then m2easy/m2hard by the cut; ACT = mods in order */
+function modsOf(si){const sec=TEST.sections[si];if(sec.m1){const p=S.path[si];return [sec.m1,p==null?null:(p?sec.m2hard:sec.m2easy)]}return sec.mods}
+function modKey(si,mi){const sec=TEST.sections[si];if(sec.m1)return si+':'+(mi===0?'m1':(S.path[si]?'m2hard':'m2easy'));return si+':'+mi}
+function curMod(){return modsOf(S.sec)[S.mod]}
+function qid(i){return modKey(S.sec,S.mod)+':'+i}
+function isRight(q,v){if(v==null||v==='')return false;if(q.n!=null){const acc=[].concat(q.n);const x=num(v);return acc.some(a=>typeof a==='number'?Math.abs(x-a)<1e-3:String(a)===String(v).trim())}return v===q.a}
+function num(s){s=String(s).replace(/−/g,'-').replace(/\s/g,'');if(/^-?\d*\.?\d+\/\d*\.?\d+$/.test(s)){const [a,b]=s.split('/');return +a/+b}return s===''?NaN:+s}
+let tick=null;
+function stopTick(){if(tick){clearInterval(tick);tick=null}}
+function startTick(onEnd){stopTick();tick=setInterval(()=>{if(S.left==null)return;S.left--;const el=document.getElementById('tm');if(el){el.textContent=fmt(S.left);el.classList.toggle('low',S.left<=300)}if(S.left%5===0)save();if(S.left<=0){stopTick();onEnd()}},1000)}
+function fmt(s){s=Math.max(0,s|0);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
+function hero(){const d=TEST.doodles||['Practice test','Timed','Score estimate'];return `<div class="th-hero studyhero" aria-hidden="true"><div class="sb-board">
+ <span class="sb-d sb-d0" style="transform:rotate(-3deg)">${esc(d[0])}</span><span class="sb-d sb-d1" style="transform:rotate(2deg)">${esc(d[1])}</span><span class="sb-d sb-d2" style="transform:rotate(-1.5deg)">${esc(d[2])}</span>
+ <svg class="sb-graph" viewBox="0 0 100 100"><path d="M10 90H95M10 90V5"/><path d="M14 20C35 95 60 95 88 18"/></svg><div class="sb-lottie">${LOTTIE}</div><div class="sb-tray"><i></i></div></div></div>`}
+/* ---------- screens ---------- */
+function render(){stopTick();window.scrollTo(0,0);({welcome,module,review,brk,results})[S.stage]()}
+function welcome(){const started=Object.keys(S.ans).length>0||S.sec>0||S.mod>0;
+ app.innerHTML=`<div class="wrap">${hero()}<div class="card"><span class="pill">${esc(TEST.kindLabel)}</span><h1>${esc(TEST.title)}</h1>
+ <p class="muted">${TEST.intro}</p>
+ <table class="dom">${TEST.sections.map(s=>`<tr><td><b>${esc(s.name)}</b>${s.optional?' <span class="small muted">(optional)</span>':''}</td><td>${esc(s.summary)}</td></tr>`).join('')}</table>
+ ${TEST.sections.map((s,si)=>s.optional?`<label class="optin"><input type="checkbox" data-opt="${si}"${S.skip&&S.skip[si]?'':' checked'}${started?' disabled':''}> Include ${esc(s.name)}</label>`:'').join('')}
+ <h2 style="margin-top:16px">How do you want to practice?</h2>
+ <div class="row" id="mode"><button class="opt${S.timed?' sel':''}" data-t="1" style="flex:1 1 200px"><span class="k">⏱</span><span><b>Timed</b><br><span class="small muted">Real test timing. Best for a true score estimate.</span></span></button>
+ <button class="opt${!S.timed?' sel':''}" data-t="0" style="flex:1 1 200px"><span class="k">∞</span><span><b>Untimed</b><br><span class="small muted">No clock. Good for learning.</span></span></button></div>
+ <div class="row" style="margin-top:16px"><button class="btn" id="go">${started?'Resume test':'Start test'}</button>${started?'<button class="btn ghost" id="restart">Start over</button>':''}</div>
+ <p class="small muted" style="margin-top:12px">Tips: tap ✕ beside a choice to cross it out. Tap ☆ to mark a question for later. Your answers save as you go.</p>
+ <p class="fine">${esc(TEST.fine)}</p></div></div>`;
+ app.querySelectorAll('[data-opt]').forEach(c=>c.onchange=()=>{S.skip=S.skip||{};S.skip[c.dataset.opt]=!c.checked;save()});
+ app.querySelectorAll('#mode .opt').forEach(b=>b.onclick=()=>{if(started)return;S.timed=b.dataset.t==='1';save();welcome()});
+ app.querySelector('#go').onclick=()=>{if(!started){S.left=S.timed?curMod().min*60:null}S.stage='module';save();render()};
+ const r=app.querySelector('#restart');if(r)r.onclick=()=>{const t=S.timed;S=blank();S.timed=t;save();render()}}
+function module(){const M=curMod(),sec=TEST.sections[S.sec],n=M.q.length;if(S.cur>=n)S.cur=n-1;const i=S.cur,q=M.q[i],id=qid(i),v=S.ans[id],out=S.out[id]||[];
+ const modName=sec.m1?`Module ${S.mod+1}`:(M.name||'');
+ app.innerHTML=`<div class="bar"><div class="t">${esc(sec.name)}${modName?' · '+esc(modName):''}</div>${sec.ref?'<button class="tool" id="ref">Formulas</button>':''}
+  ${S.left!=null?`<span class="timer${S.left<=300?' low':''}${S.hideT?' hid':''}" id="tm">${fmt(S.left)}</span><button class="tool" id="ht">${S.hideT?'Show':'Hide'}</button>`:'<span class="timer">Untimed</span>'}</div>
+ <div class="wrap"><div class="card"><div class="qhead"><span class="qnum">${i+1}</span><span class="muted small">of ${n}</span><button class="mark${S.mk[id]?' on':''}" id="mk">${S.mk[id]?'★ Marked':'☆ Mark for review'}</button></div>
+ ${q.p?`<div class="passage${q.p.length>900?' long':''}">${rich(q.p)}</div>`:''}${q.notes?`<div class="notes"><b class="small">Notes</b><ul>${q.notes.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}
+ ${q.tbl?`<table class="ptbl"><tr>${q.tbl.head.map(h=>`<th>${esc(h)}</th>`).join('')}</tr>${q.tbl.rows.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</table>`:''}
+ <p class="stem">${rich(q.q)}</p>
+ ${q.n!=null?`<div class="typein"><input id="ti" inputmode="decimal" autocomplete="off" placeholder="Your answer" value="${v!=null?esc(v):''}"><span class="small muted">Type a number. Fractions like 3/4 are OK.</span></div>`
+  :q.o.map((o,k)=>`<div class="ch"><button class="opt${v===k?' sel':''}${out.includes(k)?' out':''}" data-k="${k}"><span class="k">${'ABCD'[k]}</span><span>${rich(o)}</span></button><button class="elim${out.includes(k)?' on':''}" data-e="${k}" aria-label="Cross out ${'ABCD'[k]}">✕</button></div>`).join('')}
+ </div></div>
+ <div class="nav"><button class="btn ghost" id="bk"${i===0?' disabled':''}>Back</button><button class="tool" id="gd">Question ${i+1} of ${n} ▴</button><button class="btn" id="nx">${i===n-1?'Review':'Next'}</button></div>`;
+ const pick=k=>{S.ans[id]=k;save();module()};
+ app.querySelectorAll('.opt[data-k]').forEach(b=>b.onclick=()=>pick(+b.dataset.k));
+ app.querySelectorAll('.elim').forEach(b=>b.onclick=()=>{const k=+b.dataset.e,o=S.out[id]||[];S.out[id]=o.includes(k)?o.filter(x=>x!==k):o.concat(k);if(S.ans[id]===k&&S.out[id].includes(k))delete S.ans[id];save();module()});
+ const ti=app.querySelector('#ti');if(ti)ti.oninput=()=>{const t=ti.value.trim();if(t)S.ans[id]=t;else delete S.ans[id];save()};
+ app.querySelector('#mk').onclick=()=>{S.mk[id]=!S.mk[id];save();module()};
+ app.querySelector('#bk').onclick=()=>{S.cur--;save();module()};
+ app.querySelector('#nx').onclick=()=>{if(i===n-1){S.stage='review'}else S.cur++;save();render()};
+ app.querySelector('#gd').onclick=()=>gridSheet(false);
+ const ht=app.querySelector('#ht');if(ht)ht.onclick=()=>{S.hideT=!S.hideT;save();module()};
+ const rf=app.querySelector('#ref');if(rf)rf.onclick=refSheet;
+ if(S.left!=null)startTick(endModule)}
+function gridHtml(){const M=curMod();return `<div class="grid">${M.q.map((q,k)=>{const id=qid(k);return `<button data-g="${k}" class="${S.ans[id]!=null?'ans':''}${S.mk[id]?' mk':''}${k===S.cur&&S.stage==='module'?' cur':''}">${k+1}</button>`}).join('')}</div>
+ <p class="small muted">Solid = answered. Dashed = not answered. Orange dot = marked.</p>`}
+function gridSheet(){const d=document.createElement('div');d.className='sheet';d.innerHTML=`<div class="card"><h2>Jump to a question</h2>${gridHtml()}<button class="btn ghost" id="cl">Close</button></div>`;
+ document.body.appendChild(d);d.onclick=e=>{if(e.target===d)d.remove()};d.querySelector('#cl').onclick=()=>d.remove();
+ d.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{S.cur=+b.dataset.g;S.stage='module';save();d.remove();render()})}
+function refSheet(){const d=document.createElement('div');d.className='sheet';d.innerHTML=`<div class="card"><h2>Formulas</h2><div class="ref">${TEST.reference}</div><button class="btn ghost" id="cl" style="margin-top:12px">Close</button></div>`;
+ document.body.appendChild(d);d.onclick=e=>{if(e.target===d)d.remove()};d.querySelector('#cl').onclick=()=>d.remove()}
+function review(){const M=curMod(),n=M.q.length;let blanks=0;for(let k=0;k<n;k++)if(S.ans[qid(k)]==null)blanks++;
+ app.innerHTML=`<div class="bar"><div class="t">${esc(TEST.sections[S.sec].name)} · check your work</div>${S.left!=null?`<span class="timer${S.left<=300?' low':''}" id="tm">${fmt(S.left)}</span>`:''}</div>
+ <div class="wrap"><div class="card"><h2>Check your answers</h2><p class="muted">${blanks?`You have <b>${blanks}</b> unanswered. Wrong answers cost nothing, so put a guess on every question.`:'Every question has an answer. Nice.'} Tap a number to go back. When you submit, this part locks.</p>
+ ${gridHtml()}<div class="row"><button class="btn" id="sub">Submit this part</button><button class="btn ghost" id="bk">Back to questions</button></div></div></div>`;
+ app.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{S.cur=+b.dataset.g;S.stage='module';save();render()});
+ app.querySelector('#bk').onclick=()=>{S.stage='module';save();render()};
+ app.querySelector('#sub').onclick=endModule;
+ if(S.left!=null)startTick(endModule)}
+function nextSec(){for(let k=S.sec+1;k<TEST.sections.length;k++)if(!(S.skip&&S.skip[k]))return k;return null}
+function endModule(){stopTick();const sec=TEST.sections[S.sec];
+ if(sec.m1&&S.mod===0){let r=0;sec.m1.q.forEach((q,k)=>{if(isRight(q,S.ans[S.sec+':m1:'+k]))r++});S.path[S.sec]=r>=sec.cut?1:0}
+ const mods=modsOf(S.sec);S.cur=0;
+ if(S.mod<mods.length-1){S.mod++;S.left=S.timed?curMod().min*60:null;S.stage='module'}
+ else if(nextSec()!=null){S.sec=nextSec();S.mod=0;S.stage=TEST.sections[S.sec].brk?'brk':'module';S.left=S.timed?curMod().min*60:null;S.breakLeft=(TEST.sections[S.sec].brk||0)*60}
+ else{S.stage='results';S.done=true}
+ save();render()}
+function brk(){app.innerHTML=`<div class="wrap">${hero()}<div class="card"><h1>Break time</h1><p>Stand up, stretch, drink some water. The next part is <b>${esc(TEST.sections[S.sec].name)}</b>.</p>
+ <p style="font-size:2rem;font-weight:900" id="bt">${fmt(S.breakLeft)}</p><button class="btn" id="go">Start the next part</button></div></div>`;
+ app.querySelector('#go').onclick=()=>{stopTick();S.stage='module';save();render()};
+ tick=setInterval(()=>{S.breakLeft--;const e=document.getElementById('bt');if(e)e.textContent=fmt(S.breakLeft);if(S.breakLeft<=0){stopTick();S.stage='module';save();render()}},1000)}
+/* ---------- scoring ---------- */
+function tally(){const out=TEST.sections.map((sec,si)=>{if(S.skip&&S.skip[si])return null;const mods=modsOf(si).filter(Boolean);let r=0,n=0;const dom={};const items=[];
+  mods.forEach((M,mi)=>M.q.forEach((q,k)=>{const id=modKey(si,mi)+':'+k,v=S.ans[id],ok=isRight(q,v);n++;if(ok)r++;const d=dom[q.d]||(dom[q.d]={r:0,n:0});d.n++;if(ok)d.r++;items.push({q,v,ok,mi,k})}));
+  return {sec,r,n,dom,items,hard:sec.m1?S.path[si]===1:null}}).filter(Boolean);return out}
+function estimate(t){return TEST.score(t)}
+function results(){const T=tally(),E=estimate(T);if(!S.sent){S.sent=true;save();try{window.parent.postMessage({type:'stratlearn:complete',lang:'en'},location.origin)}catch(e){}}
+ const weak=[];T.forEach(t=>Object.entries(t.dom).forEach(([d,x])=>{if(x.r/x.n<.7&&TEST.courses[d])weak.push([x.r/x.n,d,TEST.courses[d]])}));weak.sort((a,b)=>a[0]-b[0]);
+ app.innerHTML=`<div class="wrap">${hero()}<div class="card"><span class="pill">${esc(TEST.kindLabel)}</span><h1>Your results</h1>
+ <div class="score">${E.boxes.map(b=>`<div><span class="small muted">${esc(b[0])}</span><b>${esc(b[1])}</b><span class="small muted">${esc(b[2]||'')}</span></div>`).join('')}</div>
+ <p class="small muted">${esc(E.note)}</p>
+ <h2 style="margin-top:14px">By skill</h2><table class="dom"><tr><th>Skill</th><th>Right</th><th></th></tr>${T.map(t=>Object.entries(t.dom).map(([d,x])=>`<tr><td>${esc(d)}</td><td>${x.r} of ${x.n}</td><td><div class="meter"><i style="width:${Math.round(x.r/x.n*100)}%"></i></div></td></tr>`).join('')).join('')}</table>
+ ${weak.length?`<h2 style="margin-top:14px">Study next</h2><p class="small muted">Your ${Math.min(3,weak.length)===1?'weakest skill':'weakest skills'}, with the courses that teach ${weak.length===1?'it':'them'}.</p>${weak.slice(0,3).map(w=>`<p style="margin:10px 0 2px"><b>${esc(w[1])}</b></p><ul style="margin:0">${w[2].map(c=>`<li>${esc(c)}</li>`).join('')}</ul>`).join('')}`:'<p><b>Strong across the board.</b> Keep practicing with full timed tests.</p>'}
+ <div class="row" style="margin-top:14px"><button class="btn" id="fin">Finish</button><button class="btn ghost" id="rvb">Review every question</button></div>
+ <div id="rv"></div><p class="fine">${esc(TEST.fine)}</p></div></div>`;
+ app.querySelector('#fin').onclick=()=>{try{window.parent.postMessage({type:'stratlearn:finished'},location.origin)}catch(e){}};
+ app.querySelector('#rvb').onclick=()=>{const box=app.querySelector('#rv');box.innerHTML=T.map(t=>`<h2 style="margin-top:18px">${esc(t.sec.name)}</h2>`+t.items.map((x,j)=>{const q=x.q;
+   const yours=x.v==null||x.v===''?'No answer':(q.n!=null?String(x.v):'ABCD'[x.v]);const right=q.n!=null?[].concat(q.n).map(String).join(' or '):'ABCD'[q.a];
+   return `<div class="rv ${x.ok?'ok':'no'}"><div class="yo">${j+1}. ${x.ok?'Correct':'Missed'} · yours: ${esc(yours)} · answer: ${esc(right)}</div>${q.p?`<div class="passage small">${rich(q.p)}</div>`:''}<p><b>${rich(q.q)}</b></p>${q.o?`<p class="small">${q.o.map((o,k)=>`${'ABCD'[k]}) ${rich(o)}`).join('<br>')}</p>`:''}<p class="small muted">${rich(q.why)}</p></div>`}).join('')).join('')}}
+render();
+})();
+</script></body></html>

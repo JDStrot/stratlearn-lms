@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SAT Practice Test 3</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Nunito:wght@500;700;800;900&display=swap');
+/* Full practice test player (SAT and ACT prep, 2026-12-05). Original questions only. Study-mode look. */
+:root{--ink:#1D3445;--muted:#5B7080;--teal:#1C9C9A;--teal-d:#137C7A;--line:#D7E2EE;--paper:#FBFCFE;--good:#2E9D5B;--bad:#D9534F;--warn:#E7A23B}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%}
+body{font-family:Nunito,system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:#F4F8FC;
+ background-image:linear-gradient(rgba(120,160,200,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(120,160,200,.16) 1px,transparent 1px);background-size:22px 22px}
+button{font:inherit;cursor:pointer}
+.wrap{max-width:760px;margin:0 auto;padding:16px 14px 120px}
+.card{background:#fff;border-radius:18px;box-shadow:0 2px 0 rgba(0,0,0,.05),0 10px 30px -22px rgba(20,40,60,.5);padding:18px}
+h1{font-size:1.6rem;margin:6px 0 6px;font-weight:900}h2{font-size:1.15rem;margin:0 0 8px;font-weight:800}
+p{line-height:1.5}.muted{color:var(--muted)}.small{font-size:.86rem}
+.btn{border:0;border-radius:999px;padding:13px 22px;font-weight:800;background:var(--teal);color:#fff;box-shadow:0 3px 0 var(--teal-d)}
+.btn.ghost{background:#fff;color:var(--teal-d);box-shadow:inset 0 0 0 2px var(--teal)}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.pill{display:inline-block;padding:4px 10px;border-radius:999px;background:#EAF4F4;color:var(--teal-d);font-weight:800;font-size:.78rem}
+/* hero (same chalkboard as the courses) */
+.studyhero{width:100%;aspect-ratio:16/10;margin:0 0 14px;border-radius:14px;background:#8A5A35;padding:10px;box-shadow:0 14px 26px -18px rgba(30,40,20,.6)}
+.sb-board{position:relative;width:100%;height:100%;border-radius:6px;overflow:hidden;background:#2B4537;background-image:radial-gradient(ellipse at 25% 20%,rgba(255,255,255,.09),transparent 55%),radial-gradient(ellipse at 75% 80%,rgba(255,255,255,.06),transparent 50%)}
+.sb-d{position:absolute;left:6%;font-family:Caveat,'Comic Sans MS',cursive;font-weight:700;color:#F4F1E6;font-size:clamp(17px,5.4vw,30px);line-height:1;white-space:nowrap;opacity:.95;transform-origin:left center}
+.sb-d0{top:12%;color:#F6D776}.sb-d1{top:38%}.sb-d2{top:63%;color:#BFE6F2}
+.sb-graph{position:absolute;right:5%;top:8%;width:22%;fill:none;stroke:rgba(244,241,230,.55);stroke-width:3;stroke-linecap:round}
+.sb-lottie{position:absolute;right:2%;bottom:9%;width:36%}.sb-lottie svg{width:100%;height:auto;display:block}
+.sb-tray{position:absolute;left:0;right:0;bottom:0;height:7%;background:#6E4527}.sb-tray i{position:absolute;left:18%;top:-30%;width:9%;height:60%;background:#F4F1E6;border-radius:3px}
+/* test bar */
+.bar{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);padding:10px 14px;display:flex;align-items:center;gap:10px}
+.bar .t{font-weight:900;font-size:.95rem;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.timer{font-weight:900;font-variant-numeric:tabular-nums;background:#EEF5FA;border-radius:10px;padding:6px 10px;min-width:72px;text-align:center}
+.timer.low{background:#FDECEA;color:var(--bad)}.timer.hid{color:transparent;text-shadow:none}
+.tool{border:0;background:#EEF5FA;border-radius:10px;padding:6px 10px;font-weight:800;color:var(--ink);font-size:.82rem}
+.qhead{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.qnum{background:var(--ink);color:#fff;border-radius:8px;padding:4px 10px;font-weight:900}
+.mark{margin-left:auto;border:0;background:none;color:var(--muted);font-weight:800}.mark.on{color:#C47B00}
+.passage{background:#FFFDF6;border:1px solid #EFE6CF;border-radius:12px;padding:12px 14px;line-height:1.6;margin-bottom:12px;white-space:pre-line}
+.passage u{text-decoration-thickness:2px;text-underline-offset:3px;text-decoration-color:var(--teal)}
+.notes{background:#FFF9DB;border-radius:12px;padding:8px 14px;margin-bottom:12px}.notes ul{margin:4px 0;padding-left:18px}.notes li{margin:3px 0}
+.ptbl{border-collapse:collapse;margin:0 0 12px;font-size:.92rem;background:#fff}.ptbl th,.ptbl td{border:1px solid var(--line);padding:6px 10px;text-align:center}.ptbl th{background:#EAF2FA}
+.stem{font-weight:800;font-size:1.04rem;line-height:1.5;margin:0 0 12px}
+.ch{display:flex;align-items:stretch;gap:8px;margin:8px 0}
+.opt{flex:1;display:flex;gap:10px;align-items:flex-start;text-align:left;background:#fff;border:2px solid var(--line);border-radius:14px;padding:11px 12px;color:var(--ink);line-height:1.4}
+.opt .k{flex:none;width:26px;height:26px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-weight:900;font-size:.8rem}
+.opt.sel{border-color:var(--teal);background:#EAF7F6}.opt.sel .k{background:var(--teal);border-color:var(--teal);color:#fff}
+.opt.out{opacity:.45;text-decoration:line-through}
+.elim{flex:none;width:40px;border:0;border-radius:12px;background:#F1F4F7;color:var(--muted);font-weight:900}
+.elim.on{background:#FDECEA;color:var(--bad)}
+.typein{display:flex;gap:10px;align-items:center}.typein input{font:inherit;font-size:1.2rem;font-weight:800;width:170px;padding:10px 12px;border:2px solid var(--line);border-radius:12px}
+.nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:flex;gap:10px;align-items:center;justify-content:space-between;z-index:5}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(42px,1fr));gap:8px;margin:12px 0}
+.grid button{border:2px dashed #B9C8D6;background:#fff;border-radius:10px;padding:8px 0;font-weight:900;color:var(--ink);position:relative}
+.grid button.ans{border:2px solid var(--teal);background:#EAF7F6}.grid button.cur{outline:3px solid var(--ink)}
+.grid button.mk::after{content:"";position:absolute;top:-5px;right:-5px;width:12px;height:12px;border-radius:50%;background:#E7A23B}
+.sheet{position:fixed;inset:0;background:rgba(20,30,40,.45);display:flex;align-items:flex-end;justify-content:center;z-index:9}
+.sheet .card{width:100%;max-width:760px;max-height:85vh;overflow:auto;border-radius:20px 20px 0 0}
+.ref{font-size:.92rem;line-height:1.6}.ref b{display:inline-block;min-width:9em}
+.passage.long{max-height:46vh;overflow:auto}
+.optin{display:flex;gap:8px;align-items:center;margin-top:10px;font-weight:700}.optin input{width:20px;height:20px}
+.score{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
+.score div{background:#F4F8FC;border-radius:14px;padding:12px;text-align:center}.score b{display:block;font-size:1.8rem;font-weight:900}
+.score div:first-child{grid-column:1/-1;background:#E6F4F1}.score div:first-child b{font-size:2.4rem;color:#14796F}
+.dom{width:100%;border-collapse:collapse;font-size:.92rem}.dom td,.dom th{padding:7px 6px;border-bottom:1px solid var(--line);text-align:left}
+.meter{height:8px;border-radius:99px;background:#E6EEF5;overflow:hidden;min-width:70px}.meter i{display:block;height:100%;background:var(--teal)}
+.rv{border-left:4px solid var(--line);padding:6px 0 6px 12px;margin:12px 0}.rv.ok{border-color:var(--good)}.rv.no{border-color:var(--bad)}
+.rv .yo{font-size:.86rem;font-weight:800}.rv.ok .yo{color:var(--good)}.rv.no .yo{color:var(--bad)}
+.fine{font-size:.78rem;color:var(--muted);margin-top:18px;line-height:1.45}
+@media (prefers-color-scheme:dark){body{background-color:#132029;color:#E8EEF2;background-image:linear-gradient(rgba(140,170,200,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(140,170,200,.08) 1px,transparent 1px)}
+ .card,.bar,.nav,.opt,.grid button{background:#1C2B36;color:#E8EEF2}.passage{background:#24333E;border-color:#33444F;color:#E8EEF2}.notes{background:#3A3415;color:#F3EBC5}
+ .muted,.mark{color:#9DB0BE}.timer,.tool{background:#26394A;color:#E8EEF2}.opt.sel{background:#1E3F42}.score div{background:#22323D}.score div:first-child{background:#173A38}.score div:first-child b{color:#7FD8CB}.ptbl{background:#1C2B36}.ptbl th{background:#26394A}
+ .typein input{background:#1C2B36;color:#E8EEF2}.btn.ghost{background:#1C2B36}.elim{background:#26394A}}
+</style></head><body>
+<div id="app"></div>
+<script>
+const TEST=(()=>{
+const CS='Craft and Structure',II='Information and Ideas',SEC='Standard English Conventions',EOI='Expression of Ideas';
+const R=(d,p,q,o,a,why,x)=>Object.assign({d,p,q,o,a,why},x||{});
+const WIC='Which choice completes the text with the most logical and precise word or phrase?';
+const LOG='Which choice completes the text so that it conforms to the conventions of Standard English?';
+const TRN='Which choice completes the text with the most logical transition?';
+const Q_MAIN='Which choice best states the main idea of the text?',Q_DONE='Which choice most logically completes the text?',Q_TBL='Which choice most effectively uses data from the table to complete the statement?';
+const Q_NOTE='While researching a topic, a student has taken the following notes:';
+const Q_GOAL='Which choice most effectively uses relevant information from the notes to accomplish this goal?';
+/* SAT Practice Test 3, Reading and Writing (2026-12-10). All passages and questions original; people, places and studies are made up unless general knowledge. */
+const RW1=[
+ R(CS,'The museum’s new exhibit is deliberately ______: visitors are invited to touch the fossils, turn the cranks on old machines, and even dig in a sandbox of replica bones.',WIC,['hands-on','fragile','restricted','theoretical'],0,'Touching, turning and digging describe a hands-on exhibit.'),
+ R(CS,'Chef Ilse Varga is known for her ______ approach to recipes; she rarely cooks the same dish the same way twice.',WIC,['improvisational','rigid','traditional','careless'],0,'Never cooking a dish the same way twice is improvising.'),
+ R(CS,'At first the town council ______ the plan for a skate park, but after students presented a detailed budget, the council voted to approve it.',WIC,['resisted','celebrated','funded','designed'],0,'“At first … but after … approve” shows the council was against it at first: resisted.'),
+ R(CS,'The documentary does not simply ______ the old mill’s history; it questions which stories have been left out of the official record.',WIC,['repeat','challenge','ignore','invent'],0,'“Not simply … it questions” contrasts with just restating: repeat.'),
+ R(CS,'Honeybees perform a “waggle dance” to tell other bees where food is. The angle of the dance shows the direction of the flowers compared with the sun, and the length of the waggle shows how far away the flowers are. Using this information, other bees can fly straight to a food source they have never visited.','Which choice best describes the function of the second sentence in the overall structure of the text?',['It explains how the dance carries information about direction and distance.','It introduces a disagreement among scientists.','It describes a flaw in the bees’ method.','It gives an example of a bee that ignores the dance.'],0,'The second sentence explains the two parts of the code: angle and length.'),
+ R(CS,'Theo had practiced the speech forty times in front of his bedroom mirror. Yet when the principal called his name, the words he had memorized seemed to float just out of reach, like the last few seconds of a dream.','As used in the text, the comparison to a dream mainly emphasizes that Theo:',['briefly cannot recall something he knows well.','is falling asleep during the assembly.','has never seen the speech before.','enjoys speaking in front of crowds.'],0,'Like a fading dream, the words he knows are suddenly hard to grab.'),
+ R(CS,'Text 1\nCity planners have long assumed that adding lanes to a highway reduces traffic jams. More lanes, the thinking goes, means more room for cars.\n\nText 2\nTransportation researcher Kim Osei points to a pattern called induced demand: when a road gets wider and faster, more people choose to drive on it, and within a few years the traffic is often as bad as before.','Based on the texts, how would Osei (Text 2) most likely respond to the assumption in Text 1?',['By arguing that wider roads tend to attract more drivers, so the relief may not last','By agreeing that adding lanes is the best way to end traffic jams','By claiming that highways should have fewer lanes than they do now','By noting that most drivers prefer narrow roads'],0,'Osei says new lanes draw new drivers, so jams return.'),
+ R(II,'Sea otters often float on their backs and use a rock to crack open clams and sea urchins resting on their chests. Researchers studying one otter group found that individuals kept a favorite rock for weeks, tucking it into a loose pouch of skin under the forearm while they swam.',Q_MAIN,['Sea otters use and keep rocks as tools for opening food.','Sea otters eat only clams.','Sea otters cannot swim while carrying anything.','Sea otters prefer to eat on land.'],0,'The whole text is about otters using and keeping rocks as tools.'),
+ R(II,'Botanist Lucía Ferrer hypothesized that a desert flower opens only at night to avoid losing water in the daytime heat.','Which finding, if true, would most directly support Ferrer’s hypothesis?',['When the flowers were kept in cool, humid shade, they began opening during the day.','The flowers are pollinated mostly by moths.','The flowers have a strong sweet smell.','The plant grows best in sandy soil.'],0,'If the flowers open in the day once heat and dryness are removed, water loss is the likely reason for opening at night.'),
+ R(II,'A library tracked how many e-books and print books were checked out each year.',Q_TBL+' From 2020 to 2023, ______',['e-book checkouts rose every year while print checkouts fell every year.','print checkouts rose every year.','e-book checkouts were always higher than print checkouts.','both kinds of checkouts stayed the same.'],0,'E-books: 8,100 → 9,600 → 11,200 → 12,500 (up). Print: 21,000 → 19,400 → 18,100 → 17,300 (down).',{tbl:{head:['Year','E-book checkouts','Print checkouts'],rows:[['2020','8,100','21,000'],['2021','9,600','19,400'],['2022','11,200','18,100'],['2023','12,500','17,300']]}}),
+ R(II,'In the novel The Lantern Keeper, the narrator describes her grandfather as a man of few words but steady habits: ______','Which quotation from the novel most effectively illustrates the claim?',['“Each evening at seven he trimmed the lamp wick, wound the clock, and said only, ‘Good night.’”','“He told long stories about the sea that lasted well past midnight.”','“My grandmother laughed more than anyone I have ever known.”','“The lighthouse had been built in 1872.”'],0,'Trimming, winding and a two-word good night show steady habits and few words.'),
+ R(II,'Students in a gardening class grew bean plants under red, blue, or white light. The plants under blue light grew shorter but had thicker stems and more leaves than plants under the other colors. The teacher concluded that light color can affect ______',Q_DONE,['the shape of a plant, not just its height.','whether a bean seed will sprout at all.','how much water a plant needs.','the color of a plant’s leaves.'],0,'Stems and leaves changed along with height: the plant’s shape.'),
+ R(II,'Many early maps of North America showed California as an island. Mapmakers often copied earlier maps instead of exploring for themselves, so a mistake on one popular map could spread for decades. The error was not fully corrected until the mid-1700s.','According to the text, why did the mistake about California last so long?',['Mapmakers frequently copied earlier maps.','California was hard to see from ships.','Explorers lied about what they found.','Printing new maps was illegal.'],0,'The text says mapmakers copied earlier maps, so errors spread.'),
+ R(II,'Economist Rosa Lindqvist studied small towns that opened a farmers market. She found that nearby grocery stores did not lose sales; in many cases their sales rose on market days. Lindqvist suggests that markets ______',Q_DONE,['bring extra shoppers downtown who also visit other stores.','force grocery stores to close.','are visited only by tourists.','sell food at higher prices than grocery stores.'],0,'Grocery sales rose on market days, so the market likely brings in more shoppers.'),
+ R(SEC,'The hikers checked the weather report before ______ out on the trail.',LOG,['setting','set','to set','sets'],0,'After the preposition “before,” use the -ing form: “setting.”'),
+ R(SEC,'Neither the coach nor the players ______ expecting the game to go into overtime.',LOG,['were','was','is','has been'],0,'With “neither … nor,” the verb agrees with the nearer subject, “players”: were.'),
+ R(SEC,'The robotics team’s ______ a small rover that can climb stairs, won first place at the regional fair.',LOG,['invention,','invention','invention;','invention:'],0,'“A small rover that can climb stairs” is extra information set off by a pair of commas.'),
+ R(SEC,'When the old theater reopened, ______ restored ceiling drew gasps from the audience.',LOG,['its','it’s','their','its’'],0,'The ceiling belongs to the theater: singular possessive “its.”'),
+ R(SEC,'Volcanic soil is rich in ______ farms on the slopes of active volcanoes often produce large harvests.',LOG,['minerals, so','minerals so,','minerals,','minerals so'],0,'Two full sentences joined by a comma plus “so.”'),
+ R(SEC,'Walking through the rainforest, ______',LOG,['the guide pointed out a sloth hanging from a branch.','a sloth was hanging from a branch.','a branch held a sloth.','there was a sloth on a branch.'],0,'The person walking (the guide) must come right after the opening phrase.'),
+ R(SEC,'By the time the rescue boat arrived, the stranded sailors ______ on the tiny island for three days.',LOG,['had been','have been','are','will be'],0,'An action finished before another past action uses the past perfect: had been.'),
+ R(EOI,'Most spiders spin a new web every day or two. ______ some species eat their old web to recycle the silk proteins.',TRN,['In fact,','However,','Similarly,','As a result,'],0,'The second sentence adds a surprising detail that strengthens the first: “In fact.”'),
+ R(EOI,'The city planted 5,000 trees along its busiest streets. ______ summer air temperatures on those streets dropped by about two degrees.',TRN,['Afterward,','Nevertheless,','For instance,','Conversely,'],0,'The cooling came after the planting: time order.'),
+ R(EOI,'Glass frogs have see-through skin on their bellies. ______ a person looking at one from below can see its heart beating.',TRN,['As a result,','In contrast,','Still,','Meanwhile,'],0,'Clear skin causes the heart to be visible.'),
+ R(EOI,Q_NOTE,'The student wants to emphasize how quickly the bamboo grows. '+Q_GOAL,['Some kinds of bamboo can grow almost a meter in a single day.','Bamboo is a type of grass.','Bamboo is used to build furniture and floors.','Bamboo grows in Asia, Africa, and the Americas.'],0,'Only the first choice is about speed of growth.',{notes:['Bamboo is a type of grass.','It grows in Asia, Africa, and the Americas.','Some kinds can grow almost a meter in one day.','It is used for furniture and floors.']}),
+ R(EOI,Q_NOTE,'The student wants to explain where the Tanaka Bridge got its name. '+Q_GOAL,['The Tanaka Bridge is named after Mei Tanaka, the engineer who designed it.','The Tanaka Bridge opened in 1998.','The Tanaka Bridge crosses the Silver River.','The Tanaka Bridge carries about 40,000 cars a day.'],0,'Only the first choice explains the name.',{notes:['The Tanaka Bridge crosses the Silver River.','It opened in 1998.','It was designed by engineer Mei Tanaka and named for her.','About 40,000 cars cross it each day.']}),
+ R(EOI,Q_NOTE,'The student wants to compare the two planets’ sizes. '+Q_GOAL,['Venus is nearly the same size as Earth, while Mars is about half as wide.','Venus and Mars are both rocky planets.','Venus is the hottest planet in the solar system.','Mars has two small moons.'],0,'Only the first choice compares size.',{notes:['Venus and Mars are both rocky planets.','Venus is nearly the same size as Earth.','Mars is about half as wide as Earth.','Venus is the hottest planet; Mars has two small moons.']})
+];
+const RW2E=[
+ R(CS,'The puppy was so ______ that it followed every visitor around the shelter, wagging its tail.',WIC,['friendly','shy','sleepy','angry'],0,'Following visitors and wagging shows a friendly puppy.'),
+ R(CS,'The instructions were ______, so everyone was able to build the bookshelf without any trouble.',WIC,['clear','confusing','missing','long'],0,'Building it without trouble means the instructions were clear.'),
+ R(CS,'After the storm, volunteers worked to ______ the beach, picking up branches, trash, and broken boards.',WIC,['clean','flood','sell','close'],0,'Picking up debris means cleaning the beach.'),
+ R(CS,'The singer’s voice was ______; even people in the back row could hear every word without a microphone.',WIC,['powerful','gentle','hoarse','quiet'],0,'Heard in the back row without a microphone: powerful.'),
+ R(CS,'Every spring, the town holds a kite festival on the hill above the lake. Families bring homemade kites, and a local bakery sells kite-shaped cookies. The day ends with a contest for the kite that stays up the longest.','Which choice best states the main purpose of the text?',['To describe a yearly community event','To explain how to build a kite','To argue that the bakery should close','To compare two lakes'],0,'The text describes what happens at the yearly festival.'),
+ R(CS,'Rain drummed on the tin roof all night. By morning the garden had become a shallow pond, and Lena’s rubber boots disappeared up to the ankles with every step.','As used in the text, “disappeared” most nearly means:',['sank out of sight','were stolen','became invisible','ran away'],0,'The boots went down into the water.'),
+ R(CS,'Text 1\nHomework helps students practice skills they learned in class, so it should be given every night.\n\nText 2\nTeacher Ray Pham agrees that practice matters, but he says short, focused assignments work better than long nightly ones, because tired students learn less.','Based on the texts, how would Pham (Text 2) most likely respond to Text 1?',['By agreeing that practice helps but questioning how much homework is useful','By saying that homework should never be given','By claiming that students do not need practice','By agreeing completely with Text 1'],0,'Pham agrees on practice but prefers shorter assignments.'),
+ R(II,'Penguins cannot fly, but they are excellent swimmers. Their wings work like flippers, and their smooth bodies slip easily through the water. Some penguins can swim faster than 20 kilometers per hour.',Q_MAIN,['Penguins are built to be strong swimmers.','Penguins are the fastest animals on Earth.','Penguins live only in cold places.','Penguins can fly short distances.'],0,'Each sentence supports the idea that penguins swim well.'),
+ R(II,'A café counted how many cups of each drink it sold on Saturday.',Q_TBL+' On Saturday, the café sold ______',['more hot chocolate than tea.','more tea than coffee.','the same amount of every drink.','fewer lemonades than teas.'],0,'Hot chocolate 64 vs tea 41.',{tbl:{head:['Drink','Cups sold'],rows:[['Coffee','120'],['Hot chocolate','64'],['Tea','41'],['Lemonade','55']]}}),
+ R(II,'Jordan planted tomato seeds in two pots. He watered one pot every day and the other once a week. After a month, the plants watered every day were twice as tall.','Which choice best describes a conclusion supported by the text?',['In Jordan’s test, more frequent watering went with taller plants.','Tomatoes do not need water.','Pots make tomatoes grow slowly.','All plants grow best with weekly watering.'],0,'Daily watering, taller plants.'),
+ R(II,'The poem “Morning Bus” describes the speaker’s ride to work as calm and peaceful: ______','Which quotation from the poem most effectively illustrates the claim?',['“The bus hums softly; the city wakes in gold.”','“Horns blast and brakes scream at every stop.”','“I am late again, and my boss will be angry.”','“The rain pounds hard against the cracked window.”'],0,'Soft humming and golden light feel calm.'),
+ R(II,'Some birds, such as robins, eat mostly insects in summer. In winter, when insects are hard to find, robins eat more berries and fruit. This change helps robins ______',Q_DONE,['find enough food when insects are scarce.','grow brighter feathers.','sing louder songs.','fly faster in summer.'],0,'They switch food because insects are hard to find.'),
+ R(II,'In 1903, the Wright brothers made the first powered airplane flight that could be controlled. The first flight lasted only 12 seconds. By 1905, they could stay in the air for more than half an hour.','According to the text, what happened between 1903 and 1905?',['The Wright brothers’ flights became much longer.','The Wright brothers stopped flying.','The Wright brothers built a car.','The first flight lasted half an hour.'],0,'12 seconds grew to more than 30 minutes.'),
+ R(II,'A survey asked students how they get to school. Most said they ride the bus, but the number who bike has doubled since the town built new bike lanes. This suggests that the bike lanes ______',Q_DONE,['may have encouraged more students to bike.','made the bus slower.','are used only by adults.','caused fewer students to attend school.'],0,'Biking doubled after the lanes were built.'),
+ R(SEC,'My sister and ______ painted the fence last weekend.',LOG,['I','me','myself','mine'],0,'Subject of the sentence: “I painted.”'),
+ R(SEC,'The cookies on the plate ______ still warm.',LOG,['are','is','was','has been'],0,'The subject is “cookies” (plural), not “plate.”'),
+ R(SEC,'We packed sandwiches, ______ and water for the hike.',LOG,['apples,','apples','apples;','apples:'],0,'Items in a list are separated by commas.'),
+ R(SEC,'The dog wagged ______ tail when its owner came home.',LOG,['its','it’s','their','its’'],0,'Possessive of “dog” is “its.”'),
+ R(SEC,'The power went ______ we lit candles.',LOG,['out, so','out so,','out,','out so'],0,'A comma plus “so” joins two full sentences.'),
+ R(SEC,'Last summer, Mia ______ to swim at the lake.',LOG,['learned','learns','will learn','is learning'],0,'“Last summer” is past: learned.'),
+ R(SEC,'The teacher handed out the tests. Then ______ told the class to begin.',LOG,['she','her','hers','herself'],0,'Subject pronoun: she.'),
+ R(EOI,'Maya practiced the piano every day. ______ she played perfectly at her recital.',TRN,['As a result,','However,','For example,','Instead,'],0,'Practice led to the perfect performance.'),
+ R(EOI,'Cats sleep a lot during the day. ______ they are often active at night.',TRN,['However,','For example,','Therefore,','Similarly,'],0,'Sleeping by day contrasts with being active at night.'),
+ R(EOI,'Our class planted a garden. ______ we planted carrots, peas, and lettuce.',TRN,['For example,','However,','In contrast,','Finally,'],0,'The list gives examples of what was planted.'),
+ R(EOI,Q_NOTE,'The student wants to tell where the Nile River is. '+Q_GOAL,['The Nile River flows through northeastern Africa.','The Nile is one of the longest rivers in the world.','People have farmed along the Nile for thousands of years.','The Nile flows into the Mediterranean Sea.'],0,'Only the first choice says where it is located (northeastern Africa).',{notes:['The Nile is one of the longest rivers in the world.','It flows through northeastern Africa.','It empties into the Mediterranean Sea.','People have farmed along it for thousands of years.']}),
+ R(EOI,Q_NOTE,'The student wants to explain what a librarian does. '+Q_GOAL,['A librarian helps people find books and information.','Many libraries are open on Saturdays.','Some libraries lend tools and games.','The first public libraries opened long ago.'],0,'Only the first choice describes a librarian’s job.',{notes:['Librarians help people find books and information.','Many libraries are open on Saturdays.','Some libraries lend tools and games.','The first public libraries opened long ago.']}),
+ R(EOI,Q_NOTE,'The student wants to say when the school play will happen. '+Q_GOAL,['The school play will take place on Friday, May 3.','The school play is called “The Lost Map.”','Thirty students are in the cast.','Tickets cost five dollars.'],0,'Only the first choice gives the date.',{notes:['The school play is called “The Lost Map.”','It will be on Friday, May 3.','Thirty students are in the cast.','Tickets cost five dollars.']})
+];
+const RW2H=[
+ R(CS,'The senator’s speech was notably ______: she avoided taking a clear position on any of the three bills, leaving both supporters and critics unsure of her views.',WIC,['equivocal','candid','vehement','succinct'],0,'Avoiding a clear position is equivocal.'),
+ R(CS,'Though the restoration team worked carefully, the fresco’s colors had faded so much over the centuries that some details could only be ______ from earlier sketches.',WIC,['inferred','obscured','fabricated','discarded'],0,'Details that can’t be seen are worked out, or inferred, from other evidence.'),
+ R(CS,'Rather than ______ the earlier findings, the new study builds on them, using a larger sample to test whether the original pattern holds across age groups.',WIC,['refute','extend','cite','fund'],0,'“Rather than … builds on them” contrasts with disproving: refute.'),
+ R(CS,'The archive’s collection of letters is ______: it includes thousands of items, but many are undated, unsigned, or only partly legible.',WIC,['vast but uneven','small but complete','orderly and precise','recent and digital'],0,'Thousands of items (vast) with gaps in quality (uneven).'),
+ R(CS,'For decades, linguists treated whistled languages, in which speakers whistle words instead of saying them, as rare curiosities. Recent fieldwork has documented more than seventy such systems worldwide. Researcher Amara Diallo argues that their spread across very different cultures shows how flexible human language can be when ordinary speech is hard to hear, as in mountain valleys or dense forests.','Which choice best describes the overall structure of the text?',['It notes an old view of a topic, gives newer evidence about it, and presents an argument based on that evidence.','It defines a term and then lists its weaknesses.','It describes an experiment and reports why it failed.','It compares two languages and declares one superior.'],0,'Old view (curiosities) → new fieldwork → Diallo’s argument.'),
+ R(CS,'The following text is adapted from a 1910s short story. Mrs. Halloway is visiting her niece.\n\nMrs. Halloway surveyed the parlor with the air of a general inspecting troops who had disappointed her before and would, she had no doubt, disappoint her again.','The comparison to a general mainly serves to suggest that Mrs. Halloway:',['expects to find fault with what she sees.','has a long career in the army.','is pleased with the parlor’s decorations.','is nervous about visiting her niece.'],0,'She inspects like a general who expects to be disappointed: she expects faults.'),
+ R(CS,'Text 1\nSome historians argue that the printing press caused a rapid rise in literacy across Europe, since cheaper books gave ordinary people a reason to learn to read.\n\nText 2\nHistorian Ines Kovač notes that in many regions, literacy rates changed little for more than a century after printing arrived. She argues that schools, religious movements, and growing trade did more to spread reading than the press alone.','Based on the texts, how would Kovač (Text 2) most likely respond to the claim in Text 1?',['She would argue that it gives the press too much credit for a change with several causes.','She would agree that the press alone explains rising literacy.','She would claim that printed books became more expensive over time.','She would argue that literacy declined after the press arrived.'],0,'Kovač points to other causes and slow change, so she would say Text 1 overcredits the press.'),
+ R(II,'Glaciologist Hana Sato studies how meltwater affects glaciers. She has found that water flowing beneath some glaciers acts as a lubricant, helping the ice slide faster over the rock below. But when meltwater forms large, efficient channels, it drains away quickly, and the glacier can actually slow down.',Q_MAIN,['Meltwater can either speed up or slow down a glacier, depending on how it flows beneath the ice.','Glaciers always move faster when more ice melts.','Meltwater has no effect on how glaciers move.','Glaciers slide only over smooth rock.'],0,'The text describes two opposite effects that depend on how the water drains.'),
+ R(II,'A researcher compared the number of visitors to four state parks before and after each park added a shuttle bus.',Q_TBL+' Of the four parks, ______',['Cedar Ridge had the largest increase in visitors after adding a shuttle.','Pine Lake had the largest increase in visitors after adding a shuttle.','Mill Creek’s visitors decreased after adding a shuttle.','Oak Hollow had the smallest increase.'],0,'Increases: Pine Lake +3,000, Cedar Ridge +9,000, Mill Creek +1,500, Oak Hollow +4,500. Cedar Ridge grew the most; Mill Creek grew the least.',{tbl:{head:['Park','Visitors before','Visitors after'],rows:[['Pine Lake','42,000','45,000'],['Cedar Ridge','32,000','41,000'],['Mill Creek','18,000','19,500'],['Oak Hollow','25,000','29,500']]}}),
+ R(II,'In a study of city songbirds, biologist Marco Vela found that birds living near busy roads sang at a higher pitch than birds of the same species living in quiet parks. Vela hypothesizes that the birds shift their songs upward so the songs are not drowned out by the low rumble of traffic.','Which finding, if true, would most directly weaken Vela’s hypothesis?',['Birds near roads kept singing at the higher pitch even during a month when the roads were closed and silent.','Birds in quiet parks sang more often in the morning.','Traffic noise is mostly made of low-pitched sounds.','Birds near roads had slightly smaller territories.'],0,'If the pitch stays high with no traffic, traffic noise is less likely to be the cause.'),
+ R(II,'In her 1890s diary, the traveler Eliza Penrose recorded that the market town of Harlow was a place of constant bargaining and noise: ______','Which quotation from the diary most effectively illustrates the claim?',['“From dawn the square rang with sellers crying their prices and buyers crying them down.”','“The church bells rang twice on Sundays.”','“I slept poorly, for the inn’s bed was narrow.”','“The road to Harlow ran beside a quiet canal.”'],0,'Sellers calling prices and buyers pushing them down = bargaining and noise.'),
+ R(II,'Some economists predicted that the move to online shopping would empty small downtown shopping districts. Yet a study of 200 small towns found that districts with cafés, repair shops, and hair salons kept most of their storefronts filled. These businesses offer services that ______',Q_DONE,['cannot easily be bought online.','are cheaper online than in person.','are found mostly in large cities.','depend on online advertising.'],0,'Coffee, repairs and haircuts must happen in person, which explains why those districts survived.'),
+ R(II,'Octopuses have about 500 million neurons, and roughly two-thirds of them are in the arms rather than the central brain. In experiments, an octopus arm that has been separated from the body can still reach toward food and grasp it. Some researchers therefore suggest that octopus arms ______',Q_DONE,['can carry out some actions without direction from the central brain.','are controlled entirely by the central brain.','have fewer neurons than the brain.','cannot sense food.'],0,'Most neurons are in the arms, and a separated arm still grasps food: the arms act partly on their own.'),
+ R(II,'Historian Tomas Reyes studied account books from a 1700s shipping company. He noticed that its ships took twice as long to reach one port as other ports of the same distance. Reyes concluded that the delay came from slow loading at that port rather than from rough seas.','Which finding would most directly support Reyes’s conclusion?',['The ships’ logs show normal sailing times to that port but long stays at its docks.','The company owned more ships than its rivals.','Storms were common along every route the company used.','The port was famous for its lighthouse.'],0,'Normal sailing plus long dock time points to slow loading, not the sea.'),
+ R(SEC,'The committee, which includes teachers, parents, and two students, ______ every month to review the budget.',LOG,['meets','meet','are meeting','have met'],0,'The subject is “committee” (singular); the clause between the commas doesn’t change that.'),
+ R(SEC,'Developed in the 1940s, ______',LOG,['the microwave oven was first sold as a large, expensive machine for restaurants.','engineers first sold the microwave oven to restaurants.','restaurants bought the first microwave ovens.','it was expensive, the first microwave oven.'],0,'The thing “developed in the 1940s” is the microwave oven, so it must come right after the comma.'),
+ R(SEC,'The chemist recorded three observations: the solution turned pale green, it gave off a faint ______ and its temperature rose by four degrees.',LOG,['odor,','odor;','odor','odor:'],0,'Items in a simple list after the colon take commas.'),
+ R(SEC,'The collection of rare maps, along with several old globes, ______ donated to the university library last spring.',LOG,['was','were','are','have been'],0,'The subject is “collection” (singular). “Along with several old globes” does not make it plural. “Last spring” calls for past tense.'),
+ R(SEC,'Many of the island’s plants exist nowhere else on ______ a fact that makes the island a priority for conservation groups.',LOG,['Earth,','Earth;','Earth.','Earth'],0,'“A fact that …” is a phrase describing the whole clause, set off by a comma. A semicolon or period would leave a fragment.'),
+ R(SEC,'Architect Lena Okafor designs buildings that collect ______ water is stored in tanks and used to flush toilets and water gardens.',LOG,['rainwater; the','rainwater, the','rainwater the','rainwater, and, the'],0,'Two independent clauses: a semicolon joins them correctly.'),
+ R(SEC,'If the bridge’s engineers ______ the cracks sooner, the repairs would have cost far less.',LOG,['had found','would find','have found','found'],0,'A past “if” condition with “would have” takes the past perfect: had found.'),
+ R(EOI,'Early telescopes made distant objects look larger, but their lenses also bent different colors of light by different amounts, causing blurry rainbow edges. ______ Isaac Newton designed a telescope that used a curved mirror instead of a lens.',TRN,['To solve this problem,','For example,','Similarly,','Nonetheless,'],0,'Newton’s mirror design was a response to the blurring problem.'),
+ R(EOI,'The new vaccine was tested on 30,000 volunteers and proved highly effective. ______ health officials cautioned that rare side effects might appear only after millions of doses.',TRN,['Even so,','Therefore,','In other words,','Likewise,'],0,'Despite strong results, officials still urged caution: a concession.'),
+ R(EOI,'The ancient city of Petra was carved directly into pink sandstone cliffs. ______ its builders did not have to haul large stones from far away.',TRN,['Consequently,','On the other hand,','Even so,','Previously,'],0,'Carving into the cliffs meant no hauling: a result.'),
+ R(EOI,Q_NOTE,'The student wants to present the study’s finding to an audience unfamiliar with the research. '+Q_GOAL,['A 2022 study found that teenagers who slept at least eight hours scored higher on memory tests than those who slept less.','The 2022 study was led by Dr. Ana Wills.','The study included 1,200 teenagers.','Memory tests were given in the morning.'],0,'It states what the study found in plain terms, with enough context for a new reader.',{notes:['A 2022 study led by Dr. Ana Wills included 1,200 teenagers.','Students wore sleep trackers for two weeks.','Memory tests were given each morning.','Teens who slept at least 8 hours scored higher than those who slept less.']}),
+ R(EOI,Q_NOTE,'The student wants to emphasize a difference between the two composers’ careers. '+Q_GOAL,['While Ruiz published more than 200 works in his lifetime, Abara published only 12, though both are now widely performed.','Ruiz and Abara were both composers.','Abara was born in 1921.','Both composers wrote music for orchestra.'],0,'Only the first choice highlights a difference (200 works vs 12).',{notes:['Composers Pablo Ruiz (b. 1915) and Nneka Abara (b. 1921) both wrote orchestral music.','Ruiz published more than 200 works in his lifetime.','Abara published only 12.','Both composers’ works are widely performed today.']}),
+ R(EOI,Q_NOTE,'The student wants to explain how the technique protects crops. '+Q_GOAL,['By planting marigolds between rows of tomatoes, farmers draw away insects that would otherwise damage the tomatoes.','Marigolds are bright orange and yellow flowers.','Companion planting is an old farming method.','Tomatoes need full sun to grow well.'],0,'Only the first choice explains how the crops are protected.',{notes:['Companion planting is an old farming method.','Marigolds are bright orange and yellow flowers.','Insects that harm tomatoes are attracted to marigolds instead.','Farmers plant marigolds between tomato rows.']})
+];
+
+const ALG='Algebra',ADV='Advanced Math',PSD='Problem-Solving and Data Analysis',GEO='Geometry and Trigonometry';
+const M=(d,q,o,a,why,x)=>Object.assign({d,q,o,a,why},x||{});
+const N=(d,q,n,why,x)=>Object.assign({d,q,n,why},x||{});
+/* SAT Practice Test 3, Math (2026-12-10). All questions original. */
+const MA1=[
+ M(ALG,'If 3x + 8 = 29, what is the value of x?',['7','6','9','12.3'],0,'3x = 21, so x = 7.'),
+ M(PSD,'A recipe uses 2 cups of flour for every 3 cups of milk. How many cups of flour are needed for 12 cups of milk?',['8','6','18','4'],0,'12 ÷ 3 = 4 batches; 4 × 2 = 8.'),
+ M(ALG,'A gym charges a $50 sign-up fee plus $25 per month. Which equation gives the total cost C, in dollars, for m months?',['C = 50 + 25m','C = 25 + 50m','C = 75m','C = 50m − 25'],0,'The fee is paid once; $25 is added each month.'),
+ N(ALG,'What is the slope of the line 6x − 2y = 10?',3,'−2y = −6x + 10, so y = 3x − 5. The slope is 3.'),
+ M(ADV,'Which expression is equivalent to (x + 6)²?',['x² + 12x + 36','x² + 36','x² + 6x + 36','x² + 12x + 12'],0,'(x + 6)(x + 6) = x² + 6x + 6x + 36.'),
+ M(GEO,'In a triangle, two angles measure 48° and 67°. What is the measure of the third angle?',['65°','115°','75°','55°'],0,'180 − 48 − 67 = 65.'),
+ M(ADV,'If g(x) = x² − 4x, what is g(−2)?',['12','−4','4','−12'],0,'(−2)² − 4(−2) = 4 + 8 = 12.'),
+ M(PSD,'A shirt originally cost $40. Its price is increased by 15%. What is the new price?',['$46','$34','$55','$41.50'],0,'40 × 1.15 = 46.'),
+ M(ALG,'Which ordered pair (x, y) is the solution to the system x + y = 10 and x − y = 4?',['(7, 3)','(3, 7)','(6, 4)','(5, 5)'],0,'Add the equations: 2x = 14, x = 7, so y = 3.'),
+ N(ADV,'What is the positive solution to x² − 2x − 15 = 0?',5,'(x − 5)(x + 3) = 0, so x = 5 or −3.'),
+ M(ADV,'Which expression is equivalent to x⁵ · x³?',['x⁸','x¹⁵','x²','2x⁸'],0,'Multiply powers with the same base by adding exponents.'),
+ M(ALG,'Which inequality represents “a number n increased by 7 is at most 20”?',['n + 7 ≤ 20','n + 7 ≥ 20','n + 7 < 20','7n ≤ 20'],0,'“At most” means less than or equal to.'),
+ M(PSD,'The table shows the number of pets owned by students in a class. How many students own more than one pet?',['9','6','15','3'],0,'2 pets: 6 students; 3 pets: 3 students. 6 + 3 = 9.',{tbl:{head:['Number of pets','Number of students'],rows:[['0','5'],['1','10'],['2','6'],['3','3']]}}),
+ M(ADV,'A population of 200 bacteria doubles every hour. Which expression gives the population after h hours?',['200(2)ʰ','200 + 2h','200(h)²','2(200)ʰ'],0,'Start at 200; multiply by 2 for each hour.'),
+ N(GEO,'A circle has a radius of 5. What is its circumference divided by π?',10,'C = 2πr = 10π, so C ÷ π = 10.'),
+ M(ALG,'Line p passes through (1, 4) and (3, 10). What is the slope of line p?',['3','6','1/3','2'],0,'(10 − 4)/(3 − 1) = 6/2 = 3.'),
+ M(ADV,'Which of the following is equivalent to √50?',['5√2','25√2','2√5','10√5'],0,'√50 = √25 · √2 = 5√2.'),
+ N(PSD,'The mean of 4, 8, x, and 12 is 9. What is the value of x?',12,'Sum = 36, so 4 + 8 + x + 12 = 36 and x = 12.'),
+ M(ADV,'The function h is defined by h(x) = 3(x − 2)² + 1. What is the minimum value of h(x)?',['1','2','3','−2'],0,'A squared term is never negative, so the smallest value is when x = 2: h = 1.'),
+ M(GEO,'A rectangular box is 4 cm long, 3 cm wide, and 5 cm tall. What is its volume?',['60 cm³','12 cm³','47 cm³','94 cm³'],0,'4 × 3 × 5 = 60.'),
+ N(ALG,'If 2(x + 3) = 5x − 9, what is the value of x?',5,'2x + 6 = 5x − 9, so 15 = 3x and x = 5.'),
+ M(ADV,'Which equation has no real solutions?',['x² + 9 = 0','x² − 9 = 0','x² − 9x = 0','x² + 9x = 0'],0,'x² = −9 has no real solution because a square can’t be negative.')
+];
+const MA2E=[
+ M(ALG,'What is the value of x if x − 9 = 14?',['23','5','−5','126'],0,'Add 9 to both sides.'),
+ M(ALG,'What is the value of 4a + 2 when a = 3?',['14','12','9','24'],0,'4(3) + 2 = 14.'),
+ M(PSD,'A store sells 3 notebooks for $6. How much do 7 notebooks cost?',['$14','$21','$18','$12'],0,'$2 each; 7 × 2 = 14.'),
+ N(ALG,'If y = 5x and x = 4, what is y?',20,'5 × 4 = 20.'),
+ M(ALG,'Which equation shows a line with slope −2 and y-intercept 6?',['y = −2x + 6','y = 6x − 2','y = 2x + 6','y = −6x + 2'],0,'y = mx + b with m = −2 and b = 6.'),
+ M(ADV,'Which expression is equivalent to 5x + 3x − 2x?',['6x','10x','4x','6x³'],0,'5 + 3 − 2 = 6.'),
+ M(GEO,'What is the area of a rectangle that is 9 meters long and 4 meters wide?',['36 m²','26 m²','13 m²','18 m²'],0,'9 × 4 = 36.'),
+ M(PSD,'What is the median of 3, 9, 4, 7, 6?',['6','5.8','4','7'],0,'In order: 3, 4, 6, 7, 9. The middle value is 6.'),
+ M(ALG,'Sam has $40 and spends $6 a week. Which expression shows how much money Sam has after w weeks?',['40 − 6w','40 + 6w','6 − 40w','46w'],0,'Start at 40; subtract 6 each week.'),
+ N(ADV,'If x² = 49 and x > 0, what is x?',7,'7 × 7 = 49.'),
+ M(ALG,'Which value of x makes 2x + 1 > 9 true?',['5','4','3','0'],0,'2x > 8, so x > 4. Only 5 works.'),
+ M(ADV,'If f(x) = x + 10, what is f(5)?',['15','50','5','10'],0,'5 + 10 = 15.'),
+ M(PSD,'In a bag of 20 marbles, 5 are red. If one marble is picked at random, what is the probability it is red?',['1/4','1/5','5/15','1/20'],0,'5/20 = 1/4.'),
+ M(ALG,'Which point lies on the line y = x + 2?',['(3, 5)','(5, 3)','(2, 2)','(0, 0)'],0,'5 = 3 + 2.'),
+ N(GEO,'A triangle has a base of 8 and a height of 5. What is its area?',20,'½ × 8 × 5 = 20.'),
+ M(ADV,'Which expression is equivalent to 2(x + 7)?',['2x + 14','2x + 7','x + 14','2x + 9'],0,'Multiply both terms by 2.'),
+ M(ALG,'Two numbers add to 15. One of them is 6. Which equation can be used to find the other number, n?',['6 + n = 15','6n = 15','n − 6 = 15','15n = 6'],0,'The two numbers add to 15.'),
+ N(PSD,'A car travels 150 miles in 3 hours. What is its average speed, in miles per hour?',50,'150 ÷ 3 = 50.'),
+ M(ADV,'What are the solutions to x² − 16 = 0?',['4 and −4','16 and −16','8 and −8','4 only'],0,'x² = 16, so x = ±4.'),
+ M(GEO,'A right triangle has legs of 5 and 12. What is the hypotenuse?',['13','17','7','60'],0,'√(25 + 144) = √169 = 13.'),
+ N(ALG,'What is the value of y in the system y = 2x and x = 6?',12,'y = 2(6) = 12.'),
+ M(ADV,'Which expression is equivalent to x² · x?',['x³','x²','2x²','x⁴'],0,'Add exponents: 2 + 1 = 3.')
+];
+const MA2H=[
+ M(ALG,'Line m is perpendicular to y = (2/3)x − 4 and passes through (6, 1). What is the y-intercept of line m?',['10','−8','1','−3/2'],0,'Slope of m = −3/2. 1 = −3/2(6) + b, so b = 1 + 9 = 10.'),
+ M(ADV,'Which expression is equivalent to (3x − 2)(2x + 5)?',['6x² + 11x − 10','6x² − 11x − 10','6x² + 19x − 10','6x² + 11x + 10'],0,'6x² + 15x − 4x − 10 = 6x² + 11x − 10.'),
+ N(ALG,'For what value of k does the system 3x − ky = 4 and 6x − 8y = 9 have no solution?',4,'Matching left sides: 6x − 2ky must equal 6x − 8y, so k = 4. Then 8 ≠ 9, so there is no solution.'),
+ M(ADV,'The function f(x) = x² + 8x + 7 is written in the form f(x) = (x + h)² + k. What is the value of k?',['−9','7','16','9'],0,'(x + 4)² = x² + 8x + 16, so f(x) = (x + 4)² − 9.'),
+ M(PSD,'A data set has a mean of 50 and a standard deviation of 4. If 10 is added to every value, which statement is true?',['The mean becomes 60 and the standard deviation stays 4.','The mean stays 50 and the standard deviation becomes 14.','Both the mean and standard deviation increase by 10.','The mean becomes 60 and the standard deviation becomes 40.'],0,'Adding the same amount shifts the center but not the spread.'),
+ N(ADV,'If 2^(x+1) = 32, what is the value of x?',4,'32 = 2⁵, so x + 1 = 5 and x = 4.'),
+ M(GEO,'In a right triangle, sin A = 5/13. What is cos A?',['12/13','5/12','13/12','13/5'],0,'5-12-13 triangle: adjacent side 12, so cos A = 12/13.'),
+ M(ADV,'A ball’s height, in feet, t seconds after it is thrown is h(t) = −16t² + 64t + 5. What is the maximum height of the ball?',['69 feet','64 feet','5 feet','133 feet'],0,'The vertex is at t = −64/(2·−16) = 2. h(2) = −64 + 128 + 5 = 69.'),
+ N(PSD,'A jacket’s price was reduced by 20% and then the new price was reduced by 25%. The final price is what percent of the original price?',60,'0.80 × 0.75 = 0.60, or 60%.'),
+ M(ALG,'Which value of c makes the equation 4(x − c) = 4x + 12 true for all values of x?',['−3','3','12','−12'],0,'4x − 4c = 4x + 12, so −4c = 12 and c = −3.'),
+ M(ADV,'Which expression is equivalent to (x² − 9)/(x + 3), for x ≠ −3?',['x − 3','x + 3','x² − 3','x − 9'],0,'x² − 9 = (x + 3)(x − 3); cancel x + 3.'),
+ M(GEO,'A circle in the xy-plane has equation (x − 2)² + (y + 5)² = 36. Which point lies on the circle?',['(8, −5)','(2, 5)','(−4, 5)','(6, −5)'],0,'Center (2, −5), radius 6. (8, −5) is 6 units right of the center.'),
+ M(PSD,'In a survey, 120 students chose a lunch option. The table shows the results. If a student who chose pizza is picked at random, what is the probability that the student is a junior?',['3/8','3/5','1/4','2/5'],0,'Pizza total = 30 + 18 = 48. Juniors who chose pizza = 18. 18/48 = 3/8.',{tbl:{head:['','Pizza','Salad','Total'],rows:[['Sophomores','30','40','70'],['Juniors','18','32','50'],['Total','48','72','120']]}}),
+ N(ADV,'The equation x² − 10x + c = 0 has exactly one real solution. What is the value of c?',25,'One solution means the discriminant is 0: 100 − 4c = 0, so c = 25.'),
+ M(ADV,'A town’s population is modeled by P(t) = 8,000(0.97)ᵗ, where t is years after 2020. Which statement best describes the model?',['The population decreases by 3% each year.','The population increases by 97% each year.','The population decreases by 97% each year.','The population increases by 3% each year.'],0,'0.97 = 1 − 0.03: a 3% decrease each year.'),
+ M(GEO,'A cylinder has a radius of 3 and a volume of 72π. What is its height?',['8','24','4','12'],0,'πr²h = 9πh = 72π, so h = 8.'),
+ N(ALG,'A line passes through (2, 7) and (5, k). The slope is −2. What is the value of k?',1,'(k − 7)/3 = −2, so k − 7 = −6 and k = 1.'),
+ M(ADV,'If f(x) = 2x − 3 and g(x) = x², what is f(g(3))?',['15','9','3','36'],0,'g(3) = 9; f(9) = 18 − 3 = 15.'),
+ M(PSD,'A researcher surveyed a random sample of 400 voters in a city and found that 58% support a new park, with a margin of error of 5%. Which conclusion is most appropriate?',['It is plausible that between 53% and 63% of all voters in the city support the park.','Exactly 58% of all voters in the city support the park.','At least 63% of all voters in the city support the park.','The survey tells us nothing about the city’s voters.'],0,'A margin of error gives a plausible range: 58 ± 5.'),
+ M(GEO,'Angle θ is in radians and 0 < θ < π/2. If sin θ = cos(π/6), what is θ?',['π/3','π/6','π/4','2π/3'],0,'sin θ = cos(π/2 − θ), so π/2 − θ = π/6 and θ = π/3.'),
+ N(ADV,'What is the sum of the solutions to 2x² − 7x + 3 = 0?',3.5,'Sum of solutions = −b/a = 7/2 = 3.5. (Solutions are 3 and 1/2.)'),
+ M(ALG,'A caterer charges $15 per guest plus a flat fee. For 40 guests the total is $850. What is the total for 60 guests?',['$1,150','$1,275','$900','$1,050'],0,'Flat fee = 850 − 600 = 250. 60 × 15 + 250 = 1,150.')
+];
+
+/* SAT Practice Test 3: test settings. Shuffles answer choices with a fixed seed so the key is the same on every load. */
+/* Balanced, seeded shuffle: the right answer cycles through A-D in a scrambled order, so every letter is used about equally. */
+const SHUF=(seed)=>{let s=seed;const rnd=()=>{s=(s*1103515245+12345)%2147483648;return s/2147483648};let bag=[];
+ const nextPos=()=>{if(!bag.length){bag=[0,1,2,3];for(let i=3;i>0;i--){const j=Math.floor(rnd()*(i+1));[bag[i],bag[j]]=[bag[j],bag[i]]}}return bag.pop()};
+ return arr=>arr.map(q=>{if(!q.o)return q;const pos=nextPos();const rest=q.o.filter((_,i)=>i!==q.a);
+  for(let i=rest.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[rest[i],rest[j]]=[rest[j],rest[i]]}
+  rest.splice(pos,0,q.o[q.a]);return Object.assign({},q,{o:rest,a:pos})})};
+const sh=SHUF(20261213);
+const scale=(t)=>{const base=t.hard?600:420;return Math.round((200+base*t.r/t.n)/10)*10};
+return {
+ id:'prep-sat-practice-test-3',minutes:134,
+ title:'SAT Practice Test 3',
+ kindLabel:'SAT practice test',
+ intro:'A full-length practice test built like the Digital SAT: two sections, each with two modules. How you do on module 1 decides whether module 2 is the easier or the harder version. Take it timed if you can, in one sitting, with a calculator ready for Math.',
+ fine:'Original practice questions written by STRATLEARN. Score estimates are rough and are not official SAT scores. SAT is a trademark registered by the College Board, which is not affiliated with and does not endorse this product.',
+ doodles:['SAT test 3','Adaptive modules','400–1600'],
+ reference:`<p><b>Area and circles</b><br>Circle: A = πr², C = 2πr<br>Rectangle: A = ℓw<br>Triangle: A = ½bh</p>
+ <p><b>Right triangles</b><br>a² + b² = c²<br>30-60-90: sides x, x√3, 2x<br>45-45-90: sides s, s, s√2</p>
+ <p><b>Volume</b><br>Box: V = ℓwh<br>Cylinder: V = πr²h<br>Sphere: V = (4/3)πr³<br>Cone: V = (1/3)πr²h<br>Pyramid: V = (1/3)ℓwh</p>
+ <p><b>Facts</b><br>A circle has 360° or 2π radians.<br>The angles in a triangle add to 180°.</p>
+ <p class="small muted">On the real test you also get a built-in Desmos graphing calculator. Here, use your own calculator or desmos.com/calculator in another tab.</p>`,
+ courses:{
+  'Craft and Structure':['Words in Context','Structure and Paired Passages'],
+  'Information and Ideas':['Main Idea and Purpose','Finding the Evidence','Making Inferences'],
+  'Standard English Conventions':['Sentence Boundaries','Commas, Apostrophes and Dashes','Agreement: Subjects, Verbs and Pronouns','Verb Tense and Modifiers'],
+  'Expression of Ideas':['Transitions','Using Notes to Answer a Goal'],
+  'Algebra':['Linear Equations and Slope','Systems of Equations','Inequalities and Absolute Value'],
+  'Advanced Math':['Quadratics','Exponents and Radicals','Functions and Graph Shifts','Exponential Growth and Decay'],
+  'Problem-Solving and Data Analysis':['Ratios, Percents and Unit Conversions','Statistics: Mean, Median and Spread','Probability and Two-Way Tables'],
+  'Geometry and Trigonometry':['Lines, Angles and Triangles','Right Triangles and Trig','Circles','Area and Volume']
+ },
+ sections:[
+  {name:'Reading and Writing',summary:'54 questions · 64 minutes · 2 modules',cut:18,
+   m1:{min:32,q:sh(RW1)},m2easy:{min:32,q:sh(RW2E)},m2hard:{min:32,q:sh(RW2H)}},
+  {name:'Math',summary:'44 questions · 70 minutes · 2 modules · calculator allowed',cut:15,brk:10,ref:true,
+   m1:{min:35,q:sh(MA1)},m2easy:{min:35,q:sh(MA2E)},m2hard:{min:35,q:sh(MA2H)}}
+ ],
+ score(T){const rw=scale(T[0]),m=scale(T[1]);
+  return {boxes:[['Total',String(rw+m),'out of 1600'],['Reading and Writing',String(rw),T[0].hard?'harder module 2':'easier module 2'],['Math',String(m),T[1].hard?'harder module 2':'easier module 2']],
+   note:'This is a rough estimate. Real SAT scores come from a scale that weights each question, so your official score could be higher or lower. On the easier module 2, the top score is capped near 620 per section, just like the real adaptive test caps it.'}}
+};
+
+})();
+const LOTTIE=`<svg viewBox="-14 -12 244 216" role="img" aria-label="Lottie the axolotl, Nice">
+    <ellipse cx="104" cy="194" rx="32" ry="4" fill="var(--shadow)" opacity=".7"/>
+    <circle cx="30" cy="170" r="4" fill="#BFE9FF" fill-opacity=".7" stroke="#6CC4EE" stroke-width="1.2" opacity="0"><animate attributeName="cy" values="172;20" dur="5s" begin="-1s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;.9;.9;0" keyTimes="0;.15;.8;1" dur="5s" begin="-1s" repeatCount="indefinite"/></circle><circle cx="176" cy="170" r="3" fill="#BFE9FF" fill-opacity=".7" stroke="#6CC4EE" stroke-width="1.2" opacity="0"><animate attributeName="cy" values="172;20" dur="5s" begin="-3.2s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;.9;.9;0" keyTimes="0;.15;.8;1" dur="5s" begin="-3.2s" repeatCount="indefinite"/></circle><circle cx="158" cy="170" r="5" fill="#BFE9FF" fill-opacity=".7" stroke="#6CC4EE" stroke-width="1.2" opacity="0"><animate attributeName="cy" values="172;20" dur="5s" begin="-4.4s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;.9;.9;0" keyTimes="0;.15;.8;1" dur="5s" begin="-4.4s" repeatCount="indefinite"/></circle>
+    <g transform="translate(0,-14) rotate(-4 100 150)"><g><animateTransform attributeName="transform" type="translate" values="0 0;0 -7;0 0" dur="3.4s" begin="-0.68s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1"/>
+      <g class="tail"><path d="M128,136 C158,128 192,116 216,90 C228,78 236,94 230,112 C220,142 192,164 160,169 C146,171 134,169 126,164 Z" fill="#FCE0E9" fill-opacity=".5"/><path d="M130,146 C160,144 194,128 222,98 C226,116 208,144 180,155 C164,161 144,161 130,157 Z" fill="#E8919F"/></g>
+      <path d="M68,168 C60,180 62,190 70,190 C78,190 86,184 90,170 Z" fill="#EFAFC0"/><path d="M112,170 C114,184 122,190 130,190 C138,190 140,180 132,168 Z" fill="#EFAFC0"/>
+      <g transform="translate(52 64) rotate(-142) scale(1)"><g><animateTransform attributeName="transform" type="rotate" values="0;7;0;-5;0" dur="3.17s" begin="-1.13s" repeatCount="indefinite"/><g stroke="#EFAFC0" stroke-width="4" stroke-linecap="round"><path d="M7,-2.7777777777777777 L11.4,-10.777777777777779"/><path d="M7,1.2222222222222223 L11.4,9.222222222222221"/><path d="M13,-3.4444444444444446 L17.4,-11.444444444444445"/><path d="M13,0.5555555555555556 L17.4,8.555555555555555"/><path d="M19,-4.111111111111111 L23.125,-11.61111111111111"/><path d="M19,-0.11111111111111116 L23.125,7.388888888888889"/><path d="M25,-4.777777777777778 L28.575,-11.277777777777779"/><path d="M25,-0.7777777777777777 L28.575,5.722222222222222"/><path d="M31,-5.444444444444445 L33.75,-10.444444444444445"/><path d="M31,-1.4444444444444446 L33.75,3.5555555555555554"/></g><path d="M0,-3.5 C12,-4.5 24,-4 36,-8 C33,-1 22,4 0,3.5 Z" fill="#E8919F"/></g></g><g transform="translate(44 84) rotate(-172) scale(0.95)"><g><animateTransform attributeName="transform" type="rotate" values="0;7;0;-5;0" dur="2.70s" begin="-1.85s" repeatCount="indefinite"/><g stroke="#EFAFC0" stroke-width="4" stroke-linecap="round"><path d="M7,-2.7777777777777777 L11.4,-10.777777777777779"/><path d="M7,1.2222222222222223 L11.4,9.222222222222221"/><path d="M13,-3.4444444444444446 L17.4,-11.444444444444445"/><path d="M13,0.5555555555555556 L17.4,8.555555555555555"/><path d="M19,-4.111111111111111 L23.125,-11.61111111111111"/><path d="M19,-0.11111111111111116 L23.125,7.388888888888889"/><path d="M25,-4.777777777777778 L28.575,-11.277777777777779"/><path d="M25,-0.7777777777777777 L28.575,5.722222222222222"/><path d="M31,-5.444444444444445 L33.75,-10.444444444444445"/><path d="M31,-1.4444444444444446 L33.75,3.5555555555555554"/></g><path d="M0,-3.5 C12,-4.5 24,-4 36,-8 C33,-1 22,4 0,3.5 Z" fill="#E8919F"/></g></g><g transform="translate(48 104) rotate(160) scale(0.85)"><g><animateTransform attributeName="transform" type="rotate" values="0;7;0;-5;0" dur="2.96s" begin="-1.08s" repeatCount="indefinite"/><g stroke="#EFAFC0" stroke-width="4" stroke-linecap="round"><path d="M7,-2.7777777777777777 L11.4,-10.777777777777779"/><path d="M7,1.2222222222222223 L11.4,9.222222222222221"/><path d="M13,-3.4444444444444446 L17.4,-11.444444444444445"/><path d="M13,0.5555555555555556 L17.4,8.555555555555555"/><path d="M19,-4.111111111111111 L23.125,-11.61111111111111"/><path d="M19,-0.11111111111111116 L23.125,7.388888888888889"/><path d="M25,-4.777777777777778 L28.575,-11.277777777777779"/><path d="M25,-0.7777777777777777 L28.575,5.722222222222222"/><path d="M31,-5.444444444444445 L33.75,-10.444444444444445"/><path d="M31,-1.4444444444444446 L33.75,3.5555555555555554"/></g><path d="M0,-3.5 C12,-4.5 24,-4 36,-8 C33,-1 22,4 0,3.5 Z" fill="#E8919F"/></g></g><g transform="translate(148 64) rotate(322) scale(1)"><g><animateTransform attributeName="transform" type="rotate" values="0;-7;0;5;0" dur="3.15s" begin="-2.36s" repeatCount="indefinite"/><g stroke="#EFAFC0" stroke-width="4" stroke-linecap="round"><path d="M7,-2.7777777777777777 L11.4,-10.777777777777779"/><path d="M7,1.2222222222222223 L11.4,9.222222222222221"/><path d="M13,-3.4444444444444446 L17.4,-11.444444444444445"/><path d="M13,0.5555555555555556 L17.4,8.555555555555555"/><path d="M19,-4.111111111111111 L23.125,-11.61111111111111"/><path d="M19,-0.11111111111111116 L23.125,7.388888888888889"/><path d="M25,-4.777777777777778 L28.575,-11.277777777777779"/><path d="M25,-0.7777777777777777 L28.575,5.722222222222222"/><path d="M31,-5.444444444444445 L33.75,-10.444444444444445"/><path d="M31,-1.4444444444444446 L33.75,3.5555555555555554"/></g><path d="M0,-3.5 C12,-4.5 24,-4 36,-8 C33,-1 22,4 0,3.5 Z" fill="#E8919F"/></g></g><g transform="translate(156 84) rotate(352) scale(0.95)"><g><animateTransform attributeName="transform" type="rotate" values="0;-7;0;5;0" dur="2.82s" begin="-1.74s" repeatCount="indefinite"/><g stroke="#EFAFC0" stroke-width="4" stroke-linecap="round"><path d="M7,-2.7777777777777777 L11.4,-10.777777777777779"/><path d="M7,1.2222222222222223 L11.4,9.222222222222221"/><path d="M13,-3.4444444444444446 L17.4,-11.444444444444445"/><path d="M13,0.5555555555555556 L17.4,8.555555555555555"/><path d="M19,-4.111111111111111 L23.125,-11.61111111111111"/><path d="M19,-0.11111111111111116 L23.125,7.388888888888889"/><path d="M25,-4.777777777777778 L28.575,-11.277777777777779"/><path d="M25,-0.7777777777777777 L28.575,5.722222222222222"/><path d="M31,-5.444444444444445 L33.75,-10.444444444444445"/><path d="M31,-1.4444444444444446 L33.75,3.5555555555555554"/></g><path d="M0,-3.5 C12,-4.5 24,-4 36,-8 C33,-1 22,4 0,3.5 Z" fill="#E8919F"/></g></g><g transform="translate(152 104) rotate(20) scale(0.85)"><g><animateTransform attributeName="transform" type="rotate" values="0;-7;0;5;0" dur="3.10s" begin="-1.97s" repeatCount="indefinite"/><g stroke="#EFAFC0" stroke-width="4" stroke-linecap="round"><path d="M7,-2.7777777777777777 L11.4,-10.777777777777779"/><path d="M7,1.2222222222222223 L11.4,9.222222222222221"/><path d="M13,-3.4444444444444446 L17.4,-11.444444444444445"/><path d="M13,0.5555555555555556 L17.4,8.555555555555555"/><path d="M19,-4.111111111111111 L23.125,-11.61111111111111"/><path d="M19,-0.11111111111111116 L23.125,7.388888888888889"/><path d="M25,-4.777777777777778 L28.575,-11.277777777777779"/><path d="M25,-0.7777777777777777 L28.575,5.722222222222222"/><path d="M31,-5.444444444444445 L33.75,-10.444444444444445"/><path d="M31,-1.4444444444444446 L33.75,3.5555555555555554"/></g><path d="M0,-3.5 C12,-4.5 24,-4 36,-8 C33,-1 22,4 0,3.5 Z" fill="#E8919F"/></g></g>
+      <path d="M100,42 C137,42 163,60 161,92 C160,111 149,121 141,127 C148,140 148,160 139,172 C128,185 72,185 61,172 C52,160 52,140 59,127 C51,121 40,111 39,92 C37,60 63,42 100,42 Z" fill="#FAD3DF"/>
+      <path d="M76,152 C76,138 124,138 124,152 C124,170 114,178 100,178 C86,178 76,170 76,152 Z" fill="#FFEFF4"/>
+      <path d="M64,62 C76,50 92,47 106,48" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none" opacity=".5"/>
+      <path d="M66,91 Q76,77 86,91" stroke="#2A1A4A" stroke-width="3.2" fill="none" stroke-linecap="round"/><path d="M114,91 Q124,77 134,91" stroke="#2A1A4A" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+      <ellipse cx="60" cy="106" rx="9" ry="5.5" fill="#F27FA0" opacity="0.8"/><ellipse cx="140" cy="106" rx="9" ry="5.5" fill="#F27FA0" opacity="0.8"/>
+      <path d="M88,106 q6,7 12,0 q6,7 12,0" stroke="#2A1A4A" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M0,-14 C7,-14 9,-4 8,4 C7,12 4,15 0,15 C-4,15 -7,12 -8,4 C-9,-4 -7,-14 0,-14 Z" fill="#EFAFC0" transform="translate(60 142) rotate(-30)"/><path d="M0,-14 C7,-14 9,-4 8,4 C7,12 4,15 0,15 C-4,15 -7,12 -8,4 C-9,-4 -7,-14 0,-14 Z" fill="#EFAFC0" transform="translate(140 142) rotate(30)"/>
+    </g></g></svg>`;
+(function(){
+const KEY='prepTest:'+TEST.id, app=document.getElementById('app');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const rich=s=>esc(s).replace(/\[([^\]]+)\]/g,'<u>$1</u>');
+let S=load();
+function blank(){return {stage:'welcome',timed:true,skip:{},sec:0,mod:0,path:[],ans:{},out:{},mk:{},cur:0,left:null,breakLeft:null}}
+function load(){try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&o.stage)return o}catch(e){}return blank()}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+/* module list for a section: SAT = m1 then m2easy/m2hard by the cut; ACT = mods in order */
+function modsOf(si){const sec=TEST.sections[si];if(sec.m1){const p=S.path[si];return [sec.m1,p==null?null:(p?sec.m2hard:sec.m2easy)]}return sec.mods}
+function modKey(si,mi){const sec=TEST.sections[si];if(sec.m1)return si+':'+(mi===0?'m1':(S.path[si]?'m2hard':'m2easy'));return si+':'+mi}
+function curMod(){return modsOf(S.sec)[S.mod]}
+function qid(i){return modKey(S.sec,S.mod)+':'+i}
+function isRight(q,v){if(v==null||v==='')return false;if(q.n!=null){const acc=[].concat(q.n);const x=num(v);return acc.some(a=>typeof a==='number'?Math.abs(x-a)<1e-3:String(a)===String(v).trim())}return v===q.a}
+function num(s){s=String(s).replace(/−/g,'-').replace(/\s/g,'');if(/^-?\d*\.?\d+\/\d*\.?\d+$/.test(s)){const [a,b]=s.split('/');return +a/+b}return s===''?NaN:+s}
+let tick=null;
+function stopTick(){if(tick){clearInterval(tick);tick=null}}
+function startTick(onEnd){stopTick();tick=setInterval(()=>{if(S.left==null)return;S.left--;const el=document.getElementById('tm');if(el){el.textContent=fmt(S.left);el.classList.toggle('low',S.left<=300)}if(S.left%5===0)save();if(S.left<=0){stopTick();onEnd()}},1000)}
+function fmt(s){s=Math.max(0,s|0);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
+function hero(){const d=TEST.doodles||['Practice test','Timed','Score estimate'];return `<div class="th-hero studyhero" aria-hidden="true"><div class="sb-board">
+ <span class="sb-d sb-d0" style="transform:rotate(-3deg)">${esc(d[0])}</span><span class="sb-d sb-d1" style="transform:rotate(2deg)">${esc(d[1])}</span><span class="sb-d sb-d2" style="transform:rotate(-1.5deg)">${esc(d[2])}</span>
+ <svg class="sb-graph" viewBox="0 0 100 100"><path d="M10 90H95M10 90V5"/><path d="M14 20C35 95 60 95 88 18"/></svg><div class="sb-lottie">${LOTTIE}</div><div class="sb-tray"><i></i></div></div></div>`}
+/* ---------- screens ---------- */
+function render(){stopTick();window.scrollTo(0,0);({welcome,module,review,brk,results})[S.stage]()}
+function welcome(){const started=Object.keys(S.ans).length>0||S.sec>0||S.mod>0;
+ app.innerHTML=`<div class="wrap">${hero()}<div class="card"><span class="pill">${esc(TEST.kindLabel)}</span><h1>${esc(TEST.title)}</h1>
+ <p class="muted">${TEST.intro}</p>
+ <table class="dom">${TEST.sections.map(s=>`<tr><td><b>${esc(s.name)}</b>${s.optional?' <span class="small muted">(optional)</span>':''}</td><td>${esc(s.summary)}</td></tr>`).join('')}</table>
+ ${TEST.sections.map((s,si)=>s.optional?`<label class="optin"><input type="checkbox" data-opt="${si}"${S.skip&&S.skip[si]?'':' checked'}${started?' disabled':''}> Include ${esc(s.name)}</label>`:'').join('')}
+ <h2 style="margin-top:16px">How do you want to practice?</h2>
+ <div class="row" id="mode"><button class="opt${S.timed?' sel':''}" data-t="1" style="flex:1 1 200px"><span class="k">⏱</span><span><b>Timed</b><br><span class="small muted">Real test timing. Best for a true score estimate.</span></span></button>
+ <button class="opt${!S.timed?' sel':''}" data-t="0" style="flex:1 1 200px"><span class="k">∞</span><span><b>Untimed</b><br><span class="small muted">No clock. Good for learning.</span></span></button></div>
+ <div class="row" style="margin-top:16px"><button class="btn" id="go">${started?'Resume test':'Start test'}</button>${started?'<button class="btn ghost" id="restart">Start over</button>':''}</div>
+ <p class="small muted" style="margin-top:12px">Tips: tap ✕ beside a choice to cross it out. Tap ☆ to mark a question for later. Your answers save as you go.</p>
+ <p class="fine">${esc(TEST.fine)}</p></div></div>`;
+ app.querySelectorAll('[data-opt]').forEach(c=>c.onchange=()=>{S.skip=S.skip||{};S.skip[c.dataset.opt]=!c.checked;save()});
+ app.querySelectorAll('#mode .opt').forEach(b=>b.onclick=()=>{if(started)return;S.timed=b.dataset.t==='1';save();welcome()});
+ app.querySelector('#go').onclick=()=>{if(!started){S.left=S.timed?curMod().min*60:null}S.stage='module';save();render()};
+ const r=app.querySelector('#restart');if(r)r.onclick=()=>{const t=S.timed;S=blank();S.timed=t;save();render()}}
+function module(){const M=curMod(),sec=TEST.sections[S.sec],n=M.q.length;if(S.cur>=n)S.cur=n-1;const i=S.cur,q=M.q[i],id=qid(i),v=S.ans[id],out=S.out[id]||[];
+ const modName=sec.m1?`Module ${S.mod+1}`:(M.name||'');
+ app.innerHTML=`<div class="bar"><div class="t">${esc(sec.name)}${modName?' · '+esc(modName):''}</div>${sec.ref?'<button class="tool" id="ref">Formulas</button>':''}
+  ${S.left!=null?`<span class="timer${S.left<=300?' low':''}${S.hideT?' hid':''}" id="tm">${fmt(S.left)}</span><button class="tool" id="ht">${S.hideT?'Show':'Hide'}</button>`:'<span class="timer">Untimed</span>'}</div>
+ <div class="wrap"><div class="card"><div class="qhead"><span class="qnum">${i+1}</span><span class="muted small">of ${n}</span><button class="mark${S.mk[id]?' on':''}" id="mk">${S.mk[id]?'★ Marked':'☆ Mark for review'}</button></div>
+ ${q.p?`<div class="passage${q.p.length>900?' long':''}">${rich(q.p)}</div>`:''}${q.notes?`<div class="notes"><b class="small">Notes</b><ul>${q.notes.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}
+ ${q.tbl?`<table class="ptbl"><tr>${q.tbl.head.map(h=>`<th>${esc(h)}</th>`).join('')}</tr>${q.tbl.rows.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</table>`:''}
+ <p class="stem">${rich(q.q)}</p>
+ ${q.n!=null?`<div class="typein"><input id="ti" inputmode="decimal" autocomplete="off" placeholder="Your answer" value="${v!=null?esc(v):''}"><span class="small muted">Type a number. Fractions like 3/4 are OK.</span></div>`
+  :q.o.map((o,k)=>`<div class="ch"><button class="opt${v===k?' sel':''}${out.includes(k)?' out':''}" data-k="${k}"><span class="k">${'ABCD'[k]}</span><span>${rich(o)}</span></button><button class="elim${out.includes(k)?' on':''}" data-e="${k}" aria-label="Cross out ${'ABCD'[k]}">✕</button></div>`).join('')}
+ </div></div>
+ <div class="nav"><button class="btn ghost" id="bk"${i===0?' disabled':''}>Back</button><button class="tool" id="gd">Question ${i+1} of ${n} ▴</button><button class="btn" id="nx">${i===n-1?'Review':'Next'}</button></div>`;
+ const pick=k=>{S.ans[id]=k;save();module()};
+ app.querySelectorAll('.opt[data-k]').forEach(b=>b.onclick=()=>pick(+b.dataset.k));
+ app.querySelectorAll('.elim').forEach(b=>b.onclick=()=>{const k=+b.dataset.e,o=S.out[id]||[];S.out[id]=o.includes(k)?o.filter(x=>x!==k):o.concat(k);if(S.ans[id]===k&&S.out[id].includes(k))delete S.ans[id];save();module()});
+ const ti=app.querySelector('#ti');if(ti)ti.oninput=()=>{const t=ti.value.trim();if(t)S.ans[id]=t;else delete S.ans[id];save()};
+ app.querySelector('#mk').onclick=()=>{S.mk[id]=!S.mk[id];save();module()};
+ app.querySelector('#bk').onclick=()=>{S.cur--;save();module()};
+ app.querySelector('#nx').onclick=()=>{if(i===n-1){S.stage='review'}else S.cur++;save();render()};
+ app.querySelector('#gd').onclick=()=>gridSheet(false);
+ const ht=app.querySelector('#ht');if(ht)ht.onclick=()=>{S.hideT=!S.hideT;save();module()};
+ const rf=app.querySelector('#ref');if(rf)rf.onclick=refSheet;
+ if(S.left!=null)startTick(endModule)}
+function gridHtml(){const M=curMod();return `<div class="grid">${M.q.map((q,k)=>{const id=qid(k);return `<button data-g="${k}" class="${S.ans[id]!=null?'ans':''}${S.mk[id]?' mk':''}${k===S.cur&&S.stage==='module'?' cur':''}">${k+1}</button>`}).join('')}</div>
+ <p class="small muted">Solid = answered. Dashed = not answered. Orange dot = marked.</p>`}
+function gridSheet(){const d=document.createElement('div');d.className='sheet';d.innerHTML=`<div class="card"><h2>Jump to a question</h2>${gridHtml()}<button class="btn ghost" id="cl">Close</button></div>`;
+ document.body.appendChild(d);d.onclick=e=>{if(e.target===d)d.remove()};d.querySelector('#cl').onclick=()=>d.remove();
+ d.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{S.cur=+b.dataset.g;S.stage='module';save();d.remove();render()})}
+function refSheet(){const d=document.createElement('div');d.className='sheet';d.innerHTML=`<div class="card"><h2>Formulas</h2><div class="ref">${TEST.reference}</div><button class="btn ghost" id="cl" style="margin-top:12px">Close</button></div>`;
+ document.body.appendChild(d);d.onclick=e=>{if(e.target===d)d.remove()};d.querySelector('#cl').onclick=()=>d.remove()}
+function review(){const M=curMod(),n=M.q.length;let blanks=0;for(let k=0;k<n;k++)if(S.ans[qid(k)]==null)blanks++;
+ app.innerHTML=`<div class="bar"><div class="t">${esc(TEST.sections[S.sec].name)} · check your work</div>${S.left!=null?`<span class="timer${S.left<=300?' low':''}" id="tm">${fmt(S.left)}</span>`:''}</div>
+ <div class="wrap"><div class="card"><h2>Check your answers</h2><p class="muted">${blanks?`You have <b>${blanks}</b> unanswered. Wrong answers cost nothing, so put a guess on every question.`:'Every question has an answer. Nice.'} Tap a number to go back. When you submit, this part locks.</p>
+ ${gridHtml()}<div class="row"><button class="btn" id="sub">Submit this part</button><button class="btn ghost" id="bk">Back to questions</button></div></div></div>`;
+ app.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{S.cur=+b.dataset.g;S.stage='module';save();render()});
+ app.querySelector('#bk').onclick=()=>{S.stage='module';save();render()};
+ app.querySelector('#sub').onclick=endModule;
+ if(S.left!=null)startTick(endModule)}
+function nextSec(){for(let k=S.sec+1;k<TEST.sections.length;k++)if(!(S.skip&&S.skip[k]))return k;return null}
+function endModule(){stopTick();const sec=TEST.sections[S.sec];
+ if(sec.m1&&S.mod===0){let r=0;sec.m1.q.forEach((q,k)=>{if(isRight(q,S.ans[S.sec+':m1:'+k]))r++});S.path[S.sec]=r>=sec.cut?1:0}
+ const mods=modsOf(S.sec);S.cur=0;
+ if(S.mod<mods.length-1){S.mod++;S.left=S.timed?curMod().min*60:null;S.stage='module'}
+ else if(nextSec()!=null){S.sec=nextSec();S.mod=0;S.stage=TEST.sections[S.sec].brk?'brk':'module';S.left=S.timed?curMod().min*60:null;S.breakLeft=(TEST.sections[S.sec].brk||0)*60}
+ else{S.stage='results';S.done=true}
+ save();render()}
+function brk(){app.innerHTML=`<div class="wrap">${hero()}<div class="card"><h1>Break time</h1><p>Stand up, stretch, drink some water. The next part is <b>${esc(TEST.sections[S.sec].name)}</b>.</p>
+ <p style="font-size:2rem;font-weight:900" id="bt">${fmt(S.breakLeft)}</p><button class="btn" id="go">Start the next part</button></div></div>`;
+ app.querySelector('#go').onclick=()=>{stopTick();S.stage='module';save();render()};
+ tick=setInterval(()=>{S.breakLeft--;const e=document.getElementById('bt');if(e)e.textContent=fmt(S.breakLeft);if(S.breakLeft<=0){stopTick();S.stage='module';save();render()}},1000)}
+/* ---------- scoring ---------- */
+function tally(){const out=TEST.sections.map((sec,si)=>{if(S.skip&&S.skip[si])return null;const mods=modsOf(si).filter(Boolean);let r=0,n=0;const dom={};const items=[];
+  mods.forEach((M,mi)=>M.q.forEach((q,k)=>{const id=modKey(si,mi)+':'+k,v=S.ans[id],ok=isRight(q,v);n++;if(ok)r++;const d=dom[q.d]||(dom[q.d]={r:0,n:0});d.n++;if(ok)d.r++;items.push({q,v,ok,mi,k})}));
+  return {sec,r,n,dom,items,hard:sec.m1?S.path[si]===1:null}}).filter(Boolean);return out}
+function estimate(t){return TEST.score(t)}
+function results(){const T=tally(),E=estimate(T);if(!S.sent){S.sent=true;save();try{window.parent.postMessage({type:'stratlearn:complete',lang:'en'},location.origin)}catch(e){}}
+ const weak=[];T.forEach(t=>Object.entries(t.dom).forEach(([d,x])=>{if(x.r/x.n<.7&&TEST.courses[d])weak.push([x.r/x.n,d,TEST.courses[d]])}));weak.sort((a,b)=>a[0]-b[0]);
+ app.innerHTML=`<div class="wrap">${hero()}<div class="card"><span class="pill">${esc(TEST.kindLabel)}</span><h1>Your results</h1>
+ <div class="score">${E.boxes.map(b=>`<div><span class="small muted">${esc(b[0])}</span><b>${esc(b[1])}</b><span class="small muted">${esc(b[2]||'')}</span></div>`).join('')}</div>
+ <p class="small muted">${esc(E.note)}</p>
+ <h2 style="margin-top:14px">By skill</h2><table class="dom"><tr><th>Skill</th><th>Right</th><th></th></tr>${T.map(t=>Object.entries(t.dom).map(([d,x])=>`<tr><td>${esc(d)}</td><td>${x.r} of ${x.n}</td><td><div class="meter"><i style="width:${Math.round(x.r/x.n*100)}%"></i></div></td></tr>`).join('')).join('')}</table>
+ ${weak.length?`<h2 style="margin-top:14px">Study next</h2><p class="small muted">Your ${Math.min(3,weak.length)===1?'weakest skill':'weakest skills'}, with the courses that teach ${weak.length===1?'it':'them'}.</p>${weak.slice(0,3).map(w=>`<p style="margin:10px 0 2px"><b>${esc(w[1])}</b></p><ul style="margin:0">${w[2].map(c=>`<li>${esc(c)}</li>`).join('')}</ul>`).join('')}`:'<p><b>Strong across the board.</b> Keep practicing with full timed tests.</p>'}
+ <div class="row" style="margin-top:14px"><button class="btn" id="fin">Finish</button><button class="btn ghost" id="rvb">Review every question</button></div>
+ <div id="rv"></div><p class="fine">${esc(TEST.fine)}</p></div></div>`;
+ app.querySelector('#fin').onclick=()=>{try{window.parent.postMessage({type:'stratlearn:finished'},location.origin)}catch(e){}};
+ app.querySelector('#rvb').onclick=()=>{const box=app.querySelector('#rv');box.innerHTML=T.map(t=>`<h2 style="margin-top:18px">${esc(t.sec.name)}</h2>`+t.items.map((x,j)=>{const q=x.q;
+   const yours=x.v==null||x.v===''?'No answer':(q.n!=null?String(x.v):'ABCD'[x.v]);const right=q.n!=null?[].concat(q.n).map(String).join(' or '):'ABCD'[q.a];
+   return `<div class="rv ${x.ok?'ok':'no'}"><div class="yo">${j+1}. ${x.ok?'Correct':'Missed'} · yours: ${esc(yours)} · answer: ${esc(right)}</div>${q.p?`<div class="passage small">${rich(q.p)}</div>`:''}<p><b>${rich(q.q)}</b></p>${q.o?`<p class="small">${q.o.map((o,k)=>`${'ABCD'[k]}) ${rich(o)}`).join('<br>')}</p>`:''}<p class="small muted">${rich(q.why)}</p></div>`}).join('')).join('')}}
+render();
+})();
+</script></body></html>

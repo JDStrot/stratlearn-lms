@@ -1,7 +1,8 @@
 # Family accounts: SAT and ACT prep for parents to buy
 
-Parents buy, students learn. Prices: SAT $99, ACT $99, both $149 (adding the
-second test later is $50, so both still come to $149). One-time purchase, not a
+Parents buy, students learn. Prices (Jesse, 2026-12-10): SAT $149, ACT $149,
+both $249 (adding the second test later is $100, so both still come to $249).
+Each path has 4 full-length practice tests (was $99 / $149 with 2 tests each). One-time purchase, not a
 membership: 1 year of access, no recurring fees, nothing charged automatically.
 No refunds (Jesse, 2026-12-06), except a student found to be under 13 or where
 the law requires. 10% of proceeds goes to Students Without

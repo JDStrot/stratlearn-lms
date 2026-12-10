@@ -360,7 +360,11 @@
   "prep-sat-practice-test-1",
   "prep-sat-practice-test-2",
   "prep-act-practice-test-1",
-  "prep-act-practice-test-2"
+  "prep-act-practice-test-2",
+  "prep-sat-practice-test-3",
+  "prep-sat-practice-test-4",
+  "prep-act-practice-test-3",
+  "prep-act-practice-test-4"
  ],
  "packs": [
   {
@@ -2665,8 +2669,12 @@
     "practice-tests": [
      "prep-sat-practice-test-1",
      "prep-sat-practice-test-2",
+     "prep-sat-practice-test-3",
+     "prep-sat-practice-test-4",
      "prep-act-practice-test-1",
-     "prep-act-practice-test-2"
+     "prep-act-practice-test-2",
+     "prep-act-practice-test-3",
+     "prep-act-practice-test-4"
     ],
     "test-strategy": [
      "prep-pacing-timing",
