@@ -571,6 +571,19 @@ canvas.confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:non
 .pnotes{background:#FFF9DB;color:#3D3200;border-radius:14px;padding:10px 14px 8px;margin:10px 0 12px;font-size:.95rem;line-height:1.45;box-shadow:0 2px 0 rgba(0,0,0,.05)}
 .pnotes small{font-weight:800;text-transform:uppercase;letter-spacing:.06em;font-size:.7rem;color:#8A6D00}
 .pnotes ul{margin:4px 0 0;padding-left:18px}.pnotes li{margin:3px 0}
+/* test-level swipe (2026-12-11) */
+.deck.pdeck{height:282px}.card.pcard{height:262px;gap:8px;padding:14px 16px;align-content:center}
+.pswt{font-size:19px;line-height:1.3}.pswt.s1{font-size:17px}.pswt.s2{font-size:15px;line-height:1.35;font-weight:700}
+.pswtbl{border-collapse:collapse;margin:0 auto;font-size:16px;background:#fff}.pswtbl th,.pswtbl td{border:1px solid #D7E2EE;padding:5px 11px;text-align:center}.pswtbl th{background:#EAF2FA;font-style:italic}
+.pmini{width:150px;height:auto;margin:0 auto;display:block;background:#fff;border-radius:10px}
+.pswhy{display:block;font-size:13px;font-weight:700;color:var(--muted);line-height:1.35;margin-top:3px}
+.card.pcard .verdict{display:grid;gap:4px;justify-items:center}.card.pwait{place-items:center}.card.pwait>:not(.verdict){display:none}.card.pwait .verdict{font-size:17px}.card.pwait .pswhy{font-size:15px;color:inherit}
+.pswnext{margin-top:8px;padding:8px 18px;font-size:15px}
+.pfigw{display:flex;justify-content:center;margin:0 0 6px}.pfig{width:min(100%,320px);height:auto;background:#fff;border-radius:14px}
+.swrow small.pswhy{margin-top:2px}
+.pswq{display:block;font-size:13px;font-weight:700;color:var(--muted);margin-bottom:2px}
+.deck.pdeck.pshort{height:184px}.deck.pshort .card.pcard{height:170px;padding:10px 14px}.pfig{max-height:122px}.pshort .pwait .pswhy{font-size:14px}.pshort .pswnext{margin-top:2px;padding:6px 16px}
+.ptext{white-space:pre-line}
 </style>
 
 <div id="app"></div>
@@ -807,26 +820,16 @@ const LESSONS=[
     why:'Two summaries, one relationship, then the question.'}
  ]},
  {id:'final',title:'Practice set',icon:'trophy',final:1,pass:8,steps:[
-  {t:'mc',q:'Overall structure?',text:'Bees were vanishing from the valley’s farms. Farmers then planted strips of wildflowers along their fields. Within three years, bee counts had doubled.',opts:['Problem, solution, result','Claim and two counterclaims','A list of bee types','A comparison of two valleys'],a:0,
-    why:'Vanishing bees, wildflowers, doubled counts.'},
-  {t:'mc',q:'What job does “In fact” usually do in a passage?',opts:['Introduces evidence that challenges or strengthens a point','Starts a story','Lists items','Ends the passage'],a:0,
-    why:'It brings in the facts that push back or add weight.'},
-  {t:'mc',q:'Text 1 says homework improves learning. Text 2 says homework helps older students but not young children. Their relationship?',opts:['Text 2 agrees in part but adds a condition','They fully agree','They fully disagree','They discuss different topics'],a:0,
-    why:'Text 2 accepts the idea for some students only.'},
-  {t:'mc',q:'Function of the underlined sentence?',text:'Most deserts are hot. [Antarctica, however, is the largest desert on Earth and one of the coldest places.] A desert is defined by little rain, not heat.',opts:['To give a surprising example that challenges a common idea','To describe Antarctic animals','To argue deserts are cold','To list hot deserts'],a:0,
-    why:'It contradicts “most deserts are hot” and leads to the real definition.'},
-  {t:'mc',q:'Overall structure of the desert passage?',opts:['Common idea, counterexample, correct definition','Time order','Problem and solution','Two equal opinions'],a:0,
-    why:'Label each sentence: belief, example against it, definition.'},
-  {t:'mc',q:'How would Text 2 respond to Text 1?',text:'Text 1: Video games waste students’ time and teach nothing useful. Text 2: Some video games, especially strategy and puzzle games, have been shown to improve planning and problem-solving skills.',opts:['Some games can build useful skills, so not all are a waste','Video games should be banned','Text 1 is fully correct','Games are only for fun'],a:0,
-    why:'Text 2 gives a counterexample to “teach nothing useful.”'},
-  {t:'mc',q:'In the video game texts, what do both authors discuss?',opts:['Whether video games have any value','How to build a game','Game prices','The history of games'],a:0,
-    why:'Same topic, different conclusions.'},
-  {t:'mc',q:'A passage tells a scientist’s discoveries from 1990 to 2020 in order. Structure?',opts:['Time order','Problem and solution','Claim and counterclaim','Compare and contrast'],a:0,
-    why:'Events in order by year.'},
-  {t:'mc',q:'Best first step on a paired-passage question?',opts:['Sum up each author’s claim','Read the choices first','Find the longest paragraph','Count the sentences'],a:0,
-    why:'Claims first.'},
-  {t:'mc',q:'Text 1: “School should start later so teens get more sleep.” Text 2: “Later start times helped teens sleep more in several districts.” Relationship?',opts:['Text 2 supports Text 1 with evidence','Text 2 disagrees','They’re unrelated','Text 2 adds a limit'],a:0,
-    why:'Text 2 backs up Text 1’s idea.'}
+  {"t": "mc", "text": "Glaciers are often described as rivers of ice, but they move far more slowly than any river. [Most advance only a few centimeters a day.] Even so, over centuries, that slow movement can carve valleys deep enough to hold entire lakes.", "q": "Which choice best describes the function of the underlined sentence in the text as a whole?", "opts": ["It gives a specific detail that supports the claim that glaciers move slowly.", "It introduces a claim that the rest of the text disputes.", "It explains how glaciers carve valleys.", "It offers an exception to the comparison with rivers."], "a": 0, "why": "It backs up “far more slowly” with a number."},
+  {"t": "mc", "text": "Glaciers are often described as rivers of ice, but they move far more slowly than any river. [Most advance only a few centimeters a day.] Even so, over centuries, that slow movement can carve valleys deep enough to hold entire lakes.", "q": "Which choice best describes the overall structure of the text?", "opts": ["It describes a feature of glaciers, then explains how that feature leads to a large effect over time.", "It compares glaciers with rivers, then argues that glaciers are more important.", "It presents a problem with glaciers, then proposes a solution.", "It describes a debate between scientists, then settles it."], "a": 0, "why": "Slow movement → over centuries → deep valleys."},
+  {"t": "mc", "text": "Text 1: Some economists argue that a four-day workweek raises productivity. In a trial at 60 companies, most reported that output stayed the same or rose while employees worked one fewer day, and staff reported less burnout.\nText 2: Results from four-day workweek trials should be read with caution. The companies that took part chose to join, so they may have been especially well suited to a shorter week. A factory or hospital, where work depends on hours of coverage, might see very different results.", "q": "Based on the texts, how would the author of Text 2 most likely respond to the trial results in Text 1?", "opts": ["By noting that the results may not apply to every kind of workplace", "By agreeing that every company should adopt a four-day week", "By arguing that the companies in the trial misreported their output", "By claiming that employees in the trial felt more burned out"], "a": 0, "why": "Text 2 says the companies chose to join and that factories or hospitals might differ."},
+  {"t": "mc", "text": "Text 1: Some economists argue that a four-day workweek raises productivity. In a trial at 60 companies, most reported that output stayed the same or rose while employees worked one fewer day, and staff reported less burnout.\nText 2: Results from four-day workweek trials should be read with caution. The companies that took part chose to join, so they may have been especially well suited to a shorter week. A factory or hospital, where work depends on hours of coverage, might see very different results.", "q": "Which choice best describes the relationship between the two texts?", "opts": ["Text 2 raises a limitation of the kind of evidence presented in Text 1.", "Text 2 offers new data that directly contradict Text 1.", "Text 2 explains the method used in the trial described in Text 1.", "Text 2 agrees with Text 1 and adds more examples."], "a": 0, "why": "Text 2 has no new data. It questions how far the trial’s results reach."},
+  {"t": "mc", "text": "Text 1: Some economists argue that a four-day workweek raises productivity. In a trial at 60 companies, most reported that output stayed the same or rose while employees worked one fewer day, and staff reported less burnout.\nText 2: Results from four-day workweek trials should be read with caution. The companies that took part chose to join, so they may have been especially well suited to a shorter week. A factory or hospital, where work depends on hours of coverage, might see very different results.", "q": "Based on the texts, both authors would most likely agree that:", "opts": ["the companies in the trial generally kept their output steady or improved it.", "four-day weeks work equally well in every industry.", "factories should switch to four-day weeks.", "the trial’s results prove nothing."], "a": 0, "why": "Text 2 doesn’t dispute what happened at those companies, only whether it applies elsewhere."},
+  {"t": "mc", "text": "At first the cabin seemed perfect: quiet, cheap and close to the lake. By the second week, Dara had learned that “quiet” meant no neighbors to help when the road washed out, and “close to the lake” meant mosquitoes at every window.", "q": "Which choice best describes the overall structure of the text?", "opts": ["It presents a first impression, then shows how experience changed it.", "It describes a problem, then gives its solution.", "It compares two cabins near the same lake.", "It lists reasons Dara chose the cabin, in order of importance."], "a": 0, "why": "“At first…” then “By the second week…”"},
+  {"t": "mc", "text": "At first the cabin seemed perfect: quiet, cheap and close to the lake. By the second week, Dara had learned that “quiet” meant no neighbors to help when the road washed out, and “close to the lake” meant mosquitoes at every window.", "q": "The quotation marks around “quiet” and “close to the lake” mainly serve to:", "opts": ["show that Dara now sees those words differently than she first did", "mark words spoken by a neighbor", "show that these are the cabin’s official names", "stress that the cabin was truly peaceful"], "a": 0, "why": "The text repeats her first impressions and shows what they really meant."},
+  {"t": "mc", "text": "Text 1: Linguist A. Moreno argues that children learn grammar mainly by hearing it, not by being corrected. Parents rarely correct their children’s grammar, Moreno notes, yet children master it anyway.\nText 2: Researcher K. Liu agrees that direct correction is rare but points out that parents often repeat a child’s sentence back in correct form. When a child says “I goed home,” a parent might reply, “Oh, you went home?” Liu suggests these “recasts” give children feedback without seeming like correction.", "q": "Based on the texts, how would Liu most likely respond to Moreno’s point that children are rarely corrected?", "opts": ["By agreeing in part, but pointing out a quieter form of feedback children do get", "By rejecting it with evidence that parents correct grammar constantly", "By arguing that children don’t learn grammar from hearing it", "By claiming that recasts confuse children"], "a": 0, "why": "Liu “agrees that direct correction is rare,” then adds recasts."},
+  {"t": "mc", "text": "Text 1: Linguist A. Moreno argues that children learn grammar mainly by hearing it, not by being corrected. Parents rarely correct their children’s grammar, Moreno notes, yet children master it anyway.\nText 2: Researcher K. Liu agrees that direct correction is rare but points out that parents often repeat a child’s sentence back in correct form. When a child says “I goed home,” a parent might reply, “Oh, you went home?” Liu suggests these “recasts” give children feedback without seeming like correction.", "q": "In Text 2, the example of “I goed home” mainly serves to:", "opts": ["illustrate what a recast looks like", "show a child who never learned grammar", "prove that parents correct grammar directly", "introduce a claim that Text 1 also makes"], "a": 0, "why": "It shows the child’s sentence and the parent’s corrected repeat."},
+  {"t": "mc", "text": "Scientists once grouped whales with fish because of their shape. Later, they noticed that whales breathe air, nurse their young and have bones in their flippers that match the bones in a human hand. Today, whales are classified as mammals, and some of their closest living relatives are hippos.", "q": "Which choice best describes the overall structure of the text?", "opts": ["It explains an earlier view, the evidence that changed it and the current view.", "It argues that whales should be classified as fish.", "It lists ways whales and hippos are different.", "It describes one scientist’s career studying whales."], "a": 0, "why": "Once… Later they noticed… Today…"}
  ]}
 ];
 
@@ -2147,6 +2150,73 @@ TYPES.fix=(st,el,ready)=>{
   return {check(){const ok=k===st.a;bs.forEach(x=>{x.disabled=true;const f=+x.dataset.f;
       if(f===st.a)x.classList.add('right');else if(f===k)x.classList.add('wrong')});k=null;
     return {ok,why:(st.fix?'<b>'+esc(st.fix)+'</b> ':'')+st.why}}};
+};
+/* ============ Test-level swipe to sort (2026-12-11) ============
+   Replaces the shared swipe for test prep only. Same ids (#sl, #sr, #deck), same recap when done.
+   item: [content, icon, side, why]   icon '' = no icon (more room, and the icon never gives the answer away)
+   content: 'text' ('\n' = new line)  or  {t:'caption', tbl:[['x',0,1,2],['y',5,3,1]], g:[[x1,y1],[x2,y2]], r:'recap label'}
+            tbl = a small table of values, g = a small graph of the line through two points (points labeled).
+   why  : one-line reason, shown on the card after each answer and in the recap.
+   st.fig = 'transversal' shows a numbered figure (parallel lines l and m cut by a transversal) above the cards.
+   A wrong answer waits for "Next" so the reason can be read. */
+const prepMini=g=>{const S=11,X=v=>80+v*S,Y=v=>60-v*S;let h='';
+  for(let i=-7;i<=7;i++)h+=`<path d="M${X(i)} 4V116" stroke="#E3EBF3" stroke-width="1"/>`;
+  for(let j=-5;j<=5;j++)h+=`<path d="M4 ${Y(j)}H156" stroke="#E3EBF3" stroke-width="1"/>`;
+  h+=`<path d="M4 60H156M80 4V116" stroke="#8FA3B5" stroke-width="1.6"/>`;
+  const [[a,b],[c,d]]=g;let p;
+  if(a===c)p=`M${X(a)} 4V116`;else{const m=(d-b)/(c-a),y=x=>b+m*(x-a);p=`M${X(-7)} ${Y(y(-7))}L${X(7)} ${Y(y(7))}`}
+  h+=`<path d="${p}" stroke="#2F7BC4" stroke-width="3" stroke-linecap="round"/>`;
+  g.forEach(([x,y])=>{h+=`<circle cx="${X(x)}" cy="${Y(y)}" r="4" fill="#2F7BC4"/><text x="${X(x)+(x>0?-6:6)}" y="${Y(y)+(y>0?-8:16)}" text-anchor="${x>0?'end':'start'}" font-size="11" font-weight="800" fill="#1D3540">(${prepShow(x)}, ${prepShow(y)})</text>`});
+  return `<svg class="pmini" viewBox="0 0 160 120" role="img" aria-label="A line through ${g.map(q=>'('+q.join(', ')+')').join(' and ')}"><defs><clipPath id="pmc"><rect x="4" y="4" width="152" height="112"/></clipPath></defs><g clip-path="url(#pmc)">${h}</g></svg>`};
+const prepFig={transversal:()=>{const lab=(n,x,y)=>`<text x="${x}" y="${y+5}" text-anchor="middle" font-size="15" font-weight="800" fill="#1D3540">${n}</text>`;
+  const T=[194,45],B=[126,110],o=[[-7,-17],[17,-7],[-17,7],[7,17]];
+  return `<svg class="pfig" viewBox="0 0 320 150" role="img" aria-label="Parallel lines l and m crossed by a transversal. At the top crossing, angles 1 (top left), 2 (top right), 3 (bottom left), 4 (bottom right). At the bottom crossing, angles 5, 6, 7, 8 in the same places.">
+   <path d="M20 45H300M20 110H300" stroke="#1D3540" stroke-width="2.4"/><path d="M90 147L232 9" stroke="#2F7BC4" stroke-width="2.6"/>
+   <text x="306" y="49" font-size="15" font-style="italic" font-weight="800" fill="#1D3540">ℓ</text><text x="304" y="114" font-size="15" font-style="italic" font-weight="800" fill="#1D3540">m</text>
+   ${o.map(([dx,dy],k)=>lab(k+1,T[0]+dx*1.25,T[1]+dy*1.1)).join('')}${o.map(([dx,dy],k)=>lab(k+5,B[0]+dx*1.25,B[1]+dy*1.1)).join('')}</svg>`}};
+const prepSwTxt=c=>typeof c==='string'?c:(c.r||c.t||'');
+const prepSwBody=(c,icon)=>{
+  if(typeof c==='string'){const n=c.length;return `${icon?`<div class="ic p">${ico(icon)}</div>`:''}<div class="pswt ${n>70?'s2':n>34?'s1':''}">${esc(c).replace(/\n/g,'<br>')}</div>`}
+  return `${c.t?`<div class="pswt s1">${esc(c.t).replace(/\n/g,'<br>')}</div>`:''}${c.tbl?`<table class="pswtbl">${c.tbl.map(r=>`<tr>${r.map((v,i)=>i?`<td>${esc(prepShow(v))}</td>`:`<th>${esc(String(v))}</th>`).join('')}</tr>`).join('')}</table>`:''}${c.g?prepMini(c.g):''}`};
+TYPES.swipe=(st,el,ready)=>{
+  let i=0, wrong=0, wait=null; const res=[];
+  el.innerHTML=`<div class="kicker">Swipe to sort</div><h2 class="q">${esc(st.q)}</h2>${st.fig&&prepFig[st.fig]?`<div class="pfigw">${prepFig[st.fig]()}</div>`:''}
+    <div class="deck pdeck ${st.fig?'pshort':''}" id="deck"></div><div class="swcount" id="swc"></div>
+    <div class="swbtns"><button class="btn sea" id="sl">← ${esc(st.left)}</button><button class="btn" id="sr">${esc(st.right)} →</button><p class="swhint">Tip: drag the card, click a button, or use the ← → arrow keys.</p></div>`;
+  const deck=el.querySelector('#deck'), swc=el.querySelector('#swc');
+  const lbl=s=>s?st.right:st.left;
+  function draw(){
+    if(i>=st.items.length){deck.classList.add('swdone');deck.innerHTML=res.map(([n,ok])=>{const it=st.items[n];return `<div class="swrow ${ok?'ok':'no'}"><span>${ok?'':'✗ '}${esc(prepSwTxt(it[0])).replace(/\n/g,' · ')}${it[3]?`<small class="pswhy">${esc(it[3])}</small>`:''}</span><b>${ok?'✓ ':''}${esc(lbl(it[2]))}</b></div>`}).join('')}
+    else deck.innerHTML=st.items.slice(i,i+3).map(([c,icon],k)=>`<div class="card pcard ${k?'back'+k:''}" style="z-index:${5-k}">${prepSwBody(c,icon)}<div class="verdict"></div></div>`).reverse().join('');
+    swc.textContent=i<st.items.length?`${i+1} of ${st.items.length}`:'All sorted! Now press Check.';
+    const top=deck.querySelector('.card:last-child'); if(top&&i<st.items.length)drag(top);
+  }
+  let busy=false;
+  function next(top,side){wait=null;top.style.transform=`translateX(${side?420:-420}px) rotate(${side?20:-20}deg)`;top.style.opacity=0;
+    setTimeout(()=>{i++;busy=false;draw();if(i>=st.items.length){el.querySelector('.swbtns').hidden=true;ready(true)}},260)}
+  function choose(side){
+    if(wait){wait();return}
+    if(busy||i>=st.items.length)return;busy=true;
+    const it=st.items[i], top=deck.querySelector('.card:last-child'), ok=it[2]===side;
+    top.classList.add(ok?'res-good':'res-bad');
+    top.querySelector('.verdict').innerHTML=(ok?`<span style="color:var(--good)">${esc(lbl(side))} ✓</span>`:`${it[3]?`<small class="pswq">${esc(prepSwTxt(it[0])).replace(/\n/g,' · ')}</small>`:''}<span style="color:var(--bad)">Answer: ${esc(lbl(it[2]))}</span>`)+(it[3]&&!ok?`<small class="pswhy">${esc(it[3])}</small><button class="btn pswnext" type="button">Next →</button>`:'');
+    res.push([i,ok]);ok?sfx.good():(sfx.bad(),wrong++);
+    if(ok||!it[3]){setTimeout(()=>next(top,side),ok?650:900);return}
+    top.classList.add('pwait');
+    wait=()=>next(top,it[2]);
+    const nb=top.querySelector('.pswnext');nb.onclick=e=>{e.stopPropagation();if(wait)wait()};nb.onpointerdown=e=>e.stopPropagation();setTimeout(()=>nb.focus({preventScroll:true}),50);
+  }
+  function drag(card){let x0=null,dx=0;
+    card.onpointerdown=e=>{if(busy)return;x0=e.clientX;card.setPointerCapture(e.pointerId);card.style.transition='none'};
+    card.onpointermove=e=>{if(x0===null)return;dx=e.clientX-x0;card.style.transform=`translateX(${dx}px) rotate(${dx/18}deg)`};
+    card.onpointerup=()=>{if(x0===null)return;card.style.transition='';if(Math.abs(dx)>70)choose(dx>0?1:0);else card.style.transform='';x0=null;dx=0};
+    card.onpointercancel=()=>{card.style.transition='';card.style.transform='';x0=null;dx=0};
+  }
+  el.querySelector('#sl').onclick=()=>choose(0);el.querySelector('#sr').onclick=()=>choose(1);
+  const kh=e=>{if(!el.isConnected){document.removeEventListener('keydown',kh);return}if(e.key==='ArrowLeft'){e.preventDefault();choose(0)}else if(e.key==='ArrowRight'){e.preventDefault();choose(1)}};
+  document.addEventListener('keydown',kh);
+  draw();
+  return {auto:1,label:'Check',bindFoot(){document.getElementById('chk').onclick=()=>feedback(wrong===0,wrong?`You missed ${wrong}. ${st.why}`:st.why)}};
 };
 
 /* ============ Confetti ============ */

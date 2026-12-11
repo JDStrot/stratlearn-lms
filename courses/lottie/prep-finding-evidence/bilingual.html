@@ -571,6 +571,19 @@ canvas.confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:non
 .pnotes{background:#FFF9DB;color:#3D3200;border-radius:14px;padding:10px 14px 8px;margin:10px 0 12px;font-size:.95rem;line-height:1.45;box-shadow:0 2px 0 rgba(0,0,0,.05)}
 .pnotes small{font-weight:800;text-transform:uppercase;letter-spacing:.06em;font-size:.7rem;color:#8A6D00}
 .pnotes ul{margin:4px 0 0;padding-left:18px}.pnotes li{margin:3px 0}
+/* test-level swipe (2026-12-11) */
+.deck.pdeck{height:282px}.card.pcard{height:262px;gap:8px;padding:14px 16px;align-content:center}
+.pswt{font-size:19px;line-height:1.3}.pswt.s1{font-size:17px}.pswt.s2{font-size:15px;line-height:1.35;font-weight:700}
+.pswtbl{border-collapse:collapse;margin:0 auto;font-size:16px;background:#fff}.pswtbl th,.pswtbl td{border:1px solid #D7E2EE;padding:5px 11px;text-align:center}.pswtbl th{background:#EAF2FA;font-style:italic}
+.pmini{width:150px;height:auto;margin:0 auto;display:block;background:#fff;border-radius:10px}
+.pswhy{display:block;font-size:13px;font-weight:700;color:var(--muted);line-height:1.35;margin-top:3px}
+.card.pcard .verdict{display:grid;gap:4px;justify-items:center}.card.pwait{place-items:center}.card.pwait>:not(.verdict){display:none}.card.pwait .verdict{font-size:17px}.card.pwait .pswhy{font-size:15px;color:inherit}
+.pswnext{margin-top:8px;padding:8px 18px;font-size:15px}
+.pfigw{display:flex;justify-content:center;margin:0 0 6px}.pfig{width:min(100%,320px);height:auto;background:#fff;border-radius:14px}
+.swrow small.pswhy{margin-top:2px}
+.pswq{display:block;font-size:13px;font-weight:700;color:var(--muted);margin-bottom:2px}
+.deck.pdeck.pshort{height:184px}.deck.pshort .card.pcard{height:170px;padding:10px 14px}.pfig{max-height:122px}.pshort .pwait .pswhy{font-size:14px}.pshort .pswnext{margin-top:2px;padding:6px 16px}
+.ptext{white-space:pre-line}
 </style>
 
 <div id="app"></div>
@@ -803,26 +816,16 @@ const LESSONS=[
     why:'Claim, labels, numbers, then decide.'}
  ]},
  {id:'final',title:'Practice set',icon:'trophy',final:1,pass:8,steps:[
-  {t:'mc',q:'Claim: “The bakery’s new oven saved energy.” Which supports it?',opts:['The bakery’s monthly gas bill fell by 30% after the new oven.','The new oven is silver.','The bakery sells 200 loaves a day.','Customers like the bread.'],a:0,
-    why:'Less gas used = energy saved.'},
-  {t:'mc',kind:'Read the table',q:'What was the average quiz score with 15 minutes of study?',tbl:T1,opts:['72','64','81','15'],a:0,
-    why:'Find the 15 min row: 72.'},
-  {t:'mc',kind:'Read the table',q:'Claim: “Even 15 minutes of study made a difference.” Best support?',tbl:T1,opts:['Scores rose from 64 with no study to 72 with 15 minutes.','Scores were 83 with 60 minutes.','Students studied for up to an hour.','Scores were highest at 60 minutes.'],a:0,
-    why:'Compares no study to 15 minutes.'},
-  {t:'mc',q:'Claim: “Bats use sound to find food in the dark.” Which would WEAKEN it?',opts:['Bats with blocked ears caught just as many insects as other bats','Bats make high-pitched calls while hunting','Bats hunt at night','Bats eat many insects'],a:0,
-    why:'If blocking hearing changes nothing, sound might not matter.'},
-  {t:'mc',kind:'Read the table',q:'In which year were car trips downtown lowest?',tbl:T2,opts:['2023','2021','2022','They were equal'],a:0,
-    why:'41,000 in 2023 is the lowest.'},
-  {t:'mc',q:'A claim has two parts. What must the evidence do?',opts:['Support both parts','Support either part','Be the longest choice','Use a number'],a:0,
-    why:'Half the claim isn’t enough.'},
-  {t:'mc',q:'Claim: “The narrator is nervous before the race.” Best quote?',opts:['“My hands shook as I tied my shoes for the third time.”','“The track was red.”','“The race started at noon.”','“My coach wore a blue hat.”'],a:0,
-    why:'Shaking hands and retying shoes show nerves.'},
-  {t:'num',kind:'Read the table',q:'By how many points did the average score rise from 30 to 60 minutes?',tbl:T1,pre:'',unit:'points',a:2,
-    why:'83 − 81 = 2.'},
-  {t:'mc',q:'A choice gives a number that is in the table but doesn’t relate to the claim. Is it right?',opts:['No, it must support the claim','Yes, it’s accurate','Yes, numbers are always right','Only on the ACT'],a:0,
-    why:'Accurate isn’t enough. It must prove the claim.'},
-  {t:'mc',q:'Claim: “Students who used flashcards remembered more vocabulary.” Best support?',opts:['Flashcard users recalled 18 of 20 words; others recalled 12.','Flashcards are cheap.','Many students study vocabulary.','The test had 20 words.'],a:0,
-    why:'Compares recall between the two groups.'}
+  {"t": "mc", "text": "Biologist Hana Sato hypothesizes that city songbirds of one species sing at higher pitches than forest birds of the same species because low notes are hard to hear over traffic noise.", "q": "Which finding, if true, would most directly support Sato’s hypothesis?", "opts": ["City birds shift to lower pitches on holidays when traffic is light.", "City birds sing more often in the morning than forest birds do.", "Forest birds are slightly larger than city birds.", "City birds sing at higher pitches in spring than in fall."], "a": 0, "why": "If pitch drops when traffic drops, noise is likely the cause."},
+  {"t": "mc", "text": "Biologist Hana Sato hypothesizes that city songbirds of one species sing at higher pitches than forest birds of the same species because low notes are hard to hear over traffic noise.", "q": "Which finding, if true, would most directly weaken Sato’s hypothesis?", "opts": ["City birds on quiet side streets sing at the same high pitches as birds on busy roads.", "City birds sing more loudly than forest birds.", "Forest birds rarely hear traffic.", "Traffic noise is loudest at low pitches."], "a": 0, "why": "If noise level makes no difference, noise probably isn’t the cause. D would support her."},
+  {"t": "mc", "text": "In the novel The Lantern Keeper, the narrator describes her grandfather as someone who valued patience above almost everything else.", "q": "Which quotation from the novel most effectively illustrates the claim?", "opts": ["“He could wait an entire afternoon for a heron to step out of the reeds, and he called it a good day when it did.”", "“He kept the lantern burning every night, even in summer.”", "“My grandfather was born in the house where he died.”", "“He laughed loudly and often, especially at his own jokes.”"], "a": 0, "why": "Only the first shows patience."},
+  {"t": "mc", "text": "In 2020, the city added 80 kilometers of protected bike lanes. A city planner claims that the new lanes are linked to a shift from car trips to bike trips.", "q": "Which choice most effectively uses data from the table to support the planner’s claim?", "tbl": {"head": ["Year", "Bike trips (millions)", "Car trips (millions)"], "rows": [["2019", 4.1, 52.0], ["2021", 6.8, 47.5], ["2023", 9.2, 45.1]]}, "opts": ["Bike trips rose from 4.1 million in 2019 to 9.2 million in 2023, while car trips fell from 52.0 million to 45.1 million.", "Car trips were 52.0 million in 2019.", "Bike trips rose from 6.8 million in 2021 to 9.2 million in 2023.", "Car trips were much higher than bike trips every year."], "a": 0, "why": "A shift from cars to bikes needs BOTH: bikes up and cars down, from before 2020 to after."},
+  {"t": "num", "q": "By how many million did car trips fall from 2019 to 2023?", "pre": "", "a": 6.9, "unit": "million", "tbl": {"head": ["Year", "Bike trips (millions)", "Car trips (millions)"], "rows": [["2019", 4.1, 52.0], ["2021", 6.8, 47.5], ["2023", 9.2, 45.1]]}, "why": "52.0 − 45.1 = 6.9 million."},
+  {"t": "mc", "text": "A researcher measured how long seeds of a desert plant took to sprout at different soil temperatures: 12 days at 15 °C, 8 days at 20 °C, 5 days at 25 °C and 9 days at 30 °C. The researcher concluded that the seeds sprout fastest at a warm temperature, not at the hottest one tested.", "q": "Which choice best describes data that support the researcher’s conclusion?", "opts": ["Seeds sprouted in 5 days at 25 °C but took 9 days at 30 °C.", "Seeds took 12 days to sprout at 15 °C.", "Seeds sprouted faster at 20 °C than at 15 °C.", "Seeds took between 5 and 12 days to sprout."], "a": 0, "why": "The claim is that the hottest temperature was NOT the fastest. Only the first choice shows that."},
+  {"t": "mc", "text": "A historian claims that the town’s 1890 flood destroyed most of its mills and also led to the founding of its first public library, which was built with money from a flood relief fund.", "q": "Which finding, if true, would best support BOTH parts of the historian’s claim?", "opts": ["Records show 9 of the town’s 11 mills were lost in the flood, and the library’s founding papers name the relief fund as its source of money.", "Records show 9 of the town’s 11 mills were lost in the flood.", "The library opened in 1893 and held 2,000 books.", "A relief fund raised money for families after the flood."], "a": 0, "why": "Two-part claim, two-part evidence."},
+  {"t": "mc", "text": "Researchers gave one group of tomato plants a fungus that lives on roots and gave another group none. They claim that the fungus helps the plants survive dry weather.", "q": "Which result, if true, would most directly support the researchers’ claim?", "opts": ["During a three-week drought, 85% of plants with the fungus survived, compared with 40% of plants without it.", "Plants with the fungus grew more tomatoes during a rainy summer.", "The fungus is often found on the roots of wild tomato plants.", "Plants without the fungus were watered daily, and all of them survived."], "a": 0, "why": "The claim is about dry weather, so the evidence must compare the groups in a drought."},
+  {"t": "mc", "text": "In the poem “Night Shift,” the speaker suggests that the city feels more peaceful after dark.", "q": "Which quotation from the poem most effectively illustrates the claim?", "opts": ["“At midnight the avenues exhale, / and even the traffic lights blink slowly.”", "“By noon the sidewalks fill with hurrying feet.”", "“I work until the sun comes up again.”", "“The bakery opens its doors at five.”"], "a": 0, "why": "Only the first describes the city at night as calm."},
+  {"t": "mc", "text": "A company claims its new app improves sleep. In its study, 200 volunteers used the app for a month and reported sleeping 30 minutes longer per night on average.", "q": "Which finding, if true, would most directly weaken the company’s claim?", "opts": ["A similar group that did not use the app also reported sleeping about 30 minutes longer that month.", "Most volunteers said they liked the app’s design.", "Some volunteers used the app every night.", "The study took place during the winter."], "a": 0, "why": "If people without the app improved just as much, the app probably isn’t the reason."}
  ]}
 ];
 
@@ -2143,6 +2146,73 @@ TYPES.fix=(st,el,ready)=>{
   return {check(){const ok=k===st.a;bs.forEach(x=>{x.disabled=true;const f=+x.dataset.f;
       if(f===st.a)x.classList.add('right');else if(f===k)x.classList.add('wrong')});k=null;
     return {ok,why:(st.fix?'<b>'+esc(st.fix)+'</b> ':'')+st.why}}};
+};
+/* ============ Test-level swipe to sort (2026-12-11) ============
+   Replaces the shared swipe for test prep only. Same ids (#sl, #sr, #deck), same recap when done.
+   item: [content, icon, side, why]   icon '' = no icon (more room, and the icon never gives the answer away)
+   content: 'text' ('\n' = new line)  or  {t:'caption', tbl:[['x',0,1,2],['y',5,3,1]], g:[[x1,y1],[x2,y2]], r:'recap label'}
+            tbl = a small table of values, g = a small graph of the line through two points (points labeled).
+   why  : one-line reason, shown on the card after each answer and in the recap.
+   st.fig = 'transversal' shows a numbered figure (parallel lines l and m cut by a transversal) above the cards.
+   A wrong answer waits for "Next" so the reason can be read. */
+const prepMini=g=>{const S=11,X=v=>80+v*S,Y=v=>60-v*S;let h='';
+  for(let i=-7;i<=7;i++)h+=`<path d="M${X(i)} 4V116" stroke="#E3EBF3" stroke-width="1"/>`;
+  for(let j=-5;j<=5;j++)h+=`<path d="M4 ${Y(j)}H156" stroke="#E3EBF3" stroke-width="1"/>`;
+  h+=`<path d="M4 60H156M80 4V116" stroke="#8FA3B5" stroke-width="1.6"/>`;
+  const [[a,b],[c,d]]=g;let p;
+  if(a===c)p=`M${X(a)} 4V116`;else{const m=(d-b)/(c-a),y=x=>b+m*(x-a);p=`M${X(-7)} ${Y(y(-7))}L${X(7)} ${Y(y(7))}`}
+  h+=`<path d="${p}" stroke="#2F7BC4" stroke-width="3" stroke-linecap="round"/>`;
+  g.forEach(([x,y])=>{h+=`<circle cx="${X(x)}" cy="${Y(y)}" r="4" fill="#2F7BC4"/><text x="${X(x)+(x>0?-6:6)}" y="${Y(y)+(y>0?-8:16)}" text-anchor="${x>0?'end':'start'}" font-size="11" font-weight="800" fill="#1D3540">(${prepShow(x)}, ${prepShow(y)})</text>`});
+  return `<svg class="pmini" viewBox="0 0 160 120" role="img" aria-label="A line through ${g.map(q=>'('+q.join(', ')+')').join(' and ')}"><defs><clipPath id="pmc"><rect x="4" y="4" width="152" height="112"/></clipPath></defs><g clip-path="url(#pmc)">${h}</g></svg>`};
+const prepFig={transversal:()=>{const lab=(n,x,y)=>`<text x="${x}" y="${y+5}" text-anchor="middle" font-size="15" font-weight="800" fill="#1D3540">${n}</text>`;
+  const T=[194,45],B=[126,110],o=[[-7,-17],[17,-7],[-17,7],[7,17]];
+  return `<svg class="pfig" viewBox="0 0 320 150" role="img" aria-label="Parallel lines l and m crossed by a transversal. At the top crossing, angles 1 (top left), 2 (top right), 3 (bottom left), 4 (bottom right). At the bottom crossing, angles 5, 6, 7, 8 in the same places.">
+   <path d="M20 45H300M20 110H300" stroke="#1D3540" stroke-width="2.4"/><path d="M90 147L232 9" stroke="#2F7BC4" stroke-width="2.6"/>
+   <text x="306" y="49" font-size="15" font-style="italic" font-weight="800" fill="#1D3540">ℓ</text><text x="304" y="114" font-size="15" font-style="italic" font-weight="800" fill="#1D3540">m</text>
+   ${o.map(([dx,dy],k)=>lab(k+1,T[0]+dx*1.25,T[1]+dy*1.1)).join('')}${o.map(([dx,dy],k)=>lab(k+5,B[0]+dx*1.25,B[1]+dy*1.1)).join('')}</svg>`}};
+const prepSwTxt=c=>typeof c==='string'?c:(c.r||c.t||'');
+const prepSwBody=(c,icon)=>{
+  if(typeof c==='string'){const n=c.length;return `${icon?`<div class="ic p">${ico(icon)}</div>`:''}<div class="pswt ${n>70?'s2':n>34?'s1':''}">${esc(c).replace(/\n/g,'<br>')}</div>`}
+  return `${c.t?`<div class="pswt s1">${esc(c.t).replace(/\n/g,'<br>')}</div>`:''}${c.tbl?`<table class="pswtbl">${c.tbl.map(r=>`<tr>${r.map((v,i)=>i?`<td>${esc(prepShow(v))}</td>`:`<th>${esc(String(v))}</th>`).join('')}</tr>`).join('')}</table>`:''}${c.g?prepMini(c.g):''}`};
+TYPES.swipe=(st,el,ready)=>{
+  let i=0, wrong=0, wait=null; const res=[];
+  el.innerHTML=`<div class="kicker">Swipe to sort</div><h2 class="q">${esc(st.q)}</h2>${st.fig&&prepFig[st.fig]?`<div class="pfigw">${prepFig[st.fig]()}</div>`:''}
+    <div class="deck pdeck ${st.fig?'pshort':''}" id="deck"></div><div class="swcount" id="swc"></div>
+    <div class="swbtns"><button class="btn sea" id="sl">← ${esc(st.left)}</button><button class="btn" id="sr">${esc(st.right)} →</button><p class="swhint">Tip: drag the card, click a button, or use the ← → arrow keys.</p></div>`;
+  const deck=el.querySelector('#deck'), swc=el.querySelector('#swc');
+  const lbl=s=>s?st.right:st.left;
+  function draw(){
+    if(i>=st.items.length){deck.classList.add('swdone');deck.innerHTML=res.map(([n,ok])=>{const it=st.items[n];return `<div class="swrow ${ok?'ok':'no'}"><span>${ok?'':'✗ '}${esc(prepSwTxt(it[0])).replace(/\n/g,' · ')}${it[3]?`<small class="pswhy">${esc(it[3])}</small>`:''}</span><b>${ok?'✓ ':''}${esc(lbl(it[2]))}</b></div>`}).join('')}
+    else deck.innerHTML=st.items.slice(i,i+3).map(([c,icon],k)=>`<div class="card pcard ${k?'back'+k:''}" style="z-index:${5-k}">${prepSwBody(c,icon)}<div class="verdict"></div></div>`).reverse().join('');
+    swc.textContent=i<st.items.length?`${i+1} of ${st.items.length}`:'All sorted! Now press Check.';
+    const top=deck.querySelector('.card:last-child'); if(top&&i<st.items.length)drag(top);
+  }
+  let busy=false;
+  function next(top,side){wait=null;top.style.transform=`translateX(${side?420:-420}px) rotate(${side?20:-20}deg)`;top.style.opacity=0;
+    setTimeout(()=>{i++;busy=false;draw();if(i>=st.items.length){el.querySelector('.swbtns').hidden=true;ready(true)}},260)}
+  function choose(side){
+    if(wait){wait();return}
+    if(busy||i>=st.items.length)return;busy=true;
+    const it=st.items[i], top=deck.querySelector('.card:last-child'), ok=it[2]===side;
+    top.classList.add(ok?'res-good':'res-bad');
+    top.querySelector('.verdict').innerHTML=(ok?`<span style="color:var(--good)">${esc(lbl(side))} ✓</span>`:`${it[3]?`<small class="pswq">${esc(prepSwTxt(it[0])).replace(/\n/g,' · ')}</small>`:''}<span style="color:var(--bad)">Answer: ${esc(lbl(it[2]))}</span>`)+(it[3]&&!ok?`<small class="pswhy">${esc(it[3])}</small><button class="btn pswnext" type="button">Next →</button>`:'');
+    res.push([i,ok]);ok?sfx.good():(sfx.bad(),wrong++);
+    if(ok||!it[3]){setTimeout(()=>next(top,side),ok?650:900);return}
+    top.classList.add('pwait');
+    wait=()=>next(top,it[2]);
+    const nb=top.querySelector('.pswnext');nb.onclick=e=>{e.stopPropagation();if(wait)wait()};nb.onpointerdown=e=>e.stopPropagation();setTimeout(()=>nb.focus({preventScroll:true}),50);
+  }
+  function drag(card){let x0=null,dx=0;
+    card.onpointerdown=e=>{if(busy)return;x0=e.clientX;card.setPointerCapture(e.pointerId);card.style.transition='none'};
+    card.onpointermove=e=>{if(x0===null)return;dx=e.clientX-x0;card.style.transform=`translateX(${dx}px) rotate(${dx/18}deg)`};
+    card.onpointerup=()=>{if(x0===null)return;card.style.transition='';if(Math.abs(dx)>70)choose(dx>0?1:0);else card.style.transform='';x0=null;dx=0};
+    card.onpointercancel=()=>{card.style.transition='';card.style.transform='';x0=null;dx=0};
+  }
+  el.querySelector('#sl').onclick=()=>choose(0);el.querySelector('#sr').onclick=()=>choose(1);
+  const kh=e=>{if(!el.isConnected){document.removeEventListener('keydown',kh);return}if(e.key==='ArrowLeft'){e.preventDefault();choose(0)}else if(e.key==='ArrowRight'){e.preventDefault();choose(1)}};
+  document.addEventListener('keydown',kh);
+  draw();
+  return {auto:1,label:'Check',bindFoot(){document.getElementById('chk').onclick=()=>feedback(wrong===0,wrong?`You missed ${wrong}. ${st.why}`:st.why)}};
 };
 
 /* ============ Confetti ============ */

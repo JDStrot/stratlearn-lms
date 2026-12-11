@@ -571,6 +571,19 @@ canvas.confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:non
 .pnotes{background:#FFF9DB;color:#3D3200;border-radius:14px;padding:10px 14px 8px;margin:10px 0 12px;font-size:.95rem;line-height:1.45;box-shadow:0 2px 0 rgba(0,0,0,.05)}
 .pnotes small{font-weight:800;text-transform:uppercase;letter-spacing:.06em;font-size:.7rem;color:#8A6D00}
 .pnotes ul{margin:4px 0 0;padding-left:18px}.pnotes li{margin:3px 0}
+/* test-level swipe (2026-12-11) */
+.deck.pdeck{height:282px}.card.pcard{height:262px;gap:8px;padding:14px 16px;align-content:center}
+.pswt{font-size:19px;line-height:1.3}.pswt.s1{font-size:17px}.pswt.s2{font-size:15px;line-height:1.35;font-weight:700}
+.pswtbl{border-collapse:collapse;margin:0 auto;font-size:16px;background:#fff}.pswtbl th,.pswtbl td{border:1px solid #D7E2EE;padding:5px 11px;text-align:center}.pswtbl th{background:#EAF2FA;font-style:italic}
+.pmini{width:150px;height:auto;margin:0 auto;display:block;background:#fff;border-radius:10px}
+.pswhy{display:block;font-size:13px;font-weight:700;color:var(--muted);line-height:1.35;margin-top:3px}
+.card.pcard .verdict{display:grid;gap:4px;justify-items:center}.card.pwait{place-items:center}.card.pwait>:not(.verdict){display:none}.card.pwait .verdict{font-size:17px}.card.pwait .pswhy{font-size:15px;color:inherit}
+.pswnext{margin-top:8px;padding:8px 18px;font-size:15px}
+.pfigw{display:flex;justify-content:center;margin:0 0 6px}.pfig{width:min(100%,320px);height:auto;background:#fff;border-radius:14px}
+.swrow small.pswhy{margin-top:2px}
+.pswq{display:block;font-size:13px;font-weight:700;color:var(--muted);margin-bottom:2px}
+.deck.pdeck.pshort{height:184px}.deck.pshort .card.pcard{height:170px;padding:10px 14px}.pfig{max-height:122px}.pshort .pwait .pswhy{font-size:14px}.pshort .pswnext{margin-top:2px;padding:6px 16px}
+.ptext{white-space:pre-line}
 </style>
 
 <div id="app"></div>
@@ -804,26 +817,16 @@ const LESSONS=[
     {icon:'eye',c:'p',b:'“Prove”',s:'Choices that say a finding PROVES a view are usually too strong.'}]}
  ]},
  {id:'final',title:'Practice set',icon:'trophy',final:1,pass:8,steps:[
-  {t:'mc',q:'Which best sums up Scientist 2’s view?',text:V,opts:['Warm water causes the bloom','Fertilizer causes the bloom','Rain prevents the bloom','Algae don’t need sunlight'],a:0,
-    why:'Scientist 2: temperature above 25 °C.'},
-  {t:'mc',q:'Scientist 1 would most likely recommend…',opts:['planting grass strips to catch runoff before it reaches the pond','cooling the pond','adding more fertilizer','shading the fields'],a:0,
-    why:'Stop fertilizer runoff.'},
-  {t:'mc',q:'Scientist 2 would most likely predict that a bloom happens when…',opts:['the water passes 25 °C','it rains','fertilizer is added in spring','the pond is drained'],a:0,
-    why:'Temperature is Scientist 2’s cause.'},
-  {t:'mc',q:'Finding: Blooms happened only in years with heavy summer rain, at all temperatures. This supports…',opts:['Scientist 1','Scientist 2','Both','Neither'],a:0,
-    why:'Rain matters, temperature doesn’t: fits fertilizer runoff.'},
-  {t:'mc',q:'Finding: Covering the pond so no sunlight reached it stopped the bloom. This is consistent with…',opts:['Both scientists','Only Scientist 1','Only Scientist 2','Neither'],a:0,
-    why:'Both agree algae need sunlight.'},
-  {t:'mc',q:'What should you write for each scientist?',opts:['A one-line summary of their claim','Their full argument','Their name only','Whether you agree'],a:0,
-    why:'Short summaries keep views straight.'},
-  {t:'mc',q:'A choice says a finding “proves Scientist 1 is right.” Usually this is…',opts:['too strong','the best answer','always right','about Scientist 2'],a:0,
-    why:'One finding supports; it rarely proves.'},
-  {t:'mc',q:'Finding: The pond bloomed in a hot, dry August with no runoff. This weakens…',opts:['Scientist 1','Scientist 2','Both','Neither'],a:0,
-    why:'No runoff, still a bloom: against fertilizer.'},
-  {t:'mc',q:'How many Conflicting Viewpoints passages are on a typical enhanced ACT Science test?',opts:['1','3','0','6'],a:0,
-    why:'One, with about 6 to 7 questions.'},
-  {t:'mc',q:'What is the best way to answer “Which scientist would agree that…?”',opts:['Check the statement against each one-line summary','Pick the scientist who spoke last','Use what you believe','Pick both every time'],a:0,
-    why:'Compare against each view.'}
+  {"t": "mc", "text": "Why did a large lake in a desert basin dry up about 5,000 years ago?\nScientist 1: The lake dried because rainfall in the region dropped sharply. Pollen in the lake mud shows that grasses were replaced by desert shrubs at about the same time the lake shrank.\nScientist 2: Rainfall dropped only slightly. The lake dried mainly because the river that fed it changed course after an earthquake. Rock layers show that a fault cut off the old riverbed about 5,100 years ago.", "q": "Both scientists would most likely agree that:", "opts": ["the lake dried up about 5,000 years ago", "rainfall in the region dropped sharply", "an earthquake moved the river", "grasses spread around the lake"], "a": 0, "why": "They disagree on the cause, not the timing."},
+  {"t": "mc", "text": "Why did a large lake in a desert basin dry up about 5,000 years ago?\nScientist 1: The lake dried because rainfall in the region dropped sharply. Pollen in the lake mud shows that grasses were replaced by desert shrubs at about the same time the lake shrank.\nScientist 2: Rainfall dropped only slightly. The lake dried mainly because the river that fed it changed course after an earthquake. Rock layers show that a fault cut off the old riverbed about 5,100 years ago.", "q": "Which finding, if true, would most strengthen Scientist 1’s view?", "opts": ["Other lakes in the region, fed only by rain, dried up at the same time.", "The fault near the old riverbed is still active today.", "Desert shrubs grow well near rivers.", "The lake was once 30 meters deep."], "a": 0, "why": "If rain-fed lakes also dried, a rainfall drop is the likely cause."},
+  {"t": "mc", "text": "Why did a large lake in a desert basin dry up about 5,000 years ago?\nScientist 1: The lake dried because rainfall in the region dropped sharply. Pollen in the lake mud shows that grasses were replaced by desert shrubs at about the same time the lake shrank.\nScientist 2: Rainfall dropped only slightly. The lake dried mainly because the river that fed it changed course after an earthquake. Rock layers show that a fault cut off the old riverbed about 5,100 years ago.", "q": "Which finding, if true, would most strengthen Scientist 2’s view?", "opts": ["Mud layers show the lake level fell fast right after the river was cut off, while nearby rain-fed ponds stayed full.", "Pollen shows that grasses were replaced by shrubs.", "The region gets less rain today than 10,000 years ago.", "Fish fossils were found in the lake mud."], "a": 0, "why": "It ties the drying to the river being cut off and rules out rainfall."},
+  {"t": "mc", "text": "Why did a large lake in a desert basin dry up about 5,000 years ago?\nScientist 1: The lake dried because rainfall in the region dropped sharply. Pollen in the lake mud shows that grasses were replaced by desert shrubs at about the same time the lake shrank.\nScientist 2: Rainfall dropped only slightly. The lake dried mainly because the river that fed it changed course after an earthquake. Rock layers show that a fault cut off the old riverbed about 5,100 years ago.", "q": "How would Scientist 2 most likely explain the pollen evidence?", "opts": ["A small drop in rainfall, plus less river water, could still have changed the plants.", "Pollen can’t be preserved in lake mud.", "The pollen blew in from a different region.", "Grasses grew more after the earthquake."], "a": 0, "why": "Scientist 2 accepts a slight rain drop. Losing the river would dry the land too."},
+  {"t": "mc", "text": "Why did a large lake in a desert basin dry up about 5,000 years ago?\nScientist 1: The lake dried because rainfall in the region dropped sharply. Pollen in the lake mud shows that grasses were replaced by desert shrubs at about the same time the lake shrank.\nScientist 2: Rainfall dropped only slightly. The lake dried mainly because the river that fed it changed course after an earthquake. Rock layers show that a fault cut off the old riverbed about 5,100 years ago.", "q": "Scientist 1’s argument assumes that:", "opts": ["the change in plants was caused mainly by less rainfall", "earthquakes never change the paths of rivers", "shrubs need more water than grasses", "the lake was not fed by any river"], "a": 0, "why": "Scientist 1 uses the plant change as evidence of a rainfall drop."},
+  {"t": "mc", "text": "Why did a large lake in a desert basin dry up about 5,000 years ago?\nScientist 1: The lake dried because rainfall in the region dropped sharply. Pollen in the lake mud shows that grasses were replaced by desert shrubs at about the same time the lake shrank.\nScientist 2: Rainfall dropped only slightly. The lake dried mainly because the river that fed it changed course after an earthquake. Rock layers show that a fault cut off the old riverbed about 5,100 years ago.", "q": "According to Scientist 2, about how many years passed between the river being cut off and the lake drying up?", "opts": ["About 100 years", "About 5,000 years", "About 5,100 years", "Less than 1 year"], "a": 0, "why": "5,100 years ago − 5,000 years ago ≈ 100 years."},
+  {"t": "mc", "text": "Why do many songbirds migrate at night?\nScientist A: Flying at night lets birds avoid hawks and other daytime hunters.\nScientist B: Night air is cooler and calmer. Birds lose less water and use less energy flying in still, cool air, which leaves the daytime free for feeding.", "q": "Which observation is explained by Scientist B’s view but NOT by Scientist A’s?", "opts": ["Night-flying birds lose less body water per hour of flight than day-flying birds.", "Hawks hunt mostly in daylight.", "Night-migrating birds rest and feed during the day.", "Many birds migrate in spring and fall."], "a": 0, "why": "Water loss is only part of Scientist B’s view. B fits A."},
+  {"t": "mc", "text": "Why do many songbirds migrate at night?\nScientist A: Flying at night lets birds avoid hawks and other daytime hunters.\nScientist B: Night air is cooler and calmer. Birds lose less water and use less energy flying in still, cool air, which leaves the daytime free for feeding.", "q": "Both scientists would most likely agree that:", "opts": ["night migration gives birds some advantage", "predators are the main reason for night migration", "weather has no effect on migration", "birds migrate only at night"], "a": 0, "why": "They disagree on WHAT the advantage is."},
+  {"t": "mc", "text": "Why do many songbirds migrate at night?\nScientist A: Flying at night lets birds avoid hawks and other daytime hunters.\nScientist B: Night air is cooler and calmer. Birds lose less water and use less energy flying in still, cool air, which leaves the daytime free for feeding.", "q": "A study finds that birds on an island with no hawks or other daytime hunters still migrate at night. This finding:", "opts": ["weakens Scientist A’s view more than Scientist B’s", "weakens Scientist B’s view more than Scientist A’s", "strengthens both views equally", "has no bearing on either view"], "a": 0, "why": "No hunters, still at night: avoiding hunters can’t be the reason there."},
+  {"t": "mc", "text": "Why do many songbirds migrate at night?\nScientist A: Flying at night lets birds avoid hawks and other daytime hunters.\nScientist B: Night air is cooler and calmer. Birds lose less water and use less energy flying in still, cool air, which leaves the daytime free for feeding.", "q": "Scientist A would most likely predict that birds facing few daytime hunters would:", "opts": ["be more likely to migrate during the day", "migrate only on cloudy nights", "stop migrating altogether", "fly higher at night"], "a": 0, "why": "Take away the reason to fly at night, and daytime flight becomes more likely."}
  ]}
 ];
 
@@ -2144,6 +2147,73 @@ TYPES.fix=(st,el,ready)=>{
   return {check(){const ok=k===st.a;bs.forEach(x=>{x.disabled=true;const f=+x.dataset.f;
       if(f===st.a)x.classList.add('right');else if(f===k)x.classList.add('wrong')});k=null;
     return {ok,why:(st.fix?'<b>'+esc(st.fix)+'</b> ':'')+st.why}}};
+};
+/* ============ Test-level swipe to sort (2026-12-11) ============
+   Replaces the shared swipe for test prep only. Same ids (#sl, #sr, #deck), same recap when done.
+   item: [content, icon, side, why]   icon '' = no icon (more room, and the icon never gives the answer away)
+   content: 'text' ('\n' = new line)  or  {t:'caption', tbl:[['x',0,1,2],['y',5,3,1]], g:[[x1,y1],[x2,y2]], r:'recap label'}
+            tbl = a small table of values, g = a small graph of the line through two points (points labeled).
+   why  : one-line reason, shown on the card after each answer and in the recap.
+   st.fig = 'transversal' shows a numbered figure (parallel lines l and m cut by a transversal) above the cards.
+   A wrong answer waits for "Next" so the reason can be read. */
+const prepMini=g=>{const S=11,X=v=>80+v*S,Y=v=>60-v*S;let h='';
+  for(let i=-7;i<=7;i++)h+=`<path d="M${X(i)} 4V116" stroke="#E3EBF3" stroke-width="1"/>`;
+  for(let j=-5;j<=5;j++)h+=`<path d="M4 ${Y(j)}H156" stroke="#E3EBF3" stroke-width="1"/>`;
+  h+=`<path d="M4 60H156M80 4V116" stroke="#8FA3B5" stroke-width="1.6"/>`;
+  const [[a,b],[c,d]]=g;let p;
+  if(a===c)p=`M${X(a)} 4V116`;else{const m=(d-b)/(c-a),y=x=>b+m*(x-a);p=`M${X(-7)} ${Y(y(-7))}L${X(7)} ${Y(y(7))}`}
+  h+=`<path d="${p}" stroke="#2F7BC4" stroke-width="3" stroke-linecap="round"/>`;
+  g.forEach(([x,y])=>{h+=`<circle cx="${X(x)}" cy="${Y(y)}" r="4" fill="#2F7BC4"/><text x="${X(x)+(x>0?-6:6)}" y="${Y(y)+(y>0?-8:16)}" text-anchor="${x>0?'end':'start'}" font-size="11" font-weight="800" fill="#1D3540">(${prepShow(x)}, ${prepShow(y)})</text>`});
+  return `<svg class="pmini" viewBox="0 0 160 120" role="img" aria-label="A line through ${g.map(q=>'('+q.join(', ')+')').join(' and ')}"><defs><clipPath id="pmc"><rect x="4" y="4" width="152" height="112"/></clipPath></defs><g clip-path="url(#pmc)">${h}</g></svg>`};
+const prepFig={transversal:()=>{const lab=(n,x,y)=>`<text x="${x}" y="${y+5}" text-anchor="middle" font-size="15" font-weight="800" fill="#1D3540">${n}</text>`;
+  const T=[194,45],B=[126,110],o=[[-7,-17],[17,-7],[-17,7],[7,17]];
+  return `<svg class="pfig" viewBox="0 0 320 150" role="img" aria-label="Parallel lines l and m crossed by a transversal. At the top crossing, angles 1 (top left), 2 (top right), 3 (bottom left), 4 (bottom right). At the bottom crossing, angles 5, 6, 7, 8 in the same places.">
+   <path d="M20 45H300M20 110H300" stroke="#1D3540" stroke-width="2.4"/><path d="M90 147L232 9" stroke="#2F7BC4" stroke-width="2.6"/>
+   <text x="306" y="49" font-size="15" font-style="italic" font-weight="800" fill="#1D3540">ℓ</text><text x="304" y="114" font-size="15" font-style="italic" font-weight="800" fill="#1D3540">m</text>
+   ${o.map(([dx,dy],k)=>lab(k+1,T[0]+dx*1.25,T[1]+dy*1.1)).join('')}${o.map(([dx,dy],k)=>lab(k+5,B[0]+dx*1.25,B[1]+dy*1.1)).join('')}</svg>`}};
+const prepSwTxt=c=>typeof c==='string'?c:(c.r||c.t||'');
+const prepSwBody=(c,icon)=>{
+  if(typeof c==='string'){const n=c.length;return `${icon?`<div class="ic p">${ico(icon)}</div>`:''}<div class="pswt ${n>70?'s2':n>34?'s1':''}">${esc(c).replace(/\n/g,'<br>')}</div>`}
+  return `${c.t?`<div class="pswt s1">${esc(c.t).replace(/\n/g,'<br>')}</div>`:''}${c.tbl?`<table class="pswtbl">${c.tbl.map(r=>`<tr>${r.map((v,i)=>i?`<td>${esc(prepShow(v))}</td>`:`<th>${esc(String(v))}</th>`).join('')}</tr>`).join('')}</table>`:''}${c.g?prepMini(c.g):''}`};
+TYPES.swipe=(st,el,ready)=>{
+  let i=0, wrong=0, wait=null; const res=[];
+  el.innerHTML=`<div class="kicker">Swipe to sort</div><h2 class="q">${esc(st.q)}</h2>${st.fig&&prepFig[st.fig]?`<div class="pfigw">${prepFig[st.fig]()}</div>`:''}
+    <div class="deck pdeck ${st.fig?'pshort':''}" id="deck"></div><div class="swcount" id="swc"></div>
+    <div class="swbtns"><button class="btn sea" id="sl">← ${esc(st.left)}</button><button class="btn" id="sr">${esc(st.right)} →</button><p class="swhint">Tip: drag the card, click a button, or use the ← → arrow keys.</p></div>`;
+  const deck=el.querySelector('#deck'), swc=el.querySelector('#swc');
+  const lbl=s=>s?st.right:st.left;
+  function draw(){
+    if(i>=st.items.length){deck.classList.add('swdone');deck.innerHTML=res.map(([n,ok])=>{const it=st.items[n];return `<div class="swrow ${ok?'ok':'no'}"><span>${ok?'':'✗ '}${esc(prepSwTxt(it[0])).replace(/\n/g,' · ')}${it[3]?`<small class="pswhy">${esc(it[3])}</small>`:''}</span><b>${ok?'✓ ':''}${esc(lbl(it[2]))}</b></div>`}).join('')}
+    else deck.innerHTML=st.items.slice(i,i+3).map(([c,icon],k)=>`<div class="card pcard ${k?'back'+k:''}" style="z-index:${5-k}">${prepSwBody(c,icon)}<div class="verdict"></div></div>`).reverse().join('');
+    swc.textContent=i<st.items.length?`${i+1} of ${st.items.length}`:'All sorted! Now press Check.';
+    const top=deck.querySelector('.card:last-child'); if(top&&i<st.items.length)drag(top);
+  }
+  let busy=false;
+  function next(top,side){wait=null;top.style.transform=`translateX(${side?420:-420}px) rotate(${side?20:-20}deg)`;top.style.opacity=0;
+    setTimeout(()=>{i++;busy=false;draw();if(i>=st.items.length){el.querySelector('.swbtns').hidden=true;ready(true)}},260)}
+  function choose(side){
+    if(wait){wait();return}
+    if(busy||i>=st.items.length)return;busy=true;
+    const it=st.items[i], top=deck.querySelector('.card:last-child'), ok=it[2]===side;
+    top.classList.add(ok?'res-good':'res-bad');
+    top.querySelector('.verdict').innerHTML=(ok?`<span style="color:var(--good)">${esc(lbl(side))} ✓</span>`:`${it[3]?`<small class="pswq">${esc(prepSwTxt(it[0])).replace(/\n/g,' · ')}</small>`:''}<span style="color:var(--bad)">Answer: ${esc(lbl(it[2]))}</span>`)+(it[3]&&!ok?`<small class="pswhy">${esc(it[3])}</small><button class="btn pswnext" type="button">Next →</button>`:'');
+    res.push([i,ok]);ok?sfx.good():(sfx.bad(),wrong++);
+    if(ok||!it[3]){setTimeout(()=>next(top,side),ok?650:900);return}
+    top.classList.add('pwait');
+    wait=()=>next(top,it[2]);
+    const nb=top.querySelector('.pswnext');nb.onclick=e=>{e.stopPropagation();if(wait)wait()};nb.onpointerdown=e=>e.stopPropagation();setTimeout(()=>nb.focus({preventScroll:true}),50);
+  }
+  function drag(card){let x0=null,dx=0;
+    card.onpointerdown=e=>{if(busy)return;x0=e.clientX;card.setPointerCapture(e.pointerId);card.style.transition='none'};
+    card.onpointermove=e=>{if(x0===null)return;dx=e.clientX-x0;card.style.transform=`translateX(${dx}px) rotate(${dx/18}deg)`};
+    card.onpointerup=()=>{if(x0===null)return;card.style.transition='';if(Math.abs(dx)>70)choose(dx>0?1:0);else card.style.transform='';x0=null;dx=0};
+    card.onpointercancel=()=>{card.style.transition='';card.style.transform='';x0=null;dx=0};
+  }
+  el.querySelector('#sl').onclick=()=>choose(0);el.querySelector('#sr').onclick=()=>choose(1);
+  const kh=e=>{if(!el.isConnected){document.removeEventListener('keydown',kh);return}if(e.key==='ArrowLeft'){e.preventDefault();choose(0)}else if(e.key==='ArrowRight'){e.preventDefault();choose(1)}};
+  document.addEventListener('keydown',kh);
+  draw();
+  return {auto:1,label:'Check',bindFoot(){document.getElementById('chk').onclick=()=>feedback(wrong===0,wrong?`You missed ${wrong}. ${st.why}`:st.why)}};
 };
 
 /* ============ Confetti ============ */

@@ -571,6 +571,19 @@ canvas.confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:non
 .pnotes{background:#FFF9DB;color:#3D3200;border-radius:14px;padding:10px 14px 8px;margin:10px 0 12px;font-size:.95rem;line-height:1.45;box-shadow:0 2px 0 rgba(0,0,0,.05)}
 .pnotes small{font-weight:800;text-transform:uppercase;letter-spacing:.06em;font-size:.7rem;color:#8A6D00}
 .pnotes ul{margin:4px 0 0;padding-left:18px}.pnotes li{margin:3px 0}
+/* test-level swipe (2026-12-11) */
+.deck.pdeck{height:282px}.card.pcard{height:262px;gap:8px;padding:14px 16px;align-content:center}
+.pswt{font-size:19px;line-height:1.3}.pswt.s1{font-size:17px}.pswt.s2{font-size:15px;line-height:1.35;font-weight:700}
+.pswtbl{border-collapse:collapse;margin:0 auto;font-size:16px;background:#fff}.pswtbl th,.pswtbl td{border:1px solid #D7E2EE;padding:5px 11px;text-align:center}.pswtbl th{background:#EAF2FA;font-style:italic}
+.pmini{width:150px;height:auto;margin:0 auto;display:block;background:#fff;border-radius:10px}
+.pswhy{display:block;font-size:13px;font-weight:700;color:var(--muted);line-height:1.35;margin-top:3px}
+.card.pcard .verdict{display:grid;gap:4px;justify-items:center}.card.pwait{place-items:center}.card.pwait>:not(.verdict){display:none}.card.pwait .verdict{font-size:17px}.card.pwait .pswhy{font-size:15px;color:inherit}
+.pswnext{margin-top:8px;padding:8px 18px;font-size:15px}
+.pfigw{display:flex;justify-content:center;margin:0 0 6px}.pfig{width:min(100%,320px);height:auto;background:#fff;border-radius:14px}
+.swrow small.pswhy{margin-top:2px}
+.pswq{display:block;font-size:13px;font-weight:700;color:var(--muted);margin-bottom:2px}
+.deck.pdeck.pshort{height:184px}.deck.pshort .card.pcard{height:170px;padding:10px 14px}.pfig{max-height:122px}.pshort .pwait .pswhy{font-size:14px}.pshort .pswnext{margin-top:2px;padding:6px 16px}
+.ptext{white-space:pre-line}
 </style>
 
 <div id="app"></div>
@@ -802,26 +815,16 @@ const LESSONS=[
     why:'The law will change (affect) the planning.'}
  ]},
  {id:'final',title:'Practice set',icon:'trophy',final:1,pass:8,steps:[
-  {t:'mc',q:'Which is best?',opts:['She returned to class.','She returned back to class.','She returned back again to class.','She came returning back to class.'],a:0,
-    why:'“returned” already means came back.'},
-  {t:'mc',q:'Which is best?',opts:['We left early to beat traffic.','We left early in order so that we could beat traffic.','We left early for the purpose of beating traffic.','We left early, in order to beat the traffic that was there.'],a:0,
-    why:'Shortest and clear.'},
-  {t:'fix',s:'The [annual] festival happens [every year] [in] [June.]',a:1,fix:'The annual festival happens in June.',
-    why:'Annual means every year.'},
-  {t:'mc',q:'A history passage says the treaty “___ the war.”',opts:['ended','totally wrapped up','put the kibosh on','was the end-all of'],a:0,
-    why:'Formal, exact and short.'},
-  {t:'mc',q:'“The cold weather had a big ___ on the harvest.”',opts:['effect','affect','effects on','affected'],a:0,
-    why:'A noun is needed: effect (the result).'},
-  {t:'mc',q:'“There were ___ people at the game than last week.”',opts:['fewer','less','lesser','least'],a:0,
-    why:'You can count people: fewer.'},
-  {t:'mc',q:'Which is best?',opts:['The plan failed.','The plan failed and did not work.','The plan was a failure that failed.','The plan failed, not working.'],a:0,
-    why:'“failed” says it all.'},
-  {t:'fix',s:'The [scientist] [repeated] the test [again] to check her [results.]',a:2,fix:'The scientist repeated the test to check her results.',
-    why:'Repeated already means did again.'},
-  {t:'mc',q:'Which is best?',opts:['Now, more people shop online.','At this point in time, more people shop online.','Currently, at present, more people shop online.','In the present day of today, more people shop online.'],a:0,
-    why:'Now is enough.'},
-  {t:'mc',q:'The ACT offers “DELETE the underlined portion” for “a tall giant redwood.” Should you delete “tall”?',opts:['Yes, a giant is already tall','No, it adds detail','No, never delete','Only if the passage is short'],a:0,
-    why:'“tall giant” repeats itself.'}
+  {"t": "mc", "text": "Thanks to careful planning, the team finished the project ___.", "q": "Which choice is the most concise way to complete the sentence without losing meaning?", "opts": ["early", "ahead of schedule and earlier than planned", "early, before it was due", "in an early and timely way"], "a": 0, "why": "All four mean the same thing. The shortest clear one wins."},
+  {"t": "mc", "text": "When archaeologists found the ancient bowl, it was badly ___: it lay in hundreds of pieces and took two years to rebuild.", "q": "Which choice completes the text with the most logical and precise word or phrase?", "opts": ["fragmented", "pristine", "ornate", "obscure"], "a": 0, "why": "Found in hundreds of pieces means broken up: “fragmented.”"},
+  {"t": "mc", "text": "Instead of ignoring her critics, the author ___ their concerns in a new preface to the book.", "q": "Which choice completes the text with the most logical and precise word or phrase?", "opts": ["addressed", "dismissed", "overlooked", "concealed"], "a": 0, "why": "“Instead of ignoring” the critics, the author dealt with them: “addressed.”"},
+  {"t": "mc", "text": "Each year, the lantern festival draws visitors ___.", "q": "Which choice is the most concise way to complete the sentence without losing meaning?", "opts": ["from around the world", "from all around the world, globally", "from many countries around the world and the globe", "who travel from many places all over the world"], "a": 0, "why": "“Globally” repeats “around the world.” Say it once."},
+  {"t": "mc", "text": "Although the early results were promising, the study was too ___ to support a firm conclusion: it included only twelve patients.", "q": "Which choice completes the text with the most logical and precise word or phrase?", "opts": ["limited", "vast", "biased", "precise"], "a": 0, "why": "Only twelve patients makes the study small: “limited.” Nothing in the text points to bias."},
+  {"t": "mc", "text": "This year, the library added 300 new e-books[, which are books that you can read on a screen,] to its online collection.", "q": "Should the writer keep or delete the underlined portion?", "opts": ["Delete it, because it explains a term most readers already know.", "Keep it, because it defines a key term.", "Keep it, because it adds a detail about the library’s budget.", "Delete it, because it contradicts the rest of the sentence."], "a": 0, "why": "Readers know what an e-book is. ACT and SAT reward cutting what adds nothing."},
+  {"t": "mc", "text": "The reason the bridge closed last spring is ___ inspectors found rust on its main cables.", "q": "Which choice completes the text with the most logical and precise word or phrase?", "opts": ["that", "because", "due to the fact that", "being that"], "a": 0, "why": "“The reason is because” says “because” twice. “The reason is that” is correct."},
+  {"t": "mc", "text": "The researcher’s claim was ___ by three later studies, each of which found the same result.", "q": "Which choice completes the text with the most logical and precise word or phrase?", "opts": ["corroborated", "contradicted", "speculated", "anticipated"], "a": 0, "why": "Three later studies found the same result, so they confirmed it: “corroborated.”"},
+  {"t": "mc", "text": "[In my opinion, I think] the new park is a good idea.", "q": "Which choice is the most effective way to write the sentence?", "opts": ["I think the new park is a good idea.", "In my opinion, I think the new park is a good idea.", "In my own opinion, I personally think the new park is a good idea.", "I think, in my opinion, the new park is a good idea."], "a": 0, "why": "“In my opinion” and “I think” say the same thing. Keep one."},
+  {"t": "mc", "text": "The new filter changed the water’s taste so little that testers could not tell the difference. In other words, its effect on taste was ___.", "q": "Which choice completes the text with the most logical and precise word or phrase?", "opts": ["negligible", "dramatic", "alarming", "unexpected"], "a": 0, "why": "The text says the change was too small to matter: “negligible.”"}
  ]}
 ];
 
@@ -2142,6 +2145,73 @@ TYPES.fix=(st,el,ready)=>{
   return {check(){const ok=k===st.a;bs.forEach(x=>{x.disabled=true;const f=+x.dataset.f;
       if(f===st.a)x.classList.add('right');else if(f===k)x.classList.add('wrong')});k=null;
     return {ok,why:(st.fix?'<b>'+esc(st.fix)+'</b> ':'')+st.why}}};
+};
+/* ============ Test-level swipe to sort (2026-12-11) ============
+   Replaces the shared swipe for test prep only. Same ids (#sl, #sr, #deck), same recap when done.
+   item: [content, icon, side, why]   icon '' = no icon (more room, and the icon never gives the answer away)
+   content: 'text' ('\n' = new line)  or  {t:'caption', tbl:[['x',0,1,2],['y',5,3,1]], g:[[x1,y1],[x2,y2]], r:'recap label'}
+            tbl = a small table of values, g = a small graph of the line through two points (points labeled).
+   why  : one-line reason, shown on the card after each answer and in the recap.
+   st.fig = 'transversal' shows a numbered figure (parallel lines l and m cut by a transversal) above the cards.
+   A wrong answer waits for "Next" so the reason can be read. */
+const prepMini=g=>{const S=11,X=v=>80+v*S,Y=v=>60-v*S;let h='';
+  for(let i=-7;i<=7;i++)h+=`<path d="M${X(i)} 4V116" stroke="#E3EBF3" stroke-width="1"/>`;
+  for(let j=-5;j<=5;j++)h+=`<path d="M4 ${Y(j)}H156" stroke="#E3EBF3" stroke-width="1"/>`;
+  h+=`<path d="M4 60H156M80 4V116" stroke="#8FA3B5" stroke-width="1.6"/>`;
+  const [[a,b],[c,d]]=g;let p;
+  if(a===c)p=`M${X(a)} 4V116`;else{const m=(d-b)/(c-a),y=x=>b+m*(x-a);p=`M${X(-7)} ${Y(y(-7))}L${X(7)} ${Y(y(7))}`}
+  h+=`<path d="${p}" stroke="#2F7BC4" stroke-width="3" stroke-linecap="round"/>`;
+  g.forEach(([x,y])=>{h+=`<circle cx="${X(x)}" cy="${Y(y)}" r="4" fill="#2F7BC4"/><text x="${X(x)+(x>0?-6:6)}" y="${Y(y)+(y>0?-8:16)}" text-anchor="${x>0?'end':'start'}" font-size="11" font-weight="800" fill="#1D3540">(${prepShow(x)}, ${prepShow(y)})</text>`});
+  return `<svg class="pmini" viewBox="0 0 160 120" role="img" aria-label="A line through ${g.map(q=>'('+q.join(', ')+')').join(' and ')}"><defs><clipPath id="pmc"><rect x="4" y="4" width="152" height="112"/></clipPath></defs><g clip-path="url(#pmc)">${h}</g></svg>`};
+const prepFig={transversal:()=>{const lab=(n,x,y)=>`<text x="${x}" y="${y+5}" text-anchor="middle" font-size="15" font-weight="800" fill="#1D3540">${n}</text>`;
+  const T=[194,45],B=[126,110],o=[[-7,-17],[17,-7],[-17,7],[7,17]];
+  return `<svg class="pfig" viewBox="0 0 320 150" role="img" aria-label="Parallel lines l and m crossed by a transversal. At the top crossing, angles 1 (top left), 2 (top right), 3 (bottom left), 4 (bottom right). At the bottom crossing, angles 5, 6, 7, 8 in the same places.">
+   <path d="M20 45H300M20 110H300" stroke="#1D3540" stroke-width="2.4"/><path d="M90 147L232 9" stroke="#2F7BC4" stroke-width="2.6"/>
+   <text x="306" y="49" font-size="15" font-style="italic" font-weight="800" fill="#1D3540">ℓ</text><text x="304" y="114" font-size="15" font-style="italic" font-weight="800" fill="#1D3540">m</text>
+   ${o.map(([dx,dy],k)=>lab(k+1,T[0]+dx*1.25,T[1]+dy*1.1)).join('')}${o.map(([dx,dy],k)=>lab(k+5,B[0]+dx*1.25,B[1]+dy*1.1)).join('')}</svg>`}};
+const prepSwTxt=c=>typeof c==='string'?c:(c.r||c.t||'');
+const prepSwBody=(c,icon)=>{
+  if(typeof c==='string'){const n=c.length;return `${icon?`<div class="ic p">${ico(icon)}</div>`:''}<div class="pswt ${n>70?'s2':n>34?'s1':''}">${esc(c).replace(/\n/g,'<br>')}</div>`}
+  return `${c.t?`<div class="pswt s1">${esc(c.t).replace(/\n/g,'<br>')}</div>`:''}${c.tbl?`<table class="pswtbl">${c.tbl.map(r=>`<tr>${r.map((v,i)=>i?`<td>${esc(prepShow(v))}</td>`:`<th>${esc(String(v))}</th>`).join('')}</tr>`).join('')}</table>`:''}${c.g?prepMini(c.g):''}`};
+TYPES.swipe=(st,el,ready)=>{
+  let i=0, wrong=0, wait=null; const res=[];
+  el.innerHTML=`<div class="kicker">Swipe to sort</div><h2 class="q">${esc(st.q)}</h2>${st.fig&&prepFig[st.fig]?`<div class="pfigw">${prepFig[st.fig]()}</div>`:''}
+    <div class="deck pdeck ${st.fig?'pshort':''}" id="deck"></div><div class="swcount" id="swc"></div>
+    <div class="swbtns"><button class="btn sea" id="sl">← ${esc(st.left)}</button><button class="btn" id="sr">${esc(st.right)} →</button><p class="swhint">Tip: drag the card, click a button, or use the ← → arrow keys.</p></div>`;
+  const deck=el.querySelector('#deck'), swc=el.querySelector('#swc');
+  const lbl=s=>s?st.right:st.left;
+  function draw(){
+    if(i>=st.items.length){deck.classList.add('swdone');deck.innerHTML=res.map(([n,ok])=>{const it=st.items[n];return `<div class="swrow ${ok?'ok':'no'}"><span>${ok?'':'✗ '}${esc(prepSwTxt(it[0])).replace(/\n/g,' · ')}${it[3]?`<small class="pswhy">${esc(it[3])}</small>`:''}</span><b>${ok?'✓ ':''}${esc(lbl(it[2]))}</b></div>`}).join('')}
+    else deck.innerHTML=st.items.slice(i,i+3).map(([c,icon],k)=>`<div class="card pcard ${k?'back'+k:''}" style="z-index:${5-k}">${prepSwBody(c,icon)}<div class="verdict"></div></div>`).reverse().join('');
+    swc.textContent=i<st.items.length?`${i+1} of ${st.items.length}`:'All sorted! Now press Check.';
+    const top=deck.querySelector('.card:last-child'); if(top&&i<st.items.length)drag(top);
+  }
+  let busy=false;
+  function next(top,side){wait=null;top.style.transform=`translateX(${side?420:-420}px) rotate(${side?20:-20}deg)`;top.style.opacity=0;
+    setTimeout(()=>{i++;busy=false;draw();if(i>=st.items.length){el.querySelector('.swbtns').hidden=true;ready(true)}},260)}
+  function choose(side){
+    if(wait){wait();return}
+    if(busy||i>=st.items.length)return;busy=true;
+    const it=st.items[i], top=deck.querySelector('.card:last-child'), ok=it[2]===side;
+    top.classList.add(ok?'res-good':'res-bad');
+    top.querySelector('.verdict').innerHTML=(ok?`<span style="color:var(--good)">${esc(lbl(side))} ✓</span>`:`${it[3]?`<small class="pswq">${esc(prepSwTxt(it[0])).replace(/\n/g,' · ')}</small>`:''}<span style="color:var(--bad)">Answer: ${esc(lbl(it[2]))}</span>`)+(it[3]&&!ok?`<small class="pswhy">${esc(it[3])}</small><button class="btn pswnext" type="button">Next →</button>`:'');
+    res.push([i,ok]);ok?sfx.good():(sfx.bad(),wrong++);
+    if(ok||!it[3]){setTimeout(()=>next(top,side),ok?650:900);return}
+    top.classList.add('pwait');
+    wait=()=>next(top,it[2]);
+    const nb=top.querySelector('.pswnext');nb.onclick=e=>{e.stopPropagation();if(wait)wait()};nb.onpointerdown=e=>e.stopPropagation();setTimeout(()=>nb.focus({preventScroll:true}),50);
+  }
+  function drag(card){let x0=null,dx=0;
+    card.onpointerdown=e=>{if(busy)return;x0=e.clientX;card.setPointerCapture(e.pointerId);card.style.transition='none'};
+    card.onpointermove=e=>{if(x0===null)return;dx=e.clientX-x0;card.style.transform=`translateX(${dx}px) rotate(${dx/18}deg)`};
+    card.onpointerup=()=>{if(x0===null)return;card.style.transition='';if(Math.abs(dx)>70)choose(dx>0?1:0);else card.style.transform='';x0=null;dx=0};
+    card.onpointercancel=()=>{card.style.transition='';card.style.transform='';x0=null;dx=0};
+  }
+  el.querySelector('#sl').onclick=()=>choose(0);el.querySelector('#sr').onclick=()=>choose(1);
+  const kh=e=>{if(!el.isConnected){document.removeEventListener('keydown',kh);return}if(e.key==='ArrowLeft'){e.preventDefault();choose(0)}else if(e.key==='ArrowRight'){e.preventDefault();choose(1)}};
+  document.addEventListener('keydown',kh);
+  draw();
+  return {auto:1,label:'Check',bindFoot(){document.getElementById('chk').onclick=()=>feedback(wrong===0,wrong?`You missed ${wrong}. ${st.why}`:st.why)}};
 };
 
 /* ============ Confetti ============ */
