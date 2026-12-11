@@ -571,6 +571,19 @@ canvas.confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:non
 .pnotes{background:#FFF9DB;color:#3D3200;border-radius:14px;padding:10px 14px 8px;margin:10px 0 12px;font-size:.95rem;line-height:1.45;box-shadow:0 2px 0 rgba(0,0,0,.05)}
 .pnotes small{font-weight:800;text-transform:uppercase;letter-spacing:.06em;font-size:.7rem;color:#8A6D00}
 .pnotes ul{margin:4px 0 0;padding-left:18px}.pnotes li{margin:3px 0}
+/* test-level swipe (2026-12-11) */
+.deck.pdeck{height:282px}.card.pcard{height:262px;gap:8px;padding:14px 16px;align-content:center}
+.pswt{font-size:19px;line-height:1.3}.pswt.s1{font-size:17px}.pswt.s2{font-size:15px;line-height:1.35;font-weight:700}
+.pswtbl{border-collapse:collapse;margin:0 auto;font-size:16px;background:#fff}.pswtbl th,.pswtbl td{border:1px solid #D7E2EE;padding:5px 11px;text-align:center}.pswtbl th{background:#EAF2FA;font-style:italic}
+.pmini{width:150px;height:auto;margin:0 auto;display:block;background:#fff;border-radius:10px}
+.pswhy{display:block;font-size:13px;font-weight:700;color:var(--muted);line-height:1.35;margin-top:3px}
+.card.pcard .verdict{display:grid;gap:4px;justify-items:center}.card.pwait{place-items:center}.card.pwait>:not(.verdict){display:none}.card.pwait .verdict{font-size:17px}.card.pwait .pswhy{font-size:15px;color:inherit}
+.pswnext{margin-top:8px;padding:8px 18px;font-size:15px}
+.pfigw{display:flex;justify-content:center;margin:0 0 6px}.pfig{width:min(100%,320px);height:auto;background:#fff;border-radius:14px}
+.swrow small.pswhy{margin-top:2px}
+.pswq{display:block;font-size:13px;font-weight:700;color:var(--muted);margin-bottom:2px}
+.deck.pdeck.pshort{height:184px}.deck.pshort .card.pcard{height:170px;padding:10px 14px}.pfig{max-height:122px}.pshort .pwait .pswhy{font-size:14px}.pshort .pswnext{margin-top:2px;padding:6px 16px}
+.ptext{white-space:pre-line}
 </style>
 
 <div id="app"></div>
@@ -805,26 +818,16 @@ const LESSONS=[
     why:'The audience already knows what a tool library is, so skip the definition. Give the number.'}
  ]},
  {id:'final',title:'Practice set',icon:'trophy',final:1,pass:8,steps:[
-  {t:'mc',q:'Goal: emphasize that the two plant groups had the same result.',notes:N2,opts:['Ana’s and Ben’s plants each grew about 10 cm in two weeks.','Ana grew her plants under a window.','Ben used a grow lamp.','Two students tested bean plants.'],a:0,
-    why:'Both groups, same result.'},
-  {t:'mc',q:'Goal: emphasize a difference in the students’ methods.',notes:N2,opts:['Ana grew her plants under a window, whereas Ben used a grow lamp.','Both groups grew about 10 cm.','Two students tested bean plants.','The test lasted two weeks.'],a:0,
-    why:'Methods = how they grew them. Window vs. lamp is the difference.'},
-  {t:'mc',q:'Goal: describe Ravi’s project to an audience unfamiliar with solar power.',notes:N3,opts:['Ravi built a charger using a solar panel, a device that turns sunlight into electricity.','Ravi’s charger took about 3 hours.','A wall charger took about 1.5 hours.','Ravi entered a science fair.'],a:0,
-    why:'It describes the project and explains what a solar panel does.'},
-  {t:'mc',q:'Goal: state when and where the tool library opened.',notes:N1,opts:['In 2022, the mountain town of Pinecrest opened a free tool library.','Over 600 tools were borrowed.','People can borrow ladders.','The library has drills and saws.'],a:0,
-    why:'When (2022) and where (Pinecrest).'},
-  {t:'mc',q:'Goal: present the result of Ravi’s test.',notes:N3,opts:['Ravi’s solar charger filled a phone battery in about 3 hours.','Ravi built a solar charger.','Solar panels use sunlight.','Ravi entered a science fair.'],a:0,
-    why:'The result is how the charger performed.'},
-  {t:'mc',q:'Goal: give examples of what can be borrowed.',notes:N1,opts:['At Pinecrest’s tool library, people can borrow items like drills, ladders and saws.','Pinecrest opened a tool library in 2022.','The library lent 600 tools.','Pinecrest is in the mountains.'],a:0,
-    why:'Drills, ladders and saws are the examples.'},
-  {t:'mc',q:'A goal says “emphasize a similarity.” Which choice can you cross out right away?',opts:['A choice that mentions only one of the two things','A choice that uses “both”','A choice that uses “like”','A choice that names two things'],a:0,
-    why:'A similarity needs two things.'},
-  {t:'mc',q:'Goal: compare the solar charger to the wall charger AND say which was faster.',notes:N3,opts:['The wall charger, at about 1.5 hours, was twice as fast as Ravi’s 3-hour solar charger.','Ravi’s charger took 3 hours.','A wall charger took about 1.5 hours.','Ravi used a solar panel.'],a:0,
-    why:'Both chargers, compared, and the faster one named.'},
-  {t:'mc',q:'All four choices use true notes. How do you pick?',opts:['Pick the one that meets every part of the goal','Pick the longest','Pick the one with the most notes in it','Pick the first one'],a:0,
-    why:'The goal decides.'},
-  {t:'mc',q:'Goal: emphasize the size of the town.',notes:N1,opts:['Pinecrest is a small town in the mountains.','Pinecrest opened a tool library in 2022.','The library lent 600 tools.','People borrow saws.'],a:0,
-    why:'“small town” is about size.'}
+  {"t": "mc", "notes": ["Rosa Kemal is an architect.", "In 2019, she designed the Tidewater Library in Norfolk, Virginia.", "The library stands on stilts so floodwater can pass beneath it.", "Its roof collects rainwater for the building’s restrooms.", "In 2022, she designed a school in Lagos, Nigeria, with a similar rain-catching roof."], "q": "While researching a topic, a student has taken the following notes. The student wants to emphasize how the library handles flooding. Which choice most effectively uses relevant information from the notes to accomplish this goal?", "opts": ["Kemal’s Tidewater Library stands on stilts, letting floodwater pass beneath it.", "Kemal designed the Tidewater Library in 2019 and a school in Lagos in 2022.", "The Tidewater Library’s roof collects rainwater for its restrooms.", "Rosa Kemal is an architect who has designed buildings in two countries."], "a": 0, "why": "All are true. Only the first is about flooding."},
+  {"t": "mc", "notes": ["Rosa Kemal is an architect.", "In 2019, she designed the Tidewater Library in Norfolk, Virginia.", "The library stands on stilts so floodwater can pass beneath it.", "Its roof collects rainwater for the building’s restrooms.", "In 2022, she designed a school in Lagos, Nigeria, with a similar rain-catching roof."], "q": "While researching a topic, a student has taken the following notes. The student wants to point out a similarity between two of Kemal’s buildings. Which choice most effectively uses relevant information from the notes to accomplish this goal?", "opts": ["Both the Tidewater Library and Kemal’s 2022 school in Lagos have roofs that collect rainwater.", "The Tidewater Library, designed in 2019, stands on stilts.", "Kemal designed a school in Lagos in 2022.", "The library’s roof collects rainwater, and the library stands on stilts."], "a": 0, "why": "A similarity needs TWO buildings and one shared feature."},
+  {"t": "mc", "notes": ["Rosa Kemal is an architect.", "In 2019, she designed the Tidewater Library in Norfolk, Virginia.", "The library stands on stilts so floodwater can pass beneath it.", "Its roof collects rainwater for the building’s restrooms.", "In 2022, she designed a school in Lagos, Nigeria, with a similar rain-catching roof."], "q": "While researching a topic, a student has taken the following notes. The student wants to introduce Kemal to an audience unfamiliar with her. Which choice most effectively uses relevant information from the notes to accomplish this goal?", "opts": ["Rosa Kemal, an architect, designed the flood-ready Tidewater Library in Norfolk, Virginia.", "The Tidewater Library was built in 2019.", "Kemal’s Lagos school has a rain-catching roof like the library’s.", "Floodwater can pass beneath the Tidewater Library."], "a": 0, "why": "An introduction says who she is and what she’s known for."},
+  {"t": "mc", "notes": ["Ecologists studied two forest plots for ten years.", "Plot A had wolves. Plot B had none.", "Deer ate 60% fewer young trees in Plot A than in Plot B.", "Young trees in Plot A grew twice as tall as those in Plot B."], "q": "While researching a topic, a student has taken the following notes. The student wants to present the study’s main finding. Which choice most effectively uses relevant information from the notes to accomplish this goal?", "opts": ["Over ten years, deer ate 60% fewer young trees where wolves were present, and those trees grew twice as tall.", "Ecologists studied two forest plots, one with wolves and one without.", "Plot B had no wolves.", "The study lasted ten years."], "a": 0, "why": "A finding is a result. The others describe the setup."},
+  {"t": "mc", "notes": ["Ecologists studied two forest plots for ten years.", "Plot A had wolves. Plot B had none.", "Deer ate 60% fewer young trees in Plot A than in Plot B.", "Young trees in Plot A grew twice as tall as those in Plot B."], "q": "While researching a topic, a student has taken the following notes. The student wants to emphasize a difference between the two plots’ trees. Which choice most effectively uses relevant information from the notes to accomplish this goal?", "opts": ["Young trees grew twice as tall in Plot A, which had wolves, as in Plot B, which had none.", "Both plots were studied for ten years.", "Ecologists studied young trees and deer.", "Plot A had wolves."], "a": 0, "why": "Name both plots and how their trees differed."},
+  {"t": "mc", "notes": ["Ecologists studied two forest plots for ten years.", "Plot A had wolves. Plot B had none.", "Deer ate 60% fewer young trees in Plot A than in Plot B.", "Young trees in Plot A grew twice as tall as those in Plot B."], "q": "While researching a topic, a student has taken the following notes. The student wants to describe the study’s method. Which choice most effectively uses relevant information from the notes to accomplish this goal?", "opts": ["Ecologists compared two forest plots, one with wolves and one without, over ten years.", "Deer ate 60% fewer young trees in Plot A.", "Young trees in Plot A grew twice as tall.", "Wolves may help forests grow."], "a": 0, "why": "Method = what the researchers did, not what they found."},
+  {"t": "mc", "notes": ["The moai are large stone statues on Rapa Nui (Easter Island).", "There are nearly 1,000 of them.", "Most were carved between 1250 and 1500.", "Researchers once thought they were dragged on their backs.", "A 2012 experiment showed they could have been “walked” upright using ropes."], "q": "While researching a topic, a student has taken the following notes. The student wants to emphasize a change in how researchers think the moai were moved. Which choice most effectively uses relevant information from the notes to accomplish this goal?", "opts": ["Researchers once thought the moai were dragged on their backs, but a 2012 experiment showed they could have been “walked” upright.", "The nearly 1,000 moai were carved between 1250 and 1500.", "A 2012 experiment used ropes to move a stone statue.", "The moai on Rapa Nui were moved upright using ropes."], "a": 0, "why": "A change needs the old idea AND the new one. The last choice claims more than the notes say (“could have been”)."},
+  {"t": "mc", "notes": ["The moai are large stone statues on Rapa Nui (Easter Island).", "There are nearly 1,000 of them.", "Most were carved between 1250 and 1500.", "Researchers once thought they were dragged on their backs.", "A 2012 experiment showed they could have been “walked” upright using ropes."], "q": "While researching a topic, a student has taken the following notes. The student wants to emphasize how many moai there are and how old they are. Which choice most effectively uses relevant information from the notes to accomplish this goal?", "opts": ["Nearly 1,000 moai stand on Rapa Nui, most carved between 1250 and 1500.", "The moai are large stone statues.", "Researchers have studied how the moai were moved.", "In 2012, researchers “walked” a statue upright."], "a": 0, "why": "Number and age: nearly 1,000, carved 1250 to 1500."},
+  {"t": "mc", "notes": ["Loudness is measured in decibels (dB).", "Normal talking is about 60 dB.", "A rock concert can reach 110 dB.", "Each 10 dB increase sounds about twice as loud.", "Hours of sound above 85 dB can damage hearing."], "q": "While researching a topic, a student has taken the following notes. The student wants to explain why rock concerts can be risky for hearing. Which choice most effectively uses relevant information from the notes to accomplish this goal?", "opts": ["At up to 110 dB, a rock concert is well above the 85 dB level that can damage hearing over time.", "A rock concert can reach 110 dB, while normal talking is about 60 dB.", "Loudness is measured in decibels.", "Each 10 dB increase sounds about twice as loud."], "a": 0, "why": "Risk needs the damage line (85 dB). The second choice compares but never says why it’s risky."},
+  {"t": "mc", "notes": ["Loudness is measured in decibels (dB).", "Normal talking is about 60 dB.", "A rock concert can reach 110 dB.", "Each 10 dB increase sounds about twice as loud.", "Hours of sound above 85 dB can damage hearing."], "q": "While researching a topic, a student has taken the following notes. The student wants to compare how loud talking and a rock concert sound. Which choice most effectively uses relevant information from the notes to accomplish this goal?", "opts": ["A rock concert (110 dB) can sound about 32 times as loud as normal talking (60 dB).", "A rock concert is 50 dB louder than talking, so it sounds about twice as loud.", "Talking is about 60 dB, and sound above 85 dB can damage hearing.", "A rock concert can reach 110 dB."], "a": 0, "why": "110 − 60 = 50 dB, which is five 10 dB steps. Doubling five times: 2 × 2 × 2 × 2 × 2 = 32."}
  ]}
 ];
 
@@ -2145,6 +2148,73 @@ TYPES.fix=(st,el,ready)=>{
   return {check(){const ok=k===st.a;bs.forEach(x=>{x.disabled=true;const f=+x.dataset.f;
       if(f===st.a)x.classList.add('right');else if(f===k)x.classList.add('wrong')});k=null;
     return {ok,why:(st.fix?'<b>'+esc(st.fix)+'</b> ':'')+st.why}}};
+};
+/* ============ Test-level swipe to sort (2026-12-11) ============
+   Replaces the shared swipe for test prep only. Same ids (#sl, #sr, #deck), same recap when done.
+   item: [content, icon, side, why]   icon '' = no icon (more room, and the icon never gives the answer away)
+   content: 'text' ('\n' = new line)  or  {t:'caption', tbl:[['x',0,1,2],['y',5,3,1]], g:[[x1,y1],[x2,y2]], r:'recap label'}
+            tbl = a small table of values, g = a small graph of the line through two points (points labeled).
+   why  : one-line reason, shown on the card after each answer and in the recap.
+   st.fig = 'transversal' shows a numbered figure (parallel lines l and m cut by a transversal) above the cards.
+   A wrong answer waits for "Next" so the reason can be read. */
+const prepMini=g=>{const S=11,X=v=>80+v*S,Y=v=>60-v*S;let h='';
+  for(let i=-7;i<=7;i++)h+=`<path d="M${X(i)} 4V116" stroke="#E3EBF3" stroke-width="1"/>`;
+  for(let j=-5;j<=5;j++)h+=`<path d="M4 ${Y(j)}H156" stroke="#E3EBF3" stroke-width="1"/>`;
+  h+=`<path d="M4 60H156M80 4V116" stroke="#8FA3B5" stroke-width="1.6"/>`;
+  const [[a,b],[c,d]]=g;let p;
+  if(a===c)p=`M${X(a)} 4V116`;else{const m=(d-b)/(c-a),y=x=>b+m*(x-a);p=`M${X(-7)} ${Y(y(-7))}L${X(7)} ${Y(y(7))}`}
+  h+=`<path d="${p}" stroke="#2F7BC4" stroke-width="3" stroke-linecap="round"/>`;
+  g.forEach(([x,y])=>{h+=`<circle cx="${X(x)}" cy="${Y(y)}" r="4" fill="#2F7BC4"/><text x="${X(x)+(x>0?-6:6)}" y="${Y(y)+(y>0?-8:16)}" text-anchor="${x>0?'end':'start'}" font-size="11" font-weight="800" fill="#1D3540">(${prepShow(x)}, ${prepShow(y)})</text>`});
+  return `<svg class="pmini" viewBox="0 0 160 120" role="img" aria-label="A line through ${g.map(q=>'('+q.join(', ')+')').join(' and ')}"><defs><clipPath id="pmc"><rect x="4" y="4" width="152" height="112"/></clipPath></defs><g clip-path="url(#pmc)">${h}</g></svg>`};
+const prepFig={transversal:()=>{const lab=(n,x,y)=>`<text x="${x}" y="${y+5}" text-anchor="middle" font-size="15" font-weight="800" fill="#1D3540">${n}</text>`;
+  const T=[194,45],B=[126,110],o=[[-7,-17],[17,-7],[-17,7],[7,17]];
+  return `<svg class="pfig" viewBox="0 0 320 150" role="img" aria-label="Parallel lines l and m crossed by a transversal. At the top crossing, angles 1 (top left), 2 (top right), 3 (bottom left), 4 (bottom right). At the bottom crossing, angles 5, 6, 7, 8 in the same places.">
+   <path d="M20 45H300M20 110H300" stroke="#1D3540" stroke-width="2.4"/><path d="M90 147L232 9" stroke="#2F7BC4" stroke-width="2.6"/>
+   <text x="306" y="49" font-size="15" font-style="italic" font-weight="800" fill="#1D3540">ℓ</text><text x="304" y="114" font-size="15" font-style="italic" font-weight="800" fill="#1D3540">m</text>
+   ${o.map(([dx,dy],k)=>lab(k+1,T[0]+dx*1.25,T[1]+dy*1.1)).join('')}${o.map(([dx,dy],k)=>lab(k+5,B[0]+dx*1.25,B[1]+dy*1.1)).join('')}</svg>`}};
+const prepSwTxt=c=>typeof c==='string'?c:(c.r||c.t||'');
+const prepSwBody=(c,icon)=>{
+  if(typeof c==='string'){const n=c.length;return `${icon?`<div class="ic p">${ico(icon)}</div>`:''}<div class="pswt ${n>70?'s2':n>34?'s1':''}">${esc(c).replace(/\n/g,'<br>')}</div>`}
+  return `${c.t?`<div class="pswt s1">${esc(c.t).replace(/\n/g,'<br>')}</div>`:''}${c.tbl?`<table class="pswtbl">${c.tbl.map(r=>`<tr>${r.map((v,i)=>i?`<td>${esc(prepShow(v))}</td>`:`<th>${esc(String(v))}</th>`).join('')}</tr>`).join('')}</table>`:''}${c.g?prepMini(c.g):''}`};
+TYPES.swipe=(st,el,ready)=>{
+  let i=0, wrong=0, wait=null; const res=[];
+  el.innerHTML=`<div class="kicker">Swipe to sort</div><h2 class="q">${esc(st.q)}</h2>${st.fig&&prepFig[st.fig]?`<div class="pfigw">${prepFig[st.fig]()}</div>`:''}
+    <div class="deck pdeck ${st.fig?'pshort':''}" id="deck"></div><div class="swcount" id="swc"></div>
+    <div class="swbtns"><button class="btn sea" id="sl">← ${esc(st.left)}</button><button class="btn" id="sr">${esc(st.right)} →</button><p class="swhint">Tip: drag the card, click a button, or use the ← → arrow keys.</p></div>`;
+  const deck=el.querySelector('#deck'), swc=el.querySelector('#swc');
+  const lbl=s=>s?st.right:st.left;
+  function draw(){
+    if(i>=st.items.length){deck.classList.add('swdone');deck.innerHTML=res.map(([n,ok])=>{const it=st.items[n];return `<div class="swrow ${ok?'ok':'no'}"><span>${ok?'':'✗ '}${esc(prepSwTxt(it[0])).replace(/\n/g,' · ')}${it[3]?`<small class="pswhy">${esc(it[3])}</small>`:''}</span><b>${ok?'✓ ':''}${esc(lbl(it[2]))}</b></div>`}).join('')}
+    else deck.innerHTML=st.items.slice(i,i+3).map(([c,icon],k)=>`<div class="card pcard ${k?'back'+k:''}" style="z-index:${5-k}">${prepSwBody(c,icon)}<div class="verdict"></div></div>`).reverse().join('');
+    swc.textContent=i<st.items.length?`${i+1} of ${st.items.length}`:'All sorted! Now press Check.';
+    const top=deck.querySelector('.card:last-child'); if(top&&i<st.items.length)drag(top);
+  }
+  let busy=false;
+  function next(top,side){wait=null;top.style.transform=`translateX(${side?420:-420}px) rotate(${side?20:-20}deg)`;top.style.opacity=0;
+    setTimeout(()=>{i++;busy=false;draw();if(i>=st.items.length){el.querySelector('.swbtns').hidden=true;ready(true)}},260)}
+  function choose(side){
+    if(wait){wait();return}
+    if(busy||i>=st.items.length)return;busy=true;
+    const it=st.items[i], top=deck.querySelector('.card:last-child'), ok=it[2]===side;
+    top.classList.add(ok?'res-good':'res-bad');
+    top.querySelector('.verdict').innerHTML=(ok?`<span style="color:var(--good)">${esc(lbl(side))} ✓</span>`:`${it[3]?`<small class="pswq">${esc(prepSwTxt(it[0])).replace(/\n/g,' · ')}</small>`:''}<span style="color:var(--bad)">Answer: ${esc(lbl(it[2]))}</span>`)+(it[3]&&!ok?`<small class="pswhy">${esc(it[3])}</small><button class="btn pswnext" type="button">Next →</button>`:'');
+    res.push([i,ok]);ok?sfx.good():(sfx.bad(),wrong++);
+    if(ok||!it[3]){setTimeout(()=>next(top,side),ok?650:900);return}
+    top.classList.add('pwait');
+    wait=()=>next(top,it[2]);
+    const nb=top.querySelector('.pswnext');nb.onclick=e=>{e.stopPropagation();if(wait)wait()};nb.onpointerdown=e=>e.stopPropagation();setTimeout(()=>nb.focus({preventScroll:true}),50);
+  }
+  function drag(card){let x0=null,dx=0;
+    card.onpointerdown=e=>{if(busy)return;x0=e.clientX;card.setPointerCapture(e.pointerId);card.style.transition='none'};
+    card.onpointermove=e=>{if(x0===null)return;dx=e.clientX-x0;card.style.transform=`translateX(${dx}px) rotate(${dx/18}deg)`};
+    card.onpointerup=()=>{if(x0===null)return;card.style.transition='';if(Math.abs(dx)>70)choose(dx>0?1:0);else card.style.transform='';x0=null;dx=0};
+    card.onpointercancel=()=>{card.style.transition='';card.style.transform='';x0=null;dx=0};
+  }
+  el.querySelector('#sl').onclick=()=>choose(0);el.querySelector('#sr').onclick=()=>choose(1);
+  const kh=e=>{if(!el.isConnected){document.removeEventListener('keydown',kh);return}if(e.key==='ArrowLeft'){e.preventDefault();choose(0)}else if(e.key==='ArrowRight'){e.preventDefault();choose(1)}};
+  document.addEventListener('keydown',kh);
+  draw();
+  return {auto:1,label:'Check',bindFoot(){document.getElementById('chk').onclick=()=>feedback(wrong===0,wrong?`You missed ${wrong}. ${st.why}`:st.why)}};
 };
 
 /* ============ Confetti ============ */

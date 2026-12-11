@@ -571,6 +571,19 @@ canvas.confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:non
 .pnotes{background:#FFF9DB;color:#3D3200;border-radius:14px;padding:10px 14px 8px;margin:10px 0 12px;font-size:.95rem;line-height:1.45;box-shadow:0 2px 0 rgba(0,0,0,.05)}
 .pnotes small{font-weight:800;text-transform:uppercase;letter-spacing:.06em;font-size:.7rem;color:#8A6D00}
 .pnotes ul{margin:4px 0 0;padding-left:18px}.pnotes li{margin:3px 0}
+/* test-level swipe (2026-12-11) */
+.deck.pdeck{height:282px}.card.pcard{height:262px;gap:8px;padding:14px 16px;align-content:center}
+.pswt{font-size:19px;line-height:1.3}.pswt.s1{font-size:17px}.pswt.s2{font-size:15px;line-height:1.35;font-weight:700}
+.pswtbl{border-collapse:collapse;margin:0 auto;font-size:16px;background:#fff}.pswtbl th,.pswtbl td{border:1px solid #D7E2EE;padding:5px 11px;text-align:center}.pswtbl th{background:#EAF2FA;font-style:italic}
+.pmini{width:150px;height:auto;margin:0 auto;display:block;background:#fff;border-radius:10px}
+.pswhy{display:block;font-size:13px;font-weight:700;color:var(--muted);line-height:1.35;margin-top:3px}
+.card.pcard .verdict{display:grid;gap:4px;justify-items:center}.card.pwait{place-items:center}.card.pwait>:not(.verdict){display:none}.card.pwait .verdict{font-size:17px}.card.pwait .pswhy{font-size:15px;color:inherit}
+.pswnext{margin-top:8px;padding:8px 18px;font-size:15px}
+.pfigw{display:flex;justify-content:center;margin:0 0 6px}.pfig{width:min(100%,320px);height:auto;background:#fff;border-radius:14px}
+.swrow small.pswhy{margin-top:2px}
+.pswq{display:block;font-size:13px;font-weight:700;color:var(--muted);margin-bottom:2px}
+.deck.pdeck.pshort{height:184px}.deck.pshort .card.pcard{height:170px;padding:10px 14px}.pfig{max-height:122px}.pshort .pwait .pswhy{font-size:14px}.pshort .pswnext{margin-top:2px;padding:6px 16px}
+.ptext{white-space:pre-line}
 </style>
 
 <div id="app"></div>
@@ -800,26 +813,16 @@ const LESSONS=[
     why:'Pointing words and time words are your placement clues.'}
  ]},
  {id:'final',title:'Practice set',icon:'trophy',final:1,pass:8,steps:[
-  {t:'mc',q:'Goal: show the crowd was excited. “When the band walked on stage, the crowd ___.”',opts:['jumped and screamed every word','was there','noticed','sat in rows'],a:0,
-    why:'Jumping and screaming shows excitement.'},
-  {t:'mc',q:'A paragraph is about how to train a puppy to sit. Should the writer add: “Puppies need several vaccines in their first year”?',opts:['No, it’s about health, not training','Yes, it’s helpful for puppy owners','Yes, it explains the training','No, it’s too short'],a:0,
-    why:'True, but off topic.'},
-  {t:'mc',q:'Goal: add a specific example of a renewable energy source.',opts:['Wind turbines, for example, turn moving air into power.','Many things can make energy.','Energy is important.','Some sources are better than others.'],a:0,
-    why:'Only the first names a specific renewable source.'},
-  {t:'mc',q:'If the underlined sentence were deleted, what would be lost?',text:'The town library added a 3D printer. [Last month, students used it to print 200 parts for a robotics project.] Now the library plans to buy a second one.',opts:['Evidence that the printer is popular','A description of the library','A reason the printer was cheap','A detail that repeats the first sentence'],a:0,
-    why:'200 parts shows heavy use, which explains why they want a second one.'},
-  {t:'fix',s:'[The new park opened in May.] [It has a pond and two playgrounds.] [Parks need many workers to stay clean.] [Families now visit every weekend.]',a:2,fix:'The new park opened in May. It has a pond and two playgrounds. Families now visit every weekend.',
-    why:'The paragraph is about this park. The sentence about park workers drifts off topic.'},
-  {t:'mc',q:'“This discovery changed how doctors treat infections.” Where should it go?',opts:['Right after the sentence that describes the discovery','At the very start of the essay','Before the discovery is mentioned','In a paragraph about a different topic'],a:0,
-    why:'“This discovery” must follow the sentence that introduces it.'},
-  {t:'mc',q:'Goal: conclude the paragraph by returning to its main idea, that recycling saves money.',opts:['In the end, the town saved $40,000 a year by recycling.','Recycling bins are blue.','Some people forget to recycle.','Plastic comes in many types.'],a:0,
-    why:'It ties back to saving money.'},
-  {t:'mc',q:'A writer wants to keep a sentence that gives a statistic backing the main claim. What job does it do?',opts:['It provides evidence','It changes the topic','It repeats an earlier idea','It adds humor'],a:0,
-    why:'Numbers that back a claim are evidence.'},
-  {t:'mc',q:'Should the writer add: “The bridge is 1,200 feet long, longer than four football fields”? The paragraph describes how huge the new bridge is.',opts:['Yes, it gives a specific detail that shows its size','No, it’s off topic','No, it repeats the last sentence','Yes, it explains how it was built'],a:0,
-    why:'It supports the point with a vivid number.'},
-  {t:'mc',q:'Goal: show that the scientist was patient.',opts:['She checked the traps every day for three years before seeing the rare frog.','She worked in a lab.','She liked frogs.','She wrote a report.'],a:0,
-    why:'Three years of daily checks shows patience.'}
+  {"t": "mc", "text": "The city of Curitiba, Brazil, is known for its bus system. Buses run in their own lanes, and riders pay before boarding at tube-shaped stations. ___", "q": "The writer wants to add a sentence that supports the idea that the system is fast. Which choice best does this?", "opts": ["As a result, a bus can stop, load riders and leave in under a minute.", "The tube stations are made of glass and steel.", "Curitiba is also known for its many parks.", "Many cities in Brazil have bus systems."], "a": 0, "why": "Only this choice connects the features (own lanes, pay before boarding) to speed."},
+  {"t": "mc", "text": "The city of Curitiba, Brazil, is known for its bus system. Buses run in their own lanes, and riders pay before boarding at tube-shaped stations. ___", "q": "The writer is thinking about adding this sentence at the blank: “Brazil is the largest country in South America.” Should the writer add it?", "opts": ["No, because it doesn’t relate to how the bus system works.", "Yes, because it gives helpful background on Brazil.", "Yes, because it explains why the buses are fast.", "No, because it contradicts an earlier claim."], "a": 0, "why": "True, but off topic. The paragraph is about the bus system."},
+  {"t": "mc", "text": "Honeybees share directions through a “waggle dance.” The angle of the dance shows the direction of the food, and its length shows the distance. [Some people are allergic to bee stings.] Other bees follow the dancer closely to learn the route.", "q": "Should the writer keep or delete the underlined sentence?", "opts": ["Delete it, because it breaks the focus on how bees communicate.", "Keep it, because it adds an important detail about bees.", "Keep it, because it explains how the dance works.", "Delete it, because it repeats an earlier idea."], "a": 0, "why": "The paragraph is about the waggle dance. Stings are off topic."},
+  {"t": "mc", "text": "The Great Wall of China was built and rebuilt over many centuries. [Early sections were made of packed earth, while later sections used brick and stone.] Today, most visitors walk the restored brick sections near Beijing.", "q": "If the writer deleted the underlined sentence, the paragraph would mainly lose:", "opts": ["an explanation of how building materials changed over time", "a description of the wall’s total length", "a detail about tourists near Beijing", "the writer’s opinion of the wall"], "a": 0, "why": "The underlined sentence compares early and later materials."},
+  {"t": "mc", "text": "The city of Curitiba, Brazil, is known for its bus system. Buses run in their own lanes, and riders pay before boarding at tube-shaped stations.", "q": "Suppose the writer’s goal was an essay about how cities make public transit easier to use. Would the Curitiba paragraph fit that goal?", "opts": ["Yes, because it describes features that make riding the bus fast and simple", "Yes, because it explains the history of Brazil", "No, because it focuses on Curitiba’s parks", "No, because it never mentions public transit"], "a": 0, "why": "Separate lanes and paying before boarding are exactly “easier to use” details."},
+  {"t": "mc", "text": "(1) First, the volunteers cleared the trash from the empty lot. (2) Next, they filled the beds with soil and compost. (3) Then they built raised beds from old lumber. (4) Finally, they planted tomatoes, beans and squash.", "q": "For the most logical order, sentence 3 should be placed:", "opts": ["after sentence 1", "before sentence 1", "after sentence 4", "where it is now"], "a": 0, "why": "First clear, then build beds, then plant. Sentence 3 (“Then…”) belongs right after sentence 1."},
+  {"t": "mc", "text": "Glass frogs are named for the see-through skin on their bellies. ___", "q": "The writer wants to add a specific example that shows how see-through the frogs are. Which choice best does this?", "opts": ["On the underside of some species, you can watch the heart beating.", "Glass frogs live in Central and South America.", "Many frogs have unusual features.", "Scientists find glass frogs fascinating."], "a": 0, "why": "Only this choice is a specific, visual example of see-through skin."},
+  {"t": "mc", "text": "Community gardens do more than grow food. Neighbors who garden together meet people they might never have spoken to. Kids learn where vegetables come from. Older residents find a reason to get outside every day. ___", "q": "Which choice best concludes the paragraph by returning to its main idea?", "opts": ["In these ways, a small plot of land can strengthen a whole neighborhood.", "Tomatoes need at least six hours of sun a day.", "Some gardens charge a small yearly fee.", "Many people prefer to buy vegetables at the store."], "a": 0, "why": "The paragraph is about how gardens help a community. The ending should sum that up."},
+  {"t": "mc", "q": "The writer wants to open a paragraph about how sea turtles find their way back to the beach where they hatched. Which choice best does this?", "opts": ["Sea turtles seem to use Earth’s magnetic field like a map.", "Sea turtles have lived on Earth for millions of years.", "Some kinds of sea turtles are endangered.", "Sea turtle shells come in many colors."], "a": 0, "why": "Only this choice is about how they find their way."},
+  {"t": "mc", "text": "Electric scooters have become common in many cities. [In one city, riders took 2 million scooter trips in a single year.] Supporters say scooters cut down on short car trips.", "q": "Should the writer keep the underlined sentence?", "opts": ["Keep it, because it shows how popular the scooters have become.", "Keep it, because it proves that scooters reduce car trips.", "Delete it, because it argues against scooters.", "Delete it, because it is off topic."], "a": 0, "why": "It supports “common.” It does NOT prove fewer car trips. That’s the trap."}
  ]}
 ];
 
@@ -2140,6 +2143,73 @@ TYPES.fix=(st,el,ready)=>{
   return {check(){const ok=k===st.a;bs.forEach(x=>{x.disabled=true;const f=+x.dataset.f;
       if(f===st.a)x.classList.add('right');else if(f===k)x.classList.add('wrong')});k=null;
     return {ok,why:(st.fix?'<b>'+esc(st.fix)+'</b> ':'')+st.why}}};
+};
+/* ============ Test-level swipe to sort (2026-12-11) ============
+   Replaces the shared swipe for test prep only. Same ids (#sl, #sr, #deck), same recap when done.
+   item: [content, icon, side, why]   icon '' = no icon (more room, and the icon never gives the answer away)
+   content: 'text' ('\n' = new line)  or  {t:'caption', tbl:[['x',0,1,2],['y',5,3,1]], g:[[x1,y1],[x2,y2]], r:'recap label'}
+            tbl = a small table of values, g = a small graph of the line through two points (points labeled).
+   why  : one-line reason, shown on the card after each answer and in the recap.
+   st.fig = 'transversal' shows a numbered figure (parallel lines l and m cut by a transversal) above the cards.
+   A wrong answer waits for "Next" so the reason can be read. */
+const prepMini=g=>{const S=11,X=v=>80+v*S,Y=v=>60-v*S;let h='';
+  for(let i=-7;i<=7;i++)h+=`<path d="M${X(i)} 4V116" stroke="#E3EBF3" stroke-width="1"/>`;
+  for(let j=-5;j<=5;j++)h+=`<path d="M4 ${Y(j)}H156" stroke="#E3EBF3" stroke-width="1"/>`;
+  h+=`<path d="M4 60H156M80 4V116" stroke="#8FA3B5" stroke-width="1.6"/>`;
+  const [[a,b],[c,d]]=g;let p;
+  if(a===c)p=`M${X(a)} 4V116`;else{const m=(d-b)/(c-a),y=x=>b+m*(x-a);p=`M${X(-7)} ${Y(y(-7))}L${X(7)} ${Y(y(7))}`}
+  h+=`<path d="${p}" stroke="#2F7BC4" stroke-width="3" stroke-linecap="round"/>`;
+  g.forEach(([x,y])=>{h+=`<circle cx="${X(x)}" cy="${Y(y)}" r="4" fill="#2F7BC4"/><text x="${X(x)+(x>0?-6:6)}" y="${Y(y)+(y>0?-8:16)}" text-anchor="${x>0?'end':'start'}" font-size="11" font-weight="800" fill="#1D3540">(${prepShow(x)}, ${prepShow(y)})</text>`});
+  return `<svg class="pmini" viewBox="0 0 160 120" role="img" aria-label="A line through ${g.map(q=>'('+q.join(', ')+')').join(' and ')}"><defs><clipPath id="pmc"><rect x="4" y="4" width="152" height="112"/></clipPath></defs><g clip-path="url(#pmc)">${h}</g></svg>`};
+const prepFig={transversal:()=>{const lab=(n,x,y)=>`<text x="${x}" y="${y+5}" text-anchor="middle" font-size="15" font-weight="800" fill="#1D3540">${n}</text>`;
+  const T=[194,45],B=[126,110],o=[[-7,-17],[17,-7],[-17,7],[7,17]];
+  return `<svg class="pfig" viewBox="0 0 320 150" role="img" aria-label="Parallel lines l and m crossed by a transversal. At the top crossing, angles 1 (top left), 2 (top right), 3 (bottom left), 4 (bottom right). At the bottom crossing, angles 5, 6, 7, 8 in the same places.">
+   <path d="M20 45H300M20 110H300" stroke="#1D3540" stroke-width="2.4"/><path d="M90 147L232 9" stroke="#2F7BC4" stroke-width="2.6"/>
+   <text x="306" y="49" font-size="15" font-style="italic" font-weight="800" fill="#1D3540">ℓ</text><text x="304" y="114" font-size="15" font-style="italic" font-weight="800" fill="#1D3540">m</text>
+   ${o.map(([dx,dy],k)=>lab(k+1,T[0]+dx*1.25,T[1]+dy*1.1)).join('')}${o.map(([dx,dy],k)=>lab(k+5,B[0]+dx*1.25,B[1]+dy*1.1)).join('')}</svg>`}};
+const prepSwTxt=c=>typeof c==='string'?c:(c.r||c.t||'');
+const prepSwBody=(c,icon)=>{
+  if(typeof c==='string'){const n=c.length;return `${icon?`<div class="ic p">${ico(icon)}</div>`:''}<div class="pswt ${n>70?'s2':n>34?'s1':''}">${esc(c).replace(/\n/g,'<br>')}</div>`}
+  return `${c.t?`<div class="pswt s1">${esc(c.t).replace(/\n/g,'<br>')}</div>`:''}${c.tbl?`<table class="pswtbl">${c.tbl.map(r=>`<tr>${r.map((v,i)=>i?`<td>${esc(prepShow(v))}</td>`:`<th>${esc(String(v))}</th>`).join('')}</tr>`).join('')}</table>`:''}${c.g?prepMini(c.g):''}`};
+TYPES.swipe=(st,el,ready)=>{
+  let i=0, wrong=0, wait=null; const res=[];
+  el.innerHTML=`<div class="kicker">Swipe to sort</div><h2 class="q">${esc(st.q)}</h2>${st.fig&&prepFig[st.fig]?`<div class="pfigw">${prepFig[st.fig]()}</div>`:''}
+    <div class="deck pdeck ${st.fig?'pshort':''}" id="deck"></div><div class="swcount" id="swc"></div>
+    <div class="swbtns"><button class="btn sea" id="sl">← ${esc(st.left)}</button><button class="btn" id="sr">${esc(st.right)} →</button><p class="swhint">Tip: drag the card, click a button, or use the ← → arrow keys.</p></div>`;
+  const deck=el.querySelector('#deck'), swc=el.querySelector('#swc');
+  const lbl=s=>s?st.right:st.left;
+  function draw(){
+    if(i>=st.items.length){deck.classList.add('swdone');deck.innerHTML=res.map(([n,ok])=>{const it=st.items[n];return `<div class="swrow ${ok?'ok':'no'}"><span>${ok?'':'✗ '}${esc(prepSwTxt(it[0])).replace(/\n/g,' · ')}${it[3]?`<small class="pswhy">${esc(it[3])}</small>`:''}</span><b>${ok?'✓ ':''}${esc(lbl(it[2]))}</b></div>`}).join('')}
+    else deck.innerHTML=st.items.slice(i,i+3).map(([c,icon],k)=>`<div class="card pcard ${k?'back'+k:''}" style="z-index:${5-k}">${prepSwBody(c,icon)}<div class="verdict"></div></div>`).reverse().join('');
+    swc.textContent=i<st.items.length?`${i+1} of ${st.items.length}`:'All sorted! Now press Check.';
+    const top=deck.querySelector('.card:last-child'); if(top&&i<st.items.length)drag(top);
+  }
+  let busy=false;
+  function next(top,side){wait=null;top.style.transform=`translateX(${side?420:-420}px) rotate(${side?20:-20}deg)`;top.style.opacity=0;
+    setTimeout(()=>{i++;busy=false;draw();if(i>=st.items.length){el.querySelector('.swbtns').hidden=true;ready(true)}},260)}
+  function choose(side){
+    if(wait){wait();return}
+    if(busy||i>=st.items.length)return;busy=true;
+    const it=st.items[i], top=deck.querySelector('.card:last-child'), ok=it[2]===side;
+    top.classList.add(ok?'res-good':'res-bad');
+    top.querySelector('.verdict').innerHTML=(ok?`<span style="color:var(--good)">${esc(lbl(side))} ✓</span>`:`${it[3]?`<small class="pswq">${esc(prepSwTxt(it[0])).replace(/\n/g,' · ')}</small>`:''}<span style="color:var(--bad)">Answer: ${esc(lbl(it[2]))}</span>`)+(it[3]&&!ok?`<small class="pswhy">${esc(it[3])}</small><button class="btn pswnext" type="button">Next →</button>`:'');
+    res.push([i,ok]);ok?sfx.good():(sfx.bad(),wrong++);
+    if(ok||!it[3]){setTimeout(()=>next(top,side),ok?650:900);return}
+    top.classList.add('pwait');
+    wait=()=>next(top,it[2]);
+    const nb=top.querySelector('.pswnext');nb.onclick=e=>{e.stopPropagation();if(wait)wait()};nb.onpointerdown=e=>e.stopPropagation();setTimeout(()=>nb.focus({preventScroll:true}),50);
+  }
+  function drag(card){let x0=null,dx=0;
+    card.onpointerdown=e=>{if(busy)return;x0=e.clientX;card.setPointerCapture(e.pointerId);card.style.transition='none'};
+    card.onpointermove=e=>{if(x0===null)return;dx=e.clientX-x0;card.style.transform=`translateX(${dx}px) rotate(${dx/18}deg)`};
+    card.onpointerup=()=>{if(x0===null)return;card.style.transition='';if(Math.abs(dx)>70)choose(dx>0?1:0);else card.style.transform='';x0=null;dx=0};
+    card.onpointercancel=()=>{card.style.transition='';card.style.transform='';x0=null;dx=0};
+  }
+  el.querySelector('#sl').onclick=()=>choose(0);el.querySelector('#sr').onclick=()=>choose(1);
+  const kh=e=>{if(!el.isConnected){document.removeEventListener('keydown',kh);return}if(e.key==='ArrowLeft'){e.preventDefault();choose(0)}else if(e.key==='ArrowRight'){e.preventDefault();choose(1)}};
+  document.addEventListener('keydown',kh);
+  draw();
+  return {auto:1,label:'Check',bindFoot(){document.getElementById('chk').onclick=()=>feedback(wrong===0,wrong?`You missed ${wrong}. ${st.why}`:st.why)}};
 };
 
 /* ============ Confetti ============ */

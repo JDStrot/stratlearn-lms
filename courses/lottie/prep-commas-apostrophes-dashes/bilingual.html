@@ -571,6 +571,19 @@ canvas.confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:non
 .pnotes{background:#FFF9DB;color:#3D3200;border-radius:14px;padding:10px 14px 8px;margin:10px 0 12px;font-size:.95rem;line-height:1.45;box-shadow:0 2px 0 rgba(0,0,0,.05)}
 .pnotes small{font-weight:800;text-transform:uppercase;letter-spacing:.06em;font-size:.7rem;color:#8A6D00}
 .pnotes ul{margin:4px 0 0;padding-left:18px}.pnotes li{margin:3px 0}
+/* test-level swipe (2026-12-11) */
+.deck.pdeck{height:282px}.card.pcard{height:262px;gap:8px;padding:14px 16px;align-content:center}
+.pswt{font-size:19px;line-height:1.3}.pswt.s1{font-size:17px}.pswt.s2{font-size:15px;line-height:1.35;font-weight:700}
+.pswtbl{border-collapse:collapse;margin:0 auto;font-size:16px;background:#fff}.pswtbl th,.pswtbl td{border:1px solid #D7E2EE;padding:5px 11px;text-align:center}.pswtbl th{background:#EAF2FA;font-style:italic}
+.pmini{width:150px;height:auto;margin:0 auto;display:block;background:#fff;border-radius:10px}
+.pswhy{display:block;font-size:13px;font-weight:700;color:var(--muted);line-height:1.35;margin-top:3px}
+.card.pcard .verdict{display:grid;gap:4px;justify-items:center}.card.pwait{place-items:center}.card.pwait>:not(.verdict){display:none}.card.pwait .verdict{font-size:17px}.card.pwait .pswhy{font-size:15px;color:inherit}
+.pswnext{margin-top:8px;padding:8px 18px;font-size:15px}
+.pfigw{display:flex;justify-content:center;margin:0 0 6px}.pfig{width:min(100%,320px);height:auto;background:#fff;border-radius:14px}
+.swrow small.pswhy{margin-top:2px}
+.pswq{display:block;font-size:13px;font-weight:700;color:var(--muted);margin-bottom:2px}
+.deck.pdeck.pshort{height:184px}.deck.pshort .card.pcard{height:170px;padding:10px 14px}.pfig{max-height:122px}.pshort .pwait .pswhy{font-size:14px}.pshort .pswnext{margin-top:2px;padding:6px 16px}
+.ptext{white-space:pre-line}
 </style>
 
 <div id="app"></div>
@@ -802,26 +815,16 @@ const LESSONS=[
     why:'The extra info opened with a dash, so it must close with a dash.'}
  ]},
  {id:'final',title:'Practice set',icon:'trophy',final:1,pass:8,steps:[
-  {t:'fix',s:'The library on [Main Street][,] [opens] at [nine.]',a:1,fix:'The library on Main Street opens at nine.',
-    why:'“The library on Main Street” is the subject. No comma between it and “opens.”'},
-  {t:'mc',q:'“My brother ___ a nurse ___ works nights.”',opts:[', / ,','— / ,',', / —','( / ,'],a:0,
-    why:'Extra info needs a matching pair. Two commas work.'},
-  {t:'mc',q:'Which is correct?',opts:['The bird built its nest.','The bird built it’s nest.','The bird built its’ nest.','The bird built it is nest.'],a:0,
-    why:'“its” = belongs to it. “it’s” = it is.'},
-  {t:'mc',q:'“Both ___ grades improved.”',opts:['students’','student’s','students','students’s'],a:0,
-    why:'More than one student owns the grades: students’.'},
-  {t:'fix',s:'[Before] the game[,] the players[,] [stretched] and warmed up.',a:2,fix:'Before the game, the players stretched and warmed up.',
-    why:'Comma after the intro is right. No comma between “players” and “stretched.”'},
-  {t:'mc',q:'“Students ___ turn in work late lose points.”',opts:['who',', who','— who',', who,'],a:0,
-    why:'“who turn in work late” tells WHICH students. It’s needed, so no commas.'},
-  {t:'mc',q:'“There was only one way to win ___ teamwork.”',opts:['—','—,',', and,','; such as'],a:0,
-    why:'A single dash after a full sentence introduces the answer, like a colon.'},
-  {t:'mc',q:'“The ___ toys were all over the floor.”',opts:['children’s','childrens’','childrens','children’s’'],a:0,
-    why:'“Children” is already plural and doesn’t end in s, so add ’s.'},
-  {t:'mc',q:'“The river ___ which flows past our town ___ floods each spring.”',opts:[', / ,','— / ,','none / ,',', / —'],a:0,
-    why:'“which flows past our town” is extra info about the one river. It needs a matching pair: two commas.'},
-  {t:'fix',s:'The painter [Frida Kahlo] [used] bright colors[,] and [bold] shapes.',a:2,fix:'The painter Frida Kahlo used bright colors and bold shapes.',
-    why:'“bright colors and bold shapes” is a two-item list joined by “and,” so no comma.'}
+  {"t": "mc", "text": "The Atacama Desert, one of the driest places on ___ is home to dozens of large telescopes.", "q": "Which choice completes the text so that it follows the conventions of Standard English?", "opts": ["Earth,", "Earth", "Earth—", "Earth;"], "a": 0, "why": "The extra information “one of the driest places on Earth” opens with a comma, so it must close with a comma too."},
+  {"t": "mc", "text": "The sculptor’s latest work—a twelve-foot heron built from recycled bike ___ now stands outside the city library.", "q": "Which choice completes the text so that it follows the conventions of Standard English?", "opts": ["parts—", "parts,", "parts", "parts;"], "a": 0, "why": "The extra information opens with a dash, so it must close with a dash. Matching pairs: comma with comma, dash with dash."},
+  {"t": "mc", "text": "The two ___ research focused on how coral recovers after a marine heat wave.", "q": "Which choice completes the text so that it follows the conventions of Standard English?", "opts": ["scientists’", "scientist’s", "scientists", "scientists’s"], "a": 0, "why": "Two scientists, and the research belongs to them: plural possessive, scientists’."},
+  {"t": "mc", "text": "The city council approved the new park, but ___ budget will not be finalized until spring.", "q": "Which choice completes the text so that it follows the conventions of Standard English?", "opts": ["its", "it’s", "its’", "their"], "a": 0, "why": "The council (one group) owns the budget: “its.” “It’s” means “it is.” “Their” is plural."},
+  {"t": "mc", "text": "The researchers who studied the ancient ___ that some could still sprout after 2,000 years.", "q": "Which choice completes the text so that it follows the conventions of Standard English?", "opts": ["found", "found,", ", found", ", found,"], "a": 0, "why": "No comma between a subject (“The researchers who studied the ancient seeds”) and its verb (“found”), even when the subject is long."},
+  {"t": "mc", "text": "The novel ___ won the prize this year was written in just eight months.", "q": "Which choice completes the text so that it follows the conventions of Standard English?", "opts": ["that", ", that", ", which", "which,"], "a": 0, "why": "The clause tells you WHICH novel, so it’s essential: no commas, and “that” fits."},
+  {"t": "mc", "text": "Physicist ___ developed a new way to measure tiny vibrations in metal.", "q": "Which choice completes the text so that it follows the conventions of Standard English?", "opts": ["Lena Ostrova", "Lena Ostrova,", ", Lena Ostrova,", ", Lena Ostrova"], "a": 0, "why": "A title like “Physicist” right before a name takes no commas. And no comma goes between the subject and the verb “developed.”"},
+  {"t": "mc", "text": "The ___ nesting season begins in early March, when the birds return from the south.", "q": "Which choice completes the text so that it follows the conventions of Standard English?", "opts": ["colony’s", "colonies’", "colonys’", "colonies"], "a": 0, "why": "One colony owns the nesting season: colony’s."},
+  {"t": "mc", "text": "The roots of mangrove trees trap ___ helping protect coastlines from storms.", "q": "Which choice completes the text so that it follows the conventions of Standard English?", "opts": ["mud,", "mud;", "mud.", "mud"], "a": 0, "why": "“helping protect coastlines” describes the whole action and isn’t a full sentence. Attach it with a comma."},
+  {"t": "mc", "text": "Over the past decade, the ___ population of snow leopards has doubled.", "q": "Which choice completes the text so that it follows the conventions of Standard English?", "opts": ["region’s", "regions’", "regions", "regions’s"], "a": 0, "why": "One region owns the population: region’s."}
  ]}
 ];
 
@@ -2142,6 +2145,73 @@ TYPES.fix=(st,el,ready)=>{
   return {check(){const ok=k===st.a;bs.forEach(x=>{x.disabled=true;const f=+x.dataset.f;
       if(f===st.a)x.classList.add('right');else if(f===k)x.classList.add('wrong')});k=null;
     return {ok,why:(st.fix?'<b>'+esc(st.fix)+'</b> ':'')+st.why}}};
+};
+/* ============ Test-level swipe to sort (2026-12-11) ============
+   Replaces the shared swipe for test prep only. Same ids (#sl, #sr, #deck), same recap when done.
+   item: [content, icon, side, why]   icon '' = no icon (more room, and the icon never gives the answer away)
+   content: 'text' ('\n' = new line)  or  {t:'caption', tbl:[['x',0,1,2],['y',5,3,1]], g:[[x1,y1],[x2,y2]], r:'recap label'}
+            tbl = a small table of values, g = a small graph of the line through two points (points labeled).
+   why  : one-line reason, shown on the card after each answer and in the recap.
+   st.fig = 'transversal' shows a numbered figure (parallel lines l and m cut by a transversal) above the cards.
+   A wrong answer waits for "Next" so the reason can be read. */
+const prepMini=g=>{const S=11,X=v=>80+v*S,Y=v=>60-v*S;let h='';
+  for(let i=-7;i<=7;i++)h+=`<path d="M${X(i)} 4V116" stroke="#E3EBF3" stroke-width="1"/>`;
+  for(let j=-5;j<=5;j++)h+=`<path d="M4 ${Y(j)}H156" stroke="#E3EBF3" stroke-width="1"/>`;
+  h+=`<path d="M4 60H156M80 4V116" stroke="#8FA3B5" stroke-width="1.6"/>`;
+  const [[a,b],[c,d]]=g;let p;
+  if(a===c)p=`M${X(a)} 4V116`;else{const m=(d-b)/(c-a),y=x=>b+m*(x-a);p=`M${X(-7)} ${Y(y(-7))}L${X(7)} ${Y(y(7))}`}
+  h+=`<path d="${p}" stroke="#2F7BC4" stroke-width="3" stroke-linecap="round"/>`;
+  g.forEach(([x,y])=>{h+=`<circle cx="${X(x)}" cy="${Y(y)}" r="4" fill="#2F7BC4"/><text x="${X(x)+(x>0?-6:6)}" y="${Y(y)+(y>0?-8:16)}" text-anchor="${x>0?'end':'start'}" font-size="11" font-weight="800" fill="#1D3540">(${prepShow(x)}, ${prepShow(y)})</text>`});
+  return `<svg class="pmini" viewBox="0 0 160 120" role="img" aria-label="A line through ${g.map(q=>'('+q.join(', ')+')').join(' and ')}"><defs><clipPath id="pmc"><rect x="4" y="4" width="152" height="112"/></clipPath></defs><g clip-path="url(#pmc)">${h}</g></svg>`};
+const prepFig={transversal:()=>{const lab=(n,x,y)=>`<text x="${x}" y="${y+5}" text-anchor="middle" font-size="15" font-weight="800" fill="#1D3540">${n}</text>`;
+  const T=[194,45],B=[126,110],o=[[-7,-17],[17,-7],[-17,7],[7,17]];
+  return `<svg class="pfig" viewBox="0 0 320 150" role="img" aria-label="Parallel lines l and m crossed by a transversal. At the top crossing, angles 1 (top left), 2 (top right), 3 (bottom left), 4 (bottom right). At the bottom crossing, angles 5, 6, 7, 8 in the same places.">
+   <path d="M20 45H300M20 110H300" stroke="#1D3540" stroke-width="2.4"/><path d="M90 147L232 9" stroke="#2F7BC4" stroke-width="2.6"/>
+   <text x="306" y="49" font-size="15" font-style="italic" font-weight="800" fill="#1D3540">ℓ</text><text x="304" y="114" font-size="15" font-style="italic" font-weight="800" fill="#1D3540">m</text>
+   ${o.map(([dx,dy],k)=>lab(k+1,T[0]+dx*1.25,T[1]+dy*1.1)).join('')}${o.map(([dx,dy],k)=>lab(k+5,B[0]+dx*1.25,B[1]+dy*1.1)).join('')}</svg>`}};
+const prepSwTxt=c=>typeof c==='string'?c:(c.r||c.t||'');
+const prepSwBody=(c,icon)=>{
+  if(typeof c==='string'){const n=c.length;return `${icon?`<div class="ic p">${ico(icon)}</div>`:''}<div class="pswt ${n>70?'s2':n>34?'s1':''}">${esc(c).replace(/\n/g,'<br>')}</div>`}
+  return `${c.t?`<div class="pswt s1">${esc(c.t).replace(/\n/g,'<br>')}</div>`:''}${c.tbl?`<table class="pswtbl">${c.tbl.map(r=>`<tr>${r.map((v,i)=>i?`<td>${esc(prepShow(v))}</td>`:`<th>${esc(String(v))}</th>`).join('')}</tr>`).join('')}</table>`:''}${c.g?prepMini(c.g):''}`};
+TYPES.swipe=(st,el,ready)=>{
+  let i=0, wrong=0, wait=null; const res=[];
+  el.innerHTML=`<div class="kicker">Swipe to sort</div><h2 class="q">${esc(st.q)}</h2>${st.fig&&prepFig[st.fig]?`<div class="pfigw">${prepFig[st.fig]()}</div>`:''}
+    <div class="deck pdeck ${st.fig?'pshort':''}" id="deck"></div><div class="swcount" id="swc"></div>
+    <div class="swbtns"><button class="btn sea" id="sl">← ${esc(st.left)}</button><button class="btn" id="sr">${esc(st.right)} →</button><p class="swhint">Tip: drag the card, click a button, or use the ← → arrow keys.</p></div>`;
+  const deck=el.querySelector('#deck'), swc=el.querySelector('#swc');
+  const lbl=s=>s?st.right:st.left;
+  function draw(){
+    if(i>=st.items.length){deck.classList.add('swdone');deck.innerHTML=res.map(([n,ok])=>{const it=st.items[n];return `<div class="swrow ${ok?'ok':'no'}"><span>${ok?'':'✗ '}${esc(prepSwTxt(it[0])).replace(/\n/g,' · ')}${it[3]?`<small class="pswhy">${esc(it[3])}</small>`:''}</span><b>${ok?'✓ ':''}${esc(lbl(it[2]))}</b></div>`}).join('')}
+    else deck.innerHTML=st.items.slice(i,i+3).map(([c,icon],k)=>`<div class="card pcard ${k?'back'+k:''}" style="z-index:${5-k}">${prepSwBody(c,icon)}<div class="verdict"></div></div>`).reverse().join('');
+    swc.textContent=i<st.items.length?`${i+1} of ${st.items.length}`:'All sorted! Now press Check.';
+    const top=deck.querySelector('.card:last-child'); if(top&&i<st.items.length)drag(top);
+  }
+  let busy=false;
+  function next(top,side){wait=null;top.style.transform=`translateX(${side?420:-420}px) rotate(${side?20:-20}deg)`;top.style.opacity=0;
+    setTimeout(()=>{i++;busy=false;draw();if(i>=st.items.length){el.querySelector('.swbtns').hidden=true;ready(true)}},260)}
+  function choose(side){
+    if(wait){wait();return}
+    if(busy||i>=st.items.length)return;busy=true;
+    const it=st.items[i], top=deck.querySelector('.card:last-child'), ok=it[2]===side;
+    top.classList.add(ok?'res-good':'res-bad');
+    top.querySelector('.verdict').innerHTML=(ok?`<span style="color:var(--good)">${esc(lbl(side))} ✓</span>`:`${it[3]?`<small class="pswq">${esc(prepSwTxt(it[0])).replace(/\n/g,' · ')}</small>`:''}<span style="color:var(--bad)">Answer: ${esc(lbl(it[2]))}</span>`)+(it[3]&&!ok?`<small class="pswhy">${esc(it[3])}</small><button class="btn pswnext" type="button">Next →</button>`:'');
+    res.push([i,ok]);ok?sfx.good():(sfx.bad(),wrong++);
+    if(ok||!it[3]){setTimeout(()=>next(top,side),ok?650:900);return}
+    top.classList.add('pwait');
+    wait=()=>next(top,it[2]);
+    const nb=top.querySelector('.pswnext');nb.onclick=e=>{e.stopPropagation();if(wait)wait()};nb.onpointerdown=e=>e.stopPropagation();setTimeout(()=>nb.focus({preventScroll:true}),50);
+  }
+  function drag(card){let x0=null,dx=0;
+    card.onpointerdown=e=>{if(busy)return;x0=e.clientX;card.setPointerCapture(e.pointerId);card.style.transition='none'};
+    card.onpointermove=e=>{if(x0===null)return;dx=e.clientX-x0;card.style.transform=`translateX(${dx}px) rotate(${dx/18}deg)`};
+    card.onpointerup=()=>{if(x0===null)return;card.style.transition='';if(Math.abs(dx)>70)choose(dx>0?1:0);else card.style.transform='';x0=null;dx=0};
+    card.onpointercancel=()=>{card.style.transition='';card.style.transform='';x0=null;dx=0};
+  }
+  el.querySelector('#sl').onclick=()=>choose(0);el.querySelector('#sr').onclick=()=>choose(1);
+  const kh=e=>{if(!el.isConnected){document.removeEventListener('keydown',kh);return}if(e.key==='ArrowLeft'){e.preventDefault();choose(0)}else if(e.key==='ArrowRight'){e.preventDefault();choose(1)}};
+  document.addEventListener('keydown',kh);
+  draw();
+  return {auto:1,label:'Check',bindFoot(){document.getElementById('chk').onclick=()=>feedback(wrong===0,wrong?`You missed ${wrong}. ${st.why}`:st.why)}};
 };
 
 /* ============ Confetti ============ */

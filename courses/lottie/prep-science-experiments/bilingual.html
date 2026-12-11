@@ -571,6 +571,19 @@ canvas.confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:non
 .pnotes{background:#FFF9DB;color:#3D3200;border-radius:14px;padding:10px 14px 8px;margin:10px 0 12px;font-size:.95rem;line-height:1.45;box-shadow:0 2px 0 rgba(0,0,0,.05)}
 .pnotes small{font-weight:800;text-transform:uppercase;letter-spacing:.06em;font-size:.7rem;color:#8A6D00}
 .pnotes ul{margin:4px 0 0;padding-left:18px}.pnotes li{margin:3px 0}
+/* test-level swipe (2026-12-11) */
+.deck.pdeck{height:282px}.card.pcard{height:262px;gap:8px;padding:14px 16px;align-content:center}
+.pswt{font-size:19px;line-height:1.3}.pswt.s1{font-size:17px}.pswt.s2{font-size:15px;line-height:1.35;font-weight:700}
+.pswtbl{border-collapse:collapse;margin:0 auto;font-size:16px;background:#fff}.pswtbl th,.pswtbl td{border:1px solid #D7E2EE;padding:5px 11px;text-align:center}.pswtbl th{background:#EAF2FA;font-style:italic}
+.pmini{width:150px;height:auto;margin:0 auto;display:block;background:#fff;border-radius:10px}
+.pswhy{display:block;font-size:13px;font-weight:700;color:var(--muted);line-height:1.35;margin-top:3px}
+.card.pcard .verdict{display:grid;gap:4px;justify-items:center}.card.pwait{place-items:center}.card.pwait>:not(.verdict){display:none}.card.pwait .verdict{font-size:17px}.card.pwait .pswhy{font-size:15px;color:inherit}
+.pswnext{margin-top:8px;padding:8px 18px;font-size:15px}
+.pfigw{display:flex;justify-content:center;margin:0 0 6px}.pfig{width:min(100%,320px);height:auto;background:#fff;border-radius:14px}
+.swrow small.pswhy{margin-top:2px}
+.pswq{display:block;font-size:13px;font-weight:700;color:var(--muted);margin-bottom:2px}
+.deck.pdeck.pshort{height:184px}.deck.pshort .card.pcard{height:170px;padding:10px 14px}.pfig{max-height:122px}.pshort .pwait .pswhy{font-size:14px}.pshort .pswnext{margin-top:2px;padding:6px 16px}
+.ptext{white-space:pre-line}
 </style>
 
 <div id="app"></div>
@@ -804,26 +817,16 @@ const LESSONS=[
     why:'One change, everything else controlled.'}
  ]},
  {id:'final',title:'Practice set',icon:'trophy',final:1,pass:8,steps:[
-  {t:'mc',q:'A scientist changes light color and measures how fast algae grow. What is the dependent variable?',opts:['Algae growth rate','Light color','Water temperature','Tank size'],a:0,
-    why:'Growth rate is measured.'},
-  {t:'mc',q:'In the algae study, what is a controlled variable?',opts:['Water temperature','Light color','Algae growth rate','The results'],a:0,
-    why:'Temperature should stay the same.'},
-  {t:'mc',q:'What is a control group?',opts:['A group that gets no treatment, for comparison','The group with the most treatment','The scientist’s team','A group that is not measured'],a:0,
-    why:'A baseline to compare against.'},
-  {t:'mc',kind:'Read the table',q:'In the ramp study, what was kept the same in Trials 1, 2 and 3?',tbl:T,opts:['Ball mass','Ramp height','Time to bottom','Trial number'],a:0,
-    why:'All used a 50 g ball.'},
-  {t:'mc',kind:'Read the table',q:'As ramp height increased (Trials 1 to 3), time to bottom…',tbl:T,opts:['decreased','increased','stayed the same','doubled'],a:0,
-    why:'1.8, 1.3, 1.1 seconds.'},
-  {t:'mc',q:'Which new trial best tests whether mass matters at 60 cm?',opts:['60 cm with a 100 g ball','20 cm with a 100 g ball','60 cm with a 50 g ball on a new surface','40 cm with a 50 g ball'],a:0,
-    why:'Compare with Trial 3: same height, only mass changes.'},
-  {t:'mc',q:'Two variables changed between two trials. What can you conclude about either one?',opts:['Not much, since you can’t tell which caused the change','The first one caused it','The second one caused it','Both caused it equally'],a:0,
-    why:'Only one change at a time gives a clear answer.'},
-  {t:'mc',q:'Hypothesis: “More fertilizer makes taller plants.” Plants with more fertilizer grew taller. The hypothesis is…',opts:['supported','not supported','proven forever','unrelated'],a:0,
-    why:'Results match the prediction.'},
-  {t:'mc',q:'Where is the independent variable usually shown on a graph?',opts:['The x-axis','The y-axis','The title','The legend only'],a:0,
-    why:'Changed variable on x, measured on y.'},
-  {t:'num',kind:'Read the table',q:'What was the ramp height, in cm, in Trial 3?',tbl:T,pre:'',unit:'cm',a:60,
-    why:'Trial 3 row: 60 cm.'}
+  {"t": "mc", "text": "Experiment 1: Students rolled balls down a 2-meter ramp and timed how long each took to reach the bottom.", "q": "Which trials should be compared to test the effect of ball mass alone?", "tbl": {"head": ["Trial", "Ramp height (cm)", "Ball mass (g)", "Time (s)"], "rows": [[1, 20, 50, 2.4], [2, 40, 50, 1.7], [3, 60, 50, 1.4], [4, 60, 100, 1.4], [5, 60, 200, 1.4]]}, "opts": ["Trials 3, 4 and 5", "Trials 1, 2 and 3", "Trials 1 and 5", "Trials 2 and 4"], "a": 0, "why": "Only mass changes in Trials 3 to 5; height stays at 60 cm. Trials 1 and 5 change two things."},
+  {"t": "mc", "text": "Experiment 1: Students rolled balls down a 2-meter ramp and timed how long each took to reach the bottom.", "q": "Based on Trials 3 to 5, increasing the ball’s mass:", "tbl": {"head": ["Trial", "Ramp height (cm)", "Ball mass (g)", "Time (s)"], "rows": [[1, 20, 50, 2.4], [2, 40, 50, 1.7], [3, 60, 50, 1.4], [4, 60, 100, 1.4], [5, 60, 200, 1.4]]}, "opts": ["did not change the time", "made the ball reach the bottom faster", "made the ball reach the bottom slower", "changed the time only for the 200 g ball"], "a": 0, "why": "All three took 1.4 s."},
+  {"t": "mc", "text": "Experiment 1: Students rolled balls down a 2-meter ramp and timed how long each took to reach the bottom.", "q": "A student predicts that a 50 g ball on a 30 cm ramp would take about 2.0 s. Is this prediction reasonable?", "tbl": {"head": ["Trial", "Ramp height (cm)", "Ball mass (g)", "Time (s)"], "rows": [[1, 20, 50, 2.4], [2, 40, 50, 1.7], [3, 60, 50, 1.4], [4, 60, 100, 1.4], [5, 60, 200, 1.4]]}, "opts": ["Yes, because 2.0 s falls between the times for 20 cm and 40 cm.", "No, because the time should be more than 2.4 s.", "No, because the time should be less than 1.7 s.", "No, because ball mass changes the time."], "a": 0, "why": "30 cm is between 20 cm (2.4 s) and 40 cm (1.7 s)."},
+  {"t": "mc", "text": "Experiment 1: Students rolled balls down a 2-meter ramp and timed how long each took to reach the bottom.", "q": "What was the dependent variable in Experiment 1?", "tbl": {"head": ["Trial", "Ramp height (cm)", "Ball mass (g)", "Time (s)"], "rows": [[1, 20, 50, 2.4], [2, 40, 50, 1.7], [3, 60, 50, 1.4], [4, 60, 100, 1.4], [5, 60, 200, 1.4]]}, "opts": ["Time to reach the bottom", "Ramp height", "Ball mass", "Ramp length"], "a": 0, "why": "The dependent variable is what gets measured: the time."},
+  {"t": "mc", "text": "Experiment 2: A scientist grew algae in four tanks with different light. Each tank had the same water, the same temperature (22 °C) and 1.0 g of algae at the start.", "q": "In Experiment 2, Tank D mainly served as:", "tbl": {"head": ["Tank", "Light color", "Algae after 10 days (g)"], "rows": [["A", "Red", 8.2], ["B", "Blue", 9.6], ["C", "Green", 3.1], ["D", "None (dark)", 0.4]]}, "opts": ["a control, showing how much algae grows with no light", "the main test of blue light", "a check on the water temperature", "a test of how algae changes light"], "a": 0, "why": "Same setup with no light, for comparison."},
+  {"t": "mc", "text": "Experiment 2: A scientist grew algae in four tanks with different light. Each tank had the same water, the same temperature (22 °C) and 1.0 g of algae at the start.", "q": "Which hypothesis do the results of Experiment 2 best support?", "tbl": {"head": ["Tank", "Light color", "Algae after 10 days (g)"], "rows": [["A", "Red", 8.2], ["B", "Blue", 9.6], ["C", "Green", 3.1], ["D", "None (dark)", 0.4]]}, "opts": ["Algae grow less under green light than under red or blue light.", "Algae grow best in the dark.", "Temperature has a strong effect on algae growth.", "All colors of light produce the same growth."], "a": 0, "why": "Green: 3.1 g, much less than red (8.2) or blue (9.6). Temperature was never changed, so C can’t be tested."},
+  {"t": "mc", "text": "Experiment 2: A scientist grew algae in four tanks with different light. Each tank had the same water, the same temperature (22 °C) and 1.0 g of algae at the start.", "q": "To test whether temperature affects algae growth under blue light, the scientist should:", "tbl": {"head": ["Tank", "Light color", "Algae after 10 days (g)"], "rows": [["A", "Red", 8.2], ["B", "Blue", 9.6], ["C", "Green", 3.1], ["D", "None (dark)", 0.4]]}, "opts": ["set up several blue-light tanks at different temperatures, keeping everything else the same", "repeat Tank B at 22 °C", "change both the light color and the temperature in each tank", "add more algae to Tank B"], "a": 0, "why": "Change one variable (temperature) and keep the rest the same."},
+  {"t": "mc", "text": "Experiment 2: A scientist grew algae in four tanks with different light. Each tank had the same water, the same temperature (22 °C) and 1.0 g of algae at the start.", "q": "A student says Experiment 2 shows that green light harms algae. Which is the best response?", "tbl": {"head": ["Tank", "Light color", "Algae after 10 days (g)"], "rows": [["A", "Red", 8.2], ["B", "Blue", 9.6], ["C", "Green", 3.1], ["D", "None (dark)", 0.4]]}, "opts": ["Algae grew less under green light than red or blue, but still grew far more than in the dark, so green light did not harm it.", "The student is right, because Tank C had the lowest growth of the lit tanks.", "The student is right, because Tank D had the least growth.", "The data can’t be used, because there was no control."], "a": 0, "why": "Every tank started with 1.0 g. Green ended at 3.1 g, so it grew. Harm would mean less than the dark tank or less than the start."},
+  {"t": "mc", "text": "Experiment 2: A scientist grew algae in four tanks with different light. Each tank had the same water, the same temperature (22 °C) and 1.0 g of algae at the start.", "q": "How much more algae, in grams, was in the blue-light tank than in the red-light tank after 10 days?", "tbl": {"head": ["Tank", "Light color", "Algae after 10 days (g)"], "rows": [["A", "Red", 8.2], ["B", "Blue", 9.6], ["C", "Green", 3.1], ["D", "None (dark)", 0.4]]}, "opts": ["1.4 g", "1.6 g", "6.5 g", "17.8 g"], "a": 0, "why": "9.6 − 8.2 = 1.4 g."},
+  {"t": "mc", "text": "Experiment 2: A scientist grew algae in four tanks with different light. Each tank had the same water, the same temperature (22 °C) and 1.0 g of algae at the start.", "q": "Which change would most improve the reliability of Experiment 2?", "tbl": {"head": ["Tank", "Light color", "Algae after 10 days (g)"], "rows": [["A", "Red", 8.2], ["B", "Blue", 9.6], ["C", "Green", 3.1], ["D", "None (dark)", 0.4]]}, "opts": ["Using several tanks for each light color instead of one", "Using only blue light", "Ending the study after 2 days", "Removing Tank D"], "a": 0, "why": "Repeats show whether a result is real or a fluke."}
  ]}
 ];
 
@@ -2144,6 +2147,73 @@ TYPES.fix=(st,el,ready)=>{
   return {check(){const ok=k===st.a;bs.forEach(x=>{x.disabled=true;const f=+x.dataset.f;
       if(f===st.a)x.classList.add('right');else if(f===k)x.classList.add('wrong')});k=null;
     return {ok,why:(st.fix?'<b>'+esc(st.fix)+'</b> ':'')+st.why}}};
+};
+/* ============ Test-level swipe to sort (2026-12-11) ============
+   Replaces the shared swipe for test prep only. Same ids (#sl, #sr, #deck), same recap when done.
+   item: [content, icon, side, why]   icon '' = no icon (more room, and the icon never gives the answer away)
+   content: 'text' ('\n' = new line)  or  {t:'caption', tbl:[['x',0,1,2],['y',5,3,1]], g:[[x1,y1],[x2,y2]], r:'recap label'}
+            tbl = a small table of values, g = a small graph of the line through two points (points labeled).
+   why  : one-line reason, shown on the card after each answer and in the recap.
+   st.fig = 'transversal' shows a numbered figure (parallel lines l and m cut by a transversal) above the cards.
+   A wrong answer waits for "Next" so the reason can be read. */
+const prepMini=g=>{const S=11,X=v=>80+v*S,Y=v=>60-v*S;let h='';
+  for(let i=-7;i<=7;i++)h+=`<path d="M${X(i)} 4V116" stroke="#E3EBF3" stroke-width="1"/>`;
+  for(let j=-5;j<=5;j++)h+=`<path d="M4 ${Y(j)}H156" stroke="#E3EBF3" stroke-width="1"/>`;
+  h+=`<path d="M4 60H156M80 4V116" stroke="#8FA3B5" stroke-width="1.6"/>`;
+  const [[a,b],[c,d]]=g;let p;
+  if(a===c)p=`M${X(a)} 4V116`;else{const m=(d-b)/(c-a),y=x=>b+m*(x-a);p=`M${X(-7)} ${Y(y(-7))}L${X(7)} ${Y(y(7))}`}
+  h+=`<path d="${p}" stroke="#2F7BC4" stroke-width="3" stroke-linecap="round"/>`;
+  g.forEach(([x,y])=>{h+=`<circle cx="${X(x)}" cy="${Y(y)}" r="4" fill="#2F7BC4"/><text x="${X(x)+(x>0?-6:6)}" y="${Y(y)+(y>0?-8:16)}" text-anchor="${x>0?'end':'start'}" font-size="11" font-weight="800" fill="#1D3540">(${prepShow(x)}, ${prepShow(y)})</text>`});
+  return `<svg class="pmini" viewBox="0 0 160 120" role="img" aria-label="A line through ${g.map(q=>'('+q.join(', ')+')').join(' and ')}"><defs><clipPath id="pmc"><rect x="4" y="4" width="152" height="112"/></clipPath></defs><g clip-path="url(#pmc)">${h}</g></svg>`};
+const prepFig={transversal:()=>{const lab=(n,x,y)=>`<text x="${x}" y="${y+5}" text-anchor="middle" font-size="15" font-weight="800" fill="#1D3540">${n}</text>`;
+  const T=[194,45],B=[126,110],o=[[-7,-17],[17,-7],[-17,7],[7,17]];
+  return `<svg class="pfig" viewBox="0 0 320 150" role="img" aria-label="Parallel lines l and m crossed by a transversal. At the top crossing, angles 1 (top left), 2 (top right), 3 (bottom left), 4 (bottom right). At the bottom crossing, angles 5, 6, 7, 8 in the same places.">
+   <path d="M20 45H300M20 110H300" stroke="#1D3540" stroke-width="2.4"/><path d="M90 147L232 9" stroke="#2F7BC4" stroke-width="2.6"/>
+   <text x="306" y="49" font-size="15" font-style="italic" font-weight="800" fill="#1D3540">ℓ</text><text x="304" y="114" font-size="15" font-style="italic" font-weight="800" fill="#1D3540">m</text>
+   ${o.map(([dx,dy],k)=>lab(k+1,T[0]+dx*1.25,T[1]+dy*1.1)).join('')}${o.map(([dx,dy],k)=>lab(k+5,B[0]+dx*1.25,B[1]+dy*1.1)).join('')}</svg>`}};
+const prepSwTxt=c=>typeof c==='string'?c:(c.r||c.t||'');
+const prepSwBody=(c,icon)=>{
+  if(typeof c==='string'){const n=c.length;return `${icon?`<div class="ic p">${ico(icon)}</div>`:''}<div class="pswt ${n>70?'s2':n>34?'s1':''}">${esc(c).replace(/\n/g,'<br>')}</div>`}
+  return `${c.t?`<div class="pswt s1">${esc(c.t).replace(/\n/g,'<br>')}</div>`:''}${c.tbl?`<table class="pswtbl">${c.tbl.map(r=>`<tr>${r.map((v,i)=>i?`<td>${esc(prepShow(v))}</td>`:`<th>${esc(String(v))}</th>`).join('')}</tr>`).join('')}</table>`:''}${c.g?prepMini(c.g):''}`};
+TYPES.swipe=(st,el,ready)=>{
+  let i=0, wrong=0, wait=null; const res=[];
+  el.innerHTML=`<div class="kicker">Swipe to sort</div><h2 class="q">${esc(st.q)}</h2>${st.fig&&prepFig[st.fig]?`<div class="pfigw">${prepFig[st.fig]()}</div>`:''}
+    <div class="deck pdeck ${st.fig?'pshort':''}" id="deck"></div><div class="swcount" id="swc"></div>
+    <div class="swbtns"><button class="btn sea" id="sl">← ${esc(st.left)}</button><button class="btn" id="sr">${esc(st.right)} →</button><p class="swhint">Tip: drag the card, click a button, or use the ← → arrow keys.</p></div>`;
+  const deck=el.querySelector('#deck'), swc=el.querySelector('#swc');
+  const lbl=s=>s?st.right:st.left;
+  function draw(){
+    if(i>=st.items.length){deck.classList.add('swdone');deck.innerHTML=res.map(([n,ok])=>{const it=st.items[n];return `<div class="swrow ${ok?'ok':'no'}"><span>${ok?'':'✗ '}${esc(prepSwTxt(it[0])).replace(/\n/g,' · ')}${it[3]?`<small class="pswhy">${esc(it[3])}</small>`:''}</span><b>${ok?'✓ ':''}${esc(lbl(it[2]))}</b></div>`}).join('')}
+    else deck.innerHTML=st.items.slice(i,i+3).map(([c,icon],k)=>`<div class="card pcard ${k?'back'+k:''}" style="z-index:${5-k}">${prepSwBody(c,icon)}<div class="verdict"></div></div>`).reverse().join('');
+    swc.textContent=i<st.items.length?`${i+1} of ${st.items.length}`:'All sorted! Now press Check.';
+    const top=deck.querySelector('.card:last-child'); if(top&&i<st.items.length)drag(top);
+  }
+  let busy=false;
+  function next(top,side){wait=null;top.style.transform=`translateX(${side?420:-420}px) rotate(${side?20:-20}deg)`;top.style.opacity=0;
+    setTimeout(()=>{i++;busy=false;draw();if(i>=st.items.length){el.querySelector('.swbtns').hidden=true;ready(true)}},260)}
+  function choose(side){
+    if(wait){wait();return}
+    if(busy||i>=st.items.length)return;busy=true;
+    const it=st.items[i], top=deck.querySelector('.card:last-child'), ok=it[2]===side;
+    top.classList.add(ok?'res-good':'res-bad');
+    top.querySelector('.verdict').innerHTML=(ok?`<span style="color:var(--good)">${esc(lbl(side))} ✓</span>`:`${it[3]?`<small class="pswq">${esc(prepSwTxt(it[0])).replace(/\n/g,' · ')}</small>`:''}<span style="color:var(--bad)">Answer: ${esc(lbl(it[2]))}</span>`)+(it[3]&&!ok?`<small class="pswhy">${esc(it[3])}</small><button class="btn pswnext" type="button">Next →</button>`:'');
+    res.push([i,ok]);ok?sfx.good():(sfx.bad(),wrong++);
+    if(ok||!it[3]){setTimeout(()=>next(top,side),ok?650:900);return}
+    top.classList.add('pwait');
+    wait=()=>next(top,it[2]);
+    const nb=top.querySelector('.pswnext');nb.onclick=e=>{e.stopPropagation();if(wait)wait()};nb.onpointerdown=e=>e.stopPropagation();setTimeout(()=>nb.focus({preventScroll:true}),50);
+  }
+  function drag(card){let x0=null,dx=0;
+    card.onpointerdown=e=>{if(busy)return;x0=e.clientX;card.setPointerCapture(e.pointerId);card.style.transition='none'};
+    card.onpointermove=e=>{if(x0===null)return;dx=e.clientX-x0;card.style.transform=`translateX(${dx}px) rotate(${dx/18}deg)`};
+    card.onpointerup=()=>{if(x0===null)return;card.style.transition='';if(Math.abs(dx)>70)choose(dx>0?1:0);else card.style.transform='';x0=null;dx=0};
+    card.onpointercancel=()=>{card.style.transition='';card.style.transform='';x0=null;dx=0};
+  }
+  el.querySelector('#sl').onclick=()=>choose(0);el.querySelector('#sr').onclick=()=>choose(1);
+  const kh=e=>{if(!el.isConnected){document.removeEventListener('keydown',kh);return}if(e.key==='ArrowLeft'){e.preventDefault();choose(0)}else if(e.key==='ArrowRight'){e.preventDefault();choose(1)}};
+  document.addEventListener('keydown',kh);
+  draw();
+  return {auto:1,label:'Check',bindFoot(){document.getElementById('chk').onclick=()=>feedback(wrong===0,wrong?`You missed ${wrong}. ${st.why}`:st.why)}};
 };
 
 /* ============ Confetti ============ */

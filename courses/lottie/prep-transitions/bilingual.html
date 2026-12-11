@@ -571,6 +571,19 @@ canvas.confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:non
 .pnotes{background:#FFF9DB;color:#3D3200;border-radius:14px;padding:10px 14px 8px;margin:10px 0 12px;font-size:.95rem;line-height:1.45;box-shadow:0 2px 0 rgba(0,0,0,.05)}
 .pnotes small{font-weight:800;text-transform:uppercase;letter-spacing:.06em;font-size:.7rem;color:#8A6D00}
 .pnotes ul{margin:4px 0 0;padding-left:18px}.pnotes li{margin:3px 0}
+/* test-level swipe (2026-12-11) */
+.deck.pdeck{height:282px}.card.pcard{height:262px;gap:8px;padding:14px 16px;align-content:center}
+.pswt{font-size:19px;line-height:1.3}.pswt.s1{font-size:17px}.pswt.s2{font-size:15px;line-height:1.35;font-weight:700}
+.pswtbl{border-collapse:collapse;margin:0 auto;font-size:16px;background:#fff}.pswtbl th,.pswtbl td{border:1px solid #D7E2EE;padding:5px 11px;text-align:center}.pswtbl th{background:#EAF2FA;font-style:italic}
+.pmini{width:150px;height:auto;margin:0 auto;display:block;background:#fff;border-radius:10px}
+.pswhy{display:block;font-size:13px;font-weight:700;color:var(--muted);line-height:1.35;margin-top:3px}
+.card.pcard .verdict{display:grid;gap:4px;justify-items:center}.card.pwait{place-items:center}.card.pwait>:not(.verdict){display:none}.card.pwait .verdict{font-size:17px}.card.pwait .pswhy{font-size:15px;color:inherit}
+.pswnext{margin-top:8px;padding:8px 18px;font-size:15px}
+.pfigw{display:flex;justify-content:center;margin:0 0 6px}.pfig{width:min(100%,320px);height:auto;background:#fff;border-radius:14px}
+.swrow small.pswhy{margin-top:2px}
+.pswq{display:block;font-size:13px;font-weight:700;color:var(--muted);margin-bottom:2px}
+.deck.pdeck.pshort{height:184px}.deck.pshort .card.pcard{height:170px;padding:10px 14px}.pfig{max-height:122px}.pshort .pwait .pswhy{font-size:14px}.pshort .pswnext{margin-top:2px;padding:6px 16px}
+.ptext{white-space:pre-line}
 </style>
 
 <div id="app"></div>
@@ -803,26 +816,16 @@ const LESSONS=[
     why:'Ideas first, then choices.'}
  ]},
  {id:'final',title:'Practice set',icon:'trophy',final:1,pass:8,steps:[
-  {t:'mc',q:'“The shop raised its prices. ___, sales dropped.”',opts:['As a result','For instance','Similarly','In contrast'],a:0,
-    why:'Dropping sales followed from higher prices.'},
-  {t:'mc',q:'“Cheetahs are the fastest land animals. ___, they can only sprint for about 30 seconds.”',opts:['However','Therefore','Likewise','For example'],a:0,
-    why:'Fast, but only briefly: a contrast.'},
-  {t:'mc',q:'“Many desert plants store water. ___, the barrel cactus swells after a rain.”',opts:['For instance','However','Instead','Nevertheless'],a:0,
-    why:'The barrel cactus is an example of storing water.'},
-  {t:'fix',s:'Solar panels lower power bills. [For example,] they [cut] pollution, which helps [cities] meet clean air [goals.]',a:0,fix:'Solar panels lower power bills. In addition, they cut pollution, which helps cities meet clean air goals.',
-    why:'Cutting pollution is a second benefit, not an example of lower bills.'},
-  {t:'mc',q:'“First, mix the dry ingredients. ___, add the eggs.”',opts:['Next','However','For instance','Similarly'],a:0,
-    why:'Time order: next.'},
-  {t:'mc',q:'“Octopuses can open jars. ___, some have escaped from tanks by squeezing through tiny gaps.”',opts:['Moreover','However','Instead','In contrast'],a:0,
-    why:'Another clever skill: adding on.'},
-  {t:'mc',q:'“The test was hard. ___, most students passed.”',opts:['Still','Thus','For example','Similarly'],a:0,
-    why:'Hard test, yet most passed: contrast. “Still” works.'},
-  {t:'mc',q:'“Plants need sunlight to make food. ___, a plant kept in a dark closet will slowly die.”',opts:['Thus','However','For instance, also','Meanwhile'],a:0,
-    why:'The dying plant follows from the need for sunlight.'},
-  {t:'mc',q:'“Some people learn best by reading. ___, others learn best by doing.”',opts:['By contrast','Therefore','For example','As a result'],a:0,
-    why:'Two different groups being compared: a contrast.'},
-  {t:'mc',q:'“Salt lowers the freezing point of water. ___, cities spread salt on icy roads.”',opts:['For this reason','By contrast','Nevertheless','Similarly'],a:0,
-    why:'Cities use salt because of what it does: cause and effect.'}
+  {"t": "mc", "text": "Most bats find food using echolocation. The Egyptian fruit bat, ___ relies mainly on its eyesight and sense of smell.", "q": "Which choice completes the text with the most logical transition?", "opts": ["however,", "for example,", "therefore,", "similarly,"], "a": 0, "why": "The fruit bat does the opposite of “most bats”: contrast."},
+  {"t": "mc", "text": "Some fungi can break down plastic in the lab. ___ researchers caution that the process is far too slow to make a dent in the world’s plastic waste.", "q": "Which choice completes the text with the most logical transition?", "opts": ["Still,", "Consequently,", "Likewise,", "For instance,"], "a": 0, "why": "Good news, then a limit on it: “Still” sets up the caution."},
+  {"t": "mc", "text": "Sea otters eat sea urchins, which feed on kelp. ___ where otters have returned, kelp forests often grow back.", "q": "Which choice completes the text with the most logical transition?", "opts": ["As a result,", "However,", "In comparison,", "Nevertheless,"], "a": 0, "why": "Otters eat urchins, urchins eat kelp, so where otters return, kelp grows back: cause and effect."},
+  {"t": "mc", "text": "Historians have found no written laws from the ancient city. ___ its streets were laid out in a careful grid, which suggests the city had strong planning rules.", "q": "Which choice completes the text with the most logical transition?", "opts": ["Even so,", "Thus,", "Similarly,", "In other words,"], "a": 0, "why": "No written laws, yet signs of strong planning rules: a surprising contrast."},
+  {"t": "mc", "text": "Some desert plants store water in thick stems. ___ a saguaro cactus can swell to hold hundreds of liters after a single storm.", "q": "Which choice completes the text with the most logical transition?", "opts": ["For instance,", "In contrast,", "Nonetheless,", "Instead,"], "a": 0, "why": "The saguaro is an example of a plant that stores water."},
+  {"t": "mc", "text": "The first version of the app crashed often. The second version, ___ ran smoothly on almost every phone.", "q": "Which choice completes the text with the most logical transition?", "opts": ["by contrast,", "for example,", "in addition,", "as a result,"], "a": 0, "why": "The first version crashed and the second ran smoothly: contrast."},
+  {"t": "mc", "text": "Poet Ana Reyes rarely gave interviews about her work. ___ she wrote hundreds of letters explaining her ideas to friends.", "q": "Which choice completes the text with the most logical transition?", "opts": ["Instead,", "Therefore,", "Similarly,", "For example,"], "a": 0, "why": "She didn’t give interviews. In place of that, she wrote letters: “Instead.”"},
+  {"t": "mc", "text": "The bridge was built in 1950 to carry cars. ___ it carries only bikes and walkers; the city closed it to traffic in 2015.", "q": "Which choice completes the text with the most logical transition?", "opts": ["Today, however,", "Accordingly,", "Likewise,", "For this reason,"], "a": 0, "why": "Built for cars, but now only for bikes and walkers: a change over time and a contrast."},
+  {"t": "mc", "text": "Octopuses have about 500 million neurons. ___ two-thirds of those neurons are in their arms rather than their brains.", "q": "Which choice completes the text with the most logical transition?", "opts": ["Surprisingly,", "Therefore,", "Similarly,", "In conclusion,"], "a": 0, "why": "Most of the neurons are in the arms, not the brain. That’s an unexpected fact, not a result or a summary."},
+  {"t": "mc", "text": "Many astronomers expected the comet to break apart as it passed the Sun. ___ it survived the pass and later grew a second tail.", "q": "Which choice completes the text with the most logical transition?", "opts": ["Instead,", "Thus,", "Moreover,", "For example,"], "a": 0, "why": "They expected it to break apart. It did the opposite: “Instead.”"}
  ]}
 ];
 
@@ -2143,6 +2146,73 @@ TYPES.fix=(st,el,ready)=>{
   return {check(){const ok=k===st.a;bs.forEach(x=>{x.disabled=true;const f=+x.dataset.f;
       if(f===st.a)x.classList.add('right');else if(f===k)x.classList.add('wrong')});k=null;
     return {ok,why:(st.fix?'<b>'+esc(st.fix)+'</b> ':'')+st.why}}};
+};
+/* ============ Test-level swipe to sort (2026-12-11) ============
+   Replaces the shared swipe for test prep only. Same ids (#sl, #sr, #deck), same recap when done.
+   item: [content, icon, side, why]   icon '' = no icon (more room, and the icon never gives the answer away)
+   content: 'text' ('\n' = new line)  or  {t:'caption', tbl:[['x',0,1,2],['y',5,3,1]], g:[[x1,y1],[x2,y2]], r:'recap label'}
+            tbl = a small table of values, g = a small graph of the line through two points (points labeled).
+   why  : one-line reason, shown on the card after each answer and in the recap.
+   st.fig = 'transversal' shows a numbered figure (parallel lines l and m cut by a transversal) above the cards.
+   A wrong answer waits for "Next" so the reason can be read. */
+const prepMini=g=>{const S=11,X=v=>80+v*S,Y=v=>60-v*S;let h='';
+  for(let i=-7;i<=7;i++)h+=`<path d="M${X(i)} 4V116" stroke="#E3EBF3" stroke-width="1"/>`;
+  for(let j=-5;j<=5;j++)h+=`<path d="M4 ${Y(j)}H156" stroke="#E3EBF3" stroke-width="1"/>`;
+  h+=`<path d="M4 60H156M80 4V116" stroke="#8FA3B5" stroke-width="1.6"/>`;
+  const [[a,b],[c,d]]=g;let p;
+  if(a===c)p=`M${X(a)} 4V116`;else{const m=(d-b)/(c-a),y=x=>b+m*(x-a);p=`M${X(-7)} ${Y(y(-7))}L${X(7)} ${Y(y(7))}`}
+  h+=`<path d="${p}" stroke="#2F7BC4" stroke-width="3" stroke-linecap="round"/>`;
+  g.forEach(([x,y])=>{h+=`<circle cx="${X(x)}" cy="${Y(y)}" r="4" fill="#2F7BC4"/><text x="${X(x)+(x>0?-6:6)}" y="${Y(y)+(y>0?-8:16)}" text-anchor="${x>0?'end':'start'}" font-size="11" font-weight="800" fill="#1D3540">(${prepShow(x)}, ${prepShow(y)})</text>`});
+  return `<svg class="pmini" viewBox="0 0 160 120" role="img" aria-label="A line through ${g.map(q=>'('+q.join(', ')+')').join(' and ')}"><defs><clipPath id="pmc"><rect x="4" y="4" width="152" height="112"/></clipPath></defs><g clip-path="url(#pmc)">${h}</g></svg>`};
+const prepFig={transversal:()=>{const lab=(n,x,y)=>`<text x="${x}" y="${y+5}" text-anchor="middle" font-size="15" font-weight="800" fill="#1D3540">${n}</text>`;
+  const T=[194,45],B=[126,110],o=[[-7,-17],[17,-7],[-17,7],[7,17]];
+  return `<svg class="pfig" viewBox="0 0 320 150" role="img" aria-label="Parallel lines l and m crossed by a transversal. At the top crossing, angles 1 (top left), 2 (top right), 3 (bottom left), 4 (bottom right). At the bottom crossing, angles 5, 6, 7, 8 in the same places.">
+   <path d="M20 45H300M20 110H300" stroke="#1D3540" stroke-width="2.4"/><path d="M90 147L232 9" stroke="#2F7BC4" stroke-width="2.6"/>
+   <text x="306" y="49" font-size="15" font-style="italic" font-weight="800" fill="#1D3540">ℓ</text><text x="304" y="114" font-size="15" font-style="italic" font-weight="800" fill="#1D3540">m</text>
+   ${o.map(([dx,dy],k)=>lab(k+1,T[0]+dx*1.25,T[1]+dy*1.1)).join('')}${o.map(([dx,dy],k)=>lab(k+5,B[0]+dx*1.25,B[1]+dy*1.1)).join('')}</svg>`}};
+const prepSwTxt=c=>typeof c==='string'?c:(c.r||c.t||'');
+const prepSwBody=(c,icon)=>{
+  if(typeof c==='string'){const n=c.length;return `${icon?`<div class="ic p">${ico(icon)}</div>`:''}<div class="pswt ${n>70?'s2':n>34?'s1':''}">${esc(c).replace(/\n/g,'<br>')}</div>`}
+  return `${c.t?`<div class="pswt s1">${esc(c.t).replace(/\n/g,'<br>')}</div>`:''}${c.tbl?`<table class="pswtbl">${c.tbl.map(r=>`<tr>${r.map((v,i)=>i?`<td>${esc(prepShow(v))}</td>`:`<th>${esc(String(v))}</th>`).join('')}</tr>`).join('')}</table>`:''}${c.g?prepMini(c.g):''}`};
+TYPES.swipe=(st,el,ready)=>{
+  let i=0, wrong=0, wait=null; const res=[];
+  el.innerHTML=`<div class="kicker">Swipe to sort</div><h2 class="q">${esc(st.q)}</h2>${st.fig&&prepFig[st.fig]?`<div class="pfigw">${prepFig[st.fig]()}</div>`:''}
+    <div class="deck pdeck ${st.fig?'pshort':''}" id="deck"></div><div class="swcount" id="swc"></div>
+    <div class="swbtns"><button class="btn sea" id="sl">← ${esc(st.left)}</button><button class="btn" id="sr">${esc(st.right)} →</button><p class="swhint">Tip: drag the card, click a button, or use the ← → arrow keys.</p></div>`;
+  const deck=el.querySelector('#deck'), swc=el.querySelector('#swc');
+  const lbl=s=>s?st.right:st.left;
+  function draw(){
+    if(i>=st.items.length){deck.classList.add('swdone');deck.innerHTML=res.map(([n,ok])=>{const it=st.items[n];return `<div class="swrow ${ok?'ok':'no'}"><span>${ok?'':'✗ '}${esc(prepSwTxt(it[0])).replace(/\n/g,' · ')}${it[3]?`<small class="pswhy">${esc(it[3])}</small>`:''}</span><b>${ok?'✓ ':''}${esc(lbl(it[2]))}</b></div>`}).join('')}
+    else deck.innerHTML=st.items.slice(i,i+3).map(([c,icon],k)=>`<div class="card pcard ${k?'back'+k:''}" style="z-index:${5-k}">${prepSwBody(c,icon)}<div class="verdict"></div></div>`).reverse().join('');
+    swc.textContent=i<st.items.length?`${i+1} of ${st.items.length}`:'All sorted! Now press Check.';
+    const top=deck.querySelector('.card:last-child'); if(top&&i<st.items.length)drag(top);
+  }
+  let busy=false;
+  function next(top,side){wait=null;top.style.transform=`translateX(${side?420:-420}px) rotate(${side?20:-20}deg)`;top.style.opacity=0;
+    setTimeout(()=>{i++;busy=false;draw();if(i>=st.items.length){el.querySelector('.swbtns').hidden=true;ready(true)}},260)}
+  function choose(side){
+    if(wait){wait();return}
+    if(busy||i>=st.items.length)return;busy=true;
+    const it=st.items[i], top=deck.querySelector('.card:last-child'), ok=it[2]===side;
+    top.classList.add(ok?'res-good':'res-bad');
+    top.querySelector('.verdict').innerHTML=(ok?`<span style="color:var(--good)">${esc(lbl(side))} ✓</span>`:`${it[3]?`<small class="pswq">${esc(prepSwTxt(it[0])).replace(/\n/g,' · ')}</small>`:''}<span style="color:var(--bad)">Answer: ${esc(lbl(it[2]))}</span>`)+(it[3]&&!ok?`<small class="pswhy">${esc(it[3])}</small><button class="btn pswnext" type="button">Next →</button>`:'');
+    res.push([i,ok]);ok?sfx.good():(sfx.bad(),wrong++);
+    if(ok||!it[3]){setTimeout(()=>next(top,side),ok?650:900);return}
+    top.classList.add('pwait');
+    wait=()=>next(top,it[2]);
+    const nb=top.querySelector('.pswnext');nb.onclick=e=>{e.stopPropagation();if(wait)wait()};nb.onpointerdown=e=>e.stopPropagation();setTimeout(()=>nb.focus({preventScroll:true}),50);
+  }
+  function drag(card){let x0=null,dx=0;
+    card.onpointerdown=e=>{if(busy)return;x0=e.clientX;card.setPointerCapture(e.pointerId);card.style.transition='none'};
+    card.onpointermove=e=>{if(x0===null)return;dx=e.clientX-x0;card.style.transform=`translateX(${dx}px) rotate(${dx/18}deg)`};
+    card.onpointerup=()=>{if(x0===null)return;card.style.transition='';if(Math.abs(dx)>70)choose(dx>0?1:0);else card.style.transform='';x0=null;dx=0};
+    card.onpointercancel=()=>{card.style.transition='';card.style.transform='';x0=null;dx=0};
+  }
+  el.querySelector('#sl').onclick=()=>choose(0);el.querySelector('#sr').onclick=()=>choose(1);
+  const kh=e=>{if(!el.isConnected){document.removeEventListener('keydown',kh);return}if(e.key==='ArrowLeft'){e.preventDefault();choose(0)}else if(e.key==='ArrowRight'){e.preventDefault();choose(1)}};
+  document.addEventListener('keydown',kh);
+  draw();
+  return {auto:1,label:'Check',bindFoot(){document.getElementById('chk').onclick=()=>feedback(wrong===0,wrong?`You missed ${wrong}. ${st.why}`:st.why)}};
 };
 
 /* ============ Confetti ============ */
