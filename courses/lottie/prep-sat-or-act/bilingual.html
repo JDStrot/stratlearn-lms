@@ -3318,17 +3318,119 @@ html.study.chalk .kicker{color:#F6D776}
 html.study .chalktag{display:inline-block;font-family:var(--display,Fredoka),sans-serif;font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#F6D776;border:2px dashed rgba(246,215,118,.6);border-radius:10px;padding:3px 10px;margin-bottom:8px}
 html.study .unit{background:linear-gradient(135deg,#1C9C9A,#137F7E)}
 
-/* Welcome hero and course card picture */
-.studyhero{width:100%;aspect-ratio:16/10;margin:0 0 14px;border-radius:14px;background:#8A5A35;padding:10px;box-shadow:0 14px 26px -18px rgba(30,40,20,.6)}
-.sb-board{position:relative;width:100%;height:100%;border-radius:6px;overflow:hidden;background:#2B4537;background-image:radial-gradient(ellipse at 25% 20%,rgba(255,255,255,.09),transparent 55%),radial-gradient(ellipse at 75% 80%,rgba(255,255,255,.06),transparent 50%)}
-.sb-d{position:absolute;left:6%;font-family:Caveat,'Comic Sans MS',cursive;font-weight:700;color:#F4F1E6;font-size:clamp(17px,5.4vw,30px);line-height:1;white-space:nowrap;text-shadow:0 0 1px rgba(255,255,255,.5);opacity:.95;transform-origin:left center;max-width:62%;overflow:visible}
-.sb-d0{top:12%;color:#F6D776}.sb-d1{top:38%}.sb-d2{top:63%;color:#BFE6F2}
-.sb-graph{position:absolute;right:5%;top:8%;width:22%;fill:none;stroke:rgba(244,241,230,.55);stroke-width:3;stroke-linecap:round}
-.sb-lottie{position:absolute;right:2%;bottom:9%;width:36%!important}
-.sb-tray{position:absolute;left:0;right:0;bottom:0;height:7%;background:#6E4527}
-.sb-tray i{position:absolute;left:18%;top:-30%;width:9%;height:60%;background:#F4F1E6;border-radius:3px}
+/* Welcome hero and course card picture: one study surface per course (sc-<scene>, see study.js) */
+.studyhero{position:relative;width:100%;aspect-ratio:16/10;margin:0 0 14px;border-radius:14px;padding:10px;box-sizing:border-box;container-type:inline-size;overflow:hidden;box-shadow:0 14px 26px -18px rgba(30,40,20,.6)}
+.sb-board{position:relative;width:100%;height:100%;border-radius:6px;overflow:hidden}
+.sb-d{position:absolute;left:6%;font-family:Caveat,'Comic Sans MS',cursive;font-weight:700;font-size:7.4cqw;line-height:1;white-space:nowrap;transform-origin:left center}
+.sb-d0{top:12%}.sb-d1{top:38%}.sb-d2{top:63%}
+.sb-graph{position:absolute;right:5%;top:8%;width:22%;fill:none;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.sb-lottie{position:absolute;right:2%;bottom:7%;width:36%!important;z-index:5}
+/* chalkboard */
+.sc-chalk{background:#8A5A35}
+.sc-chalk .sb-board{background:#2B4537;background-image:radial-gradient(ellipse at 25% 20%,rgba(255,255,255,.09),transparent 55%),radial-gradient(ellipse at 75% 80%,rgba(255,255,255,.06),transparent 50%)}
+.sc-chalk .sb-d{color:#F4F1E6;text-shadow:0 0 1px rgba(255,255,255,.5);opacity:.95}.sc-chalk .sb-d0{color:#F6D776}.sc-chalk .sb-d2{color:#BFE6F2}
+.sc-chalk .sb-graph{stroke:rgba(244,241,230,.6)}.sc-chalk .sb-lottie{bottom:9%}
+.sc-chalk .sb-tray{position:absolute;left:0;right:0;bottom:0;height:7%;background:#6E4527}
+.sc-chalk .sb-tray i{position:absolute;left:18%;top:-30%;width:9%;height:60%;background:#F4F1E6;border-radius:3px}
+/* whiteboard */
+.sc-white{background:linear-gradient(160deg,#E4E8EE,#AEB7C2 55%,#CBD2DA);padding:9px}
+.sc-white .sb-board{background:#FDFEFF;background-image:linear-gradient(118deg,transparent 30%,rgba(205,220,235,.35) 31%,rgba(205,220,235,.35) 38%,transparent 39%),radial-gradient(ellipse at 30% 80%,rgba(140,155,175,.10),transparent 40%);box-shadow:inset 0 0 0 1px #C6CED8}
+.sc-white .sb-d{font-family:'Comic Sans MS',Caveat,cursive;font-family:Caveat,cursive;color:#1F5FBF}.sc-white .sb-d1{color:#D23B3B}.sc-white .sb-d2{color:#1E8A4C}
+.sc-white .sb-graph{stroke:#30343B}.sc-white .sb-graph .sb-ax{stroke:#8A929C}
+.sc-white .sb-tray{position:absolute;left:0;right:0;bottom:0;height:6%;background:linear-gradient(#C5CCD5,#9AA4B0)}
+.sc-white .sb-tray i{position:absolute;bottom:55%;width:11%;height:70%;border-radius:2px 5px 5px 2px;background:linear-gradient(90deg,#EDEFF2 70%,#1F5FBF 70%)}
+.sc-white .sb-tray i:nth-child(1){left:8%}.sc-white .sb-tray i:nth-child(2){left:21%;background:linear-gradient(90deg,#EDEFF2 70%,#D23B3B 70%)}.sc-white .sb-tray i:nth-child(3){left:34%;background:linear-gradient(90deg,#EDEFF2 70%,#1E8A4C 70%)}
+.sc-white .sb-tray b{position:absolute;left:47%;bottom:55%;width:13%;height:90%;border-radius:3px;background:linear-gradient(#3A4A6B 45%,#E9E2D0 45%)}
+/* blueprint */
+.sc-blueprint{background:#16386A}
+.sc-blueprint .sb-board{background-color:#1F4E8C;background-image:linear-gradient(rgba(255,255,255,.10) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.10) 1px,transparent 1px),linear-gradient(rgba(255,255,255,.18) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.18) 1px,transparent 1px);background-size:5cqw 5cqw,5cqw 5cqw,25cqw 25cqw,25cqw 25cqw}
+.sc-blueprint .sb-d{font-family:'Courier New',ui-monospace,monospace;font-weight:700;font-size:5.6cqw;color:#F2F7FF;letter-spacing:-.02em;transform:none!important}
+.sc-blueprint .sb-graph{stroke:#FFFFFF;width:25%}.sc-blueprint .sb-graph .sb-ax{stroke:rgba(255,255,255,.5)}
+.sc-blueprint .tp{position:absolute;width:12%;height:5%;background:rgba(246,226,170,.85)}.sc-blueprint .tp1{left:-3%;top:3%;transform:rotate(-35deg)}.sc-blueprint .tp2{right:-3%;top:3%;transform:rotate(35deg)}
+/* graph paper on a clipboard */
+.sc-graph{background:#B98352;background-image:linear-gradient(135deg,rgba(255,255,255,.12),transparent 60%);padding:14px 10px 10px}
+.sc-graph .sb-board{overflow:visible}
+.sc-graph .sb-paper{position:absolute;inset:4% 2% 0 2%;background-color:#F3FAEF;background-image:linear-gradient(#BFE0B6 1px,transparent 1px),linear-gradient(90deg,#BFE0B6 1px,transparent 1px),linear-gradient(#93C788 1px,transparent 1px),linear-gradient(90deg,#93C788 1px,transparent 1px);background-size:4cqw 4cqw,4cqw 4cqw,20cqw 20cqw,20cqw 20cqw;box-shadow:0 3px 6px rgba(60,40,20,.35)}
+.sc-graph .sb-d{color:#3F4448;font-family:Caveat,cursive}.sc-graph .sb-d0{color:#C0392B}
+.sc-graph .sb-graph{stroke:#C0392B}.sc-graph .sb-graph .sb-ax{stroke:#4A5056}
+.sc-graph .sb-clip{position:absolute;left:36%;top:-9%;width:28%;height:12%;border-radius:6px 6px 3px 3px;background:linear-gradient(#E7EBEF,#9DA6AF);box-shadow:0 2px 3px rgba(0,0,0,.3)}
+/* spiral notebook on a desk */
+.sc-notebook{background:#E3CBA6;background-image:repeating-linear-gradient(90deg,rgba(150,105,60,.08) 0 3px,transparent 3px 22px)}
+.sc-notebook .sb-board{overflow:visible}
+.sc-notebook .sb-paper{position:absolute;left:3%;right:12%;top:7%;bottom:2%;transform:rotate(-1.5deg);background-color:#FFFEF8;background-image:linear-gradient(90deg,transparent 9%,#F2A7AE 9%,#F2A7AE calc(9% + 2px),transparent calc(9% + 2px)),repeating-linear-gradient(transparent 0 calc(8cqw - 1px),#CFE0F2 calc(8cqw - 1px) 8cqw);background-position:0 0,0 4cqw;border-radius:3px;box-shadow:0 6px 12px -6px rgba(80,50,20,.5)}
+.sc-notebook .sb-paper .sb-d{left:13%;color:#2A4FA8}.sc-notebook .sb-paper .sb-d1{color:#555B63}
+.sc-notebook .sb-paper .sb-graph{stroke:#2A4FA8;right:16%;top:12%;width:20%}
+.sc-notebook .sb-rings{position:absolute;left:8%;right:20%;top:2%;display:flex;justify-content:space-between;transform:rotate(-1.5deg)}
+.sc-notebook .sb-rings i{width:2.6%;height:5cqw;border:.8cqw solid #9AA3AD;border-radius:40%;box-sizing:border-box}
+.sc-notebook .sb-pencil{position:absolute;left:28%;bottom:3%;width:44%;height:4cqw;transform:rotate(-8deg);border-radius:1cqw;background:linear-gradient(90deg,#F2A7AE 0 9%,#C9CED3 9% 14%,#F7C948 14% 86%,#F0D9B5 86%);clip-path:polygon(0 0,86% 0,100% 50%,86% 100%,0 100%);z-index:4}
+/* sticky notes on a cork board */
+.sc-sticky{background:#8A5A35}
+.sc-sticky .sb-board{background-color:#C99A62;background-image:radial-gradient(rgba(110,70,30,.35) 1px,transparent 1.5px),radial-gradient(rgba(255,240,210,.3) 1px,transparent 1.5px);background-size:9px 9px,13px 13px;background-position:0 0,5px 7px}
+.sb-note{position:absolute;width:30%;height:38%;padding:5% 3% 0;box-sizing:border-box;box-shadow:0 5px 8px -4px rgba(60,35,10,.55);display:flex;align-items:center;justify-content:center;text-align:center}
+.sb-note span{font-family:Caveat,cursive;font-weight:700;font-size:5.6cqw;line-height:1.05;color:#2E3238}
+.sb-note u{position:absolute;left:46%;top:5%;width:3cqw;height:3cqw;border-radius:50%;background:radial-gradient(circle at 35% 35%,#FF8A8A,#C62828);box-shadow:0 2px 2px rgba(0,0,0,.35)}
+.sb-note.n0{left:4%;top:7%;background:#FFE680;transform:rotate(-4deg)}.sb-note.n1{left:36%;top:5%;background:#FFB8CC;transform:rotate(3deg)}
+.sb-note.n2{left:6%;top:52%;background:#A8DCF5;transform:rotate(2deg)}.sb-note.n3{left:37%;top:53%;width:22%;background:#B8E6A8;transform:rotate(-3deg)}
+.sb-note.n1 u{background:radial-gradient(circle at 35% 35%,#8FB8FF,#1F5FBF)}.sb-note.n2 u{background:radial-gradient(circle at 35% 35%,#FFE08A,#D99A00)}
+.sb-note .sb-graph{position:static;width:70%;stroke:#2E3238}.sb-note .sb-graph .sb-ax{stroke:#6F767E}
+.sc-sticky .sb-lottie{right:1%}
+/* flash cards on a desk */
+.sc-cards{background:#9FC9C4;background-image:radial-gradient(ellipse at 30% 20%,rgba(255,255,255,.35),transparent 60%)}
+.sc-cards .sb-board{overflow:visible}
+.sb-card{position:absolute;width:42%;height:30%;background-color:#FFFFFF;background-image:linear-gradient(transparent 22%,#E57373 22%,#E57373 calc(22% + 1.5px),transparent calc(22% + 1.5px)),repeating-linear-gradient(transparent 0 calc(5cqw - 1px),#CFE0F2 calc(5cqw - 1px) 5cqw);background-position:0 0,0 1cqw;border-radius:4px;box-shadow:0 6px 10px -5px rgba(20,60,60,.5);display:flex;align-items:center;justify-content:center;text-align:center;padding:5% 3% 0;box-sizing:border-box}
+.sb-card span{font-family:Caveat,cursive;font-weight:700;font-size:6cqw;line-height:1;color:#22324A;white-space:nowrap}
+.sb-card.c0{left:2%;top:4%;transform:rotate(-5deg)}.sb-card.c1{left:22%;top:36%;transform:rotate(4deg)}.sb-card.c2{left:0%;top:66%;transform:rotate(-2deg)}
+.sb-card.c0 span{color:#C0392B}.sb-card.c2 span{color:#1F5FBF}
+.sb-card.c3{left:47%;top:2%;width:20%;height:30%;transform:rotate(7deg);padding:3%}.sb-card .sb-graph{position:static;width:80%;stroke:#22324A}.sb-card .sb-graph .sb-ax{stroke:#8A96A6}
+/* laptop on a desk */
+.sc-laptop{background:linear-gradient(#F6E9D8 0 78%,#C99A6B 78%)}
+.sc-laptop .sb-board{overflow:visible}
+.sb-lap{position:absolute;left:2%;top:0;width:66%;height:80%;background:#2A2F3A;border-radius:3cqw 3cqw 0 0;padding:2.2cqw;box-sizing:border-box}
+.sb-lap .sb-scr{position:relative;width:100%;height:100%;background:#1C2230;border-radius:1cqw;overflow:hidden}
+.sb-bar{height:13%;background:#2C3446;display:flex;align-items:center;gap:1.2cqw;padding:0 2cqw}
+.sb-bar i{width:1.8cqw;height:1.8cqw;border-radius:50%;background:#FF5F57}.sb-bar i:nth-child(2){background:#FEBC2E}.sb-bar i:nth-child(3){background:#28C840}
+.sb-bar em{margin-left:2cqw;font:600 2.6cqw/1 ui-monospace,Menlo,Consolas,monospace;color:#9AA6BF;font-style:normal;background:#1C2230;padding:1cqw 2cqw;border-radius:1cqw 1cqw 0 0;align-self:flex-end}
+.sb-code{padding:2.5cqw 2cqw}.sb-code p{text-align:left;margin:0 0 2.6cqw;font:700 3.9cqw/1.1 ui-monospace,Menlo,Consolas,'Courier New',monospace;color:#E6EDF7;white-space:nowrap}
+.sb-code b{display:inline-block;width:4cqw;color:#5A6680;font-weight:400}.sb-code .k0{color:#FFD479}.sb-code .k1{color:#7FD1FF}.sb-code .k2{color:#B5E48C}
+.sb-lap .sb-graph{top:auto;bottom:6%;right:5%;width:20%;stroke:#FF8FB1}.sb-lap .sb-graph .sb-ax{stroke:#5A6680}
+.sb-base{position:absolute;left:-2%;top:80%;width:74%;height:5%;background:linear-gradient(#D5DAE1,#A3ABB6);border-radius:0 0 2cqw 2cqw}
+.sc-laptop .sb-lottie{bottom:4%;right:1%}
+/* tablet with a stylus */
+.sc-tablet{background:linear-gradient(150deg,#DCD6F7,#BFE3F0)}
+.sc-tablet .sb-board{overflow:visible}
+.sb-tab{position:absolute;left:1%;top:1%;width:70%;height:96%;background:#1E2128;border-radius:4cqw;padding:2.4cqw;box-sizing:border-box;box-shadow:0 8px 14px -8px rgba(40,40,90,.6)}
+.sb-tab .sb-scr{position:relative;width:100%;height:100%;border-radius:2cqw;overflow:hidden;background-color:#FFFFFF;background-image:radial-gradient(#D5DCE6 1px,transparent 1.3px);background-size:3.4cqw 3.4cqw}
+.sb-tools{position:absolute;right:3%;top:5%;display:flex;gap:1.4cqw}.sb-tools i{width:2.6cqw;height:2.6cqw;border-radius:50%;background:#2E3238}
+.sb-tools i:nth-child(2){background:#7C4DFF}.sb-tools i:nth-child(3){background:#00A88F}.sb-tools i:nth-child(4){background:#FF6F61}
+.sb-tab .sb-d{top:auto;left:6%;color:#2E3238;font-size:6.8cqw}.sb-tab .sb-d0{top:16%;color:#7C4DFF}.sb-tab .sb-d1{top:42%}.sb-tab .sb-d2{top:68%;color:#00A88F}
+.sb-tab .sb-graph{top:auto;bottom:8%;right:5%;width:22%;stroke:#FF6F61}.sb-tab .sb-graph .sb-ax{stroke:#A3ABB6}
+.sb-pen{position:absolute;left:73%;top:6%;width:2.6cqw;height:60%;background:linear-gradient(#F4F5F7 0 88%,#9AA3AD 88%);border-radius:2cqw 2cqw 50% 50%;transform:rotate(12deg)}
+/* graphing calculator + scratch paper */
+.sc-calc{background:#7FB8B0;background-image:linear-gradient(135deg,rgba(255,255,255,.25),transparent 60%)}
+.sc-calc .sb-board{overflow:visible}
+.sb-calc{position:absolute;left:3%;top:-2%;width:40%;height:104%;background:linear-gradient(90deg,#2C3E5C,#22324A);border-radius:3cqw 3cqw 5cqw 5cqw;padding:3cqw 2.6cqw;box-sizing:border-box;box-shadow:0 8px 14px -8px rgba(10,30,40,.7);z-index:3}
+.sb-lcd{position:relative;height:48%;background:#C9D6B4;border-radius:1.2cqw;box-shadow:inset 0 0 0 .8cqw #8E9C78;padding:2.4cqw 2.2cqw;box-sizing:border-box;overflow:hidden}
+.sb-lcd p{text-align:left;margin:0 0 2.4cqw;font:700 2.9cqw/1.1 ui-monospace,Menlo,Consolas,'Courier New',monospace;color:#26301A;white-space:nowrap}
+.sb-lcd .sb-graph{top:auto;bottom:6%;right:6%;width:32%;stroke:#26301A;stroke-width:5}.sb-lcd .sb-graph .sb-ax{stroke:#56634A}
+.sb-keys{display:grid;grid-template-columns:repeat(5,1fr);gap:1.4cqw;margin-top:3cqw}
+.sb-keys i{height:3.4cqw;border-radius:1cqw;background:#3E5577}.sb-keys i:nth-child(-n+5){background:#5B7BAA}.sb-keys i:nth-child(5n){background:#4FB3A9}
+.sb-scrap{position:absolute;left:36%;top:6%;width:38%;height:80%;background:#FFFEF8;transform:rotate(4deg);box-shadow:0 5px 10px -6px rgba(10,30,40,.6);background-image:repeating-linear-gradient(transparent 0 calc(6cqw - 1px),#D9E6F2 calc(6cqw - 1px) 6cqw)}
+.sb-scrap .sb-graph{left:24%;right:auto;top:10%;width:46%;stroke:#C0392B}.sb-scrap .sb-graph .sb-ax{stroke:#6F767E}
+/* open textbook */
+.sc-book{background:#C7DDEB;background-image:radial-gradient(ellipse at 50% 120%,rgba(60,90,120,.25),transparent 60%)}
+.sc-book .sb-board{overflow:visible}
+.sb-book{position:absolute;left:0;top:2%;width:72%;height:92%;display:flex;filter:drop-shadow(0 6px 8px rgba(30,50,80,.35))}
+.sb-book .pg{position:relative;flex:1;background:#FFFDF6}
+.sb-book .l{border-radius:2cqw 0 0 2cqw;background:linear-gradient(90deg,#FFFDF6 85%,#E9E2D2)}.sb-book .r{border-radius:0 2cqw 2cqw 0;background:linear-gradient(270deg,#FFFDF6 85%,#E9E2D2)}
+.sb-book h6{margin:0;position:absolute;left:10%;top:7%;width:55%;height:4%;background:#1C9C9A;border-radius:1cqw}
+.sb-book .l .sb-d{left:10%;font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:3.3cqw;color:#2E3238;transform:none!important}
+.sb-book .l .sb-d0{top:22%}.sb-book .l .sb-d1{top:48%;color:#1C7A78}.sb-book .l .sb-d2{top:74%}
+.sb-book .r .sb-graph{left:14%;right:auto;top:20%;width:46%;stroke:#1C7A78}.sb-book .r .sb-graph .sb-ax{stroke:#A3ABB6}
+.sb-book .r p{margin:0;position:absolute;left:12%;height:2.4%;background:#DAD4C6;border-radius:1cqw;width:72%}.sb-book .r p:nth-of-type(1){top:72%}.sb-book .r p:nth-of-type(2){top:80%}.sb-book .r p:nth-of-type(3){top:88%;width:50%}
+.sb-rib{position:absolute;right:20%;top:-2%;width:4%;height:22%;background:#E05A5A;clip-path:polygon(0 0,100% 0,100% 100%,50% 82%,0 100%)}
 </style>
 <script id="study-js">
+window.STUDY_SCENE={"s": "laptop", "fig": "clock", "ax": "axo-hello"};
 /* Study mode for SAT and ACT prep (2026-12-05). Runs after lake.js. The lake water scene is hidden by study.css;
    these classes pick the paper: graph paper (map, welcome), notebook (lessons), chalkboard (practice set). */
 (function(){
@@ -3343,16 +3445,53 @@ html.study .unit{background:linear-gradient(135deg,#1C9C9A,#137F7E)}
     if(P&&P.L&&P.L.final&&P.queue.length){const s=document.getElementById('stage');s&&s.insertAdjacentHTML('afterbegin',`<div class="chalktag">Practice set · question ${P.doneN+1} of ${P.total}</div>`)}};
   const fl=finishLesson;finishLesson=function(){R.classList.remove('lesson','chalk');R.classList.toggle('deep',dark());fl()};
   const rm=renderMap;renderMap=function(){R.classList.remove('lesson','chalk');R.classList.toggle('deep',dark());rm()};
-  /* Welcome hero: Lottie at a chalkboard with the course's key formulas (LAKE.doodles). It is also the course card
-     picture: the LMS repo's scripts/make-course-art.mjs screenshots .th-hero. */
-  const rot=[-3,2,-1.5];
-  const hero=()=>`<div class="th-hero studyhero" aria-hidden="true"><div class="sb-board">
-      ${(LAKE.doodles||[]).map((d,i)=>`<span class="sb-d sb-d${i}" style="transform:rotate(${rot[i%3]}deg)">${esc(d)}</span>`).join('')}
-      <svg class="sb-graph" viewBox="0 0 100 100"><path d="M10 90H95M10 90V5" /><path d="M14 20C35 95 60 95 88 18" /></svg>
-      <div class="sb-lottie lottie">${lottie('hello')}</div>
-      <div class="sb-tray"><i></i></div></div></div>`;
+  /* Welcome hero (2026-12-12): each course gets its own study surface (STUDY_SCENE, set by study.py from scenes.json):
+     chalk, white(board), laptop, notebook, graph (clipboard), sticky (cork board), tablet, calc (graphing calculator),
+     book (open textbook), cards (flash cards), blueprint. The course's key formulas (LAKE.doodles) go on it, plus a small
+     topic figure. It is also the course card picture: the LMS repo's scripts/make-course-art.mjs screenshots .th-hero. */
+  const SC=Object.assign({s:'chalk',fig:'curve',ax:''},window.STUDY_SCENE||{});
+  const FIG={curve:'<path d="M14 20C35 95 60 95 88 18"/>',line:'<path d="M12 84L90 16"/><circle cx="38" cy="61" r="4"/><circle cx="64" cy="38" r="4"/>',
+    cross:'<path d="M12 80L90 22M12 26L90 78"/><circle cx="51" cy="51" r="5"/>',vee:'<path d="M12 18L50 82L88 18"/>',
+    wave:'<path d="M8 56C22 8 34 8 46 52S72 96 92 30"/>',expo:'<path d="M10 86C50 84 70 70 90 10"/>',
+    dots:'<circle cx="20" cy="76" r="4"/><circle cx="33" cy="66" r="4"/><circle cx="44" cy="70" r="4"/><circle cx="56" cy="48" r="4"/><circle cx="70" cy="42" r="4"/><circle cx="82" cy="26" r="4"/><path d="M14 82L90 20" stroke-dasharray="5 6"/>',
+    bars:'<path d="M22 88V58M42 88V34M62 88V48M82 88V20" stroke-width="10"/>',pie:'<circle cx="50" cy="50" r="34"/><path d="M50 50V16M50 50L80 66"/>',
+    tri:'<path d="M14 84H88L14 20Z"/><path d="M14 72H26V84"/>',circle:'<circle cx="50" cy="52" r="34"/><path d="M50 52L76 30"/><circle cx="50" cy="52" r="3"/>',
+    cube:'<path d="M20 34H62V80H20Z M20 34L40 16H82L62 34 M82 16V62L62 80"/>',clock:'<circle cx="50" cy="52" r="34"/><path d="M50 52V28M50 52L66 62M42 10H58"/>',
+    check:'<path d="M14 54L38 78L88 22"/>',para:'<path d="M58 14V90M74 14V90M58 14H40C22 14 22 50 40 50H58"/>',
+    lines:'<path d="M12 20H88M12 38H88M12 56H76M12 74H60"/>',flask:'<path d="M40 12V40L16 86H84L60 40V12M34 12H66M26 66H74"/>',
+    pencil:'<path d="M20 82L28 60L72 16L86 30L42 74Z M28 60L42 74 M64 24L78 38"/>'};
+  const rot=[-3,2,-1.5], D=LAKE.doodles||[], e=esc;
+  const fig=(c)=>`<svg class="sb-graph ${c||''}" viewBox="0 0 100 100"><path class="sb-ax" d="M10 90H95M10 90V5"/>${FIG[SC.fig]||FIG.curve}</svg>`;
+  const fig0=(c)=>`<svg class="sb-graph ${c||''}" viewBox="0 0 100 100">${FIG[SC.fig]||FIG.curve}</svg>`;
+  const axesFig=['curve','line','cross','vee','wave','expo','dots','bars'].includes(SC.fig);
+  const F=(c)=>axesFig?fig(c):fig0(c);
+  const doo=(cls)=>D.map((d,i)=>`<span class="sb-d sb-d${i} ${cls||''}" style="transform:rotate(${rot[i%3]}deg)">${e(d)}</span>`).join('');
+  const L=()=>{let s='';try{s=SC.ax&&window.lakeAxoji?window.lakeAxoji(SC.ax):''}catch(_){s=''}return `<div class="sb-lottie lottie">${s||lottie('hello')}</div>`};
+  const SCN={
+    chalk:()=>`<div class="sb-board">${doo()}${F()}${L()}<div class="sb-tray"><i></i></div></div>`,
+    white:()=>`<div class="sb-board">${doo()}${F()}<div class="sb-tray"><i></i><i></i><i></i><b></b></div>${L()}</div>`,
+    blueprint:()=>`<div class="sb-board">${doo()}${F()}<u class="tp tp1"></u><u class="tp tp2"></u>${L()}</div>`,
+    graph:()=>`<div class="sb-board"><div class="sb-paper">${doo()}${F()}</div><div class="sb-clip"></div>${L()}</div>`,
+    notebook:()=>`<div class="sb-board"><div class="sb-paper">${doo()}${F()}</div><div class="sb-rings">${'<i></i>'.repeat(9)}</div><div class="sb-pencil"></div>${L()}</div>`,
+    sticky:()=>`<div class="sb-board">${D.map((d,i)=>`<div class="sb-note n${i}"><u></u><span>${e(d)}</span></div>`).join('')}<div class="sb-note n3"><u></u>${F()}</div>${L()}</div>`,
+    cards:()=>`<div class="sb-board">${D.map((d,i)=>`<div class="sb-card c${i}"><span>${e(d)}</span></div>`).join('')}<div class="sb-card c3">${F()}</div>${L()}</div>`,
+    laptop:()=>`<div class="sb-board"><div class="sb-lap"><div class="sb-scr"><div class="sb-bar"><i></i><i></i><i></i><em>notes</em></div><div class="sb-code">${D.map((d,i)=>`<p><b>${i+1}</b><span class="k${i}">${e(d)}</span></p>`).join('')}</div>${F()}</div></div><div class="sb-base"></div>${L()}</div>`,
+    tablet:()=>`<div class="sb-board"><div class="sb-tab"><div class="sb-scr"><div class="sb-tools"><i></i><i></i><i></i><i></i></div>${doo()}${F()}</div></div><div class="sb-pen"></div>${L()}</div>`,
+    calc:()=>`<div class="sb-board"><div class="sb-calc"><div class="sb-lcd">${D.map(d=>`<p>${e(d)}</p>`).join('')}<p class="cur">&#9646;</p></div><div class="sb-keys">${'<i></i>'.repeat(20)}</div></div><div class="sb-scrap">${F()}</div>${L()}</div>`,
+    book:()=>`<div class="sb-board"><div class="sb-book"><div class="pg l"><h6></h6>${doo()}</div><div class="pg r"><h6></h6>${F()}<p></p><p></p><p></p></div><div class="sb-rib"></div></div>${L()}</div>`
+  };
+  const hero=()=>`<div class="th-hero studyhero sc-${SCN[SC.s]?SC.s:'chalk'}" aria-hidden="true">${(SCN[SC.s]||SCN.chalk)()}</div>`;
   const rw=renderWelcome;
-  renderWelcome=function(){rw();const L=document.querySelector('#app .center > .lottie');if(L)L.outerHTML=hero()};
+  renderWelcome=function(){rw();const L=document.querySelector('#app .center > .lottie');if(L){L.outerHTML=hero();fit()}};
+  /* Shrink any formula that would run under Lottie or off its card, note or page. */
+  const ext=el=>{const r=document.createRange();r.selectNodeContents(el);return r.getBoundingClientRect()};
+  function fit(){const H=document.querySelector('.studyhero');if(!H)return;const hb=H.getBoundingClientRect();if(!hb.width)return;
+    const lim=hb.left+hb.width*.63;
+    H.querySelectorAll('.sb-d,.sb-note span,.sb-card span,.sb-code p,.sb-lcd p').forEach(el=>{el.style.fontSize='';
+      const pb=el.parentElement.getBoundingClientRect(),eb=ext(el),g=el.parentElement.querySelector(':scope > .sb-graph'),gb=g&&g.getBoundingClientRect();let max=Math.min(lim,pb.right-hb.width*.02);if(gb&&gb.left>eb.left&&eb.bottom>gb.top&&eb.top<gb.bottom)max=Math.min(max,gb.left-hb.width*.02);let fs=parseFloat(getComputedStyle(el).fontSize),n=0;
+      while(ext(el).right>max&&fs>8&&n++<30){fs*=.94;el.style.fontSize=fs+'px'}})}
+  addEventListener('resize',()=>{clearTimeout(fit.t);fit.t=setTimeout(fit,150)});
+  document.fonts&&document.fonts.ready.then(fit);
   if(typeof S!=='undefined'&&!S.seen&&document.querySelector('#app .center > .lottie'))renderWelcome();
   paper();
 })();
