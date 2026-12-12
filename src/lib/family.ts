@@ -33,7 +33,7 @@ export const MIN_AGE = 13;
 export const POLICY_VERSION = "2026-12-06 draft";
 
 /** Jesse (2026-12-05): 10% of proceeds from every family purchase goes to this charity. */
-export const CHARITY = { name: "Students Without Limits", url: "https://swolremote.org", percent: 10 };
+export const CHARITY = { name: "Students Without Limits", url: "https://studentswithoutlimits.org", percent: 10 };
 /** The charity's share of one payment, in cents (refunded orders give nothing). */
 export const charityCents = (paidCents: number) => Math.round((paidCents * CHARITY.percent) / 100);
 

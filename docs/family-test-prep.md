@@ -5,8 +5,8 @@ both $249 (adding the second test later is $100, so both still come to $249).
 Each path has 4 full-length practice tests (was $99 / $149 with 2 tests each). One-time purchase, not a
 membership: 1 year of access, no recurring fees, nothing charged automatically.
 No refunds (Jesse, 2026-12-06), except a student found to be under 13 or where
-the law requires. 10% of proceeds goes to Students Without
-Limits (swolremote.org).
+the law requires. 10% of proceeds goes to [Students Without
+Limits](https://studentswithoutlimits.org).
 
 ## How it works
 

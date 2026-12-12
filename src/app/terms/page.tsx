@@ -148,7 +148,8 @@ export default function Terms() {
         </li>
         <li>
           <strong>Giving back.</strong> STRATLEARN gives 10% of proceeds (the amount paid, less refunds) from every SAT and
-          ACT prep purchase to Students Without Limits (swolremote.org). This is STRATLEARN&apos;s gift, not a donation by
+          ACT prep purchase to <a href="https://studentswithoutlimits.org" target="_blank" rel="noreferrer">Students Without Limits</a>{" "}
+          (studentswithoutlimits.org). This is STRATLEARN&apos;s gift, not a donation by
           you, so it isn&apos;t tax-deductible for you. [Confirm with the charity and a lawyer before launch: written
           agreement and any state registration.]
         </li>
