@@ -21,7 +21,17 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   async headers() {
-    return [{ source: "/:path*", headers: securityHeaders }];
+    return [
+      // Every page except the SCORM export, which runs inside clients' own training systems.
+      { source: "/:path((?!scorm/).*)", headers: securityHeaders },
+      {
+        source: "/scorm/:path*",
+        headers: [
+          ...securityHeaders.filter((h) => h.key !== "X-Frame-Options" && h.key !== "Content-Security-Policy"),
+          { key: "Content-Security-Policy", value: "frame-ancestors *; base-uri 'self'; object-src 'none'" },
+        ],
+      },
+    ];
   },
 };
 
