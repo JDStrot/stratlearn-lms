@@ -4,13 +4,17 @@ import { useActionState, useState } from "react";
 import { createClientTeam, type OwnerState } from "../../owner-actions";
 import { Field, Notice } from "../../ui";
 
+// Path-based plans (Dec 13, 2026): every plan = Core (compliance, safety, leadership) + 1 industry path.
+// Small Team $890/yr up to 30 workers; Standard $29/worker/yr for 31+. Essentials and Pro are retired
+// but stay listed so older clients still show their plan.
 export const PLAN_OPTIONS = [
   ["trial", "Trial"],
-  ["essentials", "Essentials"],
-  ["pro", "Pro"],
   ["small-team", "Small Team"],
+  ["standard", "Standard"],
   ["founding", "Founding"],
   ["custom", "Custom"],
+  ["essentials", "Essentials (retired)"],
+  ["pro", "Pro (retired)"],
 ] as const;
 
 export function NewClient({ packs }: { packs: { id: string; title: string }[] }) {

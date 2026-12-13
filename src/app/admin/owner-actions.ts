@@ -15,7 +15,7 @@ export async function requireOwner() {
 
 export type OwnerState = { error?: string; ok?: string; password?: string };
 const str = (f: FormData, k: string) => String(f.get(k) ?? "").trim();
-const PLANS = ["trial", "essentials", "pro", "small-team", "founding", "custom", "family"];
+const PLANS = ["trial", "small-team", "standard", "founding", "custom", "family", "essentials", "pro"];
 
 export async function createClientTeam(_p: OwnerState, f: FormData): Promise<OwnerState> {
   const s = await requireOwner();
