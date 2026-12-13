@@ -88,15 +88,7 @@ if(!DONE&&window.MutationObserver){var seen=[];new MutationObserver(function(){
 if(${opts.ask ? "true" : "false"})document.addEventListener("click",function(e){var t=e.target;
   if(!t||!t.closest||!t.closest("#askT"))return;e.preventDefault();e.stopPropagation();
   try{window.parent.postMessage({type:"stratlearn:ask"},location.origin)}catch(x){}},true);
-var FINE=${opts.fine ? JSON.stringify(opts.fine).replace(/</g, "\\u003c") : "null"};
-if(FINE&&window.MutationObserver){var fineCss=false;function fine(){
-  var w=document.querySelector("#app .th-welcome");if(!w||w.querySelector(".sl-fine"))return;
-  if(!fineCss){fineCss=true;var st=document.createElement("style");st.textContent=".sl-fine{margin:14px auto 0;max-width:40ch;padding:10px 14px;border-radius:14px;border:1.5px dashed var(--line,#D6E6E6);background:rgba(255,255,255,.82);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:var(--muted,#557079);font:600 12.5px/1.5 Nunito,system-ui,sans-serif;text-align:left}.sl-fine b{display:block;font-weight:800;font-size:11px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:2px}";document.head.appendChild(st)}
-  var es=String(window.LOTTIE_LANG||document.documentElement.lang||"en").slice(0,2)==="es";
-  var d=document.createElement("p");d.className="sl-fine";d.setAttribute("role","note");
-  var b=document.createElement("b");b.textContent=es?"Letra pequeña":"Fine print";d.appendChild(b);
-  d.appendChild(document.createTextNode(es?FINE.es:FINE.en));w.appendChild(d)}
-  new MutationObserver(fine).observe(document.documentElement,{childList:true,subtree:true})}
+${finePrintJs(opts.fine)}
 function finished(){try{window.parent.postMessage({type:"stratlearn:finished"},location.origin)}catch(e){}}
 function takeEnd(){if(typeof window.renderBadge==="function"&&window.renderBadge!==finished){try{window.renderBadge=finished}catch(e){}}}
 document.addEventListener("DOMContentLoaded",takeEnd);window.addEventListener("load",takeEnd);
@@ -106,4 +98,21 @@ if(!DONE){try{for(var i=0;i<ls.length;i++){var k=ls.key(i);if(k&&k.indexOf(P)===
   if(o&&o.passed===true){var st=o;setTimeout(function(){report(st)},1500);break}}}}catch(e){}}
 })();`;
   return `<script id="stratlearn-hook">${js}</script>\n`;
+}
+
+/**
+ * Fine print (src/lib/disclaimers.ts) under the Start button on a Lottie
+ * course's start screen, in the language the course is showing. Shared by the
+ * platform hook and the SCORM hook (scorm-hook.ts).
+ */
+export function finePrintJs(fine: { en: string; es: string } | null | undefined) {
+  return `var FINE=${fine ? JSON.stringify(fine).replace(/</g, "\\u003c") : "null"};
+if(FINE&&window.MutationObserver){var fineCss=false;function fine(){
+  var w=document.querySelector("#app .th-welcome");if(!w||w.querySelector(".sl-fine"))return;
+  if(!fineCss){fineCss=true;var st=document.createElement("style");st.textContent=".sl-fine{margin:14px auto 0;max-width:40ch;padding:10px 14px;border-radius:14px;border:1.5px dashed var(--line,#D6E6E6);background:rgba(255,255,255,.82);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:var(--muted,#557079);font:600 12.5px/1.5 Nunito,system-ui,sans-serif;text-align:left}.sl-fine b{display:block;font-weight:800;font-size:11px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:2px}";document.head.appendChild(st)}
+  var es=String(window.LOTTIE_LANG||document.documentElement.lang||"en").slice(0,2)==="es";
+  var d=document.createElement("p");d.className="sl-fine";d.setAttribute("role","note");
+  var b=document.createElement("b");b.textContent=es?"Letra pequeña":"Fine print";d.appendChild(b);
+  d.appendChild(document.createTextNode(es?FINE.es:FINE.en));w.appendChild(d)}
+  new MutationObserver(fine).observe(document.documentElement,{childList:true,subtree:true})}`;
 }
