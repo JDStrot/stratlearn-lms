@@ -142,7 +142,7 @@ p{line-height:1.5}.muted{color:var(--muted)}.small{font-size:.86rem}
 .passage u{text-decoration-thickness:2px;text-underline-offset:3px;text-decoration-color:var(--teal)}
 .notes{background:#FFF9DB;border-radius:12px;padding:8px 14px;margin-bottom:12px}.notes ul{margin:4px 0;padding-left:18px}.notes li{margin:3px 0}
 .ptbl{border-collapse:collapse;margin:0 0 12px;font-size:.92rem;background:#fff}.ptbl th,.ptbl td{border:1px solid var(--line);padding:6px 10px;text-align:center}.ptbl th{background:#EAF2FA}
-.stem{font-weight:800;font-size:1.04rem;line-height:1.5;margin:0 0 12px}
+.stem{font-weight:800;font-size:1.04rem;line-height:1.5;margin:0 0 12px;white-space:pre-line}
 .ch{display:flex;align-items:stretch;gap:8px;margin:8px 0}
 .opt{flex:1;display:flex;gap:10px;align-items:flex-start;text-align:left;background:#fff;border:2px solid var(--line);border-radius:14px;padding:11px 12px;color:var(--ink);line-height:1.4}
 .opt .k{flex:none;width:26px;height:26px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-weight:900;font-size:.8rem}
@@ -160,6 +160,9 @@ p{line-height:1.5}.muted{color:var(--muted)}.small{font-size:.86rem}
 .sheet .card{width:100%;max-width:760px;max-height:85vh;overflow:auto;border-radius:20px 20px 0 0}
 .ref{font-size:.92rem;line-height:1.6}.ref b{display:inline-block;min-width:9em}
 .passage.long{max-height:46vh;overflow:auto}
+.pchart{margin:0 0 12px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px}.pchart figcaption{font-weight:800;font-size:.9rem;text-align:center}
+.pchart svg{width:100%;max-width:460px;display:block;margin:0 auto;font:600 10.5px Nunito,system-ui,sans-serif;fill:#557079}.pchart .gl{stroke:#E6EDF3}.pchart .ax{stroke:#557079;stroke-width:1.2}.pchart .al{font-weight:800;fill:#1D3445;font-size:11px}.pchart .pv{font-weight:800;fill:#1D3445;font-size:10px}
+.cleg{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;font-size:.82rem;font-weight:700}.cleg i{display:inline-block;width:22px;margin-right:6px;vertical-align:middle}
 .passage.full{white-space:normal;position:relative}.passage.full p{margin:0 0 .8em}.passage.full .ptitle{display:block;text-align:center;margin-bottom:8px}
 .passage .un u{text-decoration-color:#9CB3C9}.passage .nb{display:inline-block;font-size:.7rem;line-height:1;padding:2px 4px;margin-left:2px;border:1px solid #9CB3C9;border-radius:4px;vertical-align:2px;font-weight:800;color:#557079}
 .passage .un.cur u{text-decoration-color:var(--teal);background:#DDF2F1;border-radius:3px}.passage .un.cur .nb{background:var(--teal);border-color:var(--teal);color:#fff}
@@ -329,28 +332,29 @@ const MA2E=[
  M(ALG,'Sam saves $15 each week. After how many weeks will Sam have saved $120?',['8','7','105','9'],0,'120 ÷ 15 = 8.')
 ];
 const MA2H=[
- M(ALG,'Line k passes through (−2, 5) and (4, −1). What is the slope of a line perpendicular to line k?',['1','−1','6','−1/6'],0,'Slope of k = (−1 − 5)/(4 + 2) = −1. The perpendicular slope is the negative reciprocal: 1.'),
- M(ADV,'Which expression is equivalent to (2x − 3)(x + 4)?',['2x² + 5x − 12','2x² − 5x − 12','2x² + 11x − 12','2x² + 5x + 12'],0,'2x² + 8x − 3x − 12.'),
- N(ALG,'For what value of c does the system 3x − 5y = 4 and 9x − 15y = c have infinitely many solutions?',12,'The second equation must be the first times 3: 9x − 15y = 12.'),
- M(ADV,'f(x) = x² − 6x + 5 can be written as f(x) = (x − h)² + k. What is the value of k?',['−4','5','3','4'],0,'Complete the square: (x − 3)² − 9 + 5 = (x − 3)² − 4.'),
- M(PSD,'A data set of 9 values has a median of 40. If the largest value is increased by 30, what happens to the median?',['It stays 40.','It increases by 30.','It increases by about 3.3.','It cannot be determined.'],0,'The middle (5th) value doesn’t change when only the largest value changes.'),
- N(ADV,'If 3^(2x) = 81, what is the value of x?',2,'81 = 3⁴, so 2x = 4.'),
- M(GEO,'A right circular cone has a volume of 96π and a height of 8. What is the radius of its base?',['6','12','4','36'],0,'(1/3)πr²(8) = 96π, so r² = 36 and r = 6.'),
- M(ADV,'For which positive value of b does x² + bx + 16 = 0 have exactly one real solution?',['8','4','16','32'],0,'One solution when b² − 4(1)(16) = 0, so b² = 64 and b = 8.'),
- M(PSD,'A price is increased by 20%, then the new price is decreased by 20%. The final price is what percent of the original?',['96%','100%','80%','104%'],0,'1.2 × 0.8 = 0.96.'),
- M(ALG,'If 3x − 2y = 12 and x + 2y = 4, what is the value of x?',['4','2','0','8'],0,'Adding eliminates y: 4x = 16.'),
- M(ADV,'Which expression is equivalent to (x² + 2x − 15)/(x² − 9), for x ≠ 3 and x ≠ −3?',['(x + 5)/(x + 3)','(x − 5)/(x − 3)','x + 5','(2x − 15)/(−9)'],0,'Factor: (x + 5)(x − 3) over (x − 3)(x + 3). Cancel (x − 3).'),
- N(GEO,'In the xy-plane, a circle has the equation x² + y² − 6x + 8y = 0. What is the radius of the circle?',5,'Complete the square: (x − 3)² + (y + 4)² = 25, so r = 5.'),
- M(ADV,'A ball’s height, in meters, after t seconds is h(t) = −5t² + 20t + 1. What is the ball’s maximum height?',['21 meters','20 meters','2 meters','1 meter'],0,'The vertex is at t = −20/(2·−5) = 2, and h(2) = −20 + 40 + 1 = 21.'),
- N(PSD,'A bag has 3 red chips and 5 blue chips. Two chips are drawn without replacement. What is the probability that both are red? (A fraction is fine.)',[3/28,'3/28'],'(3/8) × (2/7) = 6/56 = 3/28.'),
- M(ALG,'Which is equivalent to |x − 4| < 3?',['1 < x < 7','−7 < x < 7','x < 7','x < 1 or x > 7'],0,'−3 < x − 4 < 3, so 1 < x < 7.'),
- M(ADV,'If f(x) = 2ˣ and g(x) = x + 3, what is f(g(1))?',['16','5','8','9'],0,'g(1) = 4, and f(4) = 2⁴ = 16.'),
- M(GEO,'In right triangle ABC, sin A = 5/13. What is cos A?',['12/13','5/12','13/12','8/13'],0,'The sides are 5, 12, 13, so cos A = adjacent/hypotenuse = 12/13.'),
- N(ADV,'How many real zeros does p(x) = x³ − 4x have?',3,'x(x − 2)(x + 2): zeros at 0, 2 and −2.'),
- M(PSD,'A survey of 400 randomly chosen voters found that 58% support a measure, with a margin of error of 4 percentage points. Which conclusion is most reasonable?',['The share of all voters who support it is likely between 54% and 62%.','Exactly 58% of all voters support it.','Between 54% and 62% of the 400 people surveyed support it.','The measure will certainly pass.'],0,'A margin of error describes the likely range for the whole population, not the sample.'),
- M(GEO,'Two similar triangles have corresponding sides of 4 and 10. The smaller triangle has an area of 12. What is the area of the larger triangle?',['75','30','60','150'],0,'Area scales by (10/4)² = 6.25: 12 × 6.25 = 75.'),
- N(ALG,'A line passes through (1, 2) and (3, 8). What is the y-coordinate of its y-intercept?',-1,'Slope = 6/2 = 3. Then 2 = 3(1) + b, so b = −1.'),
- M(ADV,'If x > 0 and 1/x + 1/(2x) = 3, what is the value of x?',['1/2','2','3/2','1/3'],0,'1/x + 1/(2x) = 3/(2x) = 3, so 2x = 1.')
+ /* Harder module 2, rewritten 2026-12-14 to real hard-module level. */
+ N(ALG,'The line y = mx + 4 is parallel to the line through (−3, 5) and (6, −1). What is the value of m?',-2/3,'Slope through the points = (−1 − 5) ÷ (6 − (−3)) = −6/9 = −2/3. Parallel lines share a slope.'),
+ M(ADV,'Which expression is equivalent to (x² − 9)/(x² + x − 6) for x ≠ −3 and x ≠ 2?',['(x − 3)/(x − 2)','(x + 3)/(x − 2)','(x − 3)/(x + 2)','−9/(x − 6)'],0,'x² − 9 = (x − 3)(x + 3) and x² + x − 6 = (x + 3)(x − 2). Cancel (x + 3).'),
+ N(ADV,'The graph of y = 2x² + bx + 18 touches the x-axis at exactly one point, and b > 0. What is the value of b?',12,'One x-intercept: b² − 4(2)(18) = 0 → b² = 144 → b = 12.'),
+ N(PSD,'The mean of 5 test scores is 82. After a sixth test, the mean of all 6 scores is 84. What was the sixth score?',94,'Sum of 5 = 410. Sum of 6 = 504. Sixth score = 504 − 410 = 94.'),
+ M(ADV,'A bacteria sample doubles every 5 hours. Which function gives the number of bacteria t days after the count was 300?',['B(t) = 300(2)^(24t/5)','B(t) = 300(2)^(5t)','B(t) = 300(2)^(t/5)','B(t) = 300(24)^(t/5)'],0,'t days = 24t hours. Doublings = 24t ÷ 5. So B(t) = 300(2)^(24t/5).'),
+ N(GEO,'In triangle PQR, angle P measures 40° and angle Q measures 75°. Point S lies on side PR so that QS bisects angle PQR. What is the measure, in degrees, of angle QSR?',77.5,'Angle R = 180 − 40 − 75 = 65. Angle SQR = 37.5. In triangle QSR: 180 − 65 − 37.5 = 77.5.'),
+ N(ALG,'The point (a, 2a) lies on both lines y = 3x − 5 and y = x + c, where a and c are constants. What is the value of c?',5,'2a = 3a − 5 → a = 5, so the point is (5, 10). Then 10 = 5 + c → c = 5.'),
+ M(PSD,'A researcher randomly chose 60 students from a school’s 900 students and found that 15 of them walk to school. Which is the best estimate of the number of students at the school who walk to school?',['225','15','60','600'],0,'15/60 = 25% of the sample. 25% of 900 = 225.'),
+ N(ADV,'If 2^(x + 3) = 8^(x − 1), what is the value of x?',3,'8 = 2³, so x + 3 = 3(x − 1) = 3x − 3 → 6 = 2x → x = 3.'),
+ M(GEO,'In the xy-plane, which point lies inside the circle (x − 2)² + (y + 1)² = 16?',['(4, 1)','(6, 2)','(−2, −1)','(2, 3.5)'],0,'(4, 1): 2² + 2² = 8 < 16, inside. (6, 2): 16 + 9 = 25. (−2, −1): 16, on the circle. (2, 3.5): 0 + 20.25, outside.'),
+ N(ALG,'A phone plan charges a fixed monthly fee plus a cost per gigabyte. Using 4 GB costs $38 and using 10 GB costs $62. What is the cost, in dollars, of a month with 7 GB?',50,'Rate = (62 − 38) ÷ (10 − 4) = 4 per GB. Fee = 38 − 16 = 22. 22 + 4(7) = 50.'),
+ M(ADV,'f(x) = a(x − 2)² + 5, where a is a constant. The graph of f passes through (4, −3). Which is true?',['f has a maximum value of 5.','f has a minimum value of 5.','f has a maximum value of −3.','f has a minimum value of −3.'],0,'−3 = a(4) + 5 → a = −2. A negative a opens down, so the vertex value 5 is a maximum.'),
+ N(PSD,'A car’s value drops 12% each year. After 2 years, the car is worth $15,488. What was its original value, in dollars?',20000,'0.88² = 0.7744. 15,488 ÷ 0.7744 = 20,000.'),
+ M(PSD,'Data set A: 10, 20, 30, 40, 50. Data set B: 28, 29, 30, 31, 32. Which statement is true?',['The sets have the same mean, and A has the larger standard deviation.','The sets have the same mean, and B has the larger standard deviation.','A has a larger mean and a larger standard deviation.','The sets have the same standard deviation.'],0,'Both means are 30. A’s values are much farther from 30, so A’s standard deviation is larger.'),
+ N(GEO,'A rectangular box has a volume of 360 cubic inches. Its length is twice its width, and its height is 5 inches. What is the width, in inches?',6,'(2w)(w)(5) = 360 → 10w² = 360 → w² = 36 → w = 6.'),
+ M(ALG,'The inequality 5 − 2x ≥ 3x − 20 is true for which values of x?',['x ≤ 5','x ≥ 5','x ≤ −5','x ≥ 3'],0,'25 ≥ 5x → x ≤ 5.'),
+ N(ADV,'The function h is defined by h(x) = x³ − 4x. What is the sum of all x-intercepts of the graph of y = h(x − 1)?',3,'h(x) = x(x − 2)(x + 2) has zeros 0, 2 and −2. Shifting right 1 gives 1, 3 and −1. Sum = 3.'),
+ M(GEO,'A ramp rises 3 feet over a horizontal distance of 12 feet. To the nearest degree, what angle does the ramp make with the ground?',['14°','12°','18°','76°'],0,'tan θ = 3/12 = 0.25 → θ ≈ 14°.'),
+ N(ALG,'Kim can paint a fence in 6 hours. Lee can paint the same fence in 3 hours. How many hours does it take them working together?',2,'Rates: 1/6 + 1/3 = 1/2 fence per hour. Together: 2 hours.'),
+ M(ADV,'If x > 0, which expression is equivalent to √(50x³)?',['5x√(2x)','25x√(2x)','5x²√2','10x√x'],0,'√(25 · 2 · x² · x) = 5x√(2x).'),
+ N(PSD,'A store sells juice at 3 bottles for $4.50 or a 12-pack for $16.20. How many cents less per bottle does the 12-pack cost?',15,'3-pack: $1.50 a bottle. 12-pack: $16.20 ÷ 12 = $1.35. Difference: 15 cents.'),
+ M(GEO,'Triangles ABC and DEF are similar. The perimeter of ABC is 24 and the perimeter of DEF is 36. The area of DEF is 81. What is the area of ABC?',['36','54','121.5','16'],0,'Scale factor 24/36 = 2/3. Areas scale by (2/3)² = 4/9. 81 × 4/9 = 36.')
 ];
 
 /* SAT Practice Test 1: test settings. Shuffles answer choices with a fixed seed so the key is the same on every load. */
@@ -487,6 +491,20 @@ function welcome(){const started=Object.keys(S.ans).length>0||S.sec>0||S.mod>0;
  app.querySelectorAll('#mode .opt').forEach(b=>b.onclick=()=>{if(started)return;S.timed=b.dataset.t==='1';save();welcome()});
  app.querySelector('#go').onclick=()=>{if(!started){S.left=S.timed?curMod().min*60:null}S.stage='module';save();render()};
  const r=app.querySelector('#restart');if(r)r.onclick=()=>{const t=S.timed;S=blank();S.timed=t;save();render()}}
+/* a line graph for science passages: q.chart = {title, xl, yl, series:[{name, pts:[[x,y],...]}]} */
+function nice(lo,hi){const span=hi-lo||1,raw=span/5,mag=Math.pow(10,Math.floor(Math.log10(raw))),st=[1,2,2.5,5,10].map(k=>k*mag).find(k=>k>=raw);
+ return {a:Math.floor(lo/st)*st,b:Math.ceil(hi/st)*st,st}}
+function chartSvg(c){const W=340,H=240,L=56,R=14,T=16,B=44,all=c.series.flatMap(s=>s.pts);
+ const X=nice(Math.min(...all.map(p=>p[0])),Math.max(...all.map(p=>p[0]))),lo=Math.min(...all.map(p=>p[1])),Y=nice(lo>0&&lo<(Math.max(...all.map(p=>p[1]))*0.4)?0:lo,Math.max(...all.map(p=>p[1])));
+ const px=x=>L+(x-X.a)/(X.b-X.a)*(W-L-R),py=y=>H-B-(y-Y.a)/(Y.b-Y.a)*(H-T-B),cols=['#1C9C9A','#8E5BB5','#E07A3F','#3C6FB4'],dash=['','6 4','2 3','9 3 2 3'];
+ const fmtN=v=>String(Math.round(v*1000)/1000);let g='';
+ for(let x=X.a;x<=X.b+1e-9;x+=X.st)g+=`<line x1="${px(x)}" x2="${px(x)}" y1="${T}" y2="${H-B}" class="gl"/><text x="${px(x)}" y="${H-B+15}" text-anchor="middle">${fmtN(x)}</text>`;
+ for(let y=Y.a;y<=Y.b+1e-9;y+=Y.st)g+=`<line x1="${L}" x2="${W-R}" y1="${py(y)}" y2="${py(y)}" class="gl"/><text x="${L-6}" y="${py(y)+4}" text-anchor="end">${fmtN(y)}</text>`;
+ const lines=c.series.map((s,i)=>`<polyline fill="none" stroke="${cols[i%4]}" stroke-width="2.5" stroke-dasharray="${dash[i%4]}" points="${s.pts.map(p=>px(p[0])+','+py(p[1])).join(' ')}"/>`+s.pts.map(p=>`<circle cx="${px(p[0])}" cy="${py(p[1])}" r="3.5" fill="${cols[i%4]}"/>`+(c.series.length===1?`<text x="${px(p[0])+(px(p[0])>W-R-30?-5:5)}" y="${py(p[1])-7}" text-anchor="${px(p[0])>W-R-30?'end':'start'}" class="pv">${fmtN(p[1])}</text>`:'')).join('')).join('');
+ const leg=c.series.length>1?`<div class="cleg">${c.series.map((s,i)=>`<span><i style="border-top:3px ${dash[i%4]?'dashed':'solid'} ${cols[i%4]}"></i>${esc(s.name)}</span>`).join('')}</div>`:'';
+ return `<figure class="pchart">${c.title?`<figcaption>${esc(c.title)}</figcaption>`:''}<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc((c.title||'Graph')+': '+c.yl+' by '+c.xl)}">${g}
+  <line x1="${L}" x2="${L}" y1="${T}" y2="${H-B}" class="ax"/><line x1="${L}" x2="${W-R}" y1="${H-B}" y2="${H-B}" class="ax"/>${lines}
+  <text x="${(L+W-R)/2}" y="${H-6}" text-anchor="middle" class="al">${esc(c.xl)}</text><text transform="translate(14 ${(T+H-B)/2}) rotate(-90)" text-anchor="middle" class="al">${esc(c.yl)}</text></svg>${leg}</figure>`}
 /* a whole ACT English passage: every underlined part numbered, the current one highlighted */
 function fullPassage(g,num){return `<div class="passage long full" id="fullp"><b class="ptitle">${esc(g.title)}</b>${g.paras.map(p=>`<p>${p.map(x=>
  esc(x.s).replace(/\[([^\]]+)\]/,(m,t)=>`<span class="un${x.n===num?' cur':''}"><u>${t}</u><b class="nb">${x.n}</b></span>`)).join(' ')}</p>`).join('')}</div>`}
@@ -496,7 +514,7 @@ function module(){const M=curMod(),sec=TEST.sections[S.sec],n=M.q.length;if(S.cu
   ${S.left!=null?`<span class="timer${S.left<=300?' low':''}${S.hideT?' hid':''}" id="tm">${fmt(S.left)}</span><button class="tool" id="ht">${S.hideT?'Show':'Hide'}</button>`:'<span class="timer">Untimed</span>'}</div>
  <div class="wrap"><div class="card"><div class="qhead"><span class="qnum">${i+1}</span><span class="muted small">of ${n}</span><button class="mark${S.mk[id]?' on':''}" id="mk">${S.mk[id]?'★ Marked':'☆ Mark for review'}</button></div>
  ${q.full?fullPassage(q.full,i+1):q.p?`<div class="passage${q.p.length>900?' long':''}">${rich(q.p)}</div>`:''}${q.notes?`<div class="notes"><b class="small">Notes</b><ul>${q.notes.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}
- ${q.tbl?`<table class="ptbl"><tr>${q.tbl.head.map(h=>`<th>${esc(h)}</th>`).join('')}</tr>${q.tbl.rows.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</table>`:''}
+ ${q.chart?chartSvg(q.chart):''}${q.tbl?`<table class="ptbl"><tr>${q.tbl.head.map(h=>`<th>${esc(h)}</th>`).join('')}</tr>${q.tbl.rows.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</table>`:''}
  <p class="stem">${rich(q.q)}</p>
  ${q.n!=null?`<div class="typein"><input id="ti" inputmode="decimal" autocomplete="off" placeholder="Your answer" value="${v!=null?esc(v):''}"><span class="small muted">Type a number. Fractions like 3/4 are OK.</span></div>`
   :q.o.map((o,k)=>`<div class="ch"><button class="opt${v===k?' sel':''}${out.includes(k)?' out':''}" data-k="${k}"><span class="k">${'ABCD'[k]}</span><span>${rich(o)}</span></button><button class="elim${out.includes(k)?' on':''}" data-e="${k}" aria-label="Cross out ${'ABCD'[k]}">✕</button></div>`).join('')}

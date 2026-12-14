@@ -142,7 +142,7 @@ p{line-height:1.5}.muted{color:var(--muted)}.small{font-size:.86rem}
 .passage u{text-decoration-thickness:2px;text-underline-offset:3px;text-decoration-color:var(--teal)}
 .notes{background:#FFF9DB;border-radius:12px;padding:8px 14px;margin-bottom:12px}.notes ul{margin:4px 0;padding-left:18px}.notes li{margin:3px 0}
 .ptbl{border-collapse:collapse;margin:0 0 12px;font-size:.92rem;background:#fff}.ptbl th,.ptbl td{border:1px solid var(--line);padding:6px 10px;text-align:center}.ptbl th{background:#EAF2FA}
-.stem{font-weight:800;font-size:1.04rem;line-height:1.5;margin:0 0 12px}
+.stem{font-weight:800;font-size:1.04rem;line-height:1.5;margin:0 0 12px;white-space:pre-line}
 .ch{display:flex;align-items:stretch;gap:8px;margin:8px 0}
 .opt{flex:1;display:flex;gap:10px;align-items:flex-start;text-align:left;background:#fff;border:2px solid var(--line);border-radius:14px;padding:11px 12px;color:var(--ink);line-height:1.4}
 .opt .k{flex:none;width:26px;height:26px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-weight:900;font-size:.8rem}
@@ -160,6 +160,9 @@ p{line-height:1.5}.muted{color:var(--muted)}.small{font-size:.86rem}
 .sheet .card{width:100%;max-width:760px;max-height:85vh;overflow:auto;border-radius:20px 20px 0 0}
 .ref{font-size:.92rem;line-height:1.6}.ref b{display:inline-block;min-width:9em}
 .passage.long{max-height:46vh;overflow:auto}
+.pchart{margin:0 0 12px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px}.pchart figcaption{font-weight:800;font-size:.9rem;text-align:center}
+.pchart svg{width:100%;max-width:460px;display:block;margin:0 auto;font:600 10.5px Nunito,system-ui,sans-serif;fill:#557079}.pchart .gl{stroke:#E6EDF3}.pchart .ax{stroke:#557079;stroke-width:1.2}.pchart .al{font-weight:800;fill:#1D3445;font-size:11px}.pchart .pv{font-weight:800;fill:#1D3445;font-size:10px}
+.cleg{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;font-size:.82rem;font-weight:700}.cleg i{display:inline-block;width:22px;margin-right:6px;vertical-align:middle}
 .passage.full{white-space:normal;position:relative}.passage.full p{margin:0 0 .8em}.passage.full .ptitle{display:block;text-align:center;margin-bottom:8px}
 .passage .un u{text-decoration-color:#9CB3C9}.passage .nb{display:inline-block;font-size:.7rem;line-height:1;padding:2px 4px;margin-left:2px;border:1px solid #9CB3C9;border-radius:4px;vertical-align:2px;font-weight:800;color:#557079}
 .passage .un.cur u{text-decoration-color:var(--teal);background:#DDF2F1;border-radius:3px}.passage .un.cur .nb{background:var(--teal);border-color:var(--teal);color:#fff}
@@ -197,6 +200,11 @@ const SHUF=(seed)=>{let s=seed;const rnd=()=>{s=(s*1103515245+12345)%2147483648;
    return {d:q.d,q:q.q,why:q.why,u:1,p:q.p.replace('{u}','['+q.t[u]+']'),o:['NO CHANGE'].concat(rest.map(i=>q.t[i])),a:k}}
   if(!q.o)return q;const k=pos();const rest=mix(q.o.filter((_,i)=>i!==q.a));rest.splice(k,0,q.o[q.a]);return Object.assign({},q,{o:rest,a:k})})};
 /* rough raw-to-scale curve (1-36) */
+/* C(table, {title, yl, names, cols}) = show a science table as a line graph instead. Column 0 is x; the other
+   numeric columns (or cols) are the lines. */
+const C=(t,o={})=>{const parseFloat=x=>Number.parseFloat(String(x).replace('−','-'));
+ const cols=o.cols||t.head.map((h,i)=>i).filter(i=>i>0&&t.rows.every(r=>!isNaN(parseFloat(r[i]))));
+ return {chart:{title:o.title||'',xl:o.xl||t.head[0],yl:o.yl||t.head[cols[0]],series:cols.map((c,k)=>({name:(o.names||[])[k]||t.head[c],pts:t.rows.map(r=>[parseFloat(r[0]),parseFloat(r[c])])}))}}};
 const ACT36=t=>{const x=t.r/t.n,pts=[[0,1],[.25,12],[.5,19],[.75,26],[.9,31],[1,36]];for(let i=1;i<pts.length;i++)if(x<=pts[i][0]){const[a,b]=pts[i-1],[c,d]=pts[i];return Math.round(b+(d-b)*(x-a)/(c-a))}return 36};
 const ACT_COURSES={
  'Production of Writing':['Transitions','Add, Delete or Move: Writer’s Goals'],
@@ -346,21 +354,21 @@ const MA_3=[
  R4(GEO,'In right triangle PQR, angle R = 90°, PR = 9, and PQ = 15. What is cos P?',['3/5','4/5','3/4','5/3'],0,'Adjacent/hypotenuse = 9/15 = 3/5.'),
  R4(FUN,'If g(x) = x² − 1 and h(x) = 2x + 3, what is g(h(1))?',['24','25','9','2'],0,'h(1) = 5; g(5) = 24.'),
  R4(ALG,'What are the solutions to x² − 6x + 5 = 0?',['1 and 5','−1 and −5','−1 and 5','1 and −5'],0,'(x − 1)(x − 5) = 0.'),
- R4(GEO,'A circle has center (−2, 3) and radius 4. Which is an equation of the circle?',['(x + 2)² + (y − 3)² = 16','(x − 2)² + (y + 3)² = 16','(x + 2)² + (y − 3)² = 4','(x − 2)² + (y − 3)² = 16'],0,'(x − h)² + (y − k)² = r² with h = −2, k = 3, r² = 16.'),
- R4(NQ,'What is the value of log₃(81)?',['4','3','27','9'],0,'3⁴ = 81.'),
- R4(SP,'A club has 8 members. In how many ways can it choose a president and a vice president (two different people)?',['56','28','16','64'],0,'8 choices for president, then 7 for vice president: 56.'),
- R4(ALG,'For what value of k is the line y = kx + 2 parallel to the line 3x − y = 4?',['3','−3','1/3','−1/3'],0,'3x − y = 4 means y = 3x − 4, slope 3.'),
- R4(GEO,'The angles of a triangle are in the ratio 2 : 3 : 4. What is the measure of the largest angle?',['80°','60°','90°','40°'],0,'2x + 3x + 4x = 180, x = 20, largest = 80.'),
- R4(NQ,'Matrix A has rows (2, 1) and (0, 3). Matrix B has rows (1, 4) and (2, 1). What is A + B?',['rows (3, 5) and (2, 4)','rows (2, 4) and (0, 3)','rows (3, 5) and (0, 4)','rows (1, −3) and (−2, 2)'],0,'Add matching entries: 2+1, 1+4, 0+2, 3+1.'),
- R4(FUN,'Which is the domain of f(x) = √(x − 5)?',['x ≥ 5','x > 5','x ≤ 5','all real numbers'],0,'The value under the square root must be 0 or more.'),
- R4(GEO,'What is the value of sin(210°)?',['−1/2','1/2','−√3/2','√3/2'],0,'210° is in quadrant III with reference angle 30°; sine is negative there.'),
- R4(ALG,'If 2^(3x) = 4^(x + 1), what is x?',['2','1','4','−2'],0,'4^(x+1) = 2^(2x+2). So 3x = 2x + 2 and x = 2.'),
- R4(SP,'Two fair coins are flipped. What is the probability that at least one lands heads?',['3/4','1/2','1/4','2/3'],0,'1 − P(both tails) = 1 − 1/4 = 3/4.'),
- R4(GEO,'A sector of a circle with radius 6 has a central angle of 60°. What is the area of the sector?',['6π','12π','36π','2π'],0,'(60/360) × π(36) = 6π.'),
- R4(FUN,'The function f(x) = a(x − 2)(x + 4) passes through (0, 16). What is a?',['−2','2','−4','4'],0,'f(0) = a(−2)(4) = −8a = 16, so a = −2.'),
- R4(NQ,'What is the sum of the first 20 positive odd integers?',['400','200','420','390'],0,'The sum of the first n odd numbers is n² = 400.'),
- R4(ALG,'The equation x² + bx + 9 = 0 has two different real solutions. Which could be the value of b?',['7','6','0','−5'],0,'Need b² − 36 > 0, so |b| > 6. Only 7 works.'),
- R4(GEO,'On the unit circle, angle θ ends at the point (−√2/2, √2/2). What is θ, in radians, if 0 ≤ θ < 2π?',['3π/4','π/4','5π/4','7π/4'],0,'Quadrant II with reference angle π/4: 3π/4.')
+ R4(ALG,'What is the solution set of (x + 2)/(x − 1) = 3/(x − 1) + 2?',['No solution','{1}','{3}','{−1}'],0,'Multiply by x − 1: x + 2 = 3 + 2x − 2 → x = 1. But x = 1 makes the denominator 0, so there is no solution.'),
+ R4(NQ,'What is (1 + i)²? (Note: i = √−1)',['2i','2','1 + 2i','0'],0,'1 + 2i + i² = 1 + 2i − 1 = 2i.'),
+ R4(FUN,'f(x) = log₅ x. What is f(125) − f(1/5)?',['4','2','3','−4'],0,'f(125) = 3 and f(1/5) = −1. 3 − (−1) = 4.'),
+ R4(GEO,'A sphere has a surface area of 36π. What is its volume? (Surface area = 4πr², volume = (4/3)πr³)',['36π','27π','108π','12π'],0,'4πr² = 36π → r = 3. (4/3)π(27) = 36π.'),
+ R4(SP,'In a race of 10 runners, how many different ways can 1st, 2nd and 3rd place be awarded?',['720','120','1,000','30'],0,'Order matters: 10 × 9 × 8 = 720.'),
+ R4(FUN,'Compared with y = 2sin x, the graph of y = 2sin(x − π/3) is shifted:',['π/3 to the right','π/3 to the left','2 units up','π/6 to the right'],0,'Subtracting inside the function shifts right by π/3.'),
+ R4(GEO,'In triangle ABC, angle A = 30°, angle B = 45°, and side a (opposite A) = 5. What is side b? (Law of sines: a/sin A = b/sin B)',['5√2','5√3','10','5/√2'],0,'b = 5 sin 45° ÷ sin 30° = 5(√2/2) ÷ (1/2) = 5√2.'),
+ R4(ALG,'How many real solutions does x⁴ − 13x² + 36 = 0 have?',['4','2','0','3'],0,'(x² − 4)(x² − 9) = 0 → x = ±2, ±3.'),
+ R4(NQ,'Matrix A has rows (1, −2) and (3, 0). Matrix B has rows (0, 1) and (2, 4). What is 2A − B?',['rows (2, −5) and (4, −4)','rows (2, −3) and (4, 4)','rows (1, −3) and (1, −4)','rows (2, −5) and (8, −4)'],0,'2A has rows (2, −4) and (6, 0). Subtract B: (2, −5) and (4, −4).'),
+ R4(FUN,'What is the sum 1 + 4 + 7 + … + 58?',['590','600','580','1,180'],0,'Terms: (58 − 1) ÷ 3 + 1 = 20. Sum = 20 × (1 + 58) ÷ 2 = 590.'),
+ R4(GEO,'The midpoint of segment PQ is (−1, 4). Point P is (3, 10). What is point Q?',['(−5, −2)','(1, 7)','(7, 16)','(−4, −6)'],0,'Go the same distance past the midpoint: x = −1 − 4 = −5, y = 4 − 6 = −2.'),
+ R4(SP,'P(A) = 0.5, P(B) = 0.4 and P(A and B) = 0.2. What is P(A given B)?',['0.5','0.2','0.4','0.8'],0,'P(A | B) = P(A and B) ÷ P(B) = 0.2 ÷ 0.4 = 0.5.'),
+ R4(FUN,'Where does f(x) = (x + 1)/(x² − 9) have vertical asymptotes?',['x = 3 and x = −3','x = −1','x = 9','x = 3 only'],0,'The denominator (x − 3)(x + 3) is 0 at ±3, and the numerator isn’t 0 there.'),
+ R4(GEO,'If sin θ = 1/3, what is cos 2θ? (cos 2θ = 1 − 2sin²θ)',['7/9','1/9','2/3','−7/9'],0,'1 − 2(1/9) = 7/9.'),
+ R4(ALG,'For what positive value of b is x² + bx + 25 a perfect square trinomial?',['10','5','25','50'],0,'(x + 5)² = x² + 10x + 25.')
 ];
 
 /* ACT Practice Test 3, Reading (2026-12-10). Four original passages, 9 questions each; Passage IV is a paired set. */
@@ -450,7 +458,7 @@ const RD3=[
 ];
 
 /* ACT Practice Test 3, Science (2026-12-10). Six original passages, 40 questions. All data made up for practice. */
-const S3P1='Passage I\nStudents measured how long ice cubes took to melt completely when placed in 200 mL of water at different starting temperatures. Each ice cube had a mass of 15 g.';
+const S3P1='Passage I\nStudents measured how long ice cubes took to melt completely when placed in 200 mL of water at different starting temperatures. Each ice cube had a mass of 15 g. Figure 1 shows the results.';
 const S3T1={head:['Water temperature (°C)','Melting time (s)'],rows:[['10','410'],['20','260'],['30','180'],['40','135'],['50','105'],['60','90']]};
 const S3P2='Passage II\nYeast give off carbon dioxide gas when they feed on sugar. A class put the same amount of yeast and 100 mL of water in each bottle, stretched a balloon over the top, and measured the balloon’s distance around (circumference) after 30 minutes. A bigger balloon means more gas.\nExperiment 1: The water was 35°C, and the amount of sugar was changed.\nExperiment 2: Each bottle had 2 g of sugar, and the water temperature was changed.';
 const S3T2={head:['Experiment','Sugar (g)','Water temperature (°C)','Balloon circumference (cm)'],rows:[['1','0','35','4'],['1','1','35','15'],['1','2','35','22'],['1','4','35','27'],['2','2','10','6'],['2','2','25','16'],['2','2','40','25'],['2','2','55','3']]};
@@ -463,12 +471,12 @@ const S3P6='Passage VI\nA chemistry class measured how quickly 1 g of a powdered
 const S3T6={head:['Experiment','Temperature (°C)','Stirring (rpm)','Time to dissolve (s)'],rows:[['1','15','0','96'],['1','25','0','72'],['1','35','0','54'],['1','45','0','41'],['2','25','100','48'],['2','25','200','35'],['2','25','300','29']]};
 const T=(x)=>({tbl:x});
 const SC3=[
- RP(IOD,S3P1,'As the water temperature increased, the melting time:',['decreased.','increased.','stayed the same.','increased, then decreased.'],0,'410 → 260 → 180 → 135 → 105 → 90.',T(S3T1)),
- RP(IOD,S3P1,'How much longer did the ice take to melt in 20°C water than in 40°C water?',['125 s','135 s','260 s','80 s'],0,'260 − 135 = 125.',T(S3T1)),
- RP(IOD,S3P1,'Based on the table, an ice cube in 35°C water would most likely melt in about:',['155 s','120 s','190 s','100 s'],0,'35°C is between 30°C (180 s) and 40°C (135 s): about 155 s.',T(S3T1)),
- RP(IOD,S3P1,'Between which two temperatures did the melting time drop the most?',['10°C and 20°C','20°C and 30°C','40°C and 50°C','50°C and 60°C'],0,'410 − 260 = 150 s, the biggest drop.',T(S3T1)),
- RP(SIN,S3P1,'Why did the students use ice cubes of the same mass in every trial?',['So differences in melting time came from water temperature, not ice size','So the water would stay at the same temperature','To make the ice melt faster','Because larger ice cubes do not melt'],0,'Same mass controls a variable.',T(S3T1)),
- RP(EMI,S3P1,'If the students repeated the test at 70°C, the melting time would most likely be:',['a little less than 90 s.','more than 410 s.','about 180 s.','exactly 0 s.'],0,'The trend keeps decreasing, but more slowly: a bit under 90 s.',T(S3T1)),
+ RP(IOD,S3P1,'As the water temperature increased, the melting time:',['decreased.','increased.','stayed the same.','increased, then decreased.'],0,'410 → 260 → 180 → 135 → 105 → 90.',C(S3T1,{title:'Figure 1'})),
+ RP(IOD,S3P1,'How much longer did the ice take to melt in 20°C water than in 40°C water?',['125 s','135 s','260 s','80 s'],0,'260 − 135 = 125.',C(S3T1,{title:'Figure 1'})),
+ RP(IOD,S3P1,'Based on the graph, an ice cube in 35°C water would most likely melt in about:',['155 s','120 s','190 s','100 s'],0,'35°C is between 30°C (180 s) and 40°C (135 s): about 155 s.',C(S3T1,{title:'Figure 1'})),
+ RP(IOD,S3P1,'Between which two temperatures did the melting time drop the most?',['10°C and 20°C','20°C and 30°C','40°C and 50°C','50°C and 60°C'],0,'410 − 260 = 150 s, the biggest drop.',C(S3T1,{title:'Figure 1'})),
+ RP(SIN,S3P1,'Why did the students use ice cubes of the same mass in every trial?',['So differences in melting time came from water temperature, not ice size','So the water would stay at the same temperature','To make the ice melt faster','Because larger ice cubes do not melt'],0,'Same mass controls a variable.',C(S3T1,{title:'Figure 1'})),
+ RP(EMI,S3P1,'If the students repeated the test at 70°C, the melting time would most likely be:',['a little less than 90 s.','more than 410 s.','about 180 s.','exactly 0 s.'],0,'The trend keeps decreasing, but more slowly: a bit under 90 s.',C(S3T1,{title:'Figure 1'})),
  RP(IOD,S3P2,'In Experiment 1, as the amount of sugar increased, the balloon circumference:',['increased.','decreased.','increased, then decreased.','stayed the same.'],0,'4 → 15 → 22 → 27 cm.',T(S3T2)),
  RP(IOD,S3P2,'In Experiment 2, which water temperature produced the largest balloon?',['40°C','55°C','25°C','10°C'],0,'25 cm at 40°C.',T(S3T2)),
  RP(IOD,S3P2,'Based on Experiment 1, a bottle with 3 g of sugar at 35°C would most likely produce a balloon circumference:',['between 22 and 27 cm.','less than 15 cm.','more than 30 cm.','of exactly 4 cm.'],0,'3 g is between 2 g (22 cm) and 4 g (27 cm).',T(S3T2)),
@@ -599,6 +607,20 @@ function welcome(){const started=Object.keys(S.ans).length>0||S.sec>0||S.mod>0;
  app.querySelectorAll('#mode .opt').forEach(b=>b.onclick=()=>{if(started)return;S.timed=b.dataset.t==='1';save();welcome()});
  app.querySelector('#go').onclick=()=>{if(!started){S.left=S.timed?curMod().min*60:null}S.stage='module';save();render()};
  const r=app.querySelector('#restart');if(r)r.onclick=()=>{const t=S.timed;S=blank();S.timed=t;save();render()}}
+/* a line graph for science passages: q.chart = {title, xl, yl, series:[{name, pts:[[x,y],...]}]} */
+function nice(lo,hi){const span=hi-lo||1,raw=span/5,mag=Math.pow(10,Math.floor(Math.log10(raw))),st=[1,2,2.5,5,10].map(k=>k*mag).find(k=>k>=raw);
+ return {a:Math.floor(lo/st)*st,b:Math.ceil(hi/st)*st,st}}
+function chartSvg(c){const W=340,H=240,L=56,R=14,T=16,B=44,all=c.series.flatMap(s=>s.pts);
+ const X=nice(Math.min(...all.map(p=>p[0])),Math.max(...all.map(p=>p[0]))),lo=Math.min(...all.map(p=>p[1])),Y=nice(lo>0&&lo<(Math.max(...all.map(p=>p[1]))*0.4)?0:lo,Math.max(...all.map(p=>p[1])));
+ const px=x=>L+(x-X.a)/(X.b-X.a)*(W-L-R),py=y=>H-B-(y-Y.a)/(Y.b-Y.a)*(H-T-B),cols=['#1C9C9A','#8E5BB5','#E07A3F','#3C6FB4'],dash=['','6 4','2 3','9 3 2 3'];
+ const fmtN=v=>String(Math.round(v*1000)/1000);let g='';
+ for(let x=X.a;x<=X.b+1e-9;x+=X.st)g+=`<line x1="${px(x)}" x2="${px(x)}" y1="${T}" y2="${H-B}" class="gl"/><text x="${px(x)}" y="${H-B+15}" text-anchor="middle">${fmtN(x)}</text>`;
+ for(let y=Y.a;y<=Y.b+1e-9;y+=Y.st)g+=`<line x1="${L}" x2="${W-R}" y1="${py(y)}" y2="${py(y)}" class="gl"/><text x="${L-6}" y="${py(y)+4}" text-anchor="end">${fmtN(y)}</text>`;
+ const lines=c.series.map((s,i)=>`<polyline fill="none" stroke="${cols[i%4]}" stroke-width="2.5" stroke-dasharray="${dash[i%4]}" points="${s.pts.map(p=>px(p[0])+','+py(p[1])).join(' ')}"/>`+s.pts.map(p=>`<circle cx="${px(p[0])}" cy="${py(p[1])}" r="3.5" fill="${cols[i%4]}"/>`+(c.series.length===1?`<text x="${px(p[0])+(px(p[0])>W-R-30?-5:5)}" y="${py(p[1])-7}" text-anchor="${px(p[0])>W-R-30?'end':'start'}" class="pv">${fmtN(p[1])}</text>`:'')).join('')).join('');
+ const leg=c.series.length>1?`<div class="cleg">${c.series.map((s,i)=>`<span><i style="border-top:3px ${dash[i%4]?'dashed':'solid'} ${cols[i%4]}"></i>${esc(s.name)}</span>`).join('')}</div>`:'';
+ return `<figure class="pchart">${c.title?`<figcaption>${esc(c.title)}</figcaption>`:''}<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc((c.title||'Graph')+': '+c.yl+' by '+c.xl)}">${g}
+  <line x1="${L}" x2="${L}" y1="${T}" y2="${H-B}" class="ax"/><line x1="${L}" x2="${W-R}" y1="${H-B}" y2="${H-B}" class="ax"/>${lines}
+  <text x="${(L+W-R)/2}" y="${H-6}" text-anchor="middle" class="al">${esc(c.xl)}</text><text transform="translate(14 ${(T+H-B)/2}) rotate(-90)" text-anchor="middle" class="al">${esc(c.yl)}</text></svg>${leg}</figure>`}
 /* a whole ACT English passage: every underlined part numbered, the current one highlighted */
 function fullPassage(g,num){return `<div class="passage long full" id="fullp"><b class="ptitle">${esc(g.title)}</b>${g.paras.map(p=>`<p>${p.map(x=>
  esc(x.s).replace(/\[([^\]]+)\]/,(m,t)=>`<span class="un${x.n===num?' cur':''}"><u>${t}</u><b class="nb">${x.n}</b></span>`)).join(' ')}</p>`).join('')}</div>`}
@@ -608,7 +630,7 @@ function module(){const M=curMod(),sec=TEST.sections[S.sec],n=M.q.length;if(S.cu
   ${S.left!=null?`<span class="timer${S.left<=300?' low':''}${S.hideT?' hid':''}" id="tm">${fmt(S.left)}</span><button class="tool" id="ht">${S.hideT?'Show':'Hide'}</button>`:'<span class="timer">Untimed</span>'}</div>
  <div class="wrap"><div class="card"><div class="qhead"><span class="qnum">${i+1}</span><span class="muted small">of ${n}</span><button class="mark${S.mk[id]?' on':''}" id="mk">${S.mk[id]?'★ Marked':'☆ Mark for review'}</button></div>
  ${q.full?fullPassage(q.full,i+1):q.p?`<div class="passage${q.p.length>900?' long':''}">${rich(q.p)}</div>`:''}${q.notes?`<div class="notes"><b class="small">Notes</b><ul>${q.notes.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}
- ${q.tbl?`<table class="ptbl"><tr>${q.tbl.head.map(h=>`<th>${esc(h)}</th>`).join('')}</tr>${q.tbl.rows.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</table>`:''}
+ ${q.chart?chartSvg(q.chart):''}${q.tbl?`<table class="ptbl"><tr>${q.tbl.head.map(h=>`<th>${esc(h)}</th>`).join('')}</tr>${q.tbl.rows.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</table>`:''}
  <p class="stem">${rich(q.q)}</p>
  ${q.n!=null?`<div class="typein"><input id="ti" inputmode="decimal" autocomplete="off" placeholder="Your answer" value="${v!=null?esc(v):''}"><span class="small muted">Type a number. Fractions like 3/4 are OK.</span></div>`
   :q.o.map((o,k)=>`<div class="ch"><button class="opt${v===k?' sel':''}${out.includes(k)?' out':''}" data-k="${k}"><span class="k">${'ABCD'[k]}</span><span>${rich(o)}</span></button><button class="elim${out.includes(k)?' on':''}" data-e="${k}" aria-label="Cross out ${'ABCD'[k]}">✕</button></div>`).join('')}

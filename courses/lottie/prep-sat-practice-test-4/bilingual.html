@@ -142,7 +142,7 @@ p{line-height:1.5}.muted{color:var(--muted)}.small{font-size:.86rem}
 .passage u{text-decoration-thickness:2px;text-underline-offset:3px;text-decoration-color:var(--teal)}
 .notes{background:#FFF9DB;border-radius:12px;padding:8px 14px;margin-bottom:12px}.notes ul{margin:4px 0;padding-left:18px}.notes li{margin:3px 0}
 .ptbl{border-collapse:collapse;margin:0 0 12px;font-size:.92rem;background:#fff}.ptbl th,.ptbl td{border:1px solid var(--line);padding:6px 10px;text-align:center}.ptbl th{background:#EAF2FA}
-.stem{font-weight:800;font-size:1.04rem;line-height:1.5;margin:0 0 12px}
+.stem{font-weight:800;font-size:1.04rem;line-height:1.5;margin:0 0 12px;white-space:pre-line}
 .ch{display:flex;align-items:stretch;gap:8px;margin:8px 0}
 .opt{flex:1;display:flex;gap:10px;align-items:flex-start;text-align:left;background:#fff;border:2px solid var(--line);border-radius:14px;padding:11px 12px;color:var(--ink);line-height:1.4}
 .opt .k{flex:none;width:26px;height:26px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-weight:900;font-size:.8rem}
@@ -160,6 +160,9 @@ p{line-height:1.5}.muted{color:var(--muted)}.small{font-size:.86rem}
 .sheet .card{width:100%;max-width:760px;max-height:85vh;overflow:auto;border-radius:20px 20px 0 0}
 .ref{font-size:.92rem;line-height:1.6}.ref b{display:inline-block;min-width:9em}
 .passage.long{max-height:46vh;overflow:auto}
+.pchart{margin:0 0 12px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px}.pchart figcaption{font-weight:800;font-size:.9rem;text-align:center}
+.pchart svg{width:100%;max-width:460px;display:block;margin:0 auto;font:600 10.5px Nunito,system-ui,sans-serif;fill:#557079}.pchart .gl{stroke:#E6EDF3}.pchart .ax{stroke:#557079;stroke-width:1.2}.pchart .al{font-weight:800;fill:#1D3445;font-size:11px}.pchart .pv{font-weight:800;fill:#1D3445;font-size:10px}
+.cleg{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;font-size:.82rem;font-weight:700}.cleg i{display:inline-block;width:22px;margin-right:6px;vertical-align:middle}
 .passage.full{white-space:normal;position:relative}.passage.full p{margin:0 0 .8em}.passage.full .ptitle{display:block;text-align:center;margin-bottom:8px}
 .passage .un u{text-decoration-color:#9CB3C9}.passage .nb{display:inline-block;font-size:.7rem;line-height:1;padding:2px 4px;margin-left:2px;border:1px solid #9CB3C9;border-radius:4px;vertical-align:2px;font-weight:800;color:#557079}
 .passage .un.cur u{text-decoration-color:var(--teal);background:#DDF2F1;border-radius:3px}.passage .un.cur .nb{background:var(--teal);border-color:var(--teal);color:#fff}
@@ -330,28 +333,29 @@ const MA2E=[
  M(ADV,'Which expression is equivalent to x⁴ ÷ x²?',['x²','x⁶','x⁸','2x'],0,'Subtract exponents: 4 − 2 = 2.')
 ];
 const MA2H=[
- M(ALG,'Line n is parallel to 4x − 2y = 7 and passes through (1, −3). What is the equation of line n?',['y = 2x − 5','y = −2x − 1','y = 2x − 3','y = (1/2)x − 3.5'],0,'4x − 2y = 7 has slope 2. y + 3 = 2(x − 1), so y = 2x − 5.'),
- M(ADV,'Which expression is equivalent to (x − 4)(x² + 4x + 16)?',['x³ − 64','x³ + 64','x³ − 16x − 64','x³ − 8x² − 64'],0,'This is the difference-of-cubes pattern: x³ − 4³.'),
- N(ALG,'The system ax + 2y = 10 and 3x + 6y = 30 has infinitely many solutions. What is the value of a?',1,'Divide the second equation by 3: x + 2y = 10. So a = 1.'),
- M(ADV,'The function g(x) = 2x² − 12x + 11 can be written as g(x) = 2(x − 3)² + k. What is k?',['−7','11','29','−3'],0,'2(x − 3)² = 2x² − 12x + 18, so k = 11 − 18 = −7.'),
- M(PSD,'Data set A is 10, 20, 30, 40, 50. Data set B is 28, 29, 30, 31, 32. Which statement is true?',['The sets have the same mean, but A has a larger standard deviation.','The sets have the same mean and the same standard deviation.','B has a larger mean than A.','B has a larger standard deviation than A.'],0,'Both average 30; A is far more spread out.'),
- N(ADV,'If 27^x = 9^(x + 2), what is the value of x?',4,'Write both as powers of 3: 3^(3x) = 3^(2x + 4). So 3x = 2x + 4 and x = 4.'),
- M(GEO,'In right triangle ABC, angle C is 90°, AC = 8, and BC = 15. What is tan A?',['15/8','8/15','15/17','8/17'],0,'tan A = opposite/adjacent = BC/AC = 15/8.'),
- M(ADV,'A rocket’s height, in meters, t seconds after launch is h(t) = −5t² + 40t. At what time does the rocket reach its maximum height?',['4 seconds','8 seconds','80 seconds','2 seconds'],0,'t = −40/(2·−5) = 4.'),
- N(PSD,'A price is increased by 30%, and then the new price is decreased by 30%. The final price is what percent of the original price?',91,'1.30 × 0.70 = 0.91, so 91%. The decrease is taken from a bigger number.'),
- M(ALG,'For what value of b does 3(2x + b) = 6x − 15 have infinitely many solutions?',['−5','5','−15','15'],0,'6x + 3b = 6x − 15, so 3b = −15 and b = −5.'),
- M(ADV,'Which expression is equivalent to (x² + 5x + 6)/(x + 2), for x ≠ −2?',['x + 3','x + 2','x² + 3','x − 3'],0,'x² + 5x + 6 = (x + 2)(x + 3).'),
- M(GEO,'The equation x² + y² + 10x − 8y + 32 = 0 represents a circle. What is its radius?',['3','9','5','√32'],0,'Complete the squares: (x + 5)² + (y − 4)² = −32 + 25 + 16 = 9. Radius 3.'),
- M(PSD,'The table shows how 200 students commute. If a student is chosen at random from those who bike, what is the probability the student is a senior?',['2/5','1/5','3/10','1/2'],0,'Bikers: 24 + 16 = 40. Seniors who bike: 16. 16/40 = 2/5.',{tbl:{head:['','Bike','Bus','Car','Total'],rows:[['Juniors','24','50','26','100'],['Seniors','16','40','44','100'],['Total','40','90','70','200']]}}),
- N(ADV,'The equation 3x² + bx + 12 = 0 has exactly one real solution, and b > 0. What is b?',12,'b² − 4(3)(12) = 0, so b² = 144 and b = 12.'),
- M(ADV,'An account’s balance is modeled by B(t) = 1,500(1.04)ᵗ, where t is in years. By what percent does the balance grow each year?',['4%','104%','40%','0.04%'],0,'1.04 = 1 + 0.04, a 4% increase per year.'),
- M(GEO,'A cone has a radius of 3 and a volume of 12π. What is its height?',['4','12','1.33','36'],0,'(1/3)π(9)h = 3πh = 12π, so h = 4.'),
- N(ALG,'The points (k, 3) and (4, 11) lie on a line with slope 4. What is k?',2,'(11 − 3)/(4 − k) = 4, so 4 − k = 2 and k = 2.'),
- M(ADV,'If f(x) = x² + 1 and g(x) = 3x, what is g(f(2))?',['15','37','13','10'],0,'f(2) = 5; g(5) = 15.'),
- M(PSD,'A researcher wants to estimate the average number of hours high school students in a state sleep on school nights. Which sampling method would give the most reliable estimate?',['Surveying a random sample of students from schools across the state','Surveying students at one school’s early-morning study club','Surveying students who reply to an online post','Surveying the researcher’s own children and their friends'],0,'A random sample from the whole population avoids bias.'),
- M(GEO,'Angle θ is in radians with 0 < θ < π/2, and cos θ = sin(π/5). What is θ?',['3π/10','π/5','2π/5','π/10'],0,'cos θ = sin(π/2 − θ), so π/2 − θ = π/5 and θ = 3π/10.'),
- N(ADV,'What is the product of the solutions to x² − 5x − 24 = 0?',-24,'Product = c/a = −24. (Solutions are 8 and −3.)'),
- M(ALG,'A rental company charges a fixed fee plus a cost per day. A 3-day rental costs $135 and a 7-day rental costs $255. What is the cost per day?',['$30','$45','$36','$40'],0,'(255 − 135) ÷ (7 − 3) = 120 ÷ 4 = 30.')
+ /* Harder module 2, rewritten 2026-12-14 to real hard-module level. */
+ N(ALG,'The equation 4(2x − k) + 3 = 8x − 13 is true for all values of x. What is the value of k?',4,'8x − 4k + 3 = 8x − 13 → −4k = −16 → k = 4.'),
+ M(ADV,'The graph of y = x² − 8x + 12 is shifted 3 units up. How many x-intercepts does the new graph have?',['2','0','1','3'],0,'The vertex of the original is (4, −4). Moving 3 up puts it at (4, −1), still below the x-axis, so the parabola still crosses twice. Check: x² − 8x + 15 = (x − 3)(x − 5).'),
+ N(ADV,'The function f(x) = −(x − 4)² + 9. For how many integer values of x is f(x) > 0?',5,'f(x) > 0 when (x − 4)² < 9 → 1 < x < 7. Integers 2, 3, 4, 5, 6: 5 values.'),
+ M(PSD,'A gym had 240 members in January. Membership grew by 15% in February and then by another 10% in March. About how many members did it have at the end of March?',['304','300','276','264'],0,'240 × 1.15 = 276. 276 × 1.10 = 303.6, about 304. Adding 25% (300) is the trap.'),
+ N(GEO,'An isosceles triangle has two sides of length 13 and a base of length 10. What is its area?',60,'The height splits the base into 5 and 5: h = √(13² − 5²) = 12. Area = (1/2)(10)(12) = 60.'),
+ N(ALG,'In the system below, how many solutions are there? Enter the number.\ny = 2x + 3\n4x − 2y = 8',0,'Second equation: y = 2x − 4. Same slope, different intercepts: parallel lines, 0 solutions.'),
+ M(ADV,'If 9^(2x) = 27^(x + 1), what is the value of x?',['3','1','3/2','−3'],0,'3^(4x) = 3^(3x + 3) → 4x = 3x + 3 → x = 3.'),
+ N(PSD,'The median of five different positive integers is 10, and their mean is 12. What is the greatest possible value of the largest integer?',36,'The sum is 5 × 12 = 60. Make the other four as small as they can be: 1 and 2 below the median, 10, then 11. 1 + 2 + 10 + 11 = 24, so the largest is 60 − 24 = 36.'),
+ M(GEO,'In the xy-plane, line k has equation 3x + 4y = 24. What is the distance between line k’s x-intercept and y-intercept?',['10','14','7','12'],0,'Intercepts (8, 0) and (0, 6). Distance = √(64 + 36) = 10.'),
+ N(ADV,'p(x) = x³ − 3x² − 10x + 24 and p(2) = 0. What is the product of all the zeros of p?',-24,'p(x) = (x − 2)(x² − x − 12) = (x − 2)(x − 4)(x + 3). Product: 2 × 4 × (−3) = −24.'),
+ M(PSD,'A random sample of 150 people from a town of 12,000 found that 42 own an electric car. Which is the best estimate of the number of people in the town who own an electric car?',['3,360','42','4,200','1,500'],0,'42/150 = 28%. 28% of 12,000 = 3,360.'),
+ N(GEO,'A circle has its center at (3, −2) and passes through (7, 1). What is the area of the circle divided by π?',25,'r² = (7 − 3)² + (1 + 2)² = 16 + 9 = 25. Area = 25π.'),
+ M(ALG,'A plumber charges a call-out fee plus an hourly rate. A 2-hour job costs $190 and a 5-hour job costs $385. Which equation gives the cost C for an h-hour job?',['C = 65h + 60','C = 95h','C = 77h','C = 65h + 125'],0,'Rate = 195 ÷ 3 = 65. Fee = 190 − 130 = 60.'),
+ N(ADV,'The function g(x) = 2x² − 8x + 3 has its vertex at (h, k). What is the value of h + k?',-3,'h = 8 ÷ 4 = 2. k = g(2) = 8 − 16 + 3 = −5. h + k = −3.'),
+ M(GEO,'In triangle ABC, AB = AC and angle A measures 36°. What is the measure of angle B?',['72°','36°','108°','54°'],0,'Base angles are equal: (180 − 36) ÷ 2 = 72°.'),
+ N(PSD,'A car travels 150 miles at 50 mph and then 150 miles at 75 mph. What is its average speed, in miles per hour, for the whole trip?',60,'Time: 3 h + 2 h = 5 h for 300 miles. 300 ÷ 5 = 60 mph, not the average of 50 and 75.'),
+ M(ADV,'Which expression is equivalent to (x^(1/2) · x^(3/2))^3 for x > 0?',['x⁶','x³','x^(9/2)','x⁴'],0,'x^(1/2) · x^(3/2) = x². (x²)³ = x⁶.'),
+ N(ALG,'|x − 3| = 2x + 6. What is the solution?',-1,'Case 1: x − 3 = 2x + 6 → x = −9, but then 2x + 6 = −12 < 0, rejected. Case 2: −(x − 3) = 2x + 6 → −x + 3 = 2x + 6 → x = −1. Check: |−4| = 4 = 2(−1) + 6. ✓'),
+ M(GEO,'A rectangle is inscribed in a circle of radius 5. The rectangle is 6 units wide. What is its area?',['48','30','24','60'],0,'The diagonal is the diameter, 10. Length = √(100 − 36) = 8. Area = 6 × 8 = 48.'),
+ M(PSD,'A two-way table shows 80 juniors: 50 have a job and 30 don’t. Of those with a job, 20 drive. Of those without a job, 6 drive. A junior who drives is chosen at random. What is the probability the junior has a job?',['10/13','2/5','1/4','20/80'],0,'Drivers: 20 + 6 = 26. With a job: 20. 20/26 = 10/13.'),
+ N(ADV,'An investment of $2,000 earns 6% interest compounded yearly. To the nearest dollar, how much is it worth after 3 years?',2382,'2,000 × 1.06³ = 2,000 × 1.191016 = 2,382.03.'),
+ M(GEO,'sin(x°) = cos(40°), and 0 < x < 90. What is x?',['50','40','140','45'],0,'sin x = cos(90 − x), so 90 − x = 40 and x = 50.')
 ];
 
 /* SAT Practice Test 4: test settings. Shuffles answer choices with a fixed seed so the key is the same on every load. */
@@ -488,6 +492,20 @@ function welcome(){const started=Object.keys(S.ans).length>0||S.sec>0||S.mod>0;
  app.querySelectorAll('#mode .opt').forEach(b=>b.onclick=()=>{if(started)return;S.timed=b.dataset.t==='1';save();welcome()});
  app.querySelector('#go').onclick=()=>{if(!started){S.left=S.timed?curMod().min*60:null}S.stage='module';save();render()};
  const r=app.querySelector('#restart');if(r)r.onclick=()=>{const t=S.timed;S=blank();S.timed=t;save();render()}}
+/* a line graph for science passages: q.chart = {title, xl, yl, series:[{name, pts:[[x,y],...]}]} */
+function nice(lo,hi){const span=hi-lo||1,raw=span/5,mag=Math.pow(10,Math.floor(Math.log10(raw))),st=[1,2,2.5,5,10].map(k=>k*mag).find(k=>k>=raw);
+ return {a:Math.floor(lo/st)*st,b:Math.ceil(hi/st)*st,st}}
+function chartSvg(c){const W=340,H=240,L=56,R=14,T=16,B=44,all=c.series.flatMap(s=>s.pts);
+ const X=nice(Math.min(...all.map(p=>p[0])),Math.max(...all.map(p=>p[0]))),lo=Math.min(...all.map(p=>p[1])),Y=nice(lo>0&&lo<(Math.max(...all.map(p=>p[1]))*0.4)?0:lo,Math.max(...all.map(p=>p[1])));
+ const px=x=>L+(x-X.a)/(X.b-X.a)*(W-L-R),py=y=>H-B-(y-Y.a)/(Y.b-Y.a)*(H-T-B),cols=['#1C9C9A','#8E5BB5','#E07A3F','#3C6FB4'],dash=['','6 4','2 3','9 3 2 3'];
+ const fmtN=v=>String(Math.round(v*1000)/1000);let g='';
+ for(let x=X.a;x<=X.b+1e-9;x+=X.st)g+=`<line x1="${px(x)}" x2="${px(x)}" y1="${T}" y2="${H-B}" class="gl"/><text x="${px(x)}" y="${H-B+15}" text-anchor="middle">${fmtN(x)}</text>`;
+ for(let y=Y.a;y<=Y.b+1e-9;y+=Y.st)g+=`<line x1="${L}" x2="${W-R}" y1="${py(y)}" y2="${py(y)}" class="gl"/><text x="${L-6}" y="${py(y)+4}" text-anchor="end">${fmtN(y)}</text>`;
+ const lines=c.series.map((s,i)=>`<polyline fill="none" stroke="${cols[i%4]}" stroke-width="2.5" stroke-dasharray="${dash[i%4]}" points="${s.pts.map(p=>px(p[0])+','+py(p[1])).join(' ')}"/>`+s.pts.map(p=>`<circle cx="${px(p[0])}" cy="${py(p[1])}" r="3.5" fill="${cols[i%4]}"/>`+(c.series.length===1?`<text x="${px(p[0])+(px(p[0])>W-R-30?-5:5)}" y="${py(p[1])-7}" text-anchor="${px(p[0])>W-R-30?'end':'start'}" class="pv">${fmtN(p[1])}</text>`:'')).join('')).join('');
+ const leg=c.series.length>1?`<div class="cleg">${c.series.map((s,i)=>`<span><i style="border-top:3px ${dash[i%4]?'dashed':'solid'} ${cols[i%4]}"></i>${esc(s.name)}</span>`).join('')}</div>`:'';
+ return `<figure class="pchart">${c.title?`<figcaption>${esc(c.title)}</figcaption>`:''}<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc((c.title||'Graph')+': '+c.yl+' by '+c.xl)}">${g}
+  <line x1="${L}" x2="${L}" y1="${T}" y2="${H-B}" class="ax"/><line x1="${L}" x2="${W-R}" y1="${H-B}" y2="${H-B}" class="ax"/>${lines}
+  <text x="${(L+W-R)/2}" y="${H-6}" text-anchor="middle" class="al">${esc(c.xl)}</text><text transform="translate(14 ${(T+H-B)/2}) rotate(-90)" text-anchor="middle" class="al">${esc(c.yl)}</text></svg>${leg}</figure>`}
 /* a whole ACT English passage: every underlined part numbered, the current one highlighted */
 function fullPassage(g,num){return `<div class="passage long full" id="fullp"><b class="ptitle">${esc(g.title)}</b>${g.paras.map(p=>`<p>${p.map(x=>
  esc(x.s).replace(/\[([^\]]+)\]/,(m,t)=>`<span class="un${x.n===num?' cur':''}"><u>${t}</u><b class="nb">${x.n}</b></span>`)).join(' ')}</p>`).join('')}</div>`}
@@ -497,7 +515,7 @@ function module(){const M=curMod(),sec=TEST.sections[S.sec],n=M.q.length;if(S.cu
   ${S.left!=null?`<span class="timer${S.left<=300?' low':''}${S.hideT?' hid':''}" id="tm">${fmt(S.left)}</span><button class="tool" id="ht">${S.hideT?'Show':'Hide'}</button>`:'<span class="timer">Untimed</span>'}</div>
  <div class="wrap"><div class="card"><div class="qhead"><span class="qnum">${i+1}</span><span class="muted small">of ${n}</span><button class="mark${S.mk[id]?' on':''}" id="mk">${S.mk[id]?'★ Marked':'☆ Mark for review'}</button></div>
  ${q.full?fullPassage(q.full,i+1):q.p?`<div class="passage${q.p.length>900?' long':''}">${rich(q.p)}</div>`:''}${q.notes?`<div class="notes"><b class="small">Notes</b><ul>${q.notes.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}
- ${q.tbl?`<table class="ptbl"><tr>${q.tbl.head.map(h=>`<th>${esc(h)}</th>`).join('')}</tr>${q.tbl.rows.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</table>`:''}
+ ${q.chart?chartSvg(q.chart):''}${q.tbl?`<table class="ptbl"><tr>${q.tbl.head.map(h=>`<th>${esc(h)}</th>`).join('')}</tr>${q.tbl.rows.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</table>`:''}
  <p class="stem">${rich(q.q)}</p>
  ${q.n!=null?`<div class="typein"><input id="ti" inputmode="decimal" autocomplete="off" placeholder="Your answer" value="${v!=null?esc(v):''}"><span class="small muted">Type a number. Fractions like 3/4 are OK.</span></div>`
   :q.o.map((o,k)=>`<div class="ch"><button class="opt${v===k?' sel':''}${out.includes(k)?' out':''}" data-k="${k}"><span class="k">${'ABCD'[k]}</span><span>${rich(o)}</span></button><button class="elim${out.includes(k)?' on':''}" data-e="${k}" aria-label="Cross out ${'ABCD'[k]}">✕</button></div>`).join('')}

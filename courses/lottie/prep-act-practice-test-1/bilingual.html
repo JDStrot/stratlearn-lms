@@ -142,7 +142,7 @@ p{line-height:1.5}.muted{color:var(--muted)}.small{font-size:.86rem}
 .passage u{text-decoration-thickness:2px;text-underline-offset:3px;text-decoration-color:var(--teal)}
 .notes{background:#FFF9DB;border-radius:12px;padding:8px 14px;margin-bottom:12px}.notes ul{margin:4px 0;padding-left:18px}.notes li{margin:3px 0}
 .ptbl{border-collapse:collapse;margin:0 0 12px;font-size:.92rem;background:#fff}.ptbl th,.ptbl td{border:1px solid var(--line);padding:6px 10px;text-align:center}.ptbl th{background:#EAF2FA}
-.stem{font-weight:800;font-size:1.04rem;line-height:1.5;margin:0 0 12px}
+.stem{font-weight:800;font-size:1.04rem;line-height:1.5;margin:0 0 12px;white-space:pre-line}
 .ch{display:flex;align-items:stretch;gap:8px;margin:8px 0}
 .opt{flex:1;display:flex;gap:10px;align-items:flex-start;text-align:left;background:#fff;border:2px solid var(--line);border-radius:14px;padding:11px 12px;color:var(--ink);line-height:1.4}
 .opt .k{flex:none;width:26px;height:26px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-weight:900;font-size:.8rem}
@@ -160,6 +160,9 @@ p{line-height:1.5}.muted{color:var(--muted)}.small{font-size:.86rem}
 .sheet .card{width:100%;max-width:760px;max-height:85vh;overflow:auto;border-radius:20px 20px 0 0}
 .ref{font-size:.92rem;line-height:1.6}.ref b{display:inline-block;min-width:9em}
 .passage.long{max-height:46vh;overflow:auto}
+.pchart{margin:0 0 12px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px}.pchart figcaption{font-weight:800;font-size:.9rem;text-align:center}
+.pchart svg{width:100%;max-width:460px;display:block;margin:0 auto;font:600 10.5px Nunito,system-ui,sans-serif;fill:#557079}.pchart .gl{stroke:#E6EDF3}.pchart .ax{stroke:#557079;stroke-width:1.2}.pchart .al{font-weight:800;fill:#1D3445;font-size:11px}.pchart .pv{font-weight:800;fill:#1D3445;font-size:10px}
+.cleg{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;font-size:.82rem;font-weight:700}.cleg i{display:inline-block;width:22px;margin-right:6px;vertical-align:middle}
 .passage.full{white-space:normal;position:relative}.passage.full p{margin:0 0 .8em}.passage.full .ptitle{display:block;text-align:center;margin-bottom:8px}
 .passage .un u{text-decoration-color:#9CB3C9}.passage .nb{display:inline-block;font-size:.7rem;line-height:1;padding:2px 4px;margin-left:2px;border:1px solid #9CB3C9;border-radius:4px;vertical-align:2px;font-weight:800;color:#557079}
 .passage .un.cur u{text-decoration-color:var(--teal);background:#DDF2F1;border-radius:3px}.passage .un.cur .nb{background:var(--teal);border-color:var(--teal);color:#fff}
@@ -197,6 +200,11 @@ const SHUF=(seed)=>{let s=seed;const rnd=()=>{s=(s*1103515245+12345)%2147483648;
    return {d:q.d,q:q.q,why:q.why,u:1,p:q.p.replace('{u}','['+q.t[u]+']'),o:['NO CHANGE'].concat(rest.map(i=>q.t[i])),a:k}}
   if(!q.o)return q;const k=pos();const rest=mix(q.o.filter((_,i)=>i!==q.a));rest.splice(k,0,q.o[q.a]);return Object.assign({},q,{o:rest,a:k})})};
 /* rough raw-to-scale curve (1-36) */
+/* C(table, {title, yl, names, cols}) = show a science table as a line graph instead. Column 0 is x; the other
+   numeric columns (or cols) are the lines. */
+const C=(t,o={})=>{const parseFloat=x=>Number.parseFloat(String(x).replace('−','-'));
+ const cols=o.cols||t.head.map((h,i)=>i).filter(i=>i>0&&t.rows.every(r=>!isNaN(parseFloat(r[i]))));
+ return {chart:{title:o.title||'',xl:o.xl||t.head[0],yl:o.yl||t.head[cols[0]],series:cols.map((c,k)=>({name:(o.names||[])[k]||t.head[c],pts:t.rows.map(r=>[parseFloat(r[0]),parseFloat(r[c])])}))}}};
 const ACT36=t=>{const x=t.r/t.n,pts=[[0,1],[.25,12],[.5,19],[.75,26],[.9,31],[1,36]];for(let i=1;i<pts.length;i++)if(x<=pts[i][0]){const[a,b]=pts[i-1],[c,d]=pts[i];return Math.round(b+(d-b)*(x-a)/(c-a))}return 36};
 const ACT_COURSES={
  'Production of Writing':['Transitions','Add, Delete or Move: Writer’s Goals'],
@@ -346,21 +354,21 @@ const MA_1=[
  R4(NQ,'Matrix A has rows (2, 1) and (0, 3). What is the matrix 2A?',['rows (4, 2) and (0, 6)','rows (4, 1) and (0, 3)','rows (2, 1) and (0, 6)','rows (4, 3) and (2, 6)'],0,'Multiply every entry by 2.'),
  R4(IES,'Pens come in packs of 12 for $9. What is the cost per pen?',['$0.75','$1.33','$0.80','$1.08'],0,'9 ÷ 12 = 0.75.'),
  R4(FUN,'An arithmetic sequence begins 7, 11, 15, … What is the 20th term?',['83','87','80','79'],0,'aₙ = 7 + (n − 1)(4). For n = 20: 7 + 19 × 4 = 83.'),
- R4(GEO,'What is the distance between the points (1, 2) and (7, 10)?',['10','14','8','√28'],0,'√(6² + 8²) = √100 = 10.'),
- R4(ALG,'For what value of k does kx + 6 = 3x + 6 have infinitely many solutions?',['3','0','6','−3'],0,'Both sides must be identical, so k = 3.'),
- R4(SP,'A class’s test scores have a mean of 78. If every score is raised by 5 points, what is the new mean?',['83','78','73','390'],0,'Adding the same amount to every value adds it to the mean: 78 + 5 = 83.'),
- R4(FUN,'A population of 500 bacteria doubles every 3 hours. How many bacteria are there after 12 hours?',['8,000','4,000','2,000','6,000'],0,'12 hours = 4 doublings: 500 × 2⁴ = 8,000.'),
- R4(GEO,'A circle has the equation (x − 3)² + (y + 1)² = 16. What are its center and radius?',['Center (3, −1), radius 4','Center (−3, 1), radius 4','Center (3, −1), radius 16','Center (3, 1), radius 4'],0,'(x − h)² + (y − k)² = r²: h = 3, k = −1, and r = √16 = 4.'),
- R4(IES,'On a map, 1 inch represents 25 miles. Two towns are 3.4 inches apart on the map. How far apart are they?',['85 miles','75 miles','88 miles','7.4 miles'],0,'3.4 × 25 = 85.'),
- R4(NQ,'What is the value of 4^(3/2)?',['8','6','16','64'],0,'4^(1/2) = 2, and 2³ = 8.'),
- R4(ALG,'y varies directly with x, and y = 12 when x = 3. What is y when x = 7?',['28','21','16','36'],0,'y = 4x, so y = 28.'),
- R4(GEO,'An angle measures 3π/4 radians. What is its measure in degrees?',['135°','270°','120°','45°'],0,'Multiply by 180/π: (3/4)(180) = 135.'),
- R4(FUN,'What are the zeros of f(x) = 2x² − 8?',['x = 2 and x = −2','x = 4 and x = −4','x = 8 only','x = 2 only'],0,'2x² = 8, so x² = 4 and x = ±2.'),
- R4(SP,'In how many different orders can 5 different books be arranged on a shelf?',['120','25','60','15'],0,'5! = 5 × 4 × 3 × 2 × 1 = 120.'),
- R4(GEO,'What is the period of y = sin(2x)?',['π','2π','4π','π/2'],0,'The period of sin(bx) is 2π/b = 2π/2 = π.'),
- R4(IES,'The price of a phone rose from $400 to $460. What was the percent increase?',['15%','60%','13%','87%'],0,'Increase of 60 out of the original 400: 60/400 = 15%.'),
- R4(ALG,'Which line is parallel to y = −3x + 2 and passes through (0, 5)?',['y = −3x + 5','y = 3x + 5','y = (1/3)x + 5','y = −3x + 2'],0,'Parallel lines have the same slope (−3); the y-intercept is 5.'),
- R4(SP,'Two fair six-sided dice are rolled. What is the probability that the sum is 7?',['1/6','1/12','7/36','1/36'],0,'6 of the 36 outcomes sum to 7: 6/36 = 1/6.')
+ R4(NQ,'What is (3 + 2i)(1 − 4i)? (Note: i = √−1)',['11 − 10i','−5 − 10i','11 + 10i','3 − 8i'],0,'3 − 12i + 2i − 8i² = 3 − 10i + 8 = 11 − 10i.'),
+ R4(FUN,'What is the solution set of log₂(x) + log₂(x − 2) = 3?',['{4}','{−2, 4}','{2}','{8}'],0,'log₂[x(x − 2)] = 3 → x² − 2x = 8 → x = 4 or x = −2. A log of a negative number is undefined, so only 4.'),
+ R4(NQ,'Matrix A has rows (2, 1) and (0, 3). Matrix B has rows (1, −1) and (4, 2). What is the entry in row 1, column 2 of AB?',['0','−2','4','1'],0,'Row 1 of A times column 2 of B: 2(−1) + 1(2) = 0.'),
+ R4(FUN,'In an arithmetic sequence, the 3rd term is 14 and the 8th term is 39. What is the 20th term?',['99','104','94','100'],0,'5 steps add 25, so d = 5. First term = 14 − 10 = 4. 20th term = 4 + 19(5) = 99.'),
+ R4(GEO,'A chord of length 16 is 6 units from the center of a circle. What is the radius of the circle?',['10','8','√52','12'],0,'The distance bisects the chord: r² = 8² + 6² = 100, so r = 10.'),
+ R4(FUN,'If sin θ = 3/5 and θ is in Quadrant II, what is cos θ?',['−4/5','4/5','−3/4','3/4'],0,'cos²θ = 1 − 9/25 = 16/25. Cosine is negative in Quadrant II: −4/5.'),
+ R4(SP,'How many different 3-person committees can be chosen from 8 people?',['56','336','24','512'],0,'Order doesn’t matter: 8C3 = (8 × 7 × 6) ÷ (3 × 2 × 1) = 56.'),
+ R4(ALG,'What are the solutions to x² + 6x + 13 = 0?',['−3 ± 2i','3 ± 2i','−3 ± √22','−6 ± 2i'],0,'x = (−6 ± √(36 − 52)) ÷ 2 = (−6 ± 4i) ÷ 2 = −3 ± 2i.'),
+ R4(FUN,'f(x) = (2x − 5)/3. Which is f⁻¹(x)?',['(3x + 5)/2','(3x − 5)/2','3/(2x − 5)','(2x + 5)/3'],0,'Swap and solve: x = (2y − 5)/3 → 3x = 2y − 5 → y = (3x + 5)/2.'),
+ R4(GEO,'Vector u = ⟨3, −4⟩. What is the magnitude of 2u?',['10','5','14','√50'],0,'2u = ⟨6, −8⟩. √(36 + 64) = 10.'),
+ R4(FUN,'What are the amplitude and period of y = −3cos(4x) + 1?',['Amplitude 3, period π/2','Amplitude −3, period π/2','Amplitude 3, period 8π','Amplitude 4, period 3π'],0,'Amplitude = |−3| = 3. Period = 2π ÷ 4 = π/2.'),
+ R4(SP,'In a game, you win $10 with probability 0.2, win $2 with probability 0.5, and otherwise lose $5. What is the expected value of one play?',['$1.50','$2.33','$7.00','−$0.50'],0,'0.2(10) + 0.5(2) + 0.3(−5) = 2 + 1 − 1.5 = 1.5.'),
+ R4(ALG,'For which values of x is x² − x − 12 < 0?',['−3 < x < 4','x < −3 or x > 4','−4 < x < 3','x < 4'],0,'(x − 4)(x + 3) < 0 between the zeros: −3 < x < 4.'),
+ R4(GEO,'Two sides of a triangle are 7 and 8, and the angle between them is 60°. What is the length of the third side? (Law of cosines: c² = a² + b² − 2ab cos C)',['√57','√113','13','7.5'],0,'c² = 49 + 64 − 2(56)(0.5) = 57.'),
+ R4(FUN,'f(x) = x² + 1 and g(x) = 2x − 3. What is f(g(2)) − g(f(2))?',['−5','5','0','−3'],0,'g(2) = 1, f(1) = 2. f(2) = 5, g(5) = 7. 2 − 7 = −5.')
 ];
 
 /* ACT Practice Test 1, Reading (2026-12-05). Four original passages, 9 questions each; Passage IV is a paired set. */
@@ -461,11 +469,11 @@ const S1T1={head:['Light','Average height (cm)','Average leaves'],rows:[['Red','
 const S1P2='Passage II\nStudents studied how a pendulum’s length and mass affect its period (the time for one full swing back and forth).\nExperiment 1: A 50 g mass hung on strings of different lengths was released from 10°. The time for 10 swings was measured, and the period was that time divided by 10.\nExperiment 2: The string length was kept at 1.00 m, and masses of 50 g, 100 g and 200 g were tested the same way.';
 const S1T2={head:['Experiment','Length (m)','Mass (g)','Period (s)'],rows:[['1','0.25','50','1.00'],['1','0.50','50','1.42'],['1','1.00','50','2.01'],['1','2.00','50','2.84'],['2','1.00','50','2.01'],['2','1.00','100','2.00'],['2','1.00','200','2.01']]};
 const S1P3='Passage III\nOver 10 years, the number of frogs in a pond (a made-up site called Miller Pond) dropped by 70%. Three scientists explain the decline.\n\nScientist 1: A fungus that infects frog skin is the main cause. Of the frogs collected in the last 3 years, 60% had the fungus, compared with 5% ten years ago. The fungus makes it hard for frogs to absorb water and salts through their skin.\n\nScientist 2: Warmer water is the main cause. The pond’s average summer temperature rose 2°C over 10 years. Warmer water holds less dissolved oxygen, and tadpoles need oxygen-rich water to develop. Fewer tadpoles are surviving to adulthood.\n\nScientist 3: Fertilizer runoff from nearby farms is the main cause. Since new fields were planted near the pond 8 years ago, algae blooms have appeared every summer. When the algae die and decay, oxygen levels fall. The fungus is also found in many healthy ponds nearby, so it cannot be the main cause.';
-const S1P4='Passage IV\nSolubility is the greatest mass of a solid that can dissolve in 100 g of water at a given temperature. Table 1 shows the solubility of two solids at five temperatures.';
+const S1P4='Passage IV\nSolubility is the greatest mass of a solid that can dissolve in 100 g of water at a given temperature. Figure 1 shows the solubility of two solids at five temperatures.';
 const S1T4={head:['Temperature (°C)','Solid X (g per 100 g water)','Solid Y (g per 100 g water)'],rows:[['0','13','36'],['20','32','36'],['40','64','37'],['60','110','37'],['80','169','38']]};
 const S1P5='Passage V\nCatalase is an enzyme found in potatoes. It breaks down hydrogen peroxide into water and oxygen gas, which makes foam.\nExperiment 1: Potato pieces of equal mass were placed in hydrogen peroxide at pH 7 at different temperatures. Foam height after 1 minute was recorded.\nExperiment 2: The same test was run at 35°C while the pH was changed.';
 const S1T5={head:['Experiment','Temperature (°C)','pH','Foam height (mm)'],rows:[['1','5','7','8'],['1','20','7','19'],['1','35','7','31'],['1','50','7','22'],['1','65','7','4'],['2','35','3','6'],['2','35','5','18'],['2','35','7','31'],['2','35','9','20'],['2','35','11','7']]};
-const S1P6='Passage VI\nTable 1 shows average air temperature at different heights above sea level in a simple model of Earth’s lower atmosphere.';
+const S1P6='Passage VI\nFigure 1 shows average air temperature at different heights above sea level in a simple model of Earth’s lower atmosphere.';
 const S1T6={head:['Altitude (km)','Temperature (°C)'],rows:[['0','15'],['2','2'],['4','−11'],['6','−24'],['8','−37'],['10','−50'],['12','−56'],['14','−56'],['16','−56'],['20','−56']]};
 const T=(x)=>({tbl:x});
 const SC1=[
@@ -489,12 +497,12 @@ const SC1=[
  RP(SIN,S1P3,'Suppose frogs also disappeared from a nearby pond that has no farms and no fungus but has warmed 2°C. This finding would most support:',['Scientist 2.','Scientist 1.','Scientist 3.','none of the scientists.'],0,'Only warming is present, which matches Scientist 2.'),
  RP(IOD,S1P3,'According to Scientist 1, how did the fungus infection rate change over 10 years?',['It rose from 5% to 60%.','It fell from 60% to 5%.','It stayed near 60%.','It rose from 5% to 70%.'],0,'5% ten years ago, 60% in the last 3 years. (70% is the population drop.)'),
  RP(SIN,S1P3,'An experiment that adds fertilizer to some tadpole tanks but not others, at the same temperature, would best test the viewpoint of:',['Scientist 3.','Scientist 1.','Scientist 2.','Scientists 1 and 2.'],0,'It changes only fertilizer, the factor Scientist 3 blames.'),
- RP(IOD,S1P4,'At 40°C, the solubility of Solid X is about:',['64 g','37 g','32 g','110 g'],0,'Read the 40°C row, Solid X column.',T(S1T4)),
- RP(IOD,S1P4,'Which solid’s solubility changed least between 0°C and 80°C?',['Solid Y','Solid X','Both changed by the same amount','Neither changed at all'],0,'Y went from 36 to 38; X went from 13 to 169.',T(S1T4)),
- RP(IOD,S1P4,'At which temperature are the solubilities of the two solids closest?',['20°C','0°C','40°C','80°C'],0,'At 20°C: 32 vs 36, a difference of 4.',T(S1T4)),
- RP(IOD,S1P4,'The solubility of Solid X at 50°C is most likely:',['between 64 g and 110 g.','less than 32 g.','exactly 64 g.','more than 169 g.'],0,'50°C falls between 40°C (64 g) and 60°C (110 g).',T(S1T4)),
- RP(EMI,S1P4,'A student dissolves 50 g of Solid X in 100 g of water at 60°C, then cools it to 20°C. What will most likely happen?',['Some solid will come out of the solution.','All of the solid will stay dissolved.','More solid will dissolve.','The water will boil.'],0,'At 20°C only 32 g can stay dissolved, so about 18 g comes out.',T(S1T4)),
- RP(SIN,S1P4,'To find the solubility at each temperature, the experimenters most likely:',['added solid to 100 g of water until no more would dissolve.','heated the solid with no water.','measured the water’s mass after boiling it.','used a different amount of water each time.'],0,'Solubility is defined as the most that can dissolve in 100 g of water.',T(S1T4)),
+ RP(IOD,S1P4,'At 40°C, the solubility of Solid X is about:',['64 g','37 g','32 g','110 g'],0,'Read the 40°C row, Solid X column.',C(S1T4,{title:'Figure 1',yl:'Solubility (g per 100 g water)',names:['Solid X','Solid Y']})),
+ RP(IOD,S1P4,'Which solid’s solubility changed least between 0°C and 80°C?',['Solid Y','Solid X','Both changed by the same amount','Neither changed at all'],0,'Y went from 36 to 38; X went from 13 to 169.',C(S1T4,{title:'Figure 1',yl:'Solubility (g per 100 g water)',names:['Solid X','Solid Y']})),
+ RP(IOD,S1P4,'At which temperature are the solubilities of the two solids closest?',['20°C','0°C','40°C','80°C'],0,'At 20°C: 32 vs 36, a difference of 4.',C(S1T4,{title:'Figure 1',yl:'Solubility (g per 100 g water)',names:['Solid X','Solid Y']})),
+ RP(IOD,S1P4,'The solubility of Solid X at 50°C is most likely:',['between 64 g and 110 g.','less than 32 g.','exactly 64 g.','more than 169 g.'],0,'50°C falls between 40°C (64 g) and 60°C (110 g).',C(S1T4,{title:'Figure 1',yl:'Solubility (g per 100 g water)',names:['Solid X','Solid Y']})),
+ RP(EMI,S1P4,'A student dissolves 50 g of Solid X in 100 g of water at 60°C, then cools it to 20°C. What will most likely happen?',['Some solid will come out of the solution.','All of the solid will stay dissolved.','More solid will dissolve.','The water will boil.'],0,'At 20°C only 32 g can stay dissolved, so about 18 g comes out.',C(S1T4,{title:'Figure 1',yl:'Solubility (g per 100 g water)',names:['Solid X','Solid Y']})),
+ RP(SIN,S1P4,'To find the solubility at each temperature, the experimenters most likely:',['added solid to 100 g of water until no more would dissolve.','heated the solid with no water.','measured the water’s mass after boiling it.','used a different amount of water each time.'],0,'Solubility is defined as the most that can dissolve in 100 g of water.',C(S1T4,{title:'Figure 1',yl:'Solubility (g per 100 g water)',names:['Solid X','Solid Y']})),
  RP(IOD,S1P5,'In Experiment 1, foam height was greatest at:',['35°C','20°C','50°C','65°C'],0,'31 mm at 35°C.',T(S1T5)),
  RP(IOD,S1P5,'In Experiment 2, as pH increased from 3 to 11, foam height:',['increased, then decreased.','only increased.','only decreased.','stayed the same.'],0,'6 → 18 → 31 → 20 → 7 mm.',T(S1T5)),
  RP(SIN,S1P5,'Which variable was changed on purpose in Experiment 1?',['Temperature','pH','Potato mass','Time'],0,'pH stayed at 7 while temperature changed.',T(S1T5)),
@@ -502,13 +510,13 @@ const SC1=[
  RP(EMI,S1P5,'A student hypothesizes that the enzyme works faster at every higher temperature. Do the Experiment 1 results support this?',['No; foam height dropped above 35°C.','Yes; foam height rose at every temperature.','Yes; foam height was greatest at 65°C.','No; foam height was the same at every temperature.'],0,'Foam fell from 31 mm to 22 mm and then 4 mm above 35°C.',T(S1T5)),
  RP(SIN,S1P5,'Why did the experimenters use potato pieces of equal mass?',['So the amount of enzyme was about the same in each trial','So the pH would stay at 7','To make the foam rise faster','So temperature would not matter'],0,'Equal mass keeps the amount of catalase roughly constant.',T(S1T5)),
  RP(IOD,S1P5,'At 35°C, foam height at pH 5 was how many mm less than at pH 7?',['13','18','31','49'],0,'31 − 18 = 13.',T(S1T5)),
- RP(IOD,S1P6,'Between 0 km and 10 km, temperature:',['decreased steadily.','increased steadily.','stayed the same.','increased, then decreased.'],0,'15 → 2 → −11 → −24 → −37 → −50.',T(S1T6)),
- RP(IOD,S1P6,'Between 0 km and 10 km, about how much did the temperature drop for each 2 km of altitude?',['13°C','6.5°C','26°C','2°C'],0,'15 − 2 = 13, and every 2 km step drops 13°C.',T(S1T6)),
- RP(IOD,S1P6,'Between 12 km and 20 km, temperature:',['stayed about the same.','dropped 13°C every 2 km.','rose steadily.','dropped below −100°C.'],0,'It stays at −56°C.',T(S1T6)),
- RP(IOD,S1P6,'The temperature at 5 km is most likely closest to:',['−17.5°C','−11°C','−24°C','0°C'],0,'5 km is halfway between 4 km (−11) and 6 km (−24).',T(S1T6)),
- RP(EMI,S1P6,'A hiker climbs from sea level to the top of a 3 km mountain. If the model holds, the temperature at the top would be about how much lower than at sea level?',['19.5°C','3°C','6.5°C','39°C'],0,'The drop is 6.5°C per km: 6.5 × 3 = 19.5.',T(S1T6)),
- RP(SIN,S1P6,'A student wants to check whether the model matches real air from 0 to 2 km. Which method would work best?',['Send up a weather balloon that measures temperature at several heights on the same day','Measure ground temperature in several cities','Measure water temperature at different depths','Read a sea-level thermometer every hour'],0,'Only the balloon measures air temperature at different altitudes.',T(S1T6)),
- RP(IOD,S1P6,'At what altitude does the temperature first reach about −56°C?',['12 km','10 km','16 km','2 km'],0,'−50 at 10 km, −56 at 12 km.',T(S1T6))
+ RP(IOD,S1P6,'Between 0 km and 10 km, temperature:',['decreased steadily.','increased steadily.','stayed the same.','increased, then decreased.'],0,'15 → 2 → −11 → −24 → −37 → −50.',C(S1T6,{title:'Figure 1'})),
+ RP(IOD,S1P6,'Between 0 km and 10 km, about how much did the temperature drop for each 2 km of altitude?',['13°C','6.5°C','26°C','2°C'],0,'15 − 2 = 13, and every 2 km step drops 13°C.',C(S1T6,{title:'Figure 1'})),
+ RP(IOD,S1P6,'Between 12 km and 20 km, temperature:',['stayed about the same.','dropped 13°C every 2 km.','rose steadily.','dropped below −100°C.'],0,'It stays at −56°C.',C(S1T6,{title:'Figure 1'})),
+ RP(IOD,S1P6,'The temperature at 5 km is most likely closest to:',['−17.5°C','−11°C','−24°C','0°C'],0,'5 km is halfway between 4 km (−11) and 6 km (−24).',C(S1T6,{title:'Figure 1'})),
+ RP(EMI,S1P6,'A hiker climbs from sea level to the top of a 3 km mountain. If the model holds, the temperature at the top would be about how much lower than at sea level?',['19.5°C','3°C','6.5°C','39°C'],0,'The drop is 6.5°C per km: 6.5 × 3 = 19.5.',C(S1T6,{title:'Figure 1'})),
+ RP(SIN,S1P6,'A student wants to check whether the model matches real air from 0 to 2 km. Which method would work best?',['Send up a weather balloon that measures temperature at several heights on the same day','Measure ground temperature in several cities','Measure water temperature at different depths','Read a sea-level thermometer every hour'],0,'Only the balloon measures air temperature at different altitudes.',C(S1T6,{title:'Figure 1'})),
+ RP(IOD,S1P6,'At what altitude does the temperature first reach about −56°C?',['12 km','10 km','16 km','2 km'],0,'−50 at 10 km, −56 at 12 km.',C(S1T6,{title:'Figure 1'}))
 ];
 
 return makeACT({id:'prep-act-practice-test-1',title:'ACT Practice Test 1',seed:20261206,en:EN1,ma:MA_1,rd:RD1,sc:SC1,minutes:175,doodles:['English · Math · Reading','Science optional','1–36']});
@@ -605,6 +613,20 @@ function welcome(){const started=Object.keys(S.ans).length>0||S.sec>0||S.mod>0;
  app.querySelectorAll('#mode .opt').forEach(b=>b.onclick=()=>{if(started)return;S.timed=b.dataset.t==='1';save();welcome()});
  app.querySelector('#go').onclick=()=>{if(!started){S.left=S.timed?curMod().min*60:null}S.stage='module';save();render()};
  const r=app.querySelector('#restart');if(r)r.onclick=()=>{const t=S.timed;S=blank();S.timed=t;save();render()}}
+/* a line graph for science passages: q.chart = {title, xl, yl, series:[{name, pts:[[x,y],...]}]} */
+function nice(lo,hi){const span=hi-lo||1,raw=span/5,mag=Math.pow(10,Math.floor(Math.log10(raw))),st=[1,2,2.5,5,10].map(k=>k*mag).find(k=>k>=raw);
+ return {a:Math.floor(lo/st)*st,b:Math.ceil(hi/st)*st,st}}
+function chartSvg(c){const W=340,H=240,L=56,R=14,T=16,B=44,all=c.series.flatMap(s=>s.pts);
+ const X=nice(Math.min(...all.map(p=>p[0])),Math.max(...all.map(p=>p[0]))),lo=Math.min(...all.map(p=>p[1])),Y=nice(lo>0&&lo<(Math.max(...all.map(p=>p[1]))*0.4)?0:lo,Math.max(...all.map(p=>p[1])));
+ const px=x=>L+(x-X.a)/(X.b-X.a)*(W-L-R),py=y=>H-B-(y-Y.a)/(Y.b-Y.a)*(H-T-B),cols=['#1C9C9A','#8E5BB5','#E07A3F','#3C6FB4'],dash=['','6 4','2 3','9 3 2 3'];
+ const fmtN=v=>String(Math.round(v*1000)/1000);let g='';
+ for(let x=X.a;x<=X.b+1e-9;x+=X.st)g+=`<line x1="${px(x)}" x2="${px(x)}" y1="${T}" y2="${H-B}" class="gl"/><text x="${px(x)}" y="${H-B+15}" text-anchor="middle">${fmtN(x)}</text>`;
+ for(let y=Y.a;y<=Y.b+1e-9;y+=Y.st)g+=`<line x1="${L}" x2="${W-R}" y1="${py(y)}" y2="${py(y)}" class="gl"/><text x="${L-6}" y="${py(y)+4}" text-anchor="end">${fmtN(y)}</text>`;
+ const lines=c.series.map((s,i)=>`<polyline fill="none" stroke="${cols[i%4]}" stroke-width="2.5" stroke-dasharray="${dash[i%4]}" points="${s.pts.map(p=>px(p[0])+','+py(p[1])).join(' ')}"/>`+s.pts.map(p=>`<circle cx="${px(p[0])}" cy="${py(p[1])}" r="3.5" fill="${cols[i%4]}"/>`+(c.series.length===1?`<text x="${px(p[0])+(px(p[0])>W-R-30?-5:5)}" y="${py(p[1])-7}" text-anchor="${px(p[0])>W-R-30?'end':'start'}" class="pv">${fmtN(p[1])}</text>`:'')).join('')).join('');
+ const leg=c.series.length>1?`<div class="cleg">${c.series.map((s,i)=>`<span><i style="border-top:3px ${dash[i%4]?'dashed':'solid'} ${cols[i%4]}"></i>${esc(s.name)}</span>`).join('')}</div>`:'';
+ return `<figure class="pchart">${c.title?`<figcaption>${esc(c.title)}</figcaption>`:''}<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc((c.title||'Graph')+': '+c.yl+' by '+c.xl)}">${g}
+  <line x1="${L}" x2="${L}" y1="${T}" y2="${H-B}" class="ax"/><line x1="${L}" x2="${W-R}" y1="${H-B}" y2="${H-B}" class="ax"/>${lines}
+  <text x="${(L+W-R)/2}" y="${H-6}" text-anchor="middle" class="al">${esc(c.xl)}</text><text transform="translate(14 ${(T+H-B)/2}) rotate(-90)" text-anchor="middle" class="al">${esc(c.yl)}</text></svg>${leg}</figure>`}
 /* a whole ACT English passage: every underlined part numbered, the current one highlighted */
 function fullPassage(g,num){return `<div class="passage long full" id="fullp"><b class="ptitle">${esc(g.title)}</b>${g.paras.map(p=>`<p>${p.map(x=>
  esc(x.s).replace(/\[([^\]]+)\]/,(m,t)=>`<span class="un${x.n===num?' cur':''}"><u>${t}</u><b class="nb">${x.n}</b></span>`)).join(' ')}</p>`).join('')}</div>`}
@@ -614,7 +636,7 @@ function module(){const M=curMod(),sec=TEST.sections[S.sec],n=M.q.length;if(S.cu
   ${S.left!=null?`<span class="timer${S.left<=300?' low':''}${S.hideT?' hid':''}" id="tm">${fmt(S.left)}</span><button class="tool" id="ht">${S.hideT?'Show':'Hide'}</button>`:'<span class="timer">Untimed</span>'}</div>
  <div class="wrap"><div class="card"><div class="qhead"><span class="qnum">${i+1}</span><span class="muted small">of ${n}</span><button class="mark${S.mk[id]?' on':''}" id="mk">${S.mk[id]?'★ Marked':'☆ Mark for review'}</button></div>
  ${q.full?fullPassage(q.full,i+1):q.p?`<div class="passage${q.p.length>900?' long':''}">${rich(q.p)}</div>`:''}${q.notes?`<div class="notes"><b class="small">Notes</b><ul>${q.notes.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}
- ${q.tbl?`<table class="ptbl"><tr>${q.tbl.head.map(h=>`<th>${esc(h)}</th>`).join('')}</tr>${q.tbl.rows.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</table>`:''}
+ ${q.chart?chartSvg(q.chart):''}${q.tbl?`<table class="ptbl"><tr>${q.tbl.head.map(h=>`<th>${esc(h)}</th>`).join('')}</tr>${q.tbl.rows.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</table>`:''}
  <p class="stem">${rich(q.q)}</p>
  ${q.n!=null?`<div class="typein"><input id="ti" inputmode="decimal" autocomplete="off" placeholder="Your answer" value="${v!=null?esc(v):''}"><span class="small muted">Type a number. Fractions like 3/4 are OK.</span></div>`
   :q.o.map((o,k)=>`<div class="ch"><button class="opt${v===k?' sel':''}${out.includes(k)?' out':''}" data-k="${k}"><span class="k">${'ABCD'[k]}</span><span>${rich(o)}</span></button><button class="elim${out.includes(k)?' on':''}" data-e="${k}" aria-label="Cross out ${'ABCD'[k]}">✕</button></div>`).join('')}
