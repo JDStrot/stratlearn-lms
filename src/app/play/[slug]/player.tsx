@@ -82,7 +82,7 @@ export function CoursePlayer({ slug, lang, title }: { slug: string; lang: "en" |
     async function onMessage(e: MessageEvent) {
       if (e.origin !== window.location.origin) return;
       if (e.source !== frame.current?.contentWindow) return;
-      const msg = e.data as { type?: string; score?: number; lang?: string };
+      const msg = e.data as { type?: string; score?: number; lang?: string; result?: unknown };
       if (msg?.type === "stratlearn:ask") {
         window.dispatchEvent(new Event("stratlearn:ask"));
         return;
@@ -128,7 +128,7 @@ export function CoursePlayer({ slug, lang, title }: { slug: string; lang: "en" |
         const res = await fetch("/api/completions", {
           method: "POST",
           headers: { "content-type": "application/json" },
-          body: JSON.stringify({ slug, score: msg.score, lang: msg.lang ?? lang }),
+          body: JSON.stringify({ slug, score: msg.score, lang: msg.lang ?? lang, result: msg.result }),
         });
         if (!res.ok) return false;
         const out = (await res.json().catch(() => ({}))) as { ok?: boolean; score?: number; need?: number; triesLeft?: number | null; locked?: boolean };

@@ -8,6 +8,7 @@ import { supabaseAdmin } from "@/lib/supabase/admin";
 import { assignedCourses, type Learner } from "@/lib/learner";
 import { siteOrigin } from "@/lib/origin";
 import { studentAccess, type Test } from "@/lib/family";
+import type { TestResult } from "@/lib/test-results";
 import { currentParent } from "./parent";
 import { DeleteStudent, NewPin, StudentEmail } from "./forms";
 
@@ -37,9 +38,15 @@ export default async function FamilyPage() {
       const [items, ends, { data: done }] = await Promise.all([
         assignedCourses(k as unknown as Learner),
         studentAccess(k.id),
-        db.from("completions").select("score, completed_at, courses(slug, title)").eq("learner_id", k.id).order("completed_at", { ascending: false }),
+        // "*" works before and after the practice-test results update (completions.result).
+        db.from("completions").select("*, courses(slug, title)").eq("learner_id", k.id).order("completed_at", { ascending: false }),
       ]);
-      type Done = { score: number | null; completed_at: string; courses: { slug: string; title: string } | null };
+      type Done = {
+        score: number | null;
+        completed_at: string;
+        result?: TestResult | null;
+        courses: { slug: string; title: string } | null;
+      };
       const finished = (done ?? []) as unknown as Done[];
       const tests = finished.filter((c) => /practice-test/.test(c.courses?.slug ?? ""));
       const lessons = items.filter((i) => !/practice-test/.test(i.course.slug));
@@ -123,11 +130,27 @@ export default async function FamilyPage() {
                     <h3 className="label text-plum">Practice tests</h3>
                     {s.tests.length ? (
                       <ul className="flex flex-col gap-1 text-[0.95rem]">
-                        {s.tests.map((c, i) => (
-                          <li key={i}>
-                            {c.courses?.title}: <strong>{c.score ?? "–"}%</strong> correct <span className="text-muted">· {day(c.completed_at)}</span>
-                          </li>
-                        ))}
+                        {s.tests.map((c, i) => {
+                          const [total, ...parts] = c.result?.boxes ?? [];
+                          return (
+                            <li key={i}>
+                              {c.courses?.title}:{" "}
+                              {total ? (
+                                <>
+                                  <strong>{total[1]}</strong>
+                                  {parts.length > 0 && <span className="text-muted"> ({parts.map((b) => `${b[0]} ${b[1]}`).join(", ")})</span>}
+                                </>
+                              ) : c.score != null ? (
+                                <>
+                                  <strong>{c.score}%</strong> correct
+                                </>
+                              ) : (
+                                <span className="text-muted">finished</span>
+                              )}{" "}
+                              <span className="text-muted">· {day(c.completed_at)}</span>
+                            </li>
+                          );
+                        })}
                       </ul>
                     ) : (
                       <p className="text-muted">None yet. Scores show here once {first} finishes a full practice test.</p>

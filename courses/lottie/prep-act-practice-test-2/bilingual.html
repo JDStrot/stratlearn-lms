@@ -631,7 +631,11 @@ function tally(){const out=TEST.sections.map((sec,si)=>{if(S.skip&&S.skip[si])re
   mods.forEach((M,mi)=>M.q.forEach((q,k)=>{const id=modKey(si,mi)+':'+k,v=S.ans[id],ok=isRight(q,v);n++;if(ok)r++;const d=dom[q.d]||(dom[q.d]={r:0,n:0});d.n++;if(ok)d.r++;items.push({q,v,ok,mi,k})}));
   return {sec,r,n,dom,items,hard:sec.m1?S.path[si]===1:null}}).filter(Boolean);return out}
 function estimate(t){return TEST.score(t)}
-function results(){const T=tally(),E=estimate(T);if(!S.sent){S.sent=true;save();try{window.parent.postMessage({type:'stratlearn:complete',lang:'en'},location.origin)}catch(e){}}
+function results(){const T=tally(),E=estimate(T);if(!S.sent){S.sent=true;save();
+ /* the app keeps the percent right plus the score estimate, for the parent's score history */
+ const right=T.reduce((a,t)=>a+t.r,0),qs=T.reduce((a,t)=>a+t.n,0);
+ const result={kind:/-act-/.test(TEST.id)?'act':'sat',boxes:E.boxes.map(b=>[b[0],b[1]]),right,questions:qs};
+ try{window.parent.postMessage({type:'stratlearn:complete',lang:'en',score:qs?Math.round(right/qs*100):undefined,result},location.origin)}catch(e){}}
  const weak=[];T.forEach(t=>Object.entries(t.dom).forEach(([d,x])=>{if(x.r/x.n<.7&&TEST.courses[d])weak.push([x.r/x.n,d,TEST.courses[d]])}));weak.sort((a,b)=>a[0]-b[0]);
  app.innerHTML=`<div class="wrap">${hero()}<div class="card"><span class="pill">${esc(TEST.kindLabel)}</span><h1>Your results</h1>
  <div class="score">${E.boxes.map(b=>`<div><span class="small muted">${esc(b[0])}</span><b>${esc(b[1])}</b><span class="small muted">${esc(b[2]||'')}</span></div>`).join('')}</div>
