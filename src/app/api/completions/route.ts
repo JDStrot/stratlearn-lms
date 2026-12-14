@@ -8,6 +8,7 @@ import { loadOrgSettings } from "@/lib/org-settings";
 import { loadTrainers, topicOf, trainerSnapshot } from "@/lib/trainer";
 import type { Learner } from "@/lib/learner";
 import { isFamilyTeam } from "@/lib/family";
+import { cleanTestResult, isPracticeTest } from "@/lib/test-results";
 
 /**
  * Records a course completion, issues a certificate and awards the course badge.
@@ -18,7 +19,7 @@ export async function POST(req: NextRequest) {
   if (!session) return NextResponse.json({ error: "not signed in" }, { status: 401 });
 
   const body = (await req.json().catch(() => null)) as
-    | { slug?: string; score?: number; lang?: string }
+    | { slug?: string; score?: number; lang?: string; result?: unknown }
     | null;
   if (!body?.slug) return NextResponse.json({ error: "missing slug" }, { status: 400 });
 
@@ -42,8 +43,10 @@ export async function POST(req: NextRequest) {
   const language = body.lang === "es" ? "es" : "en";
 
   // Team passing score and tries. A score under the bar is a failed try, not a finish.
+  // SAT and ACT practice tests are practice: every finish counts, whatever the score.
+  const practiceTest = isPracticeTest(course.slug);
   const { quiz } = await loadOrgSettings(learner.org_id);
-  if (quiz.pass_score != null || quiz.max_attempts != null) {
+  if (!practiceTest && (quiz.pass_score != null || quiz.max_attempts != null)) {
     const start = roundStartOf(item.lastFinishedAt, item.retakeAfter, item.completedAt);
     const before = await attemptState(learner.id, course.id, start, quiz);
     if (before.locked) return NextResponse.json({ ok: false, locked: true, need: quiz.pass_score });
@@ -111,6 +114,14 @@ export async function POST(req: NextRequest) {
     completionId: completion.id,
     roundStart: roundStartOf(item.lastFinishedAt, item.retakeAfter, item.completedAt),
   });
+
+  // Practice test score estimates (Total 1250, Math 630...), for the parent's score history.
+  // Best-effort: does nothing until the practice-test results update has run.
+  const result = practiceTest ? cleanTestResult(body.result) : null;
+  if (result) {
+    const { error: resultError } = await db.from("completions").update({ result }).eq("id", completion.id);
+    if (resultError) console.warn("practice test result not saved", resultError.message);
+  }
 
   // Who the trainer was for courses with Ask a trainer, kept on the record.
   const topic = topicOf(course.slug);

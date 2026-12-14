@@ -36,6 +36,11 @@ import "server-only";
  *    when it goes up, the script sends "stratlearn:xp" with the new number and
  *    the learner's calendar day. It sends it once more when the course opens,
  *    in case a send was lost. The app saves only what's new (see xp.ts).
+ * 9. Lets the learner pick up on another device. Every save the course makes is
+ *    also sent to the app (/api/progress, a few seconds after the last change),
+ *    and when the course opens, the app's copy is put back in this browser if
+ *    it is newer than the one already here (or this browser has none). So a
+ *    practice test started on a phone can be finished on a laptop.
  */
 export function courseHook(opts: {
   learnerId: string;
@@ -53,10 +58,13 @@ export function courseHook(opts: {
   ask?: boolean;
   /** Fine print for the start screen, in both languages (src/lib/disclaimers.ts). */
   fine?: { en: string; es: string } | null;
+  /** This learner's saves from the app (see savesFor), to put back in this browser. */
+  saved?: SavedItem[];
 }) {
-  const prefix = `sl:${opts.learnerId}:${opts.slug}:v${opts.courseVersion}:${opts.round ? `r${opts.round}:` : ""}`;
+  const prefix = hookPrefix(opts);
+  const saved = JSON.stringify(opts.saved ?? []).replace(/</g, "\\u003c");
   const js = `(function(){
-var P=${JSON.stringify(prefix)},DONE=${opts.completed ? "true" : "false"},sent=false;
+var P=${JSON.stringify(prefix)},DONE=${opts.completed ? "true" : "false"},sent=false,SAVED=${saved},SLUG=${JSON.stringify(opts.slug)};
 var proto=Storage.prototype,g=proto.getItem,s=proto.setItem,r=proto.removeItem,ls=null;
 try{ls=window.localStorage}catch(e){}
 var errSent=0;window.addEventListener("error",function(ev){
@@ -65,6 +73,17 @@ var errSent=0;window.addEventListener("error",function(ev){
     body:JSON.stringify({source:"course",slug:${JSON.stringify(opts.slug)},message:String(ev.message).slice(0,500),line:ev.lineno,path:location.pathname})})}catch(e){}});
 if(!ls)return;
 function mine(st){return st===ls}
+var AT="@at:";
+try{SAVED.forEach(function(x){var here=g.call(ls,P+x.k),hereAt=+g.call(ls,P+AT+x.k)||0;
+  if(here==null||x.at>hereAt){s.call(ls,P+x.k,x.v);s.call(ls,P+AT+x.k,String(x.at))}})}catch(e){}
+var upQ={},upT=null;
+function upload(keep){upT=null;var ks=Object.keys(upQ);if(!ks.length)return;var q=upQ;upQ={};
+  ks.forEach(function(k){var body=JSON.stringify({slug:SLUG,save:{key:P+k,value:q[k].v,at:q[k].at}});
+    try{fetch("/api/progress",{method:"POST",headers:{"content-type":"application/json"},keepalive:keep&&body.length<60000,body:body})}catch(e){}})}
+function queue(k,v){if(k.indexOf(AT)===0||typeof v!=="string"||v.length>200000)return;var at=Date.now();
+  s.call(ls,P+AT+k,String(at));upQ[k]={v:v,at:at};if(upT)clearTimeout(upT);upT=setTimeout(upload,4000)}
+window.addEventListener("pagehide",function(){upload(true)});
+document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden")upload(true)});
 function report(st){if(sent||DONE)return;sent=true;var f=st&&st.final||{};
   var score=f.qs?Math.round(f.first/f.qs*100):undefined;
   try{window.parent.postMessage({type:"stratlearn:complete",score:score,lang:window.LOTTIE_LANG||"en"},location.origin)}catch(e){}}
@@ -78,7 +97,7 @@ proto.setItem=function(k,v){
   if(mine(this)){var n=parse(v);if(n){var o=parse(g.call(this,P+k)),nx=xpOf(n),ox=xpOf(o);
     if(nx!=null&&(ox==null||nx>ox))sendXp(nx);
     if(!sent&&n.passed===true&&!(o&&o.passed===true))report(n)}}
-  return s.call(this,mine(this)?P+k:k,v)};
+  var out=s.call(this,mine(this)?P+k:k,v);if(mine(this))queue(String(k),String(v));return out};
 if(!DONE&&window.MutationObserver){var seen=[];new MutationObserver(function(){
   var b=document.getElementById("again");if(!b||seen.indexOf(b)>=0)return;seen.push(b);
   var w=b.closest(".band"),q=w&&w.querySelector(".sub"),t=q?q.textContent||"":"",m=t.match(/(\\d+)\\D+?(\\d+)/),sc;
@@ -98,6 +117,25 @@ if(!DONE){try{for(var i=0;i<ls.length;i++){var k=ls.key(i);if(k&&k.indexOf(P)===
   if(o&&o.passed===true){var st=o;setTimeout(function(){report(st)},1500);break}}}}catch(e){}}
 })();`;
   return `<script id="stratlearn-hook">${js}</script>\n`;
+}
+
+/** One saved value of a course, as the hook puts it back: key without the learner's prefix. */
+export type SavedItem = { k: string; v: string; at: number };
+
+/** Where a learner's saves for one course (and version and round) live in the browser. */
+export function hookPrefix(opts: { learnerId: string; slug: string; courseVersion: number; round?: string }) {
+  return `sl:${opts.learnerId}:${opts.slug}:v${opts.courseVersion}:${opts.round ? `r${opts.round}:` : ""}`;
+}
+
+/** The app's copy of course saves (course_progress.state.saves), keyed by the full browser key. */
+export type CloudSaves = Record<string, { v: string; at: number }>;
+
+/** The saves that belong to this prefix, ready for courseHook({ saved }). */
+export function savesFor(saves: CloudSaves | null | undefined, prefix: string): SavedItem[] {
+  if (!saves || typeof saves !== "object") return [];
+  return Object.entries(saves)
+    .filter(([key, x]) => key.startsWith(prefix) && x && typeof x.v === "string" && typeof x.at === "number")
+    .map(([key, x]) => ({ k: key.slice(prefix.length), v: x.v, at: x.at }));
 }
 
 /**

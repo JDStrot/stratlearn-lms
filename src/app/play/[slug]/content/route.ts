@@ -1,7 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { assignedCourses, requireLearner } from "@/lib/learner";
 import { supabaseAdmin } from "@/lib/supabase/admin";
-import { courseHook } from "@/lib/course-hook";
+import { courseHook, hookPrefix, savesFor, type CloudSaves } from "@/lib/course-hook";
 import { attemptState, roundStartOf } from "@/lib/attempts";
 import { loadOrgSettings } from "@/lib/org-settings";
 import { topicOf } from "@/lib/trainer";
@@ -38,14 +38,26 @@ export async function GET(_req: NextRequest, { params }: { params: Promise<{ slu
     return new NextResponse("Course file missing", { status: 404 });
   }
 
-  const hook = courseHook({
+  const where = {
     learnerId: learner.id,
     slug: course.slug,
     courseVersion: course.version,
+    round: item.completedAt ? "" : roundKey(item.lastFinishedAt, item.retakeAfter) + (tries ? `t${tries}` : ""),
+  };
+  // Saves from the learner's other devices (see /api/progress), so they can pick up here.
+  const { data: prog } = await supabaseAdmin()
+    .from("course_progress")
+    .select("state")
+    .eq("learner_id", learner.id)
+    .eq("course_id", course.id)
+    .maybeSingle();
+  const cloud = (prog?.state as { saves?: CloudSaves } | null)?.saves;
+  const hook = courseHook({
+    ...where,
     completed: Boolean(item.completedAt),
     ask: !!topicOf(course.slug),
     fine: disclaimerBoth(course.slug),
-    round: item.completedAt ? "" : roundKey(item.lastFinishedAt, item.retakeAfter) + (tries ? `t${tries}` : ""),
+    saved: savesFor(cloud, hookPrefix(where)),
   });
   const html = hook + (await data.text());
 

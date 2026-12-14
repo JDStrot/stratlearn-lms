@@ -558,6 +558,33 @@ canvas.confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:non
 .planrow .pw{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;opacity:.7;display:block}
 .planrow b{font-size:17px}.planrow p{margin:2px 0 0;font-size:14px}
 .plantot{text-align:center;font-weight:800;margin:6px 0 0}
+/* fix: tap the error */
+.fixs{color:#1D3445;font-size:1.12rem;line-height:2.1;margin:14px 0 10px;background:#fff;border-radius:16px;padding:14px 16px;box-shadow:0 2px 0 rgba(0,0,0,.05)}
+.fixb{font:inherit;color:inherit;background:none;border:0;border-bottom:2.5px solid #9CB3C9;padding:0 3px;margin:0 1px;cursor:pointer;border-radius:4px}
+.fixb.sel{background:#DDF2F1;border-bottom-color:#1C9C9A}
+.fixb.right{background:#E4F7EA;border-bottom-color:var(--good)}
+.fixb.wrong{background:#FDE7E4;border-bottom-color:var(--bad);text-decoration:line-through}
+.fixnone.sel{border-color:#1C9C9A}.fixnone.right{border-color:var(--good)}.fixnone.wrong{border-color:var(--bad)}
+/* passages and notes on mc / multi */
+.ptext{background:#fff;color:#1D3445;border-radius:14px;padding:12px 14px;margin:10px 0 12px;font-size:.98rem;line-height:1.55;box-shadow:0 2px 0 rgba(0,0,0,.05)}
+.ptext u{text-decoration-thickness:2px;text-underline-offset:3px;text-decoration-color:#1C9C9A}
+.pnotes{background:#FFF9DB;color:#3D3200;border-radius:14px;padding:10px 14px 8px;margin:10px 0 12px;font-size:.95rem;line-height:1.45;box-shadow:0 2px 0 rgba(0,0,0,.05)}
+.pnotes small{font-weight:800;text-transform:uppercase;letter-spacing:.06em;font-size:.7rem;color:#8A6D00}
+.pnotes ul{margin:4px 0 0;padding-left:18px}.pnotes li{margin:3px 0}
+/* test-level swipe (2026-12-11) */
+.deck.pdeck{height:282px}.card.pcard{height:262px;gap:8px;padding:14px 16px;align-content:center}
+.pswt{font-size:19px;line-height:1.3}.pswt.s1{font-size:17px}.pswt.s2{font-size:15px;line-height:1.35;font-weight:700}
+.pswtbl{border-collapse:collapse;margin:0 auto;font-size:16px;background:#fff}.pswtbl th,.pswtbl td{border:1px solid #D7E2EE;padding:5px 11px;text-align:center}.pswtbl th{background:#EAF2FA;font-style:italic}
+.pmini{width:150px;height:auto;margin:0 auto;display:block;background:#fff;border-radius:10px}
+.pswhy{display:block;font-size:13px;font-weight:700;color:var(--muted);line-height:1.35;margin-top:3px}
+.card.pcard .verdict{display:grid;gap:4px;justify-items:center}.card.pwait{place-items:center}.card.pwait>:not(.verdict){display:none}.card.pwait .verdict{font-size:17px}.card.pwait .pswhy{font-size:15px;color:inherit}
+.pswnext{margin-top:8px;padding:8px 18px;font-size:15px}
+.pfigw{display:flex;justify-content:center;margin:0 0 6px}.pfig{width:min(100%,320px);height:auto;background:#fff;border-radius:14px}
+.swrow small.pswhy{margin-top:2px}
+.pswq{display:block;font-size:13px;font-weight:700;color:var(--muted);margin-bottom:2px}
+.deck.pdeck.pshort{height:184px}.deck.pshort .card.pcard{height:170px;padding:10px 14px}.pfig{max-height:122px}.pshort .pwait .pswhy{font-size:14px}.pshort .pswnext{margin-top:2px;padding:6px 16px}
+.ptext{white-space:pre-line}
+.pchartw{margin:8px 0 4px;text-align:center}.pchart{width:100%;max-width:360px;max-height:200px;background:#fff;border-radius:12px;border:1px solid #D7E2EE}
 </style>
 
 <div id="app"></div>
@@ -751,7 +778,7 @@ const LESSONS=[
     why:'A full practice test shows where you start and what to work on first.'},
   {t:'talk',pose:'hello',say:'Hey, it’s Lottie! A plan needs two numbers: your <b>baseline</b> (where you are now) and your <b>target</b> (where you want to be). Free official practice tests give you the baseline.',rule:'<b>Remember three things:</b> Start with a baseline. Little and often. Learn from every miss.'},
   {t:'tiles',pose:'talk',say:'Set your numbers in three steps.',tiles:[
-    {icon:'doc',c:'',b:'Baseline',s:'Take a full official practice test, timed, in one sitting.'},
+    {icon:'doc',c:'',b:'Baseline',s:'Take a free official practice test, timed, in one sitting: in the Bluebook app for the SAT, or on act.org for the ACT.'},
     {icon:'target',c:'o',b:'Target',s:'Look up the middle score range at the colleges on your list. Aim for the top of it.'},
     {icon:'steps',c:'p',b:'Gap',s:'Target minus baseline. That’s what your plan has to cover.'}]},
   {t:'num',q:'Your baseline SAT is 1080. Your target is 1250. How many points do you need to gain?',pre:'',unit:'points',a:170,
@@ -761,10 +788,14 @@ const LESSONS=[
   {t:'plan',kind:'Plan it',q:'Pick your weeks until test day and your minutes a day.',weeks:[4,8,12],mins:[20,30,45],main:1,
     labels:{weeks:'Weeks until test day',mins:'Minutes a day',wk:'Week',total:'About {h} hours of practice in all, studying 6 days a week.'},
     phases:[
-      {name:'Find your gaps',share:0.125,what:'Take a practice test. Sort your misses by topic.'},
+      {name:'Find your gaps',share:0.125,what:'Take a free official test (Bluebook for the SAT, act.org for the ACT). Sort your misses by topic.'},
       {name:'Build skills',share:0.5,what:'Work on your weakest topics first, one at a time, with short lessons and practice sets.'},
-      {name:'Timed practice',share:0.25,what:'Full sections and full tests on the real clock. Log every miss.'},
-      {name:'Taper and review',share:0.125,what:'Light review of your mistake log and formulas. Sleep well.'}]},
+      {name:'Timed practice',share:0.25,what:'Your 4 STRATLEARN practice tests on the real clock, about one a week. Log every miss.'},
+      {name:'Taper and review',share:0.125,what:'One more official test about 10 days out to check your score. Then light review and good sleep.'}]},
+  {t:'tiles',pose:'talk',say:'Official tests are your <b>checkpoints</b>. They’re free and the closest thing to test day.',tiles:[
+    {icon:'flag',c:'',b:'Start',s:'One official test for your baseline.'},
+    {icon:'steps',c:'o',b:'Middle',s:'Our 4 practice tests, about one a week, to build skill and stamina.'},
+    {icon:'target',c:'p',b:'Finish',s:'One more official test about 10 days before test day.'}]},
   {t:'talk',pose:'think',say:'Short, regular sessions beat one big cram. <b>30 minutes, 6 days a week</b> adds up to 3 hours a week, and your brain keeps more of it.',rule:'<b>Rule:</b> Fix your weakest topic first. That’s where the easy points are.'},
   {t:'mc',kind:'Real world',q:'Sam is weakest in grammar and strongest in math. Where should most study time go first?',opts:['Grammar','Math','Split it evenly','Whatever feels fun'],a:0,
     why:'The weakest area has the most points to gain. Keep math sharp with a little review.'}
@@ -2002,7 +2033,11 @@ Object.assign(I,{
 });
 /* Optional table on mc, num and multi steps: st.tbl = {head:[...], rows:[[...], ...]} (last row/column can be totals). */
 const prepTable=T=>`<div class="ptblw"><table class="ptbl"><thead><tr>${T.head.map(h=>`<th>${esc(String(h))}</th>`).join('')}</tr></thead><tbody>${T.rows.map(r=>`<tr>${r.map((c,i)=>i?`<td>${esc(String(c))}</td>`:`<th>${esc(String(c))}</th>`).join('')}</tr>`).join('')}</tbody></table></div>`;
-['mc','multi'].forEach(k=>{const f=TYPES[k];TYPES[k]=(st,el,ready)=>{const r=f(st,el,ready);if(st.tbl){const q=el.querySelector('.q');q&&q.insertAdjacentHTML('afterend',prepTable(st.tbl))}return r}});
+/* Also st.text = a short passage ([words] in brackets are underlined) and st.notes = a student's bullet notes (2026-12-05). */
+const prepText=t=>`<div class="ptext">${esc(t).replace(/\[([^\]]+)\]/g,'<u>$1</u>')}</div>`;
+const prepNotes=n=>`<div class="pnotes"><small>Notes</small><ul>${n.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`;
+['mc','multi'].forEach(k=>{const f=TYPES[k];TYPES[k]=(st,el,ready)=>{const r=f(st,el,ready);const q=el.querySelector('.q');
+  if(q){const h=(st.text?prepText(st.text):'')+(st.notes?prepNotes(st.notes):'')+(st.tbl?prepTable(st.tbl):'');if(h)q.insertAdjacentHTML('afterend',h)}return r}});
 const prepNum=s=>{s=String(s).replace(/−/g,'-').trim();if(!/^-?(\d+\.?\d*|\.\d+)(\/-?(\d+\.?\d*|\.\d+))?$/.test(s))return NaN;
   const [a,b]=s.split('/');const v=b===undefined?+a:(+a)/(+b);return isFinite(v)?v:NaN};
 const prepShow=v=>String(v).replace(/-/g,'−');
@@ -2114,6 +2149,105 @@ TYPES.plan=(st,el,ready)=>{
   draw();
   return {info:1,label:'Continue'};
 };
+
+/* fix : "tap the error" grammar question (2026-12-05). st.s = sentence with tappable parts in [brackets];
+   st.a = index of the wrong part (or -1 with st.none text for "No error"); st.fix = corrected sentence. Graded. */
+TYPES.fix=(st,el,ready)=>{
+  let k=-1;const segs=[];
+  const html=esc(st.s).replace(/\[([^\]]+)\]/g,(m,t)=>{segs.push(t);return `<button class="fixb" data-f="${segs.length-1}">${t}</button>`});
+  el.innerHTML=`<div class="kicker">${esc(st.kind||'Tap the error')}</div><h2 class="q">${esc(st.q||'Tap the part that has a mistake.')}</h2>
+    <p class="fixs">${html}</p>${st.none?`<button class="opt fixnone" data-f="-1"><span class="k">✓</span>${esc(st.none)}</button>`:''}`;
+  const bs=[...el.querySelectorAll('[data-f]')];
+  bs.forEach(b=>b.onclick=()=>{if(k===null)return;k=+b.dataset.f;bs.forEach(x=>x.classList.toggle('sel',x===b));sfx.tap();ready(true)});
+  return {check(){const ok=k===st.a;bs.forEach(x=>{x.disabled=true;const f=+x.dataset.f;
+      if(f===st.a)x.classList.add('right');else if(f===k)x.classList.add('wrong')});k=null;
+    return {ok,why:(st.fix?'<b>'+esc(st.fix)+'</b> ':'')+st.why}}};
+};
+/* ============ Test-level swipe to sort (2026-12-11) ============
+   Replaces the shared swipe for test prep only. Same ids (#sl, #sr, #deck), same recap when done.
+   item: [content, icon, side, why]   icon '' = no icon (more room, and the icon never gives the answer away)
+   content: 'text' ('\n' = new line)  or  {t:'caption', tbl:[['x',0,1,2],['y',5,3,1]], g:[[x1,y1],[x2,y2]], r:'recap label'}
+            tbl = a small table of values, g = a small graph of the line through two points (points labeled).
+   why  : one-line reason, shown on the card after each answer and in the recap.
+   st.fig = 'transversal' shows a numbered figure (parallel lines l and m cut by a transversal) above the cards.
+   A wrong answer waits for "Next" so the reason can be read. */
+const prepMini=g=>{const S=11,X=v=>80+v*S,Y=v=>60-v*S;let h='';
+  for(let i=-7;i<=7;i++)h+=`<path d="M${X(i)} 4V116" stroke="#E3EBF3" stroke-width="1"/>`;
+  for(let j=-5;j<=5;j++)h+=`<path d="M4 ${Y(j)}H156" stroke="#E3EBF3" stroke-width="1"/>`;
+  h+=`<path d="M4 60H156M80 4V116" stroke="#8FA3B5" stroke-width="1.6"/>`;
+  const [[a,b],[c,d]]=g;let p;
+  if(a===c)p=`M${X(a)} 4V116`;else{const m=(d-b)/(c-a),y=x=>b+m*(x-a);p=`M${X(-7)} ${Y(y(-7))}L${X(7)} ${Y(y(7))}`}
+  h+=`<path d="${p}" stroke="#2F7BC4" stroke-width="3" stroke-linecap="round"/>`;
+  g.forEach(([x,y])=>{h+=`<circle cx="${X(x)}" cy="${Y(y)}" r="4" fill="#2F7BC4"/><text x="${X(x)+(x>0?-6:6)}" y="${Y(y)+(y>0?-8:16)}" text-anchor="${x>0?'end':'start'}" font-size="11" font-weight="800" fill="#1D3540">(${prepShow(x)}, ${prepShow(y)})</text>`});
+  return `<svg class="pmini" viewBox="0 0 160 120" role="img" aria-label="A line through ${g.map(q=>'('+q.join(', ')+')').join(' and ')}"><defs><clipPath id="pmc"><rect x="4" y="4" width="152" height="112"/></clipPath></defs><g clip-path="url(#pmc)">${h}</g></svg>`};
+const prepFig={transversal:()=>{const lab=(n,x,y)=>`<text x="${x}" y="${y+5}" text-anchor="middle" font-size="15" font-weight="800" fill="#1D3540">${n}</text>`;
+  const T=[194,45],B=[126,110],o=[[-7,-17],[17,-7],[-17,7],[7,17]];
+  return `<svg class="pfig" viewBox="0 0 320 150" role="img" aria-label="Parallel lines l and m crossed by a transversal. At the top crossing, angles 1 (top left), 2 (top right), 3 (bottom left), 4 (bottom right). At the bottom crossing, angles 5, 6, 7, 8 in the same places.">
+   <path d="M20 45H300M20 110H300" stroke="#1D3540" stroke-width="2.4"/><path d="M90 147L232 9" stroke="#2F7BC4" stroke-width="2.6"/>
+   <text x="306" y="49" font-size="15" font-style="italic" font-weight="800" fill="#1D3540">ℓ</text><text x="304" y="114" font-size="15" font-style="italic" font-weight="800" fill="#1D3540">m</text>
+   ${o.map(([dx,dy],k)=>lab(k+1,T[0]+dx*1.25,T[1]+dy*1.1)).join('')}${o.map(([dx,dy],k)=>lab(k+5,B[0]+dx*1.25,B[1]+dy*1.1)).join('')}</svg>`}};
+const prepSwTxt=c=>typeof c==='string'?c:(c.r||c.t||'');
+const prepSwBody=(c,icon)=>{
+  if(typeof c==='string'){const n=c.length;return `${icon?`<div class="ic p">${ico(icon)}</div>`:''}<div class="pswt ${n>70?'s2':n>34?'s1':''}">${esc(c).replace(/\n/g,'<br>')}</div>`}
+  return `${c.t?`<div class="pswt s1">${esc(c.t).replace(/\n/g,'<br>')}</div>`:''}${c.tbl?`<table class="pswtbl">${c.tbl.map(r=>`<tr>${r.map((v,i)=>i?`<td>${esc(prepShow(v))}</td>`:`<th>${esc(String(v))}</th>`).join('')}</tr>`).join('')}</table>`:''}${c.g?prepMini(c.g):''}`};
+TYPES.swipe=(st,el,ready)=>{
+  let i=0, wrong=0, wait=null; const res=[];
+  el.innerHTML=`<div class="kicker">Swipe to sort</div><h2 class="q">${esc(st.q)}</h2>${st.fig&&prepFig[st.fig]?`<div class="pfigw">${prepFig[st.fig]()}</div>`:''}
+    <div class="deck pdeck ${st.fig?'pshort':''}" id="deck"></div><div class="swcount" id="swc"></div>
+    <div class="swbtns"><button class="btn sea" id="sl">← ${esc(st.left)}</button><button class="btn" id="sr">${esc(st.right)} →</button><p class="swhint">Tip: drag the card, click a button, or use the ← → arrow keys.</p></div>`;
+  const deck=el.querySelector('#deck'), swc=el.querySelector('#swc');
+  const lbl=s=>s?st.right:st.left;
+  function draw(){
+    if(i>=st.items.length){deck.classList.add('swdone');deck.innerHTML=res.map(([n,ok])=>{const it=st.items[n];return `<div class="swrow ${ok?'ok':'no'}"><span>${ok?'':'✗ '}${esc(prepSwTxt(it[0])).replace(/\n/g,' · ')}${it[3]?`<small class="pswhy">${esc(it[3])}</small>`:''}</span><b>${ok?'✓ ':''}${esc(lbl(it[2]))}</b></div>`}).join('')}
+    else deck.innerHTML=st.items.slice(i,i+3).map(([c,icon],k)=>`<div class="card pcard ${k?'back'+k:''}" style="z-index:${5-k}">${prepSwBody(c,icon)}<div class="verdict"></div></div>`).reverse().join('');
+    swc.textContent=i<st.items.length?`${i+1} of ${st.items.length}`:'All sorted! Now press Check.';
+    const top=deck.querySelector('.card:last-child'); if(top&&i<st.items.length)drag(top);
+  }
+  let busy=false;
+  function next(top,side){wait=null;top.style.transform=`translateX(${side?420:-420}px) rotate(${side?20:-20}deg)`;top.style.opacity=0;
+    setTimeout(()=>{i++;busy=false;draw();if(i>=st.items.length){el.querySelector('.swbtns').hidden=true;ready(true)}},260)}
+  function choose(side){
+    if(wait){wait();return}
+    if(busy||i>=st.items.length)return;busy=true;
+    const it=st.items[i], top=deck.querySelector('.card:last-child'), ok=it[2]===side;
+    top.classList.add(ok?'res-good':'res-bad');
+    top.querySelector('.verdict').innerHTML=(ok?`<span style="color:var(--good)">${esc(lbl(side))} ✓</span>`:`${it[3]?`<small class="pswq">${esc(prepSwTxt(it[0])).replace(/\n/g,' · ')}</small>`:''}<span style="color:var(--bad)">Answer: ${esc(lbl(it[2]))}</span>`)+(it[3]&&!ok?`<small class="pswhy">${esc(it[3])}</small><button class="btn pswnext" type="button">Next →</button>`:'');
+    res.push([i,ok]);ok?sfx.good():(sfx.bad(),wrong++);
+    if(ok||!it[3]){setTimeout(()=>next(top,side),ok?650:900);return}
+    top.classList.add('pwait');
+    wait=()=>next(top,it[2]);
+    const nb=top.querySelector('.pswnext');nb.onclick=e=>{e.stopPropagation();if(wait)wait()};nb.onpointerdown=e=>e.stopPropagation();setTimeout(()=>nb.focus({preventScroll:true}),50);
+  }
+  function drag(card){let x0=null,dx=0;
+    card.onpointerdown=e=>{if(busy)return;x0=e.clientX;card.setPointerCapture(e.pointerId);card.style.transition='none'};
+    card.onpointermove=e=>{if(x0===null)return;dx=e.clientX-x0;card.style.transform=`translateX(${dx}px) rotate(${dx/18}deg)`};
+    card.onpointerup=()=>{if(x0===null)return;card.style.transition='';if(Math.abs(dx)>70)choose(dx>0?1:0);else card.style.transform='';x0=null;dx=0};
+    card.onpointercancel=()=>{card.style.transition='';card.style.transform='';x0=null;dx=0};
+  }
+  el.querySelector('#sl').onclick=()=>choose(0);el.querySelector('#sr').onclick=()=>choose(1);
+  const kh=e=>{if(!el.isConnected){document.removeEventListener('keydown',kh);return}if(e.key==='ArrowLeft'){e.preventDefault();choose(0)}else if(e.key==='ArrowRight'){e.preventDefault();choose(1)}};
+  document.addEventListener('keydown',kh);
+  draw();
+  return {auto:1,label:'Check',bindFoot(){document.getElementById('chk').onclick=()=>feedback(wrong===0,wrong?`You missed ${wrong}. ${st.why}`:st.why)}};
+};
+
+/* st.chart on mc / multi / num (2026-12-11): a small graph under the question.
+   {x:[min,max,step], y:[min,max,step], xl, yl, pts:[[x,y]...], lines:[{p:[[x,y]...], ends:'co'}]}
+   ends = first and last point: c = closed dot, o = open dot, '-' = none. Axes sit at 0 when 0 is in range. */
+const prepChart=C=>{const W=300,H=200,L=40,R=12,T=10,B=34,[x0,x1,xs]=C.x,[y0,y1,ys]=C.y;
+  const X=v=>L+(v-x0)/(x1-x0)*(W-L-R),Y=v=>H-B-(v-y0)/(y1-y0)*(H-T-B);let h='';
+  const ax=x0<=0&&0<=x1?0:x0, ay=y0<=0&&0<=y1?0:y0, n=v=>+v.toFixed(4);
+  for(let v=x0;v<=x1+1e-9;v=n(v+xs))h+=`<path d="M${X(v)} ${T}V${H-B}" stroke="#E3EBF3"/><text x="${X(v)}" y="${H-B+15}" text-anchor="middle" font-size="11" fill="#5B7183">${prepShow(v)}</text>`;
+  for(let v=y0;v<=y1+1e-9;v=n(v+ys))h+=`<path d="M${L} ${Y(v)}H${W-R}" stroke="#E3EBF3"/><text x="${L-5}" y="${Y(v)+4}" text-anchor="end" font-size="11" fill="#5B7183">${prepShow(v)}</text>`;
+  h+=`<path d="M${X(ax)} ${T}V${H-B}M${L} ${Y(ay)}H${W-R}" stroke="#8FA3B5" stroke-width="1.6"/>`;
+  if(C.xl)h+=`<text x="${(L+W-R)/2}" y="${H-4}" text-anchor="middle" font-size="12" font-weight="800" fill="#1D3540">${esc(C.xl)}</text>`;
+  if(C.yl)h+=`<text transform="translate(11 ${(T+H-B)/2}) rotate(-90)" text-anchor="middle" font-size="12" font-weight="800" fill="#1D3540">${esc(C.yl)}</text>`;
+  (C.lines||[]).forEach(l=>{h+=`<polyline points="${l.p.map(([a,b])=>X(a)+','+Y(b)).join(' ')}" fill="none" stroke="#2F7BC4" stroke-width="3" stroke-linecap="round"/>`;
+    [0,l.p.length-1].forEach((k,j)=>{const e=(l.ends||'--')[j];if(e==='c'||e==='o')h+=`<circle cx="${X(l.p[k][0])}" cy="${Y(l.p[k][1])}" r="4.5" fill="${e==='c'?'#2F7BC4':'#fff'}" stroke="#2F7BC4" stroke-width="2.4"/>`})});
+  (C.pts||[]).forEach(([a,b])=>{h+=`<circle cx="${X(a)}" cy="${Y(b)}" r="4" fill="#E0567A" fill-opacity=".85"/>`});
+  return `<div class="pchartw"><svg class="pchart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(C.alt||'Graph')}">${h}</svg></div>`};
+['mc','multi','num'].forEach(k=>{const f=TYPES[k];TYPES[k]=(st,el,ready)=>{const r=f(st,el,ready);
+  if(st.chart){const q=el.querySelector('.q');if(q)q.insertAdjacentHTML('afterend',prepChart(st.chart))}return r}});
 
 /* ============ Confetti ============ */
 function burst(){if(reduced)return;const c=document.createElement('canvas');c.className='confetti';document.body.appendChild(c);
