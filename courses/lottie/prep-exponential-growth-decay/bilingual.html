@@ -582,6 +582,9 @@ canvas.confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:non
 .pfigw{display:flex;justify-content:center;margin:0 0 6px}.pfig{width:min(100%,320px);height:auto;background:#fff;border-radius:14px}
 .swrow small.pswhy{margin-top:2px}
 .pswq{display:block;font-size:13px;font-weight:700;color:var(--muted);margin-bottom:2px}
+.deck.pdeck.pshort{height:184px}.deck.pshort .card.pcard{height:170px;padding:10px 14px}.pfig{max-height:122px}.pshort .pwait .pswhy{font-size:14px}.pshort .pswnext{margin-top:2px;padding:6px 16px}
+.ptext{white-space:pre-line}
+.pchartw{margin:8px 0 4px;text-align:center}.pchart{width:100%;max-width:360px;max-height:200px;background:#fff;border-radius:12px;border:1px solid #D7E2EE}
 </style>
 
 <div id="app"></div>
@@ -831,7 +834,13 @@ const LESSONS=[
   {t:'multi',q:'Which of these show exponential decay?',opts:['y = 50(0.6)ˣ','y = 50(1.6)ˣ','y = 12(1/3)ˣ','y = 7 − 2x','y = 9(0.99)ˣ'],a:[0,2,4],
     why:'Decay needs a factor between 0 and 1: 0.6, 1/3 and 0.99. 7 − 2x goes down but it’s linear.'}
  ]},
- {id:'final',title:'Practice set',icon:'trophy',final:1,pass:8,steps:[
+ {id:'final',pool:[ /* extra questions: each try draws a fresh mix (2026-12-14) */
+  {t:'mc',q:'Which function models a quantity that starts at 500 and grows by 8% each year?',opts:['f(t) = 500(1.08)^t','f(t) = 500(0.08)^t','f(t) = 500 + 8t','f(t) = 500(1.8)^t'],a:0,why:'Growth by 8% multiplies by 1.08 each year.'},
+  {t:'mc',q:'V(t) = 12,000(0.85)^t gives a car’s value after t years. What does 0.85 tell you?',opts:['The car loses 15% of its value each year.','The car loses 85% of its value each year.','The car is worth $0.85 after a year.','The car loses $850 each year.'],a:0,why:'Multiplying by 0.85 keeps 85%, so 15% is lost each year.'},
+  {t:'num',q:'A sample of 800 bacteria doubles every 3 hours. How many bacteria after 9 hours?',pre:'',a:6400,why:'9 hours = 3 doublings: 800 × 2³ = 6,400.'},
+  {t:'mc',q:'Which table shows exponential growth?',opts:['x: 0,1,2,3 · y: 3, 6, 12, 24','x: 0,1,2,3 · y: 3, 6, 9, 12','x: 0,1,2,3 · y: 3, 5, 9, 15','x: 0,1,2,3 · y: 24, 12, 6, 3'],a:0,why:'Each y doubles: a constant ratio means exponential growth. The last one is decay.'},
+  {t:'num',q:'A $1,000 deposit earns 5% interest compounded yearly. To the nearest dollar, how much is it worth after 2 years?',pre:'',a:1103,why:'1,000 × 1.05² = 1,102.50, about $1,103.'}
+ ],title:'Practice set',icon:'trophy',final:1,pass:8,steps:[
   {t:'mc',q:'Which shows exponential growth?',opts:['y = 4(1.3)ˣ','y = 4 + 1.3x','y = 4(0.3)ˣ','y = 1.3x²'],a:0,why:'A factor more than 1 raised to x.'},
   {t:'num',q:'f(t) = 100(1.5)ᵗ. What is f(2) − f(1)?',pre:'',a:75,why:'f(2) = 100 × 2.25 = 225. f(1) = 150. 225 − 150 = 75. Exponential growth adds more each step.'},
   {t:'num',q:'A town of 1,000 people doubles every 10 years. What is the population after 30 years?',pre:'',a:8000,why:'Three doublings: 1,000 × 2³ = 8,000.'},
@@ -2193,7 +2202,7 @@ const prepSwBody=(c,icon)=>{
 TYPES.swipe=(st,el,ready)=>{
   let i=0, wrong=0, wait=null; const res=[];
   el.innerHTML=`<div class="kicker">Swipe to sort</div><h2 class="q">${esc(st.q)}</h2>${st.fig&&prepFig[st.fig]?`<div class="pfigw">${prepFig[st.fig]()}</div>`:''}
-    <div class="deck pdeck" id="deck"></div><div class="swcount" id="swc"></div>
+    <div class="deck pdeck ${st.fig?'pshort':''}" id="deck"></div><div class="swcount" id="swc"></div>
     <div class="swbtns"><button class="btn sea" id="sl">← ${esc(st.left)}</button><button class="btn" id="sr">${esc(st.right)} →</button><p class="swhint">Tip: drag the card, click a button, or use the ← → arrow keys.</p></div>`;
   const deck=el.querySelector('#deck'), swc=el.querySelector('#swc');
   const lbl=s=>s?st.right:st.left;
@@ -2230,6 +2239,39 @@ TYPES.swipe=(st,el,ready)=>{
   draw();
   return {auto:1,label:'Check',bindFoot(){document.getElementById('chk').onclick=()=>feedback(wrong===0,wrong?`You missed ${wrong}. ${st.why}`:st.why)}};
 };
+
+/* st.chart on mc / multi / num (2026-12-11): a small graph under the question.
+   {x:[min,max,step], y:[min,max,step], xl, yl, pts:[[x,y]...], lines:[{p:[[x,y]...], ends:'co'}]}
+   ends = first and last point: c = closed dot, o = open dot, '-' = none. Axes sit at 0 when 0 is in range. */
+const prepChart=C=>{const W=300,H=200,L=40,R=12,T=10,B=34,[x0,x1,xs]=C.x,[y0,y1,ys]=C.y;
+  const X=v=>L+(v-x0)/(x1-x0)*(W-L-R),Y=v=>H-B-(v-y0)/(y1-y0)*(H-T-B);let h='';
+  const ax=x0<=0&&0<=x1?0:x0, ay=y0<=0&&0<=y1?0:y0, n=v=>+v.toFixed(4);
+  for(let v=x0;v<=x1+1e-9;v=n(v+xs))h+=`<path d="M${X(v)} ${T}V${H-B}" stroke="#E3EBF3"/><text x="${X(v)}" y="${H-B+15}" text-anchor="middle" font-size="11" fill="#5B7183">${prepShow(v)}</text>`;
+  for(let v=y0;v<=y1+1e-9;v=n(v+ys))h+=`<path d="M${L} ${Y(v)}H${W-R}" stroke="#E3EBF3"/><text x="${L-5}" y="${Y(v)+4}" text-anchor="end" font-size="11" fill="#5B7183">${prepShow(v)}</text>`;
+  h+=`<path d="M${X(ax)} ${T}V${H-B}M${L} ${Y(ay)}H${W-R}" stroke="#8FA3B5" stroke-width="1.6"/>`;
+  if(C.xl)h+=`<text x="${(L+W-R)/2}" y="${H-4}" text-anchor="middle" font-size="12" font-weight="800" fill="#1D3540">${esc(C.xl)}</text>`;
+  if(C.yl)h+=`<text transform="translate(11 ${(T+H-B)/2}) rotate(-90)" text-anchor="middle" font-size="12" font-weight="800" fill="#1D3540">${esc(C.yl)}</text>`;
+  (C.lines||[]).forEach(l=>{h+=`<polyline points="${l.p.map(([a,b])=>X(a)+','+Y(b)).join(' ')}" fill="none" stroke="#2F7BC4" stroke-width="3" stroke-linecap="round"/>`;
+    [0,l.p.length-1].forEach((k,j)=>{const e=(l.ends||'--')[j];if(e==='c'||e==='o')h+=`<circle cx="${X(l.p[k][0])}" cy="${Y(l.p[k][1])}" r="4.5" fill="${e==='c'?'#2F7BC4':'#fff'}" stroke="#2F7BC4" stroke-width="2.4"/>`})});
+  (C.pts||[]).forEach(([a,b])=>{h+=`<circle cx="${X(a)}" cy="${Y(b)}" r="4" fill="#E0567A" fill-opacity=".85"/>`});
+  return `<div class="pchartw"><svg class="pchart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(C.alt||'Graph')}">${h}</svg></div>`};
+['mc','multi','num'].forEach(k=>{const f=TYPES[k];TYPES[k]=(st,el,ready)=>{const r=f(st,el,ready);
+  if(st.chart){const q=el.querySelector('.q');if(q)q.insertAdjacentHTML('afterend',prepChart(st.chart))}return r}});
+
+/* ---------- Fresh questions on every try of the practice set (2026-12-14) ----------
+   A final may carry pool:[...] extra questions in the same format as its steps. Each time the practice set
+   starts, it draws as many questions as steps has, mixed from steps + pool, so a retake (or extra practice
+   after passing) isn't the same set again. A question whose q starts with "Same " belongs to the one before
+   it and is always kept right after it. */
+window.addEventListener('load',()=>{if(typeof startLesson!=='function'||typeof LESSONS==='undefined')return;const base=startLesson;
+ startLesson=function(i){const L=LESSONS[i];
+  if(L&&L.final&&L.pool&&L.pool.length){
+   if(!L._all){L._all=L.steps.concat(L.pool);L._n=L.steps.length}
+   const groups=[];L._all.forEach(s=>{if(/^Same /.test(s.q||'')&&groups.length)groups[groups.length-1].push(s);else groups.push([s])});
+   for(let k=groups.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[groups[k],groups[j]]=[groups[j],groups[k]]}
+   const out=[];for(const g of groups){if(out.length+g.length<=L._n)out.push(...g);if(out.length===L._n)break}
+   L.steps=out}
+  return base(i)}});
 
 /* ============ Confetti ============ */
 function burst(){if(reduced)return;const c=document.createElement('canvas');c.className='confetti';document.body.appendChild(c);

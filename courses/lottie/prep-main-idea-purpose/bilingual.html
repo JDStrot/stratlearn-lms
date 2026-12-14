@@ -584,6 +584,7 @@ canvas.confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:non
 .pswq{display:block;font-size:13px;font-weight:700;color:var(--muted);margin-bottom:2px}
 .deck.pdeck.pshort{height:184px}.deck.pshort .card.pcard{height:170px;padding:10px 14px}.pfig{max-height:122px}.pshort .pwait .pswhy{font-size:14px}.pshort .pswnext{margin-top:2px;padding:6px 16px}
 .ptext{white-space:pre-line}
+.pchartw{margin:8px 0 4px;text-align:center}.pchart{width:100%;max-width:360px;max-height:200px;background:#fff;border-radius:12px;border:1px solid #D7E2EE}
 </style>
 
 <div id="app"></div>
@@ -783,7 +784,8 @@ const LESSONS=[
     why:'The passage covers food AND neighbors meeting. Tomatoes is too small. Banning garages is never said.'},
   {t:'swipe',q:'For the rooftop passage: main idea, or just a detail?',left:'Detail',right:'Main idea',items:[
     ['The garden grows beans.','pencil',0],['A garden on unused roof space helped a neighborhood.','star',1],['It took two summers.','clock',0],['A food bank gets vegetables weekly.','pencil',0]],
-    why:'Details are specific facts that support the bigger point.'}
+    why:'Details are specific facts that support the bigger point.'},
+  {t:'mc',kind:'Test style',q:'Which choice best states the main idea of the text?',text:'For years, city planners assumed that adding lanes to a crowded highway would ease traffic. Studies of dozens of highway expansions tell a different story: within a few years, the new lanes fill up as more people choose to drive. Researchers call this effect “induced demand.”',opts:['Widening highways often fails to reduce traffic because the new space attracts more drivers.','City planners rarely study highways.','Highways should never be built.','Researchers have named many traffic effects.'],a:0,why:'The text corrects an assumption: more lanes bring more driving.'},  /* test-style check (2026-12-14) */
  ]},
  {id:'l2',title:'Too big, too small',icon:'scale',steps:[
   {t:'flip',q:'Three kinds of wrong main idea answers. Tap each card.',cards:[
@@ -793,7 +795,8 @@ const LESSONS=[
   {t:'mc',q:'What is the main purpose of the passage?',text:P2,opts:['To correct a common belief about what causes colds','To explain how to cure a cold','To argue that people should stay outdoors all winter','To describe the history of cold viruses'],a:0,
     why:'It starts with a belief (“Many people assume…”) and then shows why it’s wrong.'},
   {t:'multi',q:'For the cold passage, which choices are wrong answers for “main idea”?',text:P2,opts:['Colds are caused by viruses, not cold weather.','Wet hair is dangerous in winter.','All illnesses are caused by viruses.','People spend more time indoors in winter.'],a:[1,2,3],
-    why:'Wet hair is the opposite of what it says. “All illnesses” is too big. Indoors is one detail, too small.'}
+    why:'Wet hair is the opposite of what it says. “All illnesses” is too big. Indoors is one detail, too small.'},
+  {t:'mc',kind:'Test style',q:'Which choice best states the main idea of the text?',text:'Novelist Clara Ruiz spent three years living in a fishing village before writing her book about it. She learned to mend nets, kept a daily journal of the tides and recorded hundreds of conversations at the harbor.',opts:['Ruiz did careful, hands-on research for her novel about a fishing village.','Ruiz learned to mend nets.','Fishing villages are good places to write.','Ruiz’s novel was very popular.'],a:0,why:'The details all show deep research. “Mend nets” is too small; “popular” isn’t in the text.'},  /* test-style check (2026-12-14) */
  ]},
  {id:'l3',title:'Why is it there?',icon:'idea',steps:[
   {t:'talk',pose:'think',say:'Purpose questions ask <b>why</b> the author wrote something, not just <b>what</b> it says. Look at the verbs in the choices: <b>explain, argue, describe, compare, challenge</b>. Pick the one that matches what the author is doing.',rule:'<b>Tip:</b> A passage that starts with “Many people think…” usually challenges that idea.'},
@@ -804,17 +807,25 @@ const LESSONS=[
   {t:'mc',q:'What is the function of the underlined sentence?',text:'Many people assume that cold weather causes colds. [Yet colds are caused by viruses, not by temperature.] Colds are more common in winter mostly because people spend more time indoors.',opts:['It states the author’s main claim, which pushes back on the first sentence','It gives an example of a virus','It describes winter weather','It agrees with the first sentence'],a:0,
     why:'“Yet” signals the turn. This sentence is the author’s real point.'},
   {t:'fix',kind:'Find the claim',q:'Tap the sentence that states the author’s main point.',s:'[Some people think homework should be banned.] [They say students are too busy.] [But short, focused homework helps students remember what they learned.] [Teachers can keep it brief.]',a:2,fix:'',
-    why:'“But” turns from the opposing view to the author’s claim.'}
+    why:'“But” turns from the opposing view to the author’s claim.'},
+  {t:'mc',kind:'Test style',q:'Which choice best describes the function of the underlined sentence in the text as a whole?',text:'Many people picture deserts as lifeless. [Yet a single square meter of Sonoran Desert soil can hold millions of microbes, along with seeds that wait years for rain.] These hidden communities help hold the soil together.',opts:['It offers evidence that challenges a common belief.','It states the main belief the text supports.','It describes how deserts form.','It gives a personal story.'],a:0,why:'“Yet” signals evidence against the belief that deserts are lifeless.'},  /* test-style check (2026-12-14) */
  ]},
  {id:'l4',title:'A quick method',icon:'steps',steps:[
   {t:'order',q:'Put the steps in order for a main idea question.',items:['Read the passage','Sum it up in a few words','Cross out choices that are too big, too small or not said','Pick the one that matches your summary'],
     why:'Summary first, choices second.'},
+  {t:'mc',kind:'Test style',q:'Which choice best states the main purpose of the text?',text:'Some museums now invite visitors to touch certain objects, such as replicas of ancient tools. Educators say that handling an object helps visitors remember it, and that people who are blind or have low vision can explore exhibits more fully.',opts:['To explain the benefits of letting museum visitors touch some objects','To argue that all museum objects should be touched','To describe how replicas are made','To compare museums in different countries'],a:0,why:'The text explains why touchable objects help. It doesn’t argue for all objects.'},  /* test-style check (2026-12-14) */
   {t:'blank',q:'Finish the rule.',parts:['The main idea covers the ',0,' passage. A single detail is too ',1,'.'],bank:['whole','first','small','big'],answer:['whole','small'],
     why:'Main idea = the point everything supports.'},
   {t:'mc',q:'A passage describes three ways one town cut its water use. Which is the best main idea?',opts:['One town found several ways to use less water.','Every town wastes water.','Low-flow showers save water.','Water is important.'],a:0,
     why:'Covers all three ways without going beyond the passage.'}
  ]},
- {id:'final',title:'Practice set',icon:'trophy',final:1,pass:8,steps:[
+ {id:'final',pool:[ /* extra questions: each try draws a fresh mix (2026-12-14) */
+  {t:'mc',q:'Which choice best states the main idea of the text?',text:'When a large tree falls in a forest, it can take decades to rot away. During that time, the log becomes home to fungi, insects and seedlings, and it slowly returns nutrients to the soil.',opts:['A fallen tree continues to support forest life for many years.','Fungi grow on logs.','Trees fall during storms.','Forests should be cleared of logs.'],a:0,why:'All details show how the log keeps supporting life.'},
+  {t:'mc',q:'Which choice best states the main purpose of the text?',text:'Composer Lena Moss records everyday sounds, like rain on a tin roof or a subway door closing, and weaves them into her music. She says these sounds help listeners feel at home in unfamiliar pieces.',opts:['To describe how and why a composer uses everyday sounds in her music','To argue that all music should use recordings','To explain how subways work','To list famous composers'],a:0,why:'The text explains Moss’s method and her reason.'},
+  {t:'mc',q:'Which choice best describes the function of the underlined sentence?',text:'Some people think that octopuses are solitary and never cooperate. [But divers off the coast of Australia have filmed groups of octopuses living together in dens and even taking turns guarding them.] Such sites have been nicknamed “Octopolis.”',opts:['It gives evidence that goes against a common belief.','It states the common belief.','It defines a new term.','It explains how divers work.'],a:0,why:'“But” introduces evidence against the belief.'},
+  {t:'mc',q:'Which choice best states the main idea?',text:'The town of Harlow once relied on its paper mill. When the mill closed in 2009, residents opened small businesses in the old building, from a bakery to a bike shop. Today the building is busier than it ever was as a mill.',opts:['Residents turned a closed mill into a busy center of new businesses.','The bakery is popular.','Paper mills close often.','The mill opened in 2009.'],a:0,why:'The text describes the building’s second life.'},
+  {t:'mc',q:'Which choice best states the main idea?',text:'Many apps send constant notifications. Researchers found that people who turned off nonessential notifications for a week reported less stress and better focus, though some missed messages from friends.',opts:['Turning off nonessential notifications can lower stress and improve focus, with some downsides.','People should delete all their apps.','Notifications are always helpful.','Friends send many messages.'],a:0,why:'The text gives the benefit and a downside.'}
+ ],title:'Practice set',icon:'trophy',final:1,pass:8,steps:[
   {"t": "mc", "text": "For decades, ecologists assumed that the deep ocean floor was nearly lifeless, a cold desert visited only by the occasional scrap of food drifting down from above. Then, in 1977, researchers exploring hydrothermal vents near the Galápagos Islands found crowded communities of tube worms, clams and crabs. These animals depend not on sunlight but on bacteria that turn chemicals from the vents into energy. The discovery forced scientists to rethink where life can exist, and it now guides the search for life on icy moons such as Europa, where similar vents may lie beneath the surface.", "q": "Which choice best states the main idea of the text?", "opts": ["The discovery of life at deep-sea vents changed scientists’ ideas about where life can exist.", "Tube worms, clams and crabs live near hydrothermal vents.", "Bacteria near vents turn chemicals into energy.", "Scientists have found life beneath the surface of Europa."], "a": 0, "why": "B and C are details. D goes too far: the text says vents “may” lie there."},
   {"t": "mc", "text": "For decades, ecologists assumed that the deep ocean floor was nearly lifeless, a cold desert visited only by the occasional scrap of food drifting down from above. Then, in 1977, researchers exploring hydrothermal vents near the Galápagos Islands found crowded communities of tube worms, clams and crabs. These animals depend not on sunlight but on bacteria that turn chemicals from the vents into energy. The discovery forced scientists to rethink where life can exist, and it now guides the search for life on icy moons such as Europa, where similar vents may lie beneath the surface.", "q": "Which choice best states the main purpose of the text?", "opts": ["To explain how a discovery changed scientists’ thinking", "To describe the animals that live near vents in detail", "To argue that life definitely exists on Europa", "To compare deep-sea bacteria with plants that use sunlight"], "a": 0, "why": "The text moves from an old belief, to a discovery, to its effect."},
   {"t": "mc", "text": "For decades, ecologists assumed that the deep ocean floor was nearly lifeless, a cold desert visited only by the occasional scrap of food drifting down from above. Then, in 1977, researchers exploring hydrothermal vents near the Galápagos Islands found crowded communities of tube worms, clams and crabs. These animals depend not on sunlight but on bacteria that turn chemicals from the vents into energy. The discovery forced scientists to rethink where life can exist, and it now guides the search for life on icy moons such as Europa, where similar vents may lie beneath the surface.", "q": "Which choice best describes the function of the last sentence in the text as a whole?", "opts": ["It shows a wider effect of the discovery described earlier.", "It gives evidence that the 1977 researchers made an error.", "It introduces a claim that the text then argues against.", "It describes the method the researchers used."], "a": 0, "why": "It tells what the discovery led to: a new view and a new search."},
@@ -2213,6 +2224,39 @@ TYPES.swipe=(st,el,ready)=>{
   draw();
   return {auto:1,label:'Check',bindFoot(){document.getElementById('chk').onclick=()=>feedback(wrong===0,wrong?`You missed ${wrong}. ${st.why}`:st.why)}};
 };
+
+/* st.chart on mc / multi / num (2026-12-11): a small graph under the question.
+   {x:[min,max,step], y:[min,max,step], xl, yl, pts:[[x,y]...], lines:[{p:[[x,y]...], ends:'co'}]}
+   ends = first and last point: c = closed dot, o = open dot, '-' = none. Axes sit at 0 when 0 is in range. */
+const prepChart=C=>{const W=300,H=200,L=40,R=12,T=10,B=34,[x0,x1,xs]=C.x,[y0,y1,ys]=C.y;
+  const X=v=>L+(v-x0)/(x1-x0)*(W-L-R),Y=v=>H-B-(v-y0)/(y1-y0)*(H-T-B);let h='';
+  const ax=x0<=0&&0<=x1?0:x0, ay=y0<=0&&0<=y1?0:y0, n=v=>+v.toFixed(4);
+  for(let v=x0;v<=x1+1e-9;v=n(v+xs))h+=`<path d="M${X(v)} ${T}V${H-B}" stroke="#E3EBF3"/><text x="${X(v)}" y="${H-B+15}" text-anchor="middle" font-size="11" fill="#5B7183">${prepShow(v)}</text>`;
+  for(let v=y0;v<=y1+1e-9;v=n(v+ys))h+=`<path d="M${L} ${Y(v)}H${W-R}" stroke="#E3EBF3"/><text x="${L-5}" y="${Y(v)+4}" text-anchor="end" font-size="11" fill="#5B7183">${prepShow(v)}</text>`;
+  h+=`<path d="M${X(ax)} ${T}V${H-B}M${L} ${Y(ay)}H${W-R}" stroke="#8FA3B5" stroke-width="1.6"/>`;
+  if(C.xl)h+=`<text x="${(L+W-R)/2}" y="${H-4}" text-anchor="middle" font-size="12" font-weight="800" fill="#1D3540">${esc(C.xl)}</text>`;
+  if(C.yl)h+=`<text transform="translate(11 ${(T+H-B)/2}) rotate(-90)" text-anchor="middle" font-size="12" font-weight="800" fill="#1D3540">${esc(C.yl)}</text>`;
+  (C.lines||[]).forEach(l=>{h+=`<polyline points="${l.p.map(([a,b])=>X(a)+','+Y(b)).join(' ')}" fill="none" stroke="#2F7BC4" stroke-width="3" stroke-linecap="round"/>`;
+    [0,l.p.length-1].forEach((k,j)=>{const e=(l.ends||'--')[j];if(e==='c'||e==='o')h+=`<circle cx="${X(l.p[k][0])}" cy="${Y(l.p[k][1])}" r="4.5" fill="${e==='c'?'#2F7BC4':'#fff'}" stroke="#2F7BC4" stroke-width="2.4"/>`})});
+  (C.pts||[]).forEach(([a,b])=>{h+=`<circle cx="${X(a)}" cy="${Y(b)}" r="4" fill="#E0567A" fill-opacity=".85"/>`});
+  return `<div class="pchartw"><svg class="pchart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(C.alt||'Graph')}">${h}</svg></div>`};
+['mc','multi','num'].forEach(k=>{const f=TYPES[k];TYPES[k]=(st,el,ready)=>{const r=f(st,el,ready);
+  if(st.chart){const q=el.querySelector('.q');if(q)q.insertAdjacentHTML('afterend',prepChart(st.chart))}return r}});
+
+/* ---------- Fresh questions on every try of the practice set (2026-12-14) ----------
+   A final may carry pool:[...] extra questions in the same format as its steps. Each time the practice set
+   starts, it draws as many questions as steps has, mixed from steps + pool, so a retake (or extra practice
+   after passing) isn't the same set again. A question whose q starts with "Same " belongs to the one before
+   it and is always kept right after it. */
+window.addEventListener('load',()=>{if(typeof startLesson!=='function'||typeof LESSONS==='undefined')return;const base=startLesson;
+ startLesson=function(i){const L=LESSONS[i];
+  if(L&&L.final&&L.pool&&L.pool.length){
+   if(!L._all){L._all=L.steps.concat(L.pool);L._n=L.steps.length}
+   const groups=[];L._all.forEach(s=>{if(/^Same /.test(s.q||'')&&groups.length)groups[groups.length-1].push(s);else groups.push([s])});
+   for(let k=groups.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[groups[k],groups[j]]=[groups[j],groups[k]]}
+   const out=[];for(const g of groups){if(out.length+g.length<=L._n)out.push(...g);if(out.length===L._n)break}
+   L.steps=out}
+  return base(i)}});
 
 /* ============ Confetti ============ */
 function burst(){if(reduced)return;const c=document.createElement('canvas');c.className='confetti';document.body.appendChild(c);

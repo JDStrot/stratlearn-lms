@@ -584,6 +584,7 @@ canvas.confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:non
 .pswq{display:block;font-size:13px;font-weight:700;color:var(--muted);margin-bottom:2px}
 .deck.pdeck.pshort{height:184px}.deck.pshort .card.pcard{height:170px;padding:10px 14px}.pfig{max-height:122px}.pshort .pwait .pswhy{font-size:14px}.pshort .pswnext{margin-top:2px;padding:6px 16px}
 .ptext{white-space:pre-line}
+.pchartw{margin:8px 0 4px;text-align:center}.pchart{width:100%;max-width:360px;max-height:200px;background:#fff;border-radius:12px;border:1px solid #D7E2EE}
 </style>
 
 <div id="app"></div>
@@ -816,7 +817,13 @@ const LESSONS=[
   {t:'blank',q:'Finish the rule.',parts:['To test one variable, change only ',0,' thing and keep the rest ',1,'.'],bank:['one','every','the same','random'],answer:['one','the same'],
     why:'One change, everything else controlled.'}
  ]},
- {id:'final',title:'Practice set',icon:'trophy',final:1,pass:8,steps:[
+ {id:'final',pool:[ /* extra questions: each try draws a fresh mix (2026-12-14) */
+  {t:'mc',q:'Students test whether fertilizer amount affects plant growth. What is the independent variable?',opts:['Fertilizer amount','Plant height','Type of pot','Amount of sunlight'],a:0,why:'The variable the students change on purpose.'},
+  {t:'mc',q:'In the same experiment, why do all plants get the same amount of water?',opts:['To keep water from affecting the results','To make the plants grow faster','To save water','Because water is the dependent variable'],a:0,why:'Holding other variables constant isolates the effect of fertilizer.'},
+  {t:'mc',q:'Which change would make the results more reliable?',opts:['Testing 10 plants at each fertilizer amount instead of 1','Using different soils for each plant','Measuring only once','Stopping the test early'],a:0,why:'More trials reduce the effect of chance.'},
+  {t:'mc',q:'A control group in a medicine study usually gets:',opts:['no medicine or a placebo','twice the medicine','a different illness','the medicine early'],a:0,why:'The control gives a baseline to compare against.'},
+  {t:'mc',q:'Experiment 1 varied temperature; Experiment 2 varied light. What did Experiment 2 most likely keep constant?',opts:['Temperature','Light','The results','Nothing'],a:0,why:'Each experiment changes one thing and holds the other steady.'}
+ ],title:'Practice set',icon:'trophy',final:1,pass:8,steps:[
   {"t": "mc", "text": "Experiment 1: Students rolled balls down a 2-meter ramp and timed how long each took to reach the bottom.", "q": "Which trials should be compared to test the effect of ball mass alone?", "tbl": {"head": ["Trial", "Ramp height (cm)", "Ball mass (g)", "Time (s)"], "rows": [[1, 20, 50, 2.4], [2, 40, 50, 1.7], [3, 60, 50, 1.4], [4, 60, 100, 1.4], [5, 60, 200, 1.4]]}, "opts": ["Trials 3, 4 and 5", "Trials 1, 2 and 3", "Trials 1 and 5", "Trials 2 and 4"], "a": 0, "why": "Only mass changes in Trials 3 to 5; height stays at 60 cm. Trials 1 and 5 change two things."},
   {"t": "mc", "text": "Experiment 1: Students rolled balls down a 2-meter ramp and timed how long each took to reach the bottom.", "q": "Based on Trials 3 to 5, increasing the ball’s mass:", "tbl": {"head": ["Trial", "Ramp height (cm)", "Ball mass (g)", "Time (s)"], "rows": [[1, 20, 50, 2.4], [2, 40, 50, 1.7], [3, 60, 50, 1.4], [4, 60, 100, 1.4], [5, 60, 200, 1.4]]}, "opts": ["did not change the time", "made the ball reach the bottom faster", "made the ball reach the bottom slower", "changed the time only for the 200 g ball"], "a": 0, "why": "All three took 1.4 s."},
   {"t": "mc", "text": "Experiment 1: Students rolled balls down a 2-meter ramp and timed how long each took to reach the bottom.", "q": "A student predicts that a 50 g ball on a 30 cm ramp would take about 2.0 s. Is this prediction reasonable?", "tbl": {"head": ["Trial", "Ramp height (cm)", "Ball mass (g)", "Time (s)"], "rows": [[1, 20, 50, 2.4], [2, 40, 50, 1.7], [3, 60, 50, 1.4], [4, 60, 100, 1.4], [5, 60, 200, 1.4]]}, "opts": ["Yes, because 2.0 s falls between the times for 20 cm and 40 cm.", "No, because the time should be more than 2.4 s.", "No, because the time should be less than 1.7 s.", "No, because ball mass changes the time."], "a": 0, "why": "30 cm is between 20 cm (2.4 s) and 40 cm (1.7 s)."},
@@ -2215,6 +2222,39 @@ TYPES.swipe=(st,el,ready)=>{
   draw();
   return {auto:1,label:'Check',bindFoot(){document.getElementById('chk').onclick=()=>feedback(wrong===0,wrong?`You missed ${wrong}. ${st.why}`:st.why)}};
 };
+
+/* st.chart on mc / multi / num (2026-12-11): a small graph under the question.
+   {x:[min,max,step], y:[min,max,step], xl, yl, pts:[[x,y]...], lines:[{p:[[x,y]...], ends:'co'}]}
+   ends = first and last point: c = closed dot, o = open dot, '-' = none. Axes sit at 0 when 0 is in range. */
+const prepChart=C=>{const W=300,H=200,L=40,R=12,T=10,B=34,[x0,x1,xs]=C.x,[y0,y1,ys]=C.y;
+  const X=v=>L+(v-x0)/(x1-x0)*(W-L-R),Y=v=>H-B-(v-y0)/(y1-y0)*(H-T-B);let h='';
+  const ax=x0<=0&&0<=x1?0:x0, ay=y0<=0&&0<=y1?0:y0, n=v=>+v.toFixed(4);
+  for(let v=x0;v<=x1+1e-9;v=n(v+xs))h+=`<path d="M${X(v)} ${T}V${H-B}" stroke="#E3EBF3"/><text x="${X(v)}" y="${H-B+15}" text-anchor="middle" font-size="11" fill="#5B7183">${prepShow(v)}</text>`;
+  for(let v=y0;v<=y1+1e-9;v=n(v+ys))h+=`<path d="M${L} ${Y(v)}H${W-R}" stroke="#E3EBF3"/><text x="${L-5}" y="${Y(v)+4}" text-anchor="end" font-size="11" fill="#5B7183">${prepShow(v)}</text>`;
+  h+=`<path d="M${X(ax)} ${T}V${H-B}M${L} ${Y(ay)}H${W-R}" stroke="#8FA3B5" stroke-width="1.6"/>`;
+  if(C.xl)h+=`<text x="${(L+W-R)/2}" y="${H-4}" text-anchor="middle" font-size="12" font-weight="800" fill="#1D3540">${esc(C.xl)}</text>`;
+  if(C.yl)h+=`<text transform="translate(11 ${(T+H-B)/2}) rotate(-90)" text-anchor="middle" font-size="12" font-weight="800" fill="#1D3540">${esc(C.yl)}</text>`;
+  (C.lines||[]).forEach(l=>{h+=`<polyline points="${l.p.map(([a,b])=>X(a)+','+Y(b)).join(' ')}" fill="none" stroke="#2F7BC4" stroke-width="3" stroke-linecap="round"/>`;
+    [0,l.p.length-1].forEach((k,j)=>{const e=(l.ends||'--')[j];if(e==='c'||e==='o')h+=`<circle cx="${X(l.p[k][0])}" cy="${Y(l.p[k][1])}" r="4.5" fill="${e==='c'?'#2F7BC4':'#fff'}" stroke="#2F7BC4" stroke-width="2.4"/>`})});
+  (C.pts||[]).forEach(([a,b])=>{h+=`<circle cx="${X(a)}" cy="${Y(b)}" r="4" fill="#E0567A" fill-opacity=".85"/>`});
+  return `<div class="pchartw"><svg class="pchart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(C.alt||'Graph')}">${h}</svg></div>`};
+['mc','multi','num'].forEach(k=>{const f=TYPES[k];TYPES[k]=(st,el,ready)=>{const r=f(st,el,ready);
+  if(st.chart){const q=el.querySelector('.q');if(q)q.insertAdjacentHTML('afterend',prepChart(st.chart))}return r}});
+
+/* ---------- Fresh questions on every try of the practice set (2026-12-14) ----------
+   A final may carry pool:[...] extra questions in the same format as its steps. Each time the practice set
+   starts, it draws as many questions as steps has, mixed from steps + pool, so a retake (or extra practice
+   after passing) isn't the same set again. A question whose q starts with "Same " belongs to the one before
+   it and is always kept right after it. */
+window.addEventListener('load',()=>{if(typeof startLesson!=='function'||typeof LESSONS==='undefined')return;const base=startLesson;
+ startLesson=function(i){const L=LESSONS[i];
+  if(L&&L.final&&L.pool&&L.pool.length){
+   if(!L._all){L._all=L.steps.concat(L.pool);L._n=L.steps.length}
+   const groups=[];L._all.forEach(s=>{if(/^Same /.test(s.q||'')&&groups.length)groups[groups.length-1].push(s);else groups.push([s])});
+   for(let k=groups.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[groups[k],groups[j]]=[groups[j],groups[k]]}
+   const out=[];for(const g of groups){if(out.length+g.length<=L._n)out.push(...g);if(out.length===L._n)break}
+   L.steps=out}
+  return base(i)}});
 
 /* ============ Confetti ============ */
 function burst(){if(reduced)return;const c=document.createElement('canvas');c.className='confetti';document.body.appendChild(c);

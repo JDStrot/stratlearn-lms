@@ -584,6 +584,7 @@ canvas.confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:non
 .pswq{display:block;font-size:13px;font-weight:700;color:var(--muted);margin-bottom:2px}
 .deck.pdeck.pshort{height:184px}.deck.pshort .card.pcard{height:170px;padding:10px 14px}.pfig{max-height:122px}.pshort .pwait .pswhy{font-size:14px}.pshort .pswnext{margin-top:2px;padding:6px 16px}
 .ptext{white-space:pre-line}
+.pchartw{margin:8px 0 4px;text-align:center}.pchart{width:100%;max-width:360px;max-height:200px;background:#fff;border-radius:12px;border:1px solid #D7E2EE}
 </style>
 
 <div id="app"></div>
@@ -780,7 +781,8 @@ const LESSONS=[
     ['a free gift','x',0],['the final outcome','x',0],['a new idea','check',1],['returned back','x',0],['each and every one','x',0],['a short break','check',1]],
     why:'A gift is free, an outcome is final, return means back, and each means every. Cut the extra word.'},
   {t:'fix',q:'Tap the part you should delete.',s:'The [students] [worked together] [as a group] to build the [robot.]',a:2,fix:'The students worked together to build the robot.',
-    why:'“worked together” already means as a group.'}
+    why:'“worked together” already means as a group.'},
+  {t:'mc',kind:'Test style',q:'Which choice completes the text with the most logical and precise word or phrase?',text:'The two scientists ______ to share the prize money with their entire research team.',opts:['agreed','agreed together jointly','mutually agreed together','came to a joint agreement together'],a:0,why:'“Together,” “jointly” and “mutually” all repeat the idea of two people agreeing.'},  /* test-style check (2026-12-14) */
  ]},
  {id:'l2',title:'Cut the filler',icon:'scale',steps:[
   {t:'flip',q:'Filler phrases and what to say instead. Tap each card.',cards:[
@@ -793,7 +795,8 @@ const LESSONS=[
   {t:'work',q:'Tighten: “The reason why the team lost was because of the fact that they were tired.”',lines:[
     ['“The reason why … was because of the fact that”','Three ways of saying “because”'],
     ['The team lost because they were tired.','Say it once'],
-    ['15 words → 7 words','Same meaning, half the words']]}
+    ['15 words → 7 words','Same meaning, half the words']]},
+  {t:'mc',kind:'Test style',q:'Which choice completes the text with the most logical and precise word or phrase?',text:'The mayor’s speech ______ the importance of clean water for the town’s future.',opts:['emphasized','talked about the fact of','was basically kind of about','went on and on regarding'],a:0,why:'The shortest clear choice keeps a formal tone.'},  /* test-style check (2026-12-14) */
  ]},
  {id:'l3',title:'The exact word',icon:'target',steps:[
   {t:'talk',pose:'think',say:'Word choice questions ask which word fits <b>exactly</b>. Think about meaning first, then <b>tone</b>: a science article shouldn’t suddenly say “super cool” or “a bunch of.”',rule:'<b>Tip:</b> Match the tone of the passage. Formal passage, formal words.'},
@@ -803,6 +806,7 @@ const LESSONS=[
     {icon:'pen',c:'',b:'affect / effect',s:'affect = to change (verb). effect = the result (noun).'},
     {icon:'scale',c:'o',b:'than / then',s:'than compares. then is time.'},
     {icon:'eye',c:'p',b:'fewer / less',s:'fewer things you count, less of what you can’t count: fewer cups, less water.'}]},
+  {t:'mc',kind:'Test style',q:'Which choice completes the text with the most logical and precise word or phrase?',text:'Unlike earlier studies that relied on surveys, the new study ______ how much time students actually spent on their phones by using tracking apps.',opts:['measured','guessed','assumed','imagined'],a:0,why:'Tracking apps measure; they don’t guess.'},  /* test-style check (2026-12-14) */
   {t:'multi',q:'Which are correct?',opts:['The new rule will affect everyone.','She is taller then her brother.','There were fewer cars today.','The medicine had no side affects.'],a:[0,2],
     why:'taller than (compare), side effects (results).'}
  ]},
@@ -812,9 +816,16 @@ const LESSONS=[
   {t:'blank',q:'Finish the rule.',parts:['If choices mean the same and are all correct, pick the ',0,'. Match the passage’s ',1,'.'],bank:['shortest','longest','tone','length'],answer:['shortest','tone'],
     why:'Concise and in the right tone.'},
   {t:'fix',q:'Tap the word that’s wrong for this sentence.',s:'The new law will [effect] how [schools] [plan] their [budgets.]',a:0,fix:'The new law will affect how schools plan their budgets.',
-    why:'The law will change (affect) the planning.'}
+    why:'The law will change (affect) the planning.'},
+  {t:'mc',kind:'Test style',q:'Which choice completes the text so that it conforms to the conventions of Standard English?',text:'The ancient road was built around 300 BCE ______',opts:['and is still used today.','and is still used today, in the present time.','and is still used today and currently.','and continues being used today in modern times now.'],a:0,why:'“Today” already says “in the present time.”'},  /* test-style check (2026-12-14) */
  ]},
- {id:'final',title:'Practice set',icon:'trophy',final:1,pass:8,steps:[
+ {id:'final',pool:[ /* extra questions: each try draws a fresh mix (2026-12-14) */
+  {t:'mc',q:'Which choice completes the text with the most logical and precise word or phrase?',text:'The scientist’s report ______ that the lake was safe for swimming.',opts:['concluded','came to the final conclusion in the end','reached a conclusion and concluded','concluded in conclusion'],a:0,why:'One word says it all.'},
+  {t:'mc',q:'Which choice completes the text with the most logical and precise word or phrase?',text:'The new law will ______ the use of plastic bags in all grocery stores starting in 2026.',opts:['prohibit','discourage slightly','talk about','think over'],a:0,why:'A law banning use prohibits it.'},
+  {t:'mc',q:'Which choice completes the text with the most logical and precise word or phrase?',text:'Researchers ______ the fossil’s age by measuring the rock layers around it.',opts:['estimated','felt','dreamed','wondered'],a:0,why:'Measuring gives an estimate.'},
+  {t:'mc',q:'Which choice completes the text so that it conforms to the conventions of Standard English?',text:'The festival takes place ______',opts:['every August.','every August, once a year.','annually every August each year.','every August, annually, each summer.'],a:0,why:'“Every August” already means once a year.'},
+  {t:'mc',q:'Which choice completes the text with the most logical and precise word or phrase?',text:'The engineer’s design was praised for being simple and ______',opts:['efficient.','efficient and also not wasteful.','efficient, plus it didn’t waste anything.','efficient in an efficient way.'],a:0,why:'“Efficient” already means not wasteful.'}
+ ],title:'Practice set',icon:'trophy',final:1,pass:8,steps:[
   {"t": "mc", "text": "Thanks to careful planning, the team finished the project ___.", "q": "Which choice is the most concise way to complete the sentence without losing meaning?", "opts": ["early", "ahead of schedule and earlier than planned", "early, before it was due", "in an early and timely way"], "a": 0, "why": "All four mean the same thing. The shortest clear one wins."},
   {"t": "mc", "text": "When archaeologists found the ancient bowl, it was badly ___: it lay in hundreds of pieces and took two years to rebuild.", "q": "Which choice completes the text with the most logical and precise word or phrase?", "opts": ["fragmented", "pristine", "ornate", "obscure"], "a": 0, "why": "Found in hundreds of pieces means broken up: “fragmented.”"},
   {"t": "mc", "text": "Instead of ignoring her critics, the author ___ their concerns in a new preface to the book.", "q": "Which choice completes the text with the most logical and precise word or phrase?", "opts": ["addressed", "dismissed", "overlooked", "concealed"], "a": 0, "why": "“Instead of ignoring” the critics, the author dealt with them: “addressed.”"},
@@ -2213,6 +2224,39 @@ TYPES.swipe=(st,el,ready)=>{
   draw();
   return {auto:1,label:'Check',bindFoot(){document.getElementById('chk').onclick=()=>feedback(wrong===0,wrong?`You missed ${wrong}. ${st.why}`:st.why)}};
 };
+
+/* st.chart on mc / multi / num (2026-12-11): a small graph under the question.
+   {x:[min,max,step], y:[min,max,step], xl, yl, pts:[[x,y]...], lines:[{p:[[x,y]...], ends:'co'}]}
+   ends = first and last point: c = closed dot, o = open dot, '-' = none. Axes sit at 0 when 0 is in range. */
+const prepChart=C=>{const W=300,H=200,L=40,R=12,T=10,B=34,[x0,x1,xs]=C.x,[y0,y1,ys]=C.y;
+  const X=v=>L+(v-x0)/(x1-x0)*(W-L-R),Y=v=>H-B-(v-y0)/(y1-y0)*(H-T-B);let h='';
+  const ax=x0<=0&&0<=x1?0:x0, ay=y0<=0&&0<=y1?0:y0, n=v=>+v.toFixed(4);
+  for(let v=x0;v<=x1+1e-9;v=n(v+xs))h+=`<path d="M${X(v)} ${T}V${H-B}" stroke="#E3EBF3"/><text x="${X(v)}" y="${H-B+15}" text-anchor="middle" font-size="11" fill="#5B7183">${prepShow(v)}</text>`;
+  for(let v=y0;v<=y1+1e-9;v=n(v+ys))h+=`<path d="M${L} ${Y(v)}H${W-R}" stroke="#E3EBF3"/><text x="${L-5}" y="${Y(v)+4}" text-anchor="end" font-size="11" fill="#5B7183">${prepShow(v)}</text>`;
+  h+=`<path d="M${X(ax)} ${T}V${H-B}M${L} ${Y(ay)}H${W-R}" stroke="#8FA3B5" stroke-width="1.6"/>`;
+  if(C.xl)h+=`<text x="${(L+W-R)/2}" y="${H-4}" text-anchor="middle" font-size="12" font-weight="800" fill="#1D3540">${esc(C.xl)}</text>`;
+  if(C.yl)h+=`<text transform="translate(11 ${(T+H-B)/2}) rotate(-90)" text-anchor="middle" font-size="12" font-weight="800" fill="#1D3540">${esc(C.yl)}</text>`;
+  (C.lines||[]).forEach(l=>{h+=`<polyline points="${l.p.map(([a,b])=>X(a)+','+Y(b)).join(' ')}" fill="none" stroke="#2F7BC4" stroke-width="3" stroke-linecap="round"/>`;
+    [0,l.p.length-1].forEach((k,j)=>{const e=(l.ends||'--')[j];if(e==='c'||e==='o')h+=`<circle cx="${X(l.p[k][0])}" cy="${Y(l.p[k][1])}" r="4.5" fill="${e==='c'?'#2F7BC4':'#fff'}" stroke="#2F7BC4" stroke-width="2.4"/>`})});
+  (C.pts||[]).forEach(([a,b])=>{h+=`<circle cx="${X(a)}" cy="${Y(b)}" r="4" fill="#E0567A" fill-opacity=".85"/>`});
+  return `<div class="pchartw"><svg class="pchart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(C.alt||'Graph')}">${h}</svg></div>`};
+['mc','multi','num'].forEach(k=>{const f=TYPES[k];TYPES[k]=(st,el,ready)=>{const r=f(st,el,ready);
+  if(st.chart){const q=el.querySelector('.q');if(q)q.insertAdjacentHTML('afterend',prepChart(st.chart))}return r}});
+
+/* ---------- Fresh questions on every try of the practice set (2026-12-14) ----------
+   A final may carry pool:[...] extra questions in the same format as its steps. Each time the practice set
+   starts, it draws as many questions as steps has, mixed from steps + pool, so a retake (or extra practice
+   after passing) isn't the same set again. A question whose q starts with "Same " belongs to the one before
+   it and is always kept right after it. */
+window.addEventListener('load',()=>{if(typeof startLesson!=='function'||typeof LESSONS==='undefined')return;const base=startLesson;
+ startLesson=function(i){const L=LESSONS[i];
+  if(L&&L.final&&L.pool&&L.pool.length){
+   if(!L._all){L._all=L.steps.concat(L.pool);L._n=L.steps.length}
+   const groups=[];L._all.forEach(s=>{if(/^Same /.test(s.q||'')&&groups.length)groups[groups.length-1].push(s);else groups.push([s])});
+   for(let k=groups.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[groups[k],groups[j]]=[groups[j],groups[k]]}
+   const out=[];for(const g of groups){if(out.length+g.length<=L._n)out.push(...g);if(out.length===L._n)break}
+   L.steps=out}
+  return base(i)}});
 
 /* ============ Confetti ============ */
 function burst(){if(reduced)return;const c=document.createElement('canvas');c.className='confetti';document.body.appendChild(c);

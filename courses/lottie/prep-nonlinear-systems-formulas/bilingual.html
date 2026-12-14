@@ -858,7 +858,13 @@ const LESSONS=[
   {t:'order',q:'Put the steps in order to solve x³ + 2x² − 9x − 18 = 0.',items:['Group: (x³ + 2x²) + (−9x − 18)','Factor each group: x²(x + 2) − 9(x + 2)','Pull out (x + 2): (x + 2)(x² − 9) = 0','Finish: (x + 2)(x − 3)(x + 3) = 0, so x = −2, 3 or −3'],
     why:'Group, factor each pair, pull out the shared factor, then use difference of squares.'}
  ]},
- {id:'final',title:'Practice set',icon:'trophy',final:1,pass:8,steps:[
+ {id:'final',pool:[ /* extra questions: each try draws a fresh mix (2026-12-14) */
+  {t:'mc',q:'How many times does the line y = 4 intersect the parabola y = x² − 5?',opts:['2','1','0','4'],a:0,why:'x² − 5 = 4 → x² = 9 → x = ±3.'},
+  {t:'num',q:'The system y = x² and y = 2x + 3 has two solutions. What is the larger x-value?',pre:'',a:3,why:'x² − 2x − 3 = 0 → (x − 3)(x + 1) = 0.'},
+  {t:'mc',q:'Solve A = (1/2)h(b₁ + b₂) for h.',opts:['h = 2A/(b₁ + b₂)','h = A/(2(b₁ + b₂))','h = 2A − b₁ − b₂','h = (b₁ + b₂)/(2A)'],a:0,why:'Multiply by 2, then divide by (b₁ + b₂).'},
+  {t:'mc',q:'Solve F = (9/5)C + 32 for C.',opts:['C = (5/9)(F − 32)','C = (9/5)(F − 32)','C = (5/9)F − 32','C = F − 32 · 5/9'],a:0,why:'Subtract 32, then multiply by 5/9.'},
+  {t:'num',q:'For what value of c does y = x² + c touch the line y = 0 at exactly one point?',pre:'c =',a:0,why:'x² + c = 0 has one solution only when c = 0.'}
+ ],title:'Practice set',icon:'trophy',final:1,pass:8,steps:[
   {t:'mc',q:'If 1/a + 1/b = 1/c, which expression equals c?',opts:['ab/(a + b)','a + b','(a + b)/(ab)','ab'],a:0,
     why:'Add the left side: (b + a)/(ab) = 1/c. Flip both sides: c = ab/(a + b).'},
   {t:'mc',q:'Kinetic energy is K = (1/2)mv². Which gives v in terms of K and m, if v > 0?',opts:['v = √(2K/m)','v = √(K/(2m))','v = 2K/m','v = √(2Km)'],a:0,
@@ -2285,6 +2291,21 @@ const prepChart=C=>{const W=300,H=200,L=40,R=12,T=10,B=34,[x0,x1,xs]=C.x,[y0,y1,
   return `<div class="pchartw"><svg class="pchart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(C.alt||'Graph')}">${h}</svg></div>`};
 ['mc','multi','num'].forEach(k=>{const f=TYPES[k];TYPES[k]=(st,el,ready)=>{const r=f(st,el,ready);
   if(st.chart){const q=el.querySelector('.q');if(q)q.insertAdjacentHTML('afterend',prepChart(st.chart))}return r}});
+
+/* ---------- Fresh questions on every try of the practice set (2026-12-14) ----------
+   A final may carry pool:[...] extra questions in the same format as its steps. Each time the practice set
+   starts, it draws as many questions as steps has, mixed from steps + pool, so a retake (or extra practice
+   after passing) isn't the same set again. A question whose q starts with "Same " belongs to the one before
+   it and is always kept right after it. */
+window.addEventListener('load',()=>{if(typeof startLesson!=='function'||typeof LESSONS==='undefined')return;const base=startLesson;
+ startLesson=function(i){const L=LESSONS[i];
+  if(L&&L.final&&L.pool&&L.pool.length){
+   if(!L._all){L._all=L.steps.concat(L.pool);L._n=L.steps.length}
+   const groups=[];L._all.forEach(s=>{if(/^Same /.test(s.q||'')&&groups.length)groups[groups.length-1].push(s);else groups.push([s])});
+   for(let k=groups.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[groups[k],groups[j]]=[groups[j],groups[k]]}
+   const out=[];for(const g of groups){if(out.length+g.length<=L._n)out.push(...g);if(out.length===L._n)break}
+   L.steps=out}
+  return base(i)}});
 
 /* ============ Confetti ============ */
 function burst(){if(reduced)return;const c=document.createElement('canvas');c.className='confetti';document.body.appendChild(c);

@@ -584,6 +584,7 @@ canvas.confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:non
 .pswq{display:block;font-size:13px;font-weight:700;color:var(--muted);margin-bottom:2px}
 .deck.pdeck.pshort{height:184px}.deck.pshort .card.pcard{height:170px;padding:10px 14px}.pfig{max-height:122px}.pshort .pwait .pswhy{font-size:14px}.pshort .pswnext{margin-top:2px;padding:6px 16px}
 .ptext{white-space:pre-line}
+.pchartw{margin:8px 0 4px;text-align:center}.pchart{width:100%;max-width:360px;max-height:200px;background:#fff;border-radius:12px;border:1px solid #D7E2EE}
 </style>
 
 <div id="app"></div>
@@ -816,7 +817,13 @@ const LESSONS=[
     {icon:'globe',c:'o',b:'Your own opinion',s:'The question asks what the scientist thinks, not you.'},
     {icon:'eye',c:'p',b:'“Prove”',s:'Choices that say a finding PROVES a view are usually too strong.'}]}
  ]},
- {id:'final',title:'Practice set',icon:'trophy',final:1,pass:8,steps:[
+ {id:'final',pool:[ /* extra questions: each try draws a fresh mix (2026-12-14) */
+  {t:'mc',q:'Scientist 1 says a lake’s fish died from warm water. Scientist 2 says pollution killed them. Which finding would support Scientist 2 but not Scientist 1?',opts:['Fish also died in a cold, polluted lake nearby.','Water temperature rose 5°C.','Both lakes were warm.','Fish died in summer.'],a:0,why:'Deaths in a cold, polluted lake point to pollution, not warmth.'},
+  {t:'mc',q:'Two students explain why ice floats. Student 1: ice is less dense than water. Student 2: air bubbles in ice make it float. Which would weaken Student 2’s view?',opts:['Ice with no air bubbles still floats.','Ice with bubbles floats.','Water is a liquid.','Ice melts at 0°C.'],a:0,why:'If bubble-free ice floats, bubbles aren’t the reason.'},
+  {t:'mc',q:'Hypothesis A says a comet’s tail points away from the Sun because of solar wind. Hypothesis B says the tail points in the direction the comet travels. A comet moving toward the Sun has its tail pointing away from the Sun. This supports:',opts:['Hypothesis A only','Hypothesis B only','Both','Neither'],a:0,why:'Moving toward the Sun, B predicts the tail points toward the Sun; it doesn’t.'},
+  {t:'mc',q:'Both scientists in a passage agree that a forest is shrinking. They disagree about:',opts:['what is causing it to shrink','whether it is shrinking','what a forest is','whether trees need water'],a:0,why:'Conflicting viewpoints usually share facts and disagree on explanations.'},
+  {t:'mc',q:'Which is the best first step on a conflicting viewpoints passage?',opts:['Note each viewpoint’s main claim in a few words','Read the questions about Scientist 3 only','Memorize every number','Pick the viewpoint you agree with'],a:0,why:'Labeling each view’s claim makes comparison questions faster.'}
+ ],title:'Practice set',icon:'trophy',final:1,pass:8,steps:[
   {"t": "mc", "text": "Why did a large lake in a desert basin dry up about 5,000 years ago?\nScientist 1: The lake dried because rainfall in the region dropped sharply. Pollen in the lake mud shows that grasses were replaced by desert shrubs at about the same time the lake shrank.\nScientist 2: Rainfall dropped only slightly. The lake dried mainly because the river that fed it changed course after an earthquake. Rock layers show that a fault cut off the old riverbed about 5,100 years ago.", "q": "Both scientists would most likely agree that:", "opts": ["the lake dried up about 5,000 years ago", "rainfall in the region dropped sharply", "an earthquake moved the river", "grasses spread around the lake"], "a": 0, "why": "They disagree on the cause, not the timing."},
   {"t": "mc", "text": "Why did a large lake in a desert basin dry up about 5,000 years ago?\nScientist 1: The lake dried because rainfall in the region dropped sharply. Pollen in the lake mud shows that grasses were replaced by desert shrubs at about the same time the lake shrank.\nScientist 2: Rainfall dropped only slightly. The lake dried mainly because the river that fed it changed course after an earthquake. Rock layers show that a fault cut off the old riverbed about 5,100 years ago.", "q": "Which finding, if true, would most strengthen Scientist 1’s view?", "opts": ["Other lakes in the region, fed only by rain, dried up at the same time.", "The fault near the old riverbed is still active today.", "Desert shrubs grow well near rivers.", "The lake was once 30 meters deep."], "a": 0, "why": "If rain-fed lakes also dried, a rainfall drop is the likely cause."},
   {"t": "mc", "text": "Why did a large lake in a desert basin dry up about 5,000 years ago?\nScientist 1: The lake dried because rainfall in the region dropped sharply. Pollen in the lake mud shows that grasses were replaced by desert shrubs at about the same time the lake shrank.\nScientist 2: Rainfall dropped only slightly. The lake dried mainly because the river that fed it changed course after an earthquake. Rock layers show that a fault cut off the old riverbed about 5,100 years ago.", "q": "Which finding, if true, would most strengthen Scientist 2’s view?", "opts": ["Mud layers show the lake level fell fast right after the river was cut off, while nearby rain-fed ponds stayed full.", "Pollen shows that grasses were replaced by shrubs.", "The region gets less rain today than 10,000 years ago.", "Fish fossils were found in the lake mud."], "a": 0, "why": "It ties the drying to the river being cut off and rules out rainfall."},
@@ -2215,6 +2222,39 @@ TYPES.swipe=(st,el,ready)=>{
   draw();
   return {auto:1,label:'Check',bindFoot(){document.getElementById('chk').onclick=()=>feedback(wrong===0,wrong?`You missed ${wrong}. ${st.why}`:st.why)}};
 };
+
+/* st.chart on mc / multi / num (2026-12-11): a small graph under the question.
+   {x:[min,max,step], y:[min,max,step], xl, yl, pts:[[x,y]...], lines:[{p:[[x,y]...], ends:'co'}]}
+   ends = first and last point: c = closed dot, o = open dot, '-' = none. Axes sit at 0 when 0 is in range. */
+const prepChart=C=>{const W=300,H=200,L=40,R=12,T=10,B=34,[x0,x1,xs]=C.x,[y0,y1,ys]=C.y;
+  const X=v=>L+(v-x0)/(x1-x0)*(W-L-R),Y=v=>H-B-(v-y0)/(y1-y0)*(H-T-B);let h='';
+  const ax=x0<=0&&0<=x1?0:x0, ay=y0<=0&&0<=y1?0:y0, n=v=>+v.toFixed(4);
+  for(let v=x0;v<=x1+1e-9;v=n(v+xs))h+=`<path d="M${X(v)} ${T}V${H-B}" stroke="#E3EBF3"/><text x="${X(v)}" y="${H-B+15}" text-anchor="middle" font-size="11" fill="#5B7183">${prepShow(v)}</text>`;
+  for(let v=y0;v<=y1+1e-9;v=n(v+ys))h+=`<path d="M${L} ${Y(v)}H${W-R}" stroke="#E3EBF3"/><text x="${L-5}" y="${Y(v)+4}" text-anchor="end" font-size="11" fill="#5B7183">${prepShow(v)}</text>`;
+  h+=`<path d="M${X(ax)} ${T}V${H-B}M${L} ${Y(ay)}H${W-R}" stroke="#8FA3B5" stroke-width="1.6"/>`;
+  if(C.xl)h+=`<text x="${(L+W-R)/2}" y="${H-4}" text-anchor="middle" font-size="12" font-weight="800" fill="#1D3540">${esc(C.xl)}</text>`;
+  if(C.yl)h+=`<text transform="translate(11 ${(T+H-B)/2}) rotate(-90)" text-anchor="middle" font-size="12" font-weight="800" fill="#1D3540">${esc(C.yl)}</text>`;
+  (C.lines||[]).forEach(l=>{h+=`<polyline points="${l.p.map(([a,b])=>X(a)+','+Y(b)).join(' ')}" fill="none" stroke="#2F7BC4" stroke-width="3" stroke-linecap="round"/>`;
+    [0,l.p.length-1].forEach((k,j)=>{const e=(l.ends||'--')[j];if(e==='c'||e==='o')h+=`<circle cx="${X(l.p[k][0])}" cy="${Y(l.p[k][1])}" r="4.5" fill="${e==='c'?'#2F7BC4':'#fff'}" stroke="#2F7BC4" stroke-width="2.4"/>`})});
+  (C.pts||[]).forEach(([a,b])=>{h+=`<circle cx="${X(a)}" cy="${Y(b)}" r="4" fill="#E0567A" fill-opacity=".85"/>`});
+  return `<div class="pchartw"><svg class="pchart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(C.alt||'Graph')}">${h}</svg></div>`};
+['mc','multi','num'].forEach(k=>{const f=TYPES[k];TYPES[k]=(st,el,ready)=>{const r=f(st,el,ready);
+  if(st.chart){const q=el.querySelector('.q');if(q)q.insertAdjacentHTML('afterend',prepChart(st.chart))}return r}});
+
+/* ---------- Fresh questions on every try of the practice set (2026-12-14) ----------
+   A final may carry pool:[...] extra questions in the same format as its steps. Each time the practice set
+   starts, it draws as many questions as steps has, mixed from steps + pool, so a retake (or extra practice
+   after passing) isn't the same set again. A question whose q starts with "Same " belongs to the one before
+   it and is always kept right after it. */
+window.addEventListener('load',()=>{if(typeof startLesson!=='function'||typeof LESSONS==='undefined')return;const base=startLesson;
+ startLesson=function(i){const L=LESSONS[i];
+  if(L&&L.final&&L.pool&&L.pool.length){
+   if(!L._all){L._all=L.steps.concat(L.pool);L._n=L.steps.length}
+   const groups=[];L._all.forEach(s=>{if(/^Same /.test(s.q||'')&&groups.length)groups[groups.length-1].push(s);else groups.push([s])});
+   for(let k=groups.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[groups[k],groups[j]]=[groups[j],groups[k]]}
+   const out=[];for(const g of groups){if(out.length+g.length<=L._n)out.push(...g);if(out.length===L._n)break}
+   L.steps=out}
+  return base(i)}});
 
 /* ============ Confetti ============ */
 function burst(){if(reduced)return;const c=document.createElement('canvas');c.className='confetti';document.body.appendChild(c);

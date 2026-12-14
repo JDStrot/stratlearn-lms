@@ -584,6 +584,7 @@ canvas.confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:non
 .pswq{display:block;font-size:13px;font-weight:700;color:var(--muted);margin-bottom:2px}
 .deck.pdeck.pshort{height:184px}.deck.pshort .card.pcard{height:170px;padding:10px 14px}.pfig{max-height:122px}.pshort .pwait .pswhy{font-size:14px}.pshort .pswnext{margin-top:2px;padding:6px 16px}
 .ptext{white-space:pre-line}
+.pchartw{margin:8px 0 4px;text-align:center}.pchart{width:100%;max-width:360px;max-height:200px;background:#fff;border-radius:12px;border:1px solid #D7E2EE}
 </style>
 
 <div id="app"></div>
@@ -776,6 +777,7 @@ const LESSONS=[
   {t:'mc',kind:'Quick guess',open:'guess',q:'“Lena grabbed her umbrella and boots before leaving.” What can you infer?',opts:['Lena expected wet weather','Lena was late for school','Lena dislikes the sun'],a:0,noShuffle:1,
     why:'Umbrella and boots point to rain. The other choices go further than the clues.'},
   {t:'talk',pose:'hello',say:'Hey, it’s Lottie! On these tests, an inference is something the text <b>proves</b> without saying it directly. If you can’t point to the words that back it up, it’s too big a leap.',rule:'<b>Remember three things:</b> Must be true. Point to the proof. Small steps only.'},
+  {t:'mc',kind:'Test style',q:'Which choice most logically completes the text? Based on these findings, it is likely that the people at the site ______',text:'Archaeologists found that the stone tools at a 10,000-year-old site were made from a type of rock that does not occur within 200 miles of the site. The tools show no signs of having been traded.',opts:['traveled long distances to gather the rock themselves.','never used stone tools.','made the rock from local clay.','bought the tools from nearby groups.'],a:0,why:'The rock came from far away, and trade is ruled out, so they likely fetched it themselves.'},  /* test-style check (2026-12-14) */
   {t:'swipe',q:'“The stadium lights stayed off and the parking lot was empty on game night.” Safe inference or too big a leap?',left:'Too big',right:'Safe',items:[
     ['The game likely didn’t happen as planned.','check',1],['The team went out of business.','x',0],['Something was unusual that night.','check',1],['The city ran out of electricity.','x',0]],
     why:'Lights off and an empty lot suggest no game. Going out of business or a city blackout go way beyond the clues.'},
@@ -790,7 +792,8 @@ const LESSONS=[
   {t:'mc',q:'Based on the text, which is most likely true?',text:'In the study, mice given a running wheel built new brain cells faster than mice without one. The two groups ate the same food and lived in the same kind of cage.',opts:['Running, not diet, likely explains the difference','Food causes brain cells to grow','All animals grow brain cells by running','Mice prefer wheels to food'],a:0,
     why:'Food and cages were the same, so the wheel is the likely cause. “All animals” goes too far.'},
   {t:'fix',kind:'Find the leap',q:'Tap the inference that goes too far.',s:'The bakery sold out by 9 a.m. every Saturday. [Its bread is popular.] [Saturday is busy.] [It is the best bakery in the country.] [People arrive early.]',a:2,fix:'',
-    why:'Selling out shows popularity in town. “Best in the country” can’t be proven from this.'}
+    why:'Selling out shows popularity in town. “Best in the country” can’t be proven from this.'},
+  {t:'mc',kind:'Test style',q:'Which choice most logically completes the text? These results suggest that ______',text:'In a survey, 80 percent of a company’s workers said they preferred working from home. However, when the company offered a home-office allowance, only 35 percent applied for it.',opts:['some workers who said they preferred home did not want to set up a permanent home office.','most workers wanted to return to the office full time.','the allowance was too large.','the survey was not completed.'],a:0,why:'Preferring home but not applying suggests a gap between preference and commitment. The other choices go too far.'},  /* test-style check (2026-12-14) */
  ]},
  {id:'l3',title:'Complete the text',icon:'pen',steps:[
   {t:'talk',pose:'think',say:'The SAT asks “Which choice most logically completes the text?” Read the whole passage, then ask: <b>what conclusion does all of this point to?</b> The blank is the last step of the argument.',rule:'<b>Tip:</b> Words like “therefore” or “this suggests that” before the blank mean: finish the logic.'},
@@ -802,7 +805,8 @@ const LESSONS=[
   {t:'mc',q:'Which choice most logically completes the text?',text:'Students in a class took notes either by hand or on laptops. A week later, the handwriting group answered more questions correctly about the lecture’s main ideas. Since both groups heard the same lecture, this suggests that ___',opts:['the way students took notes may have affected what they remembered','laptops should be banned from all schools','the lecture was too long','students prefer laptops'],a:0,
     why:'Same lecture, different note method, different results. Banning laptops everywhere goes too far.'},
   {t:'multi',q:'For the note-taking passage, which completions go too far?',opts:['Handwriting is always better for everything.','Note-taking method may affect memory.','Laptops cause students to fail.','All students should stop using computers.'],a:[0,2,3],
-    why:'Only the careful, small step is safe.'}
+    why:'Only the careful, small step is safe.'},
+  {t:'mc',kind:'Test style',q:'Based on the text, what can most reasonably be inferred about Mrs. Hale?',text:'The following text is from a 1908 novel. “Mrs. Hale set the letter down without opening it, smoothed her apron twice, and then looked out the window at the road for a long time.”',opts:['She is uneasy about what the letter might say.','She cannot read.','She is waiting for a visitor who has arrived.','She is angry with the letter writer.'],a:0,why:'Not opening it and nervous movements suggest worry. Nothing shows anger or that she can’t read.'},  /* test-style check (2026-12-14) */
  ]},
  {id:'l4',title:'Reading characters',icon:'smile',steps:[
   {t:'tiles',pose:'talk',say:'Stories rarely say “she was nervous.” They show it.',tiles:[
@@ -812,9 +816,16 @@ const LESSONS=[
   {t:'mc',q:'How does Dev most likely feel?',text:'Dev read the cast list twice. Then he folded it carefully, slipped it into his pocket, and walked home without saying a word to anyone, smiling the whole way.',opts:['Quietly pleased','Angry','Confused','Bored'],a:0,
     why:'Smiling the whole way shows happiness. Silence and care suggest it’s quiet, private joy.'},
   {t:'blank',q:'Finish the rule.',parts:['A good inference must be ',0,' by the text. If you can’t ',1,' to the proof, it’s a leap.'],bank:['proven','hinted','point','guess'],answer:['proven','point'],
-    why:'Proof you can point to.'}
+    why:'Proof you can point to.'},
+  {t:'mc',kind:'Test style',q:'Which choice most logically completes the text? The discovery suggests that ______',text:'Glaciers in the Alps have been shrinking for over a century. In 2022, melting uncovered a mountain pass that had been buried in ice since Roman times, and hikers found coins near the trail.',opts:['people used the pass in Roman times before it was covered by ice.','the coins were dropped by modern hikers.','glaciers in the Alps are growing.','the pass was built in 2022.'],a:0,why:'Roman-era coins on a pass buried since Roman times point to Roman use.'},  /* test-style check (2026-12-14) */
  ]},
- {id:'final',title:'Practice set',icon:'trophy',final:1,pass:8,steps:[
+ {id:'final',pool:[ /* extra questions: each try draws a fresh mix (2026-12-14) */
+  {t:'mc',q:'Which choice most logically completes the text? This suggests that ______',text:'A bakery sold out of its cinnamon rolls by 9 a.m. every Saturday in March. In April, the bakery doubled its Saturday batch, and the rolls lasted until noon.',opts:['demand for the rolls on Saturdays was greater than the original supply.','customers stopped liking the rolls.','the bakery closed at noon.','the rolls were cheaper in April.'],a:0,why:'Doubling supply made them last longer, so demand had exceeded supply.'},
+  {t:'mc',q:'Which choice most logically completes the text? Geologists conclude that ______',text:'Fossils of a sea creature were found high in the mountains, thousands of feet above today’s sea level.',opts:['the rock in these mountains was once under the sea.','sea creatures once climbed mountains.','the fossils were carried there by hikers.','the mountains are made of shells only.'],a:0,why:'The likely explanation: the land was once underwater and later rose.'},
+  {t:'mc',q:'What can most reasonably be inferred about Leo?',text:'“Leo stared at the empty seat beside him at dinner, pushed his food around his plate, and didn’t laugh at his sister’s jokes.”',opts:['He is sad or worried about someone who is missing.','He is not hungry because he ate earlier.','He dislikes his sister.','He is about to leave the table.'],a:0,why:'Staring at the empty seat and low mood suggest he misses someone.'},
+  {t:'mc',q:'Which choice most logically completes the text? Therefore, the study ______',text:'In a study, students who slept at least eight hours before an exam scored higher on average than those who slept less. However, the well-rested students had also studied more hours overall.',opts:['cannot show that sleep alone caused the higher scores.','proves that sleep raises scores.','shows that studying lowers scores.','proves that students should not study.'],a:0,why:'Studying time is a second difference, so sleep can’t be singled out.'},
+  {t:'mc',q:'Which choice most logically completes the text? These results suggest that ______',text:'A city painted some rooftops white and left others dark. On hot days, buildings with white roofs used about 20% less energy for cooling.',opts:['white roofs can help reduce the energy needed to cool buildings.','dark roofs are always better.','paint has no effect on temperature.','buildings use no energy in winter.'],a:0,why:'Less cooling energy with white roofs.'}
+ ],title:'Practice set',icon:'trophy',final:1,pass:8,steps:[
   {"t": "mc", "text": "Arctic ground squirrels hibernate for up to eight months, and their body temperature can drop below freezing. Yet when they wake, their muscles show almost no loss of strength, unlike the muscles of people on long bed rest. Researchers studying the squirrels’ muscle chemistry hope that ___", "q": "Which choice most logically completes the text?", "opts": ["what they learn could lead to treatments that protect muscle in patients who can’t move for long periods.", "people could learn to hibernate the way the squirrels do.", "the squirrels could be trained to stay awake through the winter.", "hospitals will no longer need to use bed rest."], "a": 0, "why": "The text compares squirrels with people on bed rest, so the hope is a treatment for people. The others go too far."},
   {"t": "mc", "text": "In a survey, most people who used a town’s new community pool said they exercised more than they had the year before. However, the survey included only people who had bought pool memberships, so it is possible that ___", "q": "Which choice most logically completes the text?", "opts": ["people who already exercised often were more likely to join the pool in the first place.", "the pool caused every resident in town to exercise more.", "the pool was not popular with the town’s residents.", "residents who did not join the pool stopped exercising."], "a": 0, "why": "The survey only asked members, so the members may have been different to begin with."},
   {"t": "mc", "text": "Most paintings from the 1600s that show tulips were made in the Netherlands, where tulips were extremely valuable at the time. A recently found tulip painting, however, was made with pigments that were sold only in Spain. This suggests that ___", "q": "Which choice most logically completes the text?", "opts": ["the painting may have been made in Spain, or by an artist who used Spanish materials.", "the painting was made in the Netherlands.", "tulips were more valuable in Spain than in the Netherlands.", "all tulip paintings of the 1600s were made with Spanish pigments."], "a": 0, "why": "Pigments sold only in Spain point toward Spain. “May have” is a careful step."},
@@ -2213,6 +2224,39 @@ TYPES.swipe=(st,el,ready)=>{
   draw();
   return {auto:1,label:'Check',bindFoot(){document.getElementById('chk').onclick=()=>feedback(wrong===0,wrong?`You missed ${wrong}. ${st.why}`:st.why)}};
 };
+
+/* st.chart on mc / multi / num (2026-12-11): a small graph under the question.
+   {x:[min,max,step], y:[min,max,step], xl, yl, pts:[[x,y]...], lines:[{p:[[x,y]...], ends:'co'}]}
+   ends = first and last point: c = closed dot, o = open dot, '-' = none. Axes sit at 0 when 0 is in range. */
+const prepChart=C=>{const W=300,H=200,L=40,R=12,T=10,B=34,[x0,x1,xs]=C.x,[y0,y1,ys]=C.y;
+  const X=v=>L+(v-x0)/(x1-x0)*(W-L-R),Y=v=>H-B-(v-y0)/(y1-y0)*(H-T-B);let h='';
+  const ax=x0<=0&&0<=x1?0:x0, ay=y0<=0&&0<=y1?0:y0, n=v=>+v.toFixed(4);
+  for(let v=x0;v<=x1+1e-9;v=n(v+xs))h+=`<path d="M${X(v)} ${T}V${H-B}" stroke="#E3EBF3"/><text x="${X(v)}" y="${H-B+15}" text-anchor="middle" font-size="11" fill="#5B7183">${prepShow(v)}</text>`;
+  for(let v=y0;v<=y1+1e-9;v=n(v+ys))h+=`<path d="M${L} ${Y(v)}H${W-R}" stroke="#E3EBF3"/><text x="${L-5}" y="${Y(v)+4}" text-anchor="end" font-size="11" fill="#5B7183">${prepShow(v)}</text>`;
+  h+=`<path d="M${X(ax)} ${T}V${H-B}M${L} ${Y(ay)}H${W-R}" stroke="#8FA3B5" stroke-width="1.6"/>`;
+  if(C.xl)h+=`<text x="${(L+W-R)/2}" y="${H-4}" text-anchor="middle" font-size="12" font-weight="800" fill="#1D3540">${esc(C.xl)}</text>`;
+  if(C.yl)h+=`<text transform="translate(11 ${(T+H-B)/2}) rotate(-90)" text-anchor="middle" font-size="12" font-weight="800" fill="#1D3540">${esc(C.yl)}</text>`;
+  (C.lines||[]).forEach(l=>{h+=`<polyline points="${l.p.map(([a,b])=>X(a)+','+Y(b)).join(' ')}" fill="none" stroke="#2F7BC4" stroke-width="3" stroke-linecap="round"/>`;
+    [0,l.p.length-1].forEach((k,j)=>{const e=(l.ends||'--')[j];if(e==='c'||e==='o')h+=`<circle cx="${X(l.p[k][0])}" cy="${Y(l.p[k][1])}" r="4.5" fill="${e==='c'?'#2F7BC4':'#fff'}" stroke="#2F7BC4" stroke-width="2.4"/>`})});
+  (C.pts||[]).forEach(([a,b])=>{h+=`<circle cx="${X(a)}" cy="${Y(b)}" r="4" fill="#E0567A" fill-opacity=".85"/>`});
+  return `<div class="pchartw"><svg class="pchart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(C.alt||'Graph')}">${h}</svg></div>`};
+['mc','multi','num'].forEach(k=>{const f=TYPES[k];TYPES[k]=(st,el,ready)=>{const r=f(st,el,ready);
+  if(st.chart){const q=el.querySelector('.q');if(q)q.insertAdjacentHTML('afterend',prepChart(st.chart))}return r}});
+
+/* ---------- Fresh questions on every try of the practice set (2026-12-14) ----------
+   A final may carry pool:[...] extra questions in the same format as its steps. Each time the practice set
+   starts, it draws as many questions as steps has, mixed from steps + pool, so a retake (or extra practice
+   after passing) isn't the same set again. A question whose q starts with "Same " belongs to the one before
+   it and is always kept right after it. */
+window.addEventListener('load',()=>{if(typeof startLesson!=='function'||typeof LESSONS==='undefined')return;const base=startLesson;
+ startLesson=function(i){const L=LESSONS[i];
+  if(L&&L.final&&L.pool&&L.pool.length){
+   if(!L._all){L._all=L.steps.concat(L.pool);L._n=L.steps.length}
+   const groups=[];L._all.forEach(s=>{if(/^Same /.test(s.q||'')&&groups.length)groups[groups.length-1].push(s);else groups.push([s])});
+   for(let k=groups.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[groups[k],groups[j]]=[groups[j],groups[k]]}
+   const out=[];for(const g of groups){if(out.length+g.length<=L._n)out.push(...g);if(out.length===L._n)break}
+   L.steps=out}
+  return base(i)}});
 
 /* ============ Confetti ============ */
 function burst(){if(reduced)return;const c=document.createElement('canvas');c.className='confetti';document.body.appendChild(c);

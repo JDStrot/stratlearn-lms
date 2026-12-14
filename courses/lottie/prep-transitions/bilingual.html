@@ -584,6 +584,7 @@ canvas.confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:non
 .pswq{display:block;font-size:13px;font-weight:700;color:var(--muted);margin-bottom:2px}
 .deck.pdeck.pshort{height:184px}.deck.pshort .card.pcard{height:170px;padding:10px 14px}.pfig{max-height:122px}.pshort .pwait .pswhy{font-size:14px}.pshort .pswnext{margin-top:2px;padding:6px 16px}
 .ptext{white-space:pre-line}
+.pchartw{margin:8px 0 4px;text-align:center}.pchart{width:100%;max-width:360px;max-height:200px;background:#fff;border-radius:12px;border:1px solid #D7E2EE}
 </style>
 
 <div id="app"></div>
@@ -783,7 +784,8 @@ const LESSONS=[
     {icon:'idea',c:'g',front:'Example',hint:'Tap to flip',back:'<b>for example, for instance, specifically</b>The next idea shows the last one in action.'}]},
   {t:'swipe',q:'Contrast word or result word?',left:'Contrast',right:'Result',items:[
     ['Therefore','steps',1],['Nevertheless','scale',0],['As a result','steps',1],['By contrast','scale',0],['Consequently','steps',1],['Instead','scale',0]],
-    why:'Contrast words turn the idea. Result words follow from it.'}
+    why:'Contrast words turn the idea. Result words follow from it.'},
+  {t:'mc',kind:'Test style',q:'Which choice completes the text with the most logical transition?',text:'Many people assume that bats are blind. ______ most bat species can see quite well, and some see color.',opts:['In fact,','Similarly,','As a result,','For example,'],a:0,why:'The second sentence corrects the first. “In fact” introduces the correction.'},  /* test-style check (2026-12-14) */
  ]},
  {id:'l2',title:'Name the link',icon:'target',steps:[
   {t:'work',q:'“Bees pollinate about a third of the crops we eat. ___, losing bees could hurt the food supply.”',lines:[
@@ -794,7 +796,8 @@ const LESSONS=[
   {t:'mc',q:'“Some frogs can freeze solid in winter. ___, the wood frog survives with most of its body water turned to ice.”',opts:['For example','However','Therefore','Similarly'],a:0,
     why:'The wood frog is one case of a frog that can freeze. For example.'},
   {t:'fix',q:'Tap the transition that doesn’t fit.',s:'The city added bike lanes. [Nevertheless,] the number of people biking to work [doubled] within [two] [years.]',a:0,fix:'The city added bike lanes. As a result, the number of people biking to work doubled within two years.',
-    why:'More biking is the result of new lanes, not a contrast.'}
+    why:'More biking is the result of new lanes, not a contrast.'},
+  {t:'mc',kind:'Test style',q:'Which choice completes the text with the most logical transition?',text:'The town’s first library was a single room above a bakery. ______ it moved into a former bank building with space for 20,000 books.',opts:['Later,','For instance,','Nevertheless,','In other words,'],a:0,why:'The sentences describe events in time order: later.'},  /* test-style check (2026-12-14) */
  ]},
  {id:'l3',title:'Close calls',icon:'eye',steps:[
   {t:'talk',pose:'think',say:'Two choices often do the <b>same job</b>, like “therefore” and “thus.” If they mean the same, neither can be the only answer. The answer is the one whose job is <b>different</b> and fits.',rule:'<b>Tip:</b> Watch for “Similarly” vs. “In addition.” Similarly needs two things that are alike.'},
@@ -802,6 +805,7 @@ const LESSONS=[
     {icon:'clock',c:'',b:'Time order',s:'first, then, next, later, finally, meanwhile.'},
     {icon:'star',c:'o',b:'Emphasis',s:'in fact, indeed. The next idea makes the point stronger.'},
     {icon:'pen',c:'p',b:'Sum up or restate',s:'in short, in other words, that is.'}]},
+  {t:'mc',kind:'Test style',q:'Which choice completes the text with the most logical transition?',text:'The new paint reflects up to 98 percent of sunlight. ______ buildings coated with it can stay several degrees cooler than the air around them, even at midday.',opts:['Consequently,','However,','Likewise,','Meanwhile,'],a:0,why:'Staying cooler is the result of reflecting sunlight: consequently.'},  /* test-style check (2026-12-14) */
   {t:'multi',q:'“The museum is free on Sundays. ___, it’s usually crowded then.” Which choices work?',opts:['As a result','Consequently','However','For instance'],a:[0,1],
     why:'Free entry causes crowds: a result. Both “As a result” and “Consequently” work here.'},
   {t:'mc',q:'“Many people think owls see well in the dark. ___, some owls hunt mostly by sound.”',opts:['In fact','However','Similarly','Finally'],a:1,
@@ -813,9 +817,16 @@ const LESSONS=[
   {t:'mc',q:'“Maria practiced the song for weeks. On stage, ___, she forgot the second verse.”',opts:['however','therefore','for example','in addition'],a:0,
     why:'Weeks of practice vs. forgetting is a contrast. Transitions can sit in the middle of a sentence too.'},
   {t:'order',q:'Put the steps for a transition question in order.',items:['Read the sentence before the blank','Read the sentence after the blank','Name the link: add, contrast, result or example','Pick the choice with that job'],
-    why:'Ideas first, then choices.'}
+    why:'Ideas first, then choices.'},
+  {t:'mc',kind:'Test style',q:'Which choice completes the text with the most logical transition?',text:'Early critics called the novel too long and too strange to find readers. The book sold slowly at first. ______ within ten years it was being taught in schools across the country.',opts:['Eventually, though,','Thus,','In addition,','Specifically,'],a:0,why:'Slow start, then success: a contrast that happens later.'},  /* test-style check (2026-12-14) */
  ]},
- {id:'final',title:'Practice set',icon:'trophy',final:1,pass:8,steps:[
+ {id:'final',pool:[ /* extra questions: each try draws a fresh mix (2026-12-14) */
+  {t:'mc',q:'Which choice completes the text with the most logical transition?',text:'Honeybees are known for making honey. ______ they pollinate about a third of the crops people eat.',opts:['Even more important,','In contrast,','For instance,','As a result,'],a:0,why:'The second sentence adds a bigger point: “even more important.”'},
+  {t:'mc',q:'Which choice completes the text with the most logical transition?',text:'The first version of the app crashed often. ______ the developers rewrote the code from scratch.',opts:['In response,','Similarly,','For example,','Still,'],a:0,why:'Rewriting the code responds to the crashes.'},
+  {t:'mc',q:'Which choice completes the text with the most logical transition?',text:'Most cacti grow in deserts. ______ some species thrive in rainforests, growing on tree branches high above the ground.',opts:['However,','Therefore,','In addition,','Likewise,'],a:0,why:'Rainforests contrast with deserts.'},
+  {t:'mc',q:'Which choice completes the text with the most logical transition?',text:'The study found that students remembered more when they tested themselves. ______ rereading notes did little to help memory.',opts:['By contrast,','For this reason,','Specifically,','Similarly,'],a:0,why:'Testing helped; rereading didn’t. A contrast.'},
+  {t:'mc',q:'Which choice completes the text with the most logical transition?',text:'The town needed a new water tower. ______ it held a vote on how to pay for one.',opts:['Accordingly,','Nevertheless,','In other words,','For example,'],a:0,why:'The vote follows from the need: accordingly.'}
+ ],title:'Practice set',icon:'trophy',final:1,pass:8,steps:[
   {"t": "mc", "text": "Most bats find food using echolocation. The Egyptian fruit bat, ___ relies mainly on its eyesight and sense of smell.", "q": "Which choice completes the text with the most logical transition?", "opts": ["however,", "for example,", "therefore,", "similarly,"], "a": 0, "why": "The fruit bat does the opposite of “most bats”: contrast."},
   {"t": "mc", "text": "Some fungi can break down plastic in the lab. ___ researchers caution that the process is far too slow to make a dent in the world’s plastic waste.", "q": "Which choice completes the text with the most logical transition?", "opts": ["Still,", "Consequently,", "Likewise,", "For instance,"], "a": 0, "why": "Good news, then a limit on it: “Still” sets up the caution."},
   {"t": "mc", "text": "Sea otters eat sea urchins, which feed on kelp. ___ where otters have returned, kelp forests often grow back.", "q": "Which choice completes the text with the most logical transition?", "opts": ["As a result,", "However,", "In comparison,", "Nevertheless,"], "a": 0, "why": "Otters eat urchins, urchins eat kelp, so where otters return, kelp grows back: cause and effect."},
@@ -2214,6 +2225,39 @@ TYPES.swipe=(st,el,ready)=>{
   draw();
   return {auto:1,label:'Check',bindFoot(){document.getElementById('chk').onclick=()=>feedback(wrong===0,wrong?`You missed ${wrong}. ${st.why}`:st.why)}};
 };
+
+/* st.chart on mc / multi / num (2026-12-11): a small graph under the question.
+   {x:[min,max,step], y:[min,max,step], xl, yl, pts:[[x,y]...], lines:[{p:[[x,y]...], ends:'co'}]}
+   ends = first and last point: c = closed dot, o = open dot, '-' = none. Axes sit at 0 when 0 is in range. */
+const prepChart=C=>{const W=300,H=200,L=40,R=12,T=10,B=34,[x0,x1,xs]=C.x,[y0,y1,ys]=C.y;
+  const X=v=>L+(v-x0)/(x1-x0)*(W-L-R),Y=v=>H-B-(v-y0)/(y1-y0)*(H-T-B);let h='';
+  const ax=x0<=0&&0<=x1?0:x0, ay=y0<=0&&0<=y1?0:y0, n=v=>+v.toFixed(4);
+  for(let v=x0;v<=x1+1e-9;v=n(v+xs))h+=`<path d="M${X(v)} ${T}V${H-B}" stroke="#E3EBF3"/><text x="${X(v)}" y="${H-B+15}" text-anchor="middle" font-size="11" fill="#5B7183">${prepShow(v)}</text>`;
+  for(let v=y0;v<=y1+1e-9;v=n(v+ys))h+=`<path d="M${L} ${Y(v)}H${W-R}" stroke="#E3EBF3"/><text x="${L-5}" y="${Y(v)+4}" text-anchor="end" font-size="11" fill="#5B7183">${prepShow(v)}</text>`;
+  h+=`<path d="M${X(ax)} ${T}V${H-B}M${L} ${Y(ay)}H${W-R}" stroke="#8FA3B5" stroke-width="1.6"/>`;
+  if(C.xl)h+=`<text x="${(L+W-R)/2}" y="${H-4}" text-anchor="middle" font-size="12" font-weight="800" fill="#1D3540">${esc(C.xl)}</text>`;
+  if(C.yl)h+=`<text transform="translate(11 ${(T+H-B)/2}) rotate(-90)" text-anchor="middle" font-size="12" font-weight="800" fill="#1D3540">${esc(C.yl)}</text>`;
+  (C.lines||[]).forEach(l=>{h+=`<polyline points="${l.p.map(([a,b])=>X(a)+','+Y(b)).join(' ')}" fill="none" stroke="#2F7BC4" stroke-width="3" stroke-linecap="round"/>`;
+    [0,l.p.length-1].forEach((k,j)=>{const e=(l.ends||'--')[j];if(e==='c'||e==='o')h+=`<circle cx="${X(l.p[k][0])}" cy="${Y(l.p[k][1])}" r="4.5" fill="${e==='c'?'#2F7BC4':'#fff'}" stroke="#2F7BC4" stroke-width="2.4"/>`})});
+  (C.pts||[]).forEach(([a,b])=>{h+=`<circle cx="${X(a)}" cy="${Y(b)}" r="4" fill="#E0567A" fill-opacity=".85"/>`});
+  return `<div class="pchartw"><svg class="pchart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(C.alt||'Graph')}">${h}</svg></div>`};
+['mc','multi','num'].forEach(k=>{const f=TYPES[k];TYPES[k]=(st,el,ready)=>{const r=f(st,el,ready);
+  if(st.chart){const q=el.querySelector('.q');if(q)q.insertAdjacentHTML('afterend',prepChart(st.chart))}return r}});
+
+/* ---------- Fresh questions on every try of the practice set (2026-12-14) ----------
+   A final may carry pool:[...] extra questions in the same format as its steps. Each time the practice set
+   starts, it draws as many questions as steps has, mixed from steps + pool, so a retake (or extra practice
+   after passing) isn't the same set again. A question whose q starts with "Same " belongs to the one before
+   it and is always kept right after it. */
+window.addEventListener('load',()=>{if(typeof startLesson!=='function'||typeof LESSONS==='undefined')return;const base=startLesson;
+ startLesson=function(i){const L=LESSONS[i];
+  if(L&&L.final&&L.pool&&L.pool.length){
+   if(!L._all){L._all=L.steps.concat(L.pool);L._n=L.steps.length}
+   const groups=[];L._all.forEach(s=>{if(/^Same /.test(s.q||'')&&groups.length)groups[groups.length-1].push(s);else groups.push([s])});
+   for(let k=groups.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[groups[k],groups[j]]=[groups[j],groups[k]]}
+   const out=[];for(const g of groups){if(out.length+g.length<=L._n)out.push(...g);if(out.length===L._n)break}
+   L.steps=out}
+  return base(i)}});
 
 /* ============ Confetti ============ */
 function burst(){if(reduced)return;const c=document.createElement('canvas');c.className='confetti';document.body.appendChild(c);

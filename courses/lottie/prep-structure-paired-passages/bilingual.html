@@ -584,6 +584,7 @@ canvas.confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:non
 .pswq{display:block;font-size:13px;font-weight:700;color:var(--muted);margin-bottom:2px}
 .deck.pdeck.pshort{height:184px}.deck.pshort .card.pcard{height:170px;padding:10px 14px}.pfig{max-height:122px}.pshort .pwait .pswhy{font-size:14px}.pshort .pswnext{margin-top:2px;padding:6px 16px}
 .ptext{white-space:pre-line}
+.pchartw{margin:8px 0 4px;text-align:center}.pchart{width:100%;max-width:360px;max-height:200px;background:#fff;border-radius:12px;border:1px solid #D7E2EE}
 </style>
 
 <div id="app"></div>
@@ -780,6 +781,7 @@ const LESSONS=[
   {t:'mc',kind:'Quick guess',open:'guess',q:'A passage describes a problem with city trash, then explains a new recycling program. What is its structure?',opts:['Problem, then solution','Story told in time order','Two opinions compared'],a:0,noShuffle:1,
     why:'First the problem (trash), then the fix (recycling program).'},
   {t:'talk',pose:'hello',say:'Hey, it’s Lottie! Structure questions ask <b>how</b> a text is built. Give each sentence or paragraph a quick label: <b>claim, example, contrast, result, problem, solution</b>. String the labels together and you have the structure.',rule:'<b>Remember three things:</b> Label each part. Find each author’s claim. Agree, disagree or both?'},
+  {t:'mc',kind:'Test style',q:'Which choice best describes the function of the underlined sentence in the text as a whole?',text:'Some historians argue that the printing press spread literacy quickly across Europe. [Records show, however, that in many regions fewer than one in ten adults could read a century after printing began.] Literacy, these records suggest, spread far more slowly than books did.',opts:['It presents evidence that complicates a view described earlier.','It restates the historians’ argument.','It explains how the printing press worked.','It introduces a new topic unrelated to literacy.'],a:0,why:'“However” signals evidence against the quick-spread view.'},  /* test-style check (2026-12-14) */
   {t:'flip',q:'Common structures. Tap each card.',cards:[
     {icon:'wrench',c:'',front:'Problem → solution',hint:'Tap to flip',back:'<b>Names a problem, then a fix.</b>'},
     {icon:'star',c:'o',front:'Claim → evidence',hint:'Tap to flip',back:'<b>States a point, then backs it up.</b>'},
@@ -795,7 +797,8 @@ const LESSONS=[
   {t:'mc',q:'What is the main purpose of the underlined sentence?',text:'The town’s old mill sat empty for twenty years. [Then a group of artists bought it for one dollar.] Today it holds forty studios and a weekend market.',opts:['To mark the turning point in the mill’s story','To describe the artists’ work','To argue mills should be cheap','To list the market’s hours'],a:0,
     why:'“Then” marks the change from empty to busy.'},
   {t:'fix',kind:'Find the turn',q:'Tap the sentence where the passage turns from the problem to the solution.',s:'[The school’s garden kept dying each summer.] [No one watered it during break.] [So students set up a watering schedule with families.] [Now the garden thrives.]',a:2,fix:'',
-    why:'“So” starts the solution.'}
+    why:'“So” starts the solution.'},
+  {t:'mc',kind:'Test style',q:'Which choice best describes the overall structure of a text like this?',text:'The text begins by describing a common belief about sharks. It then presents a new study, and it ends by explaining what the study means for ocean conservation.',opts:['It presents a belief, offers new research, then discusses the research’s importance.','It tells a story in time order.','It compares two kinds of sharks.','It argues against all ocean research.'],a:0,why:'Belief, then study, then meaning: belief, research, importance.'},  /* test-style check (2026-12-14) */
  ]},
  {id:'l3',title:'Two texts',icon:'chat',steps:[
   {t:'talk',pose:'think',say:'For two texts, find <b>each author’s main claim</b> first. Then ask: on this point, do they <b>agree</b>, <b>disagree</b>, or does one <b>add a condition</b>? Most questions ask how one author would respond to the other.',rule:'<b>Tip:</b> Write a 3-word summary for each text before reading the question.'},
@@ -807,7 +810,8 @@ const LESSONS=[
   {t:'mc',q:'Based on the texts, how would the author of Text 2 most likely respond to the planners in Text 1?',text:A+' '+B,opts:['By arguing that extra lanes bring only short-term relief because they attract more drivers','By agreeing that more lanes are the best long-term fix','By saying highways should be closed','By claiming traffic is not a real problem'],a:0,
     why:'Text 2 says lanes fill up within a few years.'},
   {t:'multi',q:'Which are true about the two texts?',text:A+' '+B,opts:['Both discuss ways to reduce traffic','Text 2 offers an alternative to Text 1’s plan','Both authors recommend buses and trains','Text 1 uses studies of many cities'],a:[0,1],
-    why:'Only Text 2 mentions studies and recommends transit.'}
+    why:'Only Text 2 mentions studies and recommends transit.'},
+  {t:'mc',kind:'Test style',q:'Based on the texts, how would the author of Text 2 most likely respond to the economists in Text 1?',text:'Text 1: Many economists say that raising a city’s minimum wage leads businesses to hire fewer workers.\nText 2: A study of 12 cities that raised their minimum wage found no drop in restaurant jobs over five years.',opts:['By pointing out that evidence from some cities does not show the job losses they predict','By agreeing that higher wages always cut jobs','By arguing that restaurants should close','By saying the minimum wage should be lowered'],a:0,why:'Text 2’s study goes against the prediction in Text 1.'},  /* test-style check (2026-12-14) */
  ]},
  {id:'l4',title:'Agree, disagree or both',icon:'scale',steps:[
   {t:'tiles',pose:'talk',say:'Three common relationships.',tiles:[
@@ -817,9 +821,16 @@ const LESSONS=[
   {t:'blank',q:'Finish the strategy.',parts:['Find each author’s ',0,', then decide whether they agree or ',1,'.'],bank:['claim','topic','disagree','repeat'],answer:['claim','disagree'],
     why:'Claims first, relationship second.'},
   {t:'order',q:'Put the paired-text steps in order.',items:['Read Text 1 and sum up its claim','Read Text 2 and sum up its claim','Decide how they relate','Read the question and match your answer'],
-    why:'Two summaries, one relationship, then the question.'}
+    why:'Two summaries, one relationship, then the question.'},
+  {t:'mc',kind:'Test style',q:'Which choice best describes how Text 2 relates to Text 1?',text:'Text 1: Some biologists believe that dolphins use signature whistles like names.\nText 2: Researchers found that dolphins respond when a recording of their own whistle is played, but they acknowledge that this does not prove the whistles work exactly like human names.',opts:['It offers support for the idea in Text 1 while noting a limit.','It completely rejects the idea in Text 1.','It has no connection to Text 1.','It proves Text 1 beyond doubt.'],a:0,why:'Text 2 supports the idea but adds a caution: support with a limit.'},  /* test-style check (2026-12-14) */
  ]},
- {id:'final',title:'Practice set',icon:'trophy',final:1,pass:8,steps:[
+ {id:'final',pool:[ /* extra questions: each try draws a fresh mix (2026-12-14) */
+  {t:'mc',q:'Which choice best describes the overall structure?',text:'The text first describes a problem with city traffic, then explains a new light-timing system, and finally reports the results of a one-year trial.',opts:['It presents a problem, a possible solution, and evidence about the solution.','It tells a personal story in order.','It compares two cities.','It argues against all traffic lights.'],a:0,why:'Problem, solution, results.'},
+  {t:'mc',q:'Which choice best describes the function of the underlined sentence?',text:'Most early films were silent. [Musicians often played live in theaters to set the mood for each scene.] By the late 1920s, sound films had begun to replace silent ones.',opts:['It adds a detail about how silent films were shown.','It states the main claim of the text.','It introduces sound films.','It gives a counterargument.'],a:0,why:'It describes how silent films were experienced.'},
+  {t:'mc',q:'How would the author of Text 2 most likely respond to Text 1?',text:'Text 1: Some nutritionists say breakfast is the most important meal of the day.\nText 2: Studies that tracked thousands of adults found no clear link between eating breakfast and long-term weight.',opts:['By noting that research doesn’t clearly support breakfast’s special importance for weight','By agreeing completely','By saying breakfast is harmful','By arguing that lunch is unimportant'],a:0,why:'Text 2’s findings question the claim.'},
+  {t:'mc',q:'Which choice best describes how Text 2 relates to Text 1?',text:'Text 1: Many teachers believe homework helps students learn.\nText 2: Research suggests homework helps older students somewhat, but the benefit for young children is small.',opts:['It partly supports Text 1 but adds a limit based on students’ age.','It completely agrees.','It completely disagrees.','It is about a different topic.'],a:0,why:'Helps some, less for others: support with a limit.'},
+  {t:'mc',q:'Which choice best describes the purpose of the opening question?',text:'A text opens with a question: “Why do cats knead blankets?” It then gives two possible explanations and ends by saying scientists still aren’t sure.',opts:['To introduce the topic the text will explore','To give the final answer','To criticize scientists','To tell a joke'],a:0,why:'The question sets up the explanations that follow.'}
+ ],title:'Practice set',icon:'trophy',final:1,pass:8,steps:[
   {"t": "mc", "text": "Glaciers are often described as rivers of ice, but they move far more slowly than any river. [Most advance only a few centimeters a day.] Even so, over centuries, that slow movement can carve valleys deep enough to hold entire lakes.", "q": "Which choice best describes the function of the underlined sentence in the text as a whole?", "opts": ["It gives a specific detail that supports the claim that glaciers move slowly.", "It introduces a claim that the rest of the text disputes.", "It explains how glaciers carve valleys.", "It offers an exception to the comparison with rivers."], "a": 0, "why": "It backs up “far more slowly” with a number."},
   {"t": "mc", "text": "Glaciers are often described as rivers of ice, but they move far more slowly than any river. [Most advance only a few centimeters a day.] Even so, over centuries, that slow movement can carve valleys deep enough to hold entire lakes.", "q": "Which choice best describes the overall structure of the text?", "opts": ["It describes a feature of glaciers, then explains how that feature leads to a large effect over time.", "It compares glaciers with rivers, then argues that glaciers are more important.", "It presents a problem with glaciers, then proposes a solution.", "It describes a debate between scientists, then settles it."], "a": 0, "why": "Slow movement → over centuries → deep valleys."},
   {"t": "mc", "text": "Text 1: Some economists argue that a four-day workweek raises productivity. In a trial at 60 companies, most reported that output stayed the same or rose while employees worked one fewer day, and staff reported less burnout.\nText 2: Results from four-day workweek trials should be read with caution. The companies that took part chose to join, so they may have been especially well suited to a shorter week. A factory or hospital, where work depends on hours of coverage, might see very different results.", "q": "Based on the texts, how would the author of Text 2 most likely respond to the trial results in Text 1?", "opts": ["By noting that the results may not apply to every kind of workplace", "By agreeing that every company should adopt a four-day week", "By arguing that the companies in the trial misreported their output", "By claiming that employees in the trial felt more burned out"], "a": 0, "why": "Text 2 says the companies chose to join and that factories or hospitals might differ."},
@@ -2218,6 +2229,39 @@ TYPES.swipe=(st,el,ready)=>{
   draw();
   return {auto:1,label:'Check',bindFoot(){document.getElementById('chk').onclick=()=>feedback(wrong===0,wrong?`You missed ${wrong}. ${st.why}`:st.why)}};
 };
+
+/* st.chart on mc / multi / num (2026-12-11): a small graph under the question.
+   {x:[min,max,step], y:[min,max,step], xl, yl, pts:[[x,y]...], lines:[{p:[[x,y]...], ends:'co'}]}
+   ends = first and last point: c = closed dot, o = open dot, '-' = none. Axes sit at 0 when 0 is in range. */
+const prepChart=C=>{const W=300,H=200,L=40,R=12,T=10,B=34,[x0,x1,xs]=C.x,[y0,y1,ys]=C.y;
+  const X=v=>L+(v-x0)/(x1-x0)*(W-L-R),Y=v=>H-B-(v-y0)/(y1-y0)*(H-T-B);let h='';
+  const ax=x0<=0&&0<=x1?0:x0, ay=y0<=0&&0<=y1?0:y0, n=v=>+v.toFixed(4);
+  for(let v=x0;v<=x1+1e-9;v=n(v+xs))h+=`<path d="M${X(v)} ${T}V${H-B}" stroke="#E3EBF3"/><text x="${X(v)}" y="${H-B+15}" text-anchor="middle" font-size="11" fill="#5B7183">${prepShow(v)}</text>`;
+  for(let v=y0;v<=y1+1e-9;v=n(v+ys))h+=`<path d="M${L} ${Y(v)}H${W-R}" stroke="#E3EBF3"/><text x="${L-5}" y="${Y(v)+4}" text-anchor="end" font-size="11" fill="#5B7183">${prepShow(v)}</text>`;
+  h+=`<path d="M${X(ax)} ${T}V${H-B}M${L} ${Y(ay)}H${W-R}" stroke="#8FA3B5" stroke-width="1.6"/>`;
+  if(C.xl)h+=`<text x="${(L+W-R)/2}" y="${H-4}" text-anchor="middle" font-size="12" font-weight="800" fill="#1D3540">${esc(C.xl)}</text>`;
+  if(C.yl)h+=`<text transform="translate(11 ${(T+H-B)/2}) rotate(-90)" text-anchor="middle" font-size="12" font-weight="800" fill="#1D3540">${esc(C.yl)}</text>`;
+  (C.lines||[]).forEach(l=>{h+=`<polyline points="${l.p.map(([a,b])=>X(a)+','+Y(b)).join(' ')}" fill="none" stroke="#2F7BC4" stroke-width="3" stroke-linecap="round"/>`;
+    [0,l.p.length-1].forEach((k,j)=>{const e=(l.ends||'--')[j];if(e==='c'||e==='o')h+=`<circle cx="${X(l.p[k][0])}" cy="${Y(l.p[k][1])}" r="4.5" fill="${e==='c'?'#2F7BC4':'#fff'}" stroke="#2F7BC4" stroke-width="2.4"/>`})});
+  (C.pts||[]).forEach(([a,b])=>{h+=`<circle cx="${X(a)}" cy="${Y(b)}" r="4" fill="#E0567A" fill-opacity=".85"/>`});
+  return `<div class="pchartw"><svg class="pchart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(C.alt||'Graph')}">${h}</svg></div>`};
+['mc','multi','num'].forEach(k=>{const f=TYPES[k];TYPES[k]=(st,el,ready)=>{const r=f(st,el,ready);
+  if(st.chart){const q=el.querySelector('.q');if(q)q.insertAdjacentHTML('afterend',prepChart(st.chart))}return r}});
+
+/* ---------- Fresh questions on every try of the practice set (2026-12-14) ----------
+   A final may carry pool:[...] extra questions in the same format as its steps. Each time the practice set
+   starts, it draws as many questions as steps has, mixed from steps + pool, so a retake (or extra practice
+   after passing) isn't the same set again. A question whose q starts with "Same " belongs to the one before
+   it and is always kept right after it. */
+window.addEventListener('load',()=>{if(typeof startLesson!=='function'||typeof LESSONS==='undefined')return;const base=startLesson;
+ startLesson=function(i){const L=LESSONS[i];
+  if(L&&L.final&&L.pool&&L.pool.length){
+   if(!L._all){L._all=L.steps.concat(L.pool);L._n=L.steps.length}
+   const groups=[];L._all.forEach(s=>{if(/^Same /.test(s.q||'')&&groups.length)groups[groups.length-1].push(s);else groups.push([s])});
+   for(let k=groups.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[groups[k],groups[j]]=[groups[j],groups[k]]}
+   const out=[];for(const g of groups){if(out.length+g.length<=L._n)out.push(...g);if(out.length===L._n)break}
+   L.steps=out}
+  return base(i)}});
 
 /* ============ Confetti ============ */
 function burst(){if(reduced)return;const c=document.createElement('canvas');c.className='confetti';document.body.appendChild(c);

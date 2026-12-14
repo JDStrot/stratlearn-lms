@@ -584,6 +584,7 @@ canvas.confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:non
 .pswq{display:block;font-size:13px;font-weight:700;color:var(--muted);margin-bottom:2px}
 .deck.pdeck.pshort{height:184px}.deck.pshort .card.pcard{height:170px;padding:10px 14px}.pfig{max-height:122px}.pshort .pwait .pswhy{font-size:14px}.pshort .pswnext{margin-top:2px;padding:6px 16px}
 .ptext{white-space:pre-line}
+.pchartw{margin:8px 0 4px;text-align:center}.pchart{width:100%;max-width:360px;max-height:200px;background:#fff;border-radius:12px;border:1px solid #D7E2EE}
 </style>
 
 <div id="app"></div>
@@ -812,7 +813,13 @@ const LESSONS=[
   {t:'multi',q:'Which are good habits on ACT Science?',opts:['Skim the passage text and go to the figures','Check units in the answer choices','Use outside knowledge first, then check the data','Mark long questions and come back'],a:[0,1,3],
     why:'Data comes first. Outside knowledge is needed on only a few questions.'}
  ]},
- {id:'final',title:'Practice set',icon:'trophy',final:1,pass:8,steps:[
+ {id:'final',pool:[ /* extra questions: each try draws a fresh mix (2026-12-14) */
+  {t:'mc',q:'A graph shows plant height rising from 5 cm on day 0 to 25 cm on day 10 in a straight line. What is the growth rate?',opts:['2 cm per day','2.5 cm per day','20 cm per day','0.5 cm per day'],a:0,why:'(25 − 5) ÷ 10 = 2 cm per day.'},
+  {t:'mc',q:'A table shows that as altitude increases from 0 to 3 km, air pressure drops from 101 to 70 kPa. What is the pressure at 1.5 km most likely to be?',opts:['About 85 kPa','About 101 kPa','About 60 kPa','About 120 kPa'],a:0,why:'1.5 km is halfway, so the pressure is about halfway between 101 and 70.'},
+  {t:'mc',q:'In a graph, two lines cross at x = 30°C. What does the crossing point mean?',opts:['Both measured quantities are equal at 30°C.','Both quantities are zero at 30°C.','The experiment ended at 30°C.','The data at 30°C are wrong.'],a:0,why:'Where two lines cross, their y-values are equal.'},
+  {t:'mc',q:'Enzyme activity rises from 10°C to 40°C, then falls sharply above 40°C. At which temperature is activity likely highest?',opts:['About 40°C','10°C','60°C','0°C'],a:0,why:'The peak is where rising turns to falling.'},
+  {t:'mc',q:'A data table shows a value of 12 at x = 2, 24 at x = 4, and 48 at x = 6. What is the most likely value at x = 8?',opts:['96','72','60','50'],a:0,why:'The value doubles every 2 units: 48 × 2 = 96.'}
+ ],title:'Practice set',icon:'trophy',final:1,pass:8,steps:[
   {"t": "mc", "text": "Study 1: Students measured the most oxygen (O₂) that fresh water and salt water can hold at different temperatures.", "q": "According to Study 1, as water temperature increases, the oxygen held by salt water:", "tbl": {"head": ["Water temp (°C)", "O₂ in fresh water (mg/L)", "O₂ in salt water (mg/L)"], "rows": [[5, 12.8, 10.4], [10, 11.3, 9.2], [15, 10.1, 8.3], [20, 9.1, 7.5], [25, 8.3, 6.8]]}, "opts": ["decreases only", "increases only", "increases, then decreases", "stays about the same"], "a": 0, "why": "10.4 → 9.2 → 8.3 → 7.5 → 6.8: down every time."},
   {"t": "num", "q": "At 20 °C, how many more mg/L of oxygen does fresh water hold than salt water?", "pre": "", "a": 1.6, "unit": "mg/L", "tbl": {"head": ["Water temp (°C)", "O₂ in fresh water (mg/L)", "O₂ in salt water (mg/L)"], "rows": [[5, 12.8, 10.4], [10, 11.3, 9.2], [15, 10.1, 8.3], [20, 9.1, 7.5], [25, 8.3, 6.8]]}, "why": "9.1 − 7.5 = 1.6 mg/L."},
   {"t": "mc", "text": "Study 1: Students measured the most oxygen (O₂) that fresh water and salt water can hold at different temperatures.", "q": "Based on Study 1, fresh water at 12 °C would most likely hold:", "tbl": {"head": ["Water temp (°C)", "O₂ in fresh water (mg/L)", "O₂ in salt water (mg/L)"], "rows": [[5, 12.8, 10.4], [10, 11.3, 9.2], [15, 10.1, 8.3], [20, 9.1, 7.5], [25, 8.3, 6.8]]}, "opts": ["between 10.1 and 11.3 mg/L", "between 9.2 and 10.1 mg/L", "more than 11.3 mg/L", "less than 9.1 mg/L"], "a": 0, "why": "12 °C is between 10 °C (11.3) and 15 °C (10.1). B uses the salt water column."},
@@ -2211,6 +2218,39 @@ TYPES.swipe=(st,el,ready)=>{
   draw();
   return {auto:1,label:'Check',bindFoot(){document.getElementById('chk').onclick=()=>feedback(wrong===0,wrong?`You missed ${wrong}. ${st.why}`:st.why)}};
 };
+
+/* st.chart on mc / multi / num (2026-12-11): a small graph under the question.
+   {x:[min,max,step], y:[min,max,step], xl, yl, pts:[[x,y]...], lines:[{p:[[x,y]...], ends:'co'}]}
+   ends = first and last point: c = closed dot, o = open dot, '-' = none. Axes sit at 0 when 0 is in range. */
+const prepChart=C=>{const W=300,H=200,L=40,R=12,T=10,B=34,[x0,x1,xs]=C.x,[y0,y1,ys]=C.y;
+  const X=v=>L+(v-x0)/(x1-x0)*(W-L-R),Y=v=>H-B-(v-y0)/(y1-y0)*(H-T-B);let h='';
+  const ax=x0<=0&&0<=x1?0:x0, ay=y0<=0&&0<=y1?0:y0, n=v=>+v.toFixed(4);
+  for(let v=x0;v<=x1+1e-9;v=n(v+xs))h+=`<path d="M${X(v)} ${T}V${H-B}" stroke="#E3EBF3"/><text x="${X(v)}" y="${H-B+15}" text-anchor="middle" font-size="11" fill="#5B7183">${prepShow(v)}</text>`;
+  for(let v=y0;v<=y1+1e-9;v=n(v+ys))h+=`<path d="M${L} ${Y(v)}H${W-R}" stroke="#E3EBF3"/><text x="${L-5}" y="${Y(v)+4}" text-anchor="end" font-size="11" fill="#5B7183">${prepShow(v)}</text>`;
+  h+=`<path d="M${X(ax)} ${T}V${H-B}M${L} ${Y(ay)}H${W-R}" stroke="#8FA3B5" stroke-width="1.6"/>`;
+  if(C.xl)h+=`<text x="${(L+W-R)/2}" y="${H-4}" text-anchor="middle" font-size="12" font-weight="800" fill="#1D3540">${esc(C.xl)}</text>`;
+  if(C.yl)h+=`<text transform="translate(11 ${(T+H-B)/2}) rotate(-90)" text-anchor="middle" font-size="12" font-weight="800" fill="#1D3540">${esc(C.yl)}</text>`;
+  (C.lines||[]).forEach(l=>{h+=`<polyline points="${l.p.map(([a,b])=>X(a)+','+Y(b)).join(' ')}" fill="none" stroke="#2F7BC4" stroke-width="3" stroke-linecap="round"/>`;
+    [0,l.p.length-1].forEach((k,j)=>{const e=(l.ends||'--')[j];if(e==='c'||e==='o')h+=`<circle cx="${X(l.p[k][0])}" cy="${Y(l.p[k][1])}" r="4.5" fill="${e==='c'?'#2F7BC4':'#fff'}" stroke="#2F7BC4" stroke-width="2.4"/>`})});
+  (C.pts||[]).forEach(([a,b])=>{h+=`<circle cx="${X(a)}" cy="${Y(b)}" r="4" fill="#E0567A" fill-opacity=".85"/>`});
+  return `<div class="pchartw"><svg class="pchart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(C.alt||'Graph')}">${h}</svg></div>`};
+['mc','multi','num'].forEach(k=>{const f=TYPES[k];TYPES[k]=(st,el,ready)=>{const r=f(st,el,ready);
+  if(st.chart){const q=el.querySelector('.q');if(q)q.insertAdjacentHTML('afterend',prepChart(st.chart))}return r}});
+
+/* ---------- Fresh questions on every try of the practice set (2026-12-14) ----------
+   A final may carry pool:[...] extra questions in the same format as its steps. Each time the practice set
+   starts, it draws as many questions as steps has, mixed from steps + pool, so a retake (or extra practice
+   after passing) isn't the same set again. A question whose q starts with "Same " belongs to the one before
+   it and is always kept right after it. */
+window.addEventListener('load',()=>{if(typeof startLesson!=='function'||typeof LESSONS==='undefined')return;const base=startLesson;
+ startLesson=function(i){const L=LESSONS[i];
+  if(L&&L.final&&L.pool&&L.pool.length){
+   if(!L._all){L._all=L.steps.concat(L.pool);L._n=L.steps.length}
+   const groups=[];L._all.forEach(s=>{if(/^Same /.test(s.q||'')&&groups.length)groups[groups.length-1].push(s);else groups.push([s])});
+   for(let k=groups.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[groups[k],groups[j]]=[groups[j],groups[k]]}
+   const out=[];for(const g of groups){if(out.length+g.length<=L._n)out.push(...g);if(out.length===L._n)break}
+   L.steps=out}
+  return base(i)}});
 
 /* ============ Confetti ============ */
 function burst(){if(reduced)return;const c=document.createElement('canvas');c.className='confetti';document.body.appendChild(c);

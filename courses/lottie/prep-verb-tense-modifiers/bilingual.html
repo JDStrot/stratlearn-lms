@@ -584,6 +584,7 @@ canvas.confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:non
 .pswq{display:block;font-size:13px;font-weight:700;color:var(--muted);margin-bottom:2px}
 .deck.pdeck.pshort{height:184px}.deck.pshort .card.pcard{height:170px;padding:10px 14px}.pfig{max-height:122px}.pshort .pwait .pswhy{font-size:14px}.pshort .pswnext{margin-top:2px;padding:6px 16px}
 .ptext{white-space:pre-line}
+.pchartw{margin:8px 0 4px;text-align:center}.pchart{width:100%;max-width:360px;max-height:200px;background:#fff;border-radius:12px;border:1px solid #D7E2EE}
 </style>
 
 <div id="app"></div>
@@ -778,6 +779,7 @@ const LESSONS=[
   {t:'talk',pose:'hello',say:'Hey, it’s Lottie! Tense questions always leave a <b>time clue</b>: a date, a word like <b>yesterday</b>, or the other verbs in the sentence. Match it, and don’t switch times for no reason.',rule:'<b>Remember three things:</b> Match the time. Who’s doing it? Keep lists in step.'},
   {t:'fix',q:'Tap the verb in the wrong tense.',s:'In 1969, astronauts [landed] on the moon and [walk] on its [surface] for [hours.]',a:1,fix:'In 1969, astronauts landed on the moon and walked on its surface for hours.',
     why:'“In 1969” and “landed” set the past. “walk” must be “walked.”'},
+  {t:'mc',kind:'Test style',q:'Which choice completes the text so that it conforms to the conventions of Standard English?',text:'By the time the rescue team arrived at the summit, the storm ______ for nearly six hours.',opts:['had been raging','has been raging','rages','will have raged'],a:0,why:'An action that went on before another past event uses the past perfect: had been raging.'},  /* test-style check (2026-12-14) */
   {t:'tiles',pose:'talk',say:'Three tenses that show up a lot.',tiles:[
     {icon:'clock',c:'',b:'Present perfect: has/have + verb',s:'Started in the past, still going: She has played piano since age six.'},
     {icon:'steps',c:'o',b:'Past perfect: had + verb',s:'Earlier than another past event: The movie had started when we arrived.'},
@@ -790,7 +792,8 @@ const LESSONS=[
     ['She has went home.','x',0],['They had already eaten.','check',1],['He has lived here since 2020.','check',1],['I seen that movie.','x',0],['The bell rang before we had finished.','check',1]],
     why:'“has gone,” not “has went.” “I have seen” or “I saw,” not “I seen.”'},
   {t:'fix',q:'Tap the verb form that’s wrong.',s:'Our [team] [has] [winned] four games so far this [season.]',a:2,fix:'Our team has won four games so far this season.',
-    why:'The form is “has won,” not “has winned.” Win → won.'}
+    why:'The form is “has won,” not “has winned.” Win → won.'},
+  {t:'mc',kind:'Test style',q:'Which choice completes the text so that it conforms to the conventions of Standard English?',text:'If the city ______ the bike lanes last year, fewer cyclists might have been hurt.',opts:['had built','built','would build','has built'],a:0,why:'A past “if” that didn’t happen pairs with “might have been”: had built.'},  /* test-style check (2026-12-14) */
  ]},
  {id:'l3',title:'Who’s doing it?',icon:'eye',steps:[
   {t:'talk',pose:'think',say:'A describing phrase at the start of a sentence must be followed right away by <b>who or what it describes</b>. If not, it’s a <b>dangling modifier</b>, and it can be pretty funny.',rule:'<b>Test:</b> Ask who is doing the opening action. That noun must come right after the comma.'},
@@ -799,7 +802,8 @@ const LESSONS=[
   {t:'fix',q:'Tap the part that makes the sentence say something silly.',s:'Covered in [chocolate] [frosting,] [my little brother] ate the [cake.]',a:2,fix:'My little brother ate the cake covered in chocolate frosting.',
     why:'As written, your brother is covered in frosting. Put the description next to the cake.'},
   {t:'order',q:'Put the steps in order for a modifier question.',items:['Read the opening phrase','Ask who or what is doing it','Find the choice where that noun comes right after the comma','Check that the meaning makes sense'],
-    why:'The doer must come right after the describing phrase.'}
+    why:'The doer must come right after the describing phrase.'},
+  {t:'mc',kind:'Test style',q:'Which choice completes the text so that it conforms to the conventions of Standard English?',text:'Walking through the old factory, ______',opts:['the reporter noticed that every clock had stopped at 3:15.','every clock had stopped at 3:15, the reporter noticed.','it was noticed by the reporter that every clock had stopped.','the clocks had all stopped at 3:15.'],a:0,why:'The opening phrase must describe the reporter, so the reporter comes right after the comma.'},  /* test-style check (2026-12-14) */
  ]},
  {id:'l4',title:'Keep lists in step',icon:'steps',steps:[
   {t:'flip',q:'Parallel structure: items in a list or comparison take the same form. Tap each card.',cards:[
@@ -809,9 +813,16 @@ const LESSONS=[
   {t:'multi',q:'Which sentences are parallel?',opts:['She wants to travel, to learn and to grow.','The job needs patience, focus and being organized.','He cooked dinner, washed dishes and swept the floor.','Reading is more fun than to watch TV.'],a:[0,2],
     why:'“being organized” breaks the noun pattern (patience, focus, organization). “Reading … than watching” would match.'},
   {t:'blank',q:'Finish the rule.',parts:['Items in a list must be in the same ',0,', and you must compare like with ',1,'.'],bank:['form','order','like','size'],answer:['form','like'],
-    why:'Match the forms and compare similar things.'}
+    why:'Match the forms and compare similar things.'},
+  {t:'mc',kind:'Test style',q:'Which choice completes the text so that it conforms to the conventions of Standard English?',text:'The internship taught Priya how to write grant proposals, manage a budget, and ______',opts:['present results to the board.','presenting results to the board.','she presented results to the board.','results were presented to the board.'],a:0,why:'Keep the list parallel: write, manage, present.'},  /* test-style check (2026-12-14) */
  ]},
- {id:'final',title:'Practice set',icon:'trophy',final:1,pass:8,steps:[
+ {id:'final',pool:[ /* extra questions: each try draws a fresh mix (2026-12-14) */
+  {t:'mc',q:'Which choice completes the text so that it conforms to the conventions of Standard English?',text:'Last spring, the city ______ a new bike-share program, and ridership has grown every month since.',opts:['launched','launches','has launched','will launch'],a:0,why:'“Last spring” is a finished past time: launched.'},
+  {t:'mc',q:'Which choice completes the text so that it conforms to the conventions of Standard English?',text:'By next June, the researchers ______ data from the river for ten years.',opts:['will have collected','collected','have collected','had collected'],a:0,why:'Finished by a future point: future perfect.'},
+  {t:'mc',q:'Which choice completes the text so that it conforms to the conventions of Standard English?',text:'Having trained for months, ______',opts:['the swimmer broke her own record at the state meet.','the record was broken at the state meet.','a new record came at the state meet.','the state meet saw a broken record.'],a:0,why:'The opening phrase must describe the swimmer.'},
+  {t:'mc',q:'Which choice completes the text so that it conforms to the conventions of Standard English?',text:'The program helps students plan their courses, apply for scholarships, and ______',opts:['find summer internships.','finding summer internships.','they find summer internships.','summer internships are found.'],a:0,why:'Parallel list: plan, apply, find.'},
+  {t:'mc',q:'Which choice completes the text so that it conforms to the conventions of Standard English?',text:'Scientists believe that the comet ______ near Earth again in about 76 years.',opts:['will pass','passed','has passed','passing'],a:0,why:'A future event needs the future tense.'}
+ ],title:'Practice set',icon:'trophy',final:1,pass:8,steps:[
   {"t": "mc", "text": "In 1931, chemist Ada Morrow returned from a trip and noticed that mold ___ the bacteria growing in one of her dishes.", "q": "Which choice completes the text so that it follows the conventions of Standard English?", "opts": ["had killed", "kills", "has killed", "will kill"], "a": 0, "why": "The mold did its work before she noticed, and both are in the past: past perfect, “had killed.”"},
   {"t": "mc", "text": "Built in 1890, the observatory was once used only by astronomers. Today, it ___ more than 2,000 visitors each summer.", "q": "Which choice completes the text so that it follows the conventions of Standard English?", "opts": ["welcomes", "welcomed", "had welcomed", "will have welcomed"], "a": 0, "why": "“Today” and “each summer” describe something that happens now, again and again: present tense."},
   {"t": "mc", "text": "Discovered in a cave in southern France in 1994, ___", "q": "Which choice completes the text so that it follows the conventions of Standard English?", "opts": ["the paintings are among the oldest known works of art.", "scientists believe the paintings are among the oldest known works of art.", "experts were amazed by the age of the paintings.", "the age of the paintings amazed experts."], "a": 0, "why": "The paintings were discovered, so “the paintings” must come right after the comma."},
@@ -2210,6 +2221,39 @@ TYPES.swipe=(st,el,ready)=>{
   draw();
   return {auto:1,label:'Check',bindFoot(){document.getElementById('chk').onclick=()=>feedback(wrong===0,wrong?`You missed ${wrong}. ${st.why}`:st.why)}};
 };
+
+/* st.chart on mc / multi / num (2026-12-11): a small graph under the question.
+   {x:[min,max,step], y:[min,max,step], xl, yl, pts:[[x,y]...], lines:[{p:[[x,y]...], ends:'co'}]}
+   ends = first and last point: c = closed dot, o = open dot, '-' = none. Axes sit at 0 when 0 is in range. */
+const prepChart=C=>{const W=300,H=200,L=40,R=12,T=10,B=34,[x0,x1,xs]=C.x,[y0,y1,ys]=C.y;
+  const X=v=>L+(v-x0)/(x1-x0)*(W-L-R),Y=v=>H-B-(v-y0)/(y1-y0)*(H-T-B);let h='';
+  const ax=x0<=0&&0<=x1?0:x0, ay=y0<=0&&0<=y1?0:y0, n=v=>+v.toFixed(4);
+  for(let v=x0;v<=x1+1e-9;v=n(v+xs))h+=`<path d="M${X(v)} ${T}V${H-B}" stroke="#E3EBF3"/><text x="${X(v)}" y="${H-B+15}" text-anchor="middle" font-size="11" fill="#5B7183">${prepShow(v)}</text>`;
+  for(let v=y0;v<=y1+1e-9;v=n(v+ys))h+=`<path d="M${L} ${Y(v)}H${W-R}" stroke="#E3EBF3"/><text x="${L-5}" y="${Y(v)+4}" text-anchor="end" font-size="11" fill="#5B7183">${prepShow(v)}</text>`;
+  h+=`<path d="M${X(ax)} ${T}V${H-B}M${L} ${Y(ay)}H${W-R}" stroke="#8FA3B5" stroke-width="1.6"/>`;
+  if(C.xl)h+=`<text x="${(L+W-R)/2}" y="${H-4}" text-anchor="middle" font-size="12" font-weight="800" fill="#1D3540">${esc(C.xl)}</text>`;
+  if(C.yl)h+=`<text transform="translate(11 ${(T+H-B)/2}) rotate(-90)" text-anchor="middle" font-size="12" font-weight="800" fill="#1D3540">${esc(C.yl)}</text>`;
+  (C.lines||[]).forEach(l=>{h+=`<polyline points="${l.p.map(([a,b])=>X(a)+','+Y(b)).join(' ')}" fill="none" stroke="#2F7BC4" stroke-width="3" stroke-linecap="round"/>`;
+    [0,l.p.length-1].forEach((k,j)=>{const e=(l.ends||'--')[j];if(e==='c'||e==='o')h+=`<circle cx="${X(l.p[k][0])}" cy="${Y(l.p[k][1])}" r="4.5" fill="${e==='c'?'#2F7BC4':'#fff'}" stroke="#2F7BC4" stroke-width="2.4"/>`})});
+  (C.pts||[]).forEach(([a,b])=>{h+=`<circle cx="${X(a)}" cy="${Y(b)}" r="4" fill="#E0567A" fill-opacity=".85"/>`});
+  return `<div class="pchartw"><svg class="pchart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(C.alt||'Graph')}">${h}</svg></div>`};
+['mc','multi','num'].forEach(k=>{const f=TYPES[k];TYPES[k]=(st,el,ready)=>{const r=f(st,el,ready);
+  if(st.chart){const q=el.querySelector('.q');if(q)q.insertAdjacentHTML('afterend',prepChart(st.chart))}return r}});
+
+/* ---------- Fresh questions on every try of the practice set (2026-12-14) ----------
+   A final may carry pool:[...] extra questions in the same format as its steps. Each time the practice set
+   starts, it draws as many questions as steps has, mixed from steps + pool, so a retake (or extra practice
+   after passing) isn't the same set again. A question whose q starts with "Same " belongs to the one before
+   it and is always kept right after it. */
+window.addEventListener('load',()=>{if(typeof startLesson!=='function'||typeof LESSONS==='undefined')return;const base=startLesson;
+ startLesson=function(i){const L=LESSONS[i];
+  if(L&&L.final&&L.pool&&L.pool.length){
+   if(!L._all){L._all=L.steps.concat(L.pool);L._n=L.steps.length}
+   const groups=[];L._all.forEach(s=>{if(/^Same /.test(s.q||'')&&groups.length)groups[groups.length-1].push(s);else groups.push([s])});
+   for(let k=groups.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[groups[k],groups[j]]=[groups[j],groups[k]]}
+   const out=[];for(const g of groups){if(out.length+g.length<=L._n)out.push(...g);if(out.length===L._n)break}
+   L.steps=out}
+  return base(i)}});
 
 /* ============ Confetti ============ */
 function burst(){if(reduced)return;const c=document.createElement('canvas');c.className='confetti';document.body.appendChild(c);
