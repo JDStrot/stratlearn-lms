@@ -584,6 +584,7 @@ canvas.confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:non
 .pswq{display:block;font-size:13px;font-weight:700;color:var(--muted);margin-bottom:2px}
 .deck.pdeck.pshort{height:184px}.deck.pshort .card.pcard{height:170px;padding:10px 14px}.pfig{max-height:122px}.pshort .pwait .pswhy{font-size:14px}.pshort .pswnext{margin-top:2px;padding:6px 16px}
 .ptext{white-space:pre-line}
+.pchartw{margin:8px 0 4px;text-align:center}.pchart{width:100%;max-width:360px;max-height:200px;background:#fff;border-radius:12px;border:1px solid #D7E2EE}
 </style>
 
 <div id="app"></div>
@@ -784,6 +785,7 @@ const LESSONS=[
     ['Evidence must link MORE light to MORE height','Both parts'],
     ['✓ “Plants with 8 hours of light grew 12 cm; plants with 4 hours grew 6 cm.”','Matches both parts'],
     ['✗ “All plants were watered daily.”','True, but about water, not light']]},
+  {t:'mc',kind:'Test style',q:'Which finding, if true, would most directly support the biologist’s claim?',text:'A biologist claims that city birds sing at a higher pitch than birds of the same species in the countryside, likely so their songs can be heard over low-pitched traffic noise.',opts:['Great tits recorded in cities sang an average of 400 hertz higher than great tits in nearby forests.','City birds are often larger than country birds.','Birds in the countryside sing more in spring.','Traffic noise is louder at night.'],a:0,why:'Only the first gives a pitch comparison between city and country birds of one species.'},  /* test-style check (2026-12-14) */
   {t:'swipe',q:'Claim: “The new school schedule improved attendance.” Does it support the claim?',left:'No',right:'Yes',items:[
     ['Attendance rose from 88% to 94% after the change.','up',1],['Students liked the new lunch menu.','x',0],['The schedule started at 8:30 instead of 7:45.','clock',0],['Fewer students were absent in the year after the change.','check',1]],
     why:'Only results about attendance after the change support the claim. The start time is a fact about the schedule, not proof it worked.'}
@@ -795,8 +797,7 @@ const LESSONS=[
     {icon:'eye',c:'',front:'Right topic, wrong point',hint:'Tap to flip',back:'<b>Mentions the same subject but doesn’t prove the claim.</b>'},
     {icon:'x',c:'o',front:'Opposite',hint:'Tap to flip',back:'<b>Would weaken the claim.</b>Read carefully: is it support or challenge?'},
     {icon:'globe',c:'p',front:'Half the claim',hint:'Tap to flip',back:'<b>Proves one part only.</b>The claim has two parts? The evidence needs both.'}]},
-  {t:'mc',q:'Claim: “Sleep helps memory.” Which finding would WEAKEN it?',opts:['Students who slept 8 hours recalled the same number of words as students who stayed up','Students who slept recalled more words','Sleep helps the brain store information','Students felt tired after staying up'],a:0,
-    why:'No difference in recall would go against the claim.'}
+  {t:'mc',kind:'Test style',q:'Which quotation from the poem most effectively illustrates this claim?',text:'In the poem “Night Ferry,” the speaker describes a journey as both calm and uneasy.',opts:['“The water lay smooth as glass, yet something in the dark below kept watch.”','“We boarded at nine, with our bags and our tickets.”','“The ferry was painted white and blue.”','“I had taken this ferry many times before.”'],a:0,why:'Only the first line holds both calm (smooth as glass) and unease (something kept watch).'},  /* test-style check, replaces a basic check (2026-12-14) */
  ]},
  {id:'l3',title:'Tables and graphs',icon:'table',steps:[
   {t:'talk',pose:'think',say:'Data questions often say “Which choice most effectively uses data from the table to complete the example?” Read the <b>title and labels first</b>. Then find the choice that is both <b>true to the table</b> and <b>matches the claim</b>.',rule:'<b>Two checks:</b> Is it accurate? Does it support the claim?'},
@@ -804,8 +805,7 @@ const LESSONS=[
     why:'It shows both the rise AND the leveling off.'},
   {t:'num',kind:'Read the table',q:'How many more bikes were rented in 2023 than in 2021?',tbl:T2,pre:'',unit:'bikes',a:16000,show:'16000',
     why:'24,000 − 8,000 = 16,000.'},
-  {t:'mc',kind:'Read the table',q:'Claim: “As bike rentals grew, car trips downtown fell.” Which choice best uses the table?',tbl:T2,opts:['Bike rentals tripled from 2021 to 2023 while car trips dropped from 52,000 to 41,000.','Bike rentals were 15,000 in 2022.','Car trips were 41,000 in 2023.','The table covers three years.'],a:0,
-    why:'It links both trends, as the claim does.'}
+  {t:'mc',kind:'Test style',q:'Which choice best describes how the data relate to the student’s claim?',text:'A student claims that the town’s recycling rate rose steadily from 2019 to 2023. Recycling rates: 2019, 21%; 2020, 24%; 2021, 23%; 2022, 29%; 2023, 31%.',opts:['The data mostly support it, but the rate dipped in 2021, so “steadily” overstates it.','The data fully support it.','The data show the rate fell overall.','The data are about a different town.'],a:0,why:'The rate rose overall, but not every year: 24% to 23% is a dip.'},  /* test-style check, replaces a basic check (2026-12-14) */
  ]},
  {id:'l4',title:'Accurate and on target',icon:'check',steps:[
   {t:'multi',q:'Claim: “Car trips downtown fell every year.” Which statements from the table are accurate AND support it?',tbl:T2,opts:['Car trips fell from 52,000 to 47,000, then to 41,000.','Car trips dropped each year from 2021 to 2023.','Car trips rose in 2022.','Bike rentals were 8,000 in 2021.'],a:[0,1],
@@ -813,9 +813,16 @@ const LESSONS=[
   {t:'blank',q:'Finish the rule.',parts:['Good evidence is ',0,' to the source and supports the ',1,' claim.'],bank:['true','close','exact','general'],answer:['true','exact'],
     why:'Accurate and on target.'},
   {t:'order',q:'Put the steps in order for a data question.',items:['Read the claim in the question','Read the table’s title and labels','Check each choice against the numbers','Pick the accurate choice that supports the claim'],
-    why:'Claim, labels, numbers, then decide.'}
+    why:'Claim, labels, numbers, then decide.'},
+  {t:'mc',kind:'Test style',q:'Which finding, if true, would most strongly support the researchers’ suggestion?',text:'Researchers studying sleep found that teenagers who used screens in the hour before bed fell asleep an average of 30 minutes later than those who did not. The researchers suggest that the light from screens may delay the release of a sleep hormone.',opts:['Teens who used screens with a warm, dim-light setting fell asleep almost as fast as teens who used no screens.','Teens who read paper books fell asleep at different times.','Most teens own a phone.','Adults also use screens before bed.'],a:0,why:'If dimming the light removes most of the delay, light is likely the cause.'},  /* test-style check (2026-12-14) */
  ]},
- {id:'final',title:'Practice set',icon:'trophy',final:1,pass:8,steps:[
+ {id:'final',pool:[ /* extra questions: each try draws a fresh mix (2026-12-14) */
+  {t:'mc',q:'Which choice best uses the data to support the claim?',text:'A student claims that the town’s new bus route has increased ridership. Riders per day: before the route, 1,200; first month, 1,350; third month, 1,600.',opts:['Daily riders rose from 1,200 before the route to 1,600 by the third month.','There were 1,350 riders in the first month.','The town has buses.','Ridership was 1,200.'],a:0,why:'Before and after numbers show the increase.'},
+  {t:'mc',q:'Which quotation best supports this claim?',text:'In a novel, the narrator says that her grandfather is gentle despite his gruff manner.',opts:['“He grumbled at every visitor, then quietly slipped each child a peppermint.”','“He was tall and wore a gray hat.”','“He lived on Elm Street for forty years.”','“He woke up at six every morning.”'],a:0,why:'Grumbling (gruff) plus a kind act (gentle).'},
+  {t:'mc',q:'Which finding would most directly support this claim?',text:'Researchers claim that a new type of fence keeps deer out of gardens better than a standard fence.',opts:['Gardens with the new fence had 80% fewer deer visits than gardens with standard fences.','Deer like to eat lettuce.','The new fence is green.','Standard fences are cheaper.'],a:0,why:'Only the first compares the two fences’ results.'},
+  {t:'mc',q:'Which result would most directly weaken the hypothesis?',text:'A scientist hypothesizes that a plant grows taller in blue light than in red light.',opts:['Plants under red light grew taller than identical plants under blue light.','Plants under blue light had more leaves.','Both groups were watered daily.','The plants were all the same species.'],a:0,why:'Red-light plants growing taller contradicts the hypothesis.'},
+  {t:'mc',q:'Which quotation from the newspaper would best support the historian’s argument?',text:'A historian argues that a 1920s newspaper strongly opposed the new highway.',opts:['“This highway will tear our neighborhoods in two and must be stopped.”','“The highway will be 40 miles long.”','“Construction begins in May.”','“Some readers have written letters about the highway.”'],a:0,why:'Only the first shows strong opposition.'}
+ ],title:'Practice set',icon:'trophy',final:1,pass:8,steps:[
   {"t": "mc", "text": "Biologist Hana Sato hypothesizes that city songbirds of one species sing at higher pitches than forest birds of the same species because low notes are hard to hear over traffic noise.", "q": "Which finding, if true, would most directly support Sato’s hypothesis?", "opts": ["City birds shift to lower pitches on holidays when traffic is light.", "City birds sing more often in the morning than forest birds do.", "Forest birds are slightly larger than city birds.", "City birds sing at higher pitches in spring than in fall."], "a": 0, "why": "If pitch drops when traffic drops, noise is likely the cause."},
   {"t": "mc", "text": "Biologist Hana Sato hypothesizes that city songbirds of one species sing at higher pitches than forest birds of the same species because low notes are hard to hear over traffic noise.", "q": "Which finding, if true, would most directly weaken Sato’s hypothesis?", "opts": ["City birds on quiet side streets sing at the same high pitches as birds on busy roads.", "City birds sing more loudly than forest birds.", "Forest birds rarely hear traffic.", "Traffic noise is loudest at low pitches."], "a": 0, "why": "If noise level makes no difference, noise probably isn’t the cause. D would support her."},
   {"t": "mc", "text": "In the novel The Lantern Keeper, the narrator describes her grandfather as someone who valued patience above almost everything else.", "q": "Which quotation from the novel most effectively illustrates the claim?", "opts": ["“He could wait an entire afternoon for a heron to step out of the reeds, and he called it a good day when it did.”", "“He kept the lantern burning every night, even in summer.”", "“My grandfather was born in the house where he died.”", "“He laughed loudly and often, especially at his own jokes.”"], "a": 0, "why": "Only the first shows patience."},
@@ -2214,6 +2221,39 @@ TYPES.swipe=(st,el,ready)=>{
   draw();
   return {auto:1,label:'Check',bindFoot(){document.getElementById('chk').onclick=()=>feedback(wrong===0,wrong?`You missed ${wrong}. ${st.why}`:st.why)}};
 };
+
+/* st.chart on mc / multi / num (2026-12-11): a small graph under the question.
+   {x:[min,max,step], y:[min,max,step], xl, yl, pts:[[x,y]...], lines:[{p:[[x,y]...], ends:'co'}]}
+   ends = first and last point: c = closed dot, o = open dot, '-' = none. Axes sit at 0 when 0 is in range. */
+const prepChart=C=>{const W=300,H=200,L=40,R=12,T=10,B=34,[x0,x1,xs]=C.x,[y0,y1,ys]=C.y;
+  const X=v=>L+(v-x0)/(x1-x0)*(W-L-R),Y=v=>H-B-(v-y0)/(y1-y0)*(H-T-B);let h='';
+  const ax=x0<=0&&0<=x1?0:x0, ay=y0<=0&&0<=y1?0:y0, n=v=>+v.toFixed(4);
+  for(let v=x0;v<=x1+1e-9;v=n(v+xs))h+=`<path d="M${X(v)} ${T}V${H-B}" stroke="#E3EBF3"/><text x="${X(v)}" y="${H-B+15}" text-anchor="middle" font-size="11" fill="#5B7183">${prepShow(v)}</text>`;
+  for(let v=y0;v<=y1+1e-9;v=n(v+ys))h+=`<path d="M${L} ${Y(v)}H${W-R}" stroke="#E3EBF3"/><text x="${L-5}" y="${Y(v)+4}" text-anchor="end" font-size="11" fill="#5B7183">${prepShow(v)}</text>`;
+  h+=`<path d="M${X(ax)} ${T}V${H-B}M${L} ${Y(ay)}H${W-R}" stroke="#8FA3B5" stroke-width="1.6"/>`;
+  if(C.xl)h+=`<text x="${(L+W-R)/2}" y="${H-4}" text-anchor="middle" font-size="12" font-weight="800" fill="#1D3540">${esc(C.xl)}</text>`;
+  if(C.yl)h+=`<text transform="translate(11 ${(T+H-B)/2}) rotate(-90)" text-anchor="middle" font-size="12" font-weight="800" fill="#1D3540">${esc(C.yl)}</text>`;
+  (C.lines||[]).forEach(l=>{h+=`<polyline points="${l.p.map(([a,b])=>X(a)+','+Y(b)).join(' ')}" fill="none" stroke="#2F7BC4" stroke-width="3" stroke-linecap="round"/>`;
+    [0,l.p.length-1].forEach((k,j)=>{const e=(l.ends||'--')[j];if(e==='c'||e==='o')h+=`<circle cx="${X(l.p[k][0])}" cy="${Y(l.p[k][1])}" r="4.5" fill="${e==='c'?'#2F7BC4':'#fff'}" stroke="#2F7BC4" stroke-width="2.4"/>`})});
+  (C.pts||[]).forEach(([a,b])=>{h+=`<circle cx="${X(a)}" cy="${Y(b)}" r="4" fill="#E0567A" fill-opacity=".85"/>`});
+  return `<div class="pchartw"><svg class="pchart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(C.alt||'Graph')}">${h}</svg></div>`};
+['mc','multi','num'].forEach(k=>{const f=TYPES[k];TYPES[k]=(st,el,ready)=>{const r=f(st,el,ready);
+  if(st.chart){const q=el.querySelector('.q');if(q)q.insertAdjacentHTML('afterend',prepChart(st.chart))}return r}});
+
+/* ---------- Fresh questions on every try of the practice set (2026-12-14) ----------
+   A final may carry pool:[...] extra questions in the same format as its steps. Each time the practice set
+   starts, it draws as many questions as steps has, mixed from steps + pool, so a retake (or extra practice
+   after passing) isn't the same set again. A question whose q starts with "Same " belongs to the one before
+   it and is always kept right after it. */
+window.addEventListener('load',()=>{if(typeof startLesson!=='function'||typeof LESSONS==='undefined')return;const base=startLesson;
+ startLesson=function(i){const L=LESSONS[i];
+  if(L&&L.final&&L.pool&&L.pool.length){
+   if(!L._all){L._all=L.steps.concat(L.pool);L._n=L.steps.length}
+   const groups=[];L._all.forEach(s=>{if(/^Same /.test(s.q||'')&&groups.length)groups[groups.length-1].push(s);else groups.push([s])});
+   for(let k=groups.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[groups[k],groups[j]]=[groups[j],groups[k]]}
+   const out=[];for(const g of groups){if(out.length+g.length<=L._n)out.push(...g);if(out.length===L._n)break}
+   L.steps=out}
+  return base(i)}});
 
 /* ============ Confetti ============ */
 function burst(){if(reduced)return;const c=document.createElement('canvas');c.className='confetti';document.body.appendChild(c);

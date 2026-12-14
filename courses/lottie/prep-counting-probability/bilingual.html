@@ -842,7 +842,13 @@ const LESSONS=[
   {t:'mc',q:'A point is picked at random on a segment from 0 to 12 on a number line. What is the probability it lands between 3 and 7?',opts:['1/3','7/12','1/4','3/7'],a:0,
     why:'Length you want: 7 − 3 = 4. Whole length: 12. 4/12 = 1/3.'}
  ]},
- {id:'final',title:'Practice set',icon:'trophy',final:1,pass:8,steps:[
+ {id:'final',pool:[ /* extra questions: each try draws a fresh mix (2026-12-14) */
+  {t:'num',q:'How many 4-digit PINs can be made using the digits 0–9 if digits can repeat?',pre:'',a:10000,why:'10 × 10 × 10 × 10.'},
+  {t:'num',q:'How many ways can a president and vice president be chosen from 12 students?',pre:'',a:132,why:'Order matters: 12 × 11 = 132.'},
+  {t:'num',q:'How many different 2-topping pizzas can be made from 7 toppings?',pre:'',a:21,why:'7C2 = (7 × 6) ÷ 2 = 21.'},
+  {t:'mc',q:'A die is rolled twice. What is the probability that both rolls are 6?',opts:['1/36','1/6','1/12','2/36'],a:0,why:'1/6 × 1/6 = 1/36.'},
+  {t:'mc',q:'Two cards are drawn without replacement from 5 cards numbered 1 to 5. What is the probability both are even?',opts:['1/10','4/25','1/5','2/5'],a:0,why:'2/5 × 1/4 = 2/20 = 1/10.'}
+ ],title:'Practice set',icon:'trophy',final:1,pass:8,steps:[
   {t:'num',q:'A password has 2 letters (A to Z, no letter repeated) followed by 2 digits (0 to 9, repeats allowed). How many passwords are possible?',pre:'',a:65000,
     why:'26 × 25 × 10 × 10 = 65,000.'},
   {t:'mc',q:'A club of 10 members chooses a president and a vice president. In how many ways can this be done?',opts:['90','45','100','20'],a:0,
@@ -2269,6 +2275,21 @@ const prepChart=C=>{const W=300,H=200,L=40,R=12,T=10,B=34,[x0,x1,xs]=C.x,[y0,y1,
   return `<div class="pchartw"><svg class="pchart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(C.alt||'Graph')}">${h}</svg></div>`};
 ['mc','multi','num'].forEach(k=>{const f=TYPES[k];TYPES[k]=(st,el,ready)=>{const r=f(st,el,ready);
   if(st.chart){const q=el.querySelector('.q');if(q)q.insertAdjacentHTML('afterend',prepChart(st.chart))}return r}});
+
+/* ---------- Fresh questions on every try of the practice set (2026-12-14) ----------
+   A final may carry pool:[...] extra questions in the same format as its steps. Each time the practice set
+   starts, it draws as many questions as steps has, mixed from steps + pool, so a retake (or extra practice
+   after passing) isn't the same set again. A question whose q starts with "Same " belongs to the one before
+   it and is always kept right after it. */
+window.addEventListener('load',()=>{if(typeof startLesson!=='function'||typeof LESSONS==='undefined')return;const base=startLesson;
+ startLesson=function(i){const L=LESSONS[i];
+  if(L&&L.final&&L.pool&&L.pool.length){
+   if(!L._all){L._all=L.steps.concat(L.pool);L._n=L.steps.length}
+   const groups=[];L._all.forEach(s=>{if(/^Same /.test(s.q||'')&&groups.length)groups[groups.length-1].push(s);else groups.push([s])});
+   for(let k=groups.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[groups[k],groups[j]]=[groups[j],groups[k]]}
+   const out=[];for(const g of groups){if(out.length+g.length<=L._n)out.push(...g);if(out.length===L._n)break}
+   L.steps=out}
+  return base(i)}});
 
 /* ============ Confetti ============ */
 function burst(){if(reduced)return;const c=document.createElement('canvas');c.className='confetti';document.body.appendChild(c);

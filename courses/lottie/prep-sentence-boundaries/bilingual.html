@@ -584,6 +584,7 @@ canvas.confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:non
 .pswq{display:block;font-size:13px;font-weight:700;color:var(--muted);margin-bottom:2px}
 .deck.pdeck.pshort{height:184px}.deck.pshort .card.pcard{height:170px;padding:10px 14px}.pfig{max-height:122px}.pshort .pwait .pswhy{font-size:14px}.pshort .pswnext{margin-top:2px;padding:6px 16px}
 .ptext{white-space:pre-line}
+.pchartw{margin:8px 0 4px;text-align:center}.pchart{width:100%;max-width:360px;max-height:200px;background:#fff;border-radius:12px;border:1px solid #D7E2EE}
 </style>
 
 <div id="app"></div>
@@ -781,7 +782,8 @@ const LESSONS=[
     ['Maria finished the race.','check',1],['After the storm passed.','x',0],['Running down the hall.','x',0],['It rained.','check',1],['The coach who trained the team.','x',0]],
     why:'“After…” and “who…” leave the thought unfinished. “Running…” has no subject or real verb. “It rained.” is short but complete.'},
   {t:'fix',q:'Tap the part that creates a fragment.',s:'The library [closed early.] [Because] [the heat] [was broken.]',a:1,fix:'The library closed early because the heat was broken.',
-    why:'“Because the heat was broken.” can’t stand alone. Join it to the sentence before it.'}
+    why:'“Because the heat was broken.” can’t stand alone. Join it to the sentence before it.'},
+  {t:'mc',kind:'Test style',q:'Which choice completes the text so that it conforms to the conventions of Standard English?',text:'In 1926, a farmer in Iowa noticed that one patch of his corn stayed green during a long drought ______ the roots there reached an underground spring.',opts:['drought. It turned out that','drought, it turned out that','drought it turned out that','drought, turning out that'],a:0,why:'Two complete sentences need a real break. A comma alone makes a comma splice.'},  /* test-style check (2026-12-14) */
  ]},
  {id:'l2',title:'Run-ons and comma splices',icon:'x',steps:[
   {t:'talk',pose:'think',say:'Two full sentences can’t be glued with <b>just a comma</b>. That’s a <b>comma splice</b>, the most tested error. Fix it one of four ways.',rule:'<b>Never:</b> full sentence, comma, full sentence.'},
@@ -793,7 +795,8 @@ const LESSONS=[
   {t:'mc',q:'Which choice fixes the error? “The museum was crowded, we left after an hour.”',opts:['crowded; we left','crowded, we left','crowded we left','crowded, and, we left'],a:0,
     why:'Two full sentences. A semicolon can join them. A comma alone can’t.'},
   {t:'multi',q:'Which ones are correct?',opts:['I was tired, so I went to bed.','I was tired; I went to bed.','I was tired, I went to bed.','Since I was tired, I went to bed.','I was tired I went to bed.'],a:[0,1,3],
-    why:'Comma + so, a semicolon, or a dependent clause all work. A comma alone is a splice, and no punctuation at all is a run-on.'}
+    why:'Comma + so, a semicolon, or a dependent clause all work. A comma alone is a splice, and no punctuation at all is a run-on.'},
+  {t:'mc',kind:'Test style',q:'Which choice completes the text so that it conforms to the conventions of Standard English?',text:'Marine biologist Asha Rao tracks sea turtles with small satellite tags ______ the tags show that some turtles swim more than 2,000 miles between nesting seasons.',opts:['tags;','tags,','tags','tags, and,'],a:0,why:'Both halves are complete sentences, so a semicolon joins them.'},  /* test-style check (2026-12-14) */
  ]},
  {id:'l3',title:'Semicolons and colons',icon:'eye',steps:[
   {t:'tiles',pose:'talk',say:'Semicolons and colons follow strict rules.',tiles:[
@@ -805,7 +808,8 @@ const LESSONS=[
   {t:'mc',q:'Which is correct?',opts:['The plan had one flaw: nobody had a key.','The plan had: one flaw, nobody had a key.','The plan had one flaw; that nobody had a key.','The plan had one flaw, nobody had a key.'],a:0,
     why:'A full sentence comes first, then the colon introduces the explanation.'},
   {t:'blank',q:'Finish the rule.',parts:['A semicolon needs a full sentence on ',0,'. A colon needs a full sentence ',1,' it.'],bank:['both sides','one side','before','after'],answer:['both sides','before'],
-    why:'Semicolon = period. Colon = full sentence, then what it explains.'}
+    why:'Semicolon = period. Colon = full sentence, then what it explains.'},
+  {t:'mc',kind:'Test style',q:'Which choice completes the text so that it conforms to the conventions of Standard English?',text:'The recipe calls for only three ingredients ______ flour, water, and a pinch of salt.',opts:['ingredients:','ingredients;','ingredients, which','ingredients. Flour,'],a:0,why:'A complete sentence introduces a list, so use a colon. A semicolon needs a complete sentence after it.'},  /* test-style check (2026-12-14) */
  ]},
  {id:'l4',title:'Test-day moves',icon:'target',steps:[
   {t:'work',q:'Solve a boundary question step by step: “The test ended at noon ___ students went to lunch.”',lines:[
@@ -813,12 +817,19 @@ const LESSONS=[
     ['“students went to lunch” = full sentence','Check the right side'],
     ['Full + full → period, semicolon, or comma + FANBOYS','Pick the toolbox'],
     ['Answer: “noon; students” or “noon, and students”','A comma alone is out']]},
+  {t:'mc',kind:'Test style',q:'Which choice completes the text so that it conforms to the conventions of Standard English?',text:'Although the bridge was finished in 1932, ______',opts:['engineers kept adjusting its cables for two more years.','and engineers kept adjusting its cables for two more years.','engineers kept adjusting its cables. For two more years.','engineers, who kept adjusting its cables for two more years.'],a:0,why:'“Although…” is a dependent clause, so it needs one complete main clause after it, with no extra “and.”'},  /* test-style check (2026-12-14) */
   {t:'order',q:'Put the steps in order.',items:['Find where the choices differ','Check if each side is a full sentence','Pick the punctuation that fits','Read the whole sentence again'],
     why:'Let the choices show you what’s being tested, then test each side.'},
   {t:'mc',q:'Two choices are the same except one uses a period and one uses a semicolon. What does that tell you?',opts:['Neither is right, since they work the same and there can’t be two answers','Pick the semicolon','Pick the period','Both are right'],a:0,
     why:'A period and a semicolon do the same job. If both appear, both are probably wrong.'}
  ]},
- {id:'final',title:'Practice set',icon:'trophy',final:1,pass:8,steps:[
+ {id:'final',pool:[ /* extra questions: each try draws a fresh mix (2026-12-14) */
+  {t:'mc',q:'Which choice completes the text so that it conforms to the conventions of Standard English?',text:'The orchestra rehearsed for six weeks ______ the conductor still felt the final movement needed work.',opts:['weeks; even so,','weeks, even so,','weeks even so','weeks, even so'],a:0,why:'Two full sentences: a semicolon, then the transition with a comma.'},
+  {t:'mc',q:'Which choice completes the text so that it conforms to the conventions of Standard English?',text:'The museum’s oldest map shows something surprising ______ an island that no longer exists.',opts:['surprising:','surprising;','surprising, it is','surprising. An'],a:0,why:'A colon introduces what the surprise is. “An island…” isn’t a full sentence, so not a period.'},
+  {t:'mc',q:'Which choice completes the text so that it conforms to the conventions of Standard English?',text:'Because the trail was icy ______ hikers were told to turn back at the first bridge.',opts:['icy,','icy;','icy.','icy:'],a:0,why:'An introductory “because” clause ends with a comma before the main clause.'},
+  {t:'mc',q:'Which choice completes the text so that it conforms to the conventions of Standard English?',text:'Some frogs can survive being frozen solid ______ their bodies make a natural antifreeze that protects their cells.',opts:['solid;','solid,','solid','solid, and,'],a:0,why:'Both halves are complete sentences: a semicolon joins them.'},
+  {t:'mc',q:'Which choice completes the text so that it conforms to the conventions of Standard English?',text:'The chef’s new menu, which features dishes from her grandmother’s village in Oaxaca ______',opts:['has already drawn long lines.','already drawing long lines.','and has already drawn long lines.','which has already drawn long lines.'],a:0,why:'The sentence needs a main verb for “menu”: has drawn.'}
+ ],title:'Practice set',icon:'trophy',final:1,pass:8,steps:[
   {"t": "mc", "text": "In 1998, botanist Elena Ruiz began cataloging the mosses of the Andes cloud ___ decades later, her collection held more than 4,000 specimens, many of them new to science.", "q": "Which choice completes the text so that it follows the conventions of Standard English?", "opts": ["forest. Two", "forest, two", "forest two", "forest; and two"], "a": 0, "why": "Both parts are full sentences. A period works. A comma alone is a splice, nothing is a run-on, and a semicolon can’t sit right before “and.”"},
   {"t": "mc", "text": "The Inca road network relied on a simple but effective relay ___ called chasquis carried messages from station to station, covering up to 240 kilometers a day.", "q": "Which choice completes the text so that it follows the conventions of Standard English?", "opts": ["system: runners", "system, runners", "system runners", "system, which runners"], "a": 0, "why": "A full sentence comes before the blank, and what follows explains the system. A colon does that. “which runners called chasquis carried” leaves the sentence without a working verb."},
   {"t": "mc", "text": "Although the Voyager 1 probe launched in ___ it is still sending data back to Earth from interstellar space.", "q": "Which choice completes the text so that it follows the conventions of Standard English?", "opts": ["1977,", "1977;", "1977.", "1977, and"], "a": 0, "why": "“Although…” is a dependent clause. Join it to the main clause with a comma only. A semicolon or period leaves a fragment, and “and” makes no sense after “although.”"},
@@ -2217,6 +2228,39 @@ TYPES.swipe=(st,el,ready)=>{
   draw();
   return {auto:1,label:'Check',bindFoot(){document.getElementById('chk').onclick=()=>feedback(wrong===0,wrong?`You missed ${wrong}. ${st.why}`:st.why)}};
 };
+
+/* st.chart on mc / multi / num (2026-12-11): a small graph under the question.
+   {x:[min,max,step], y:[min,max,step], xl, yl, pts:[[x,y]...], lines:[{p:[[x,y]...], ends:'co'}]}
+   ends = first and last point: c = closed dot, o = open dot, '-' = none. Axes sit at 0 when 0 is in range. */
+const prepChart=C=>{const W=300,H=200,L=40,R=12,T=10,B=34,[x0,x1,xs]=C.x,[y0,y1,ys]=C.y;
+  const X=v=>L+(v-x0)/(x1-x0)*(W-L-R),Y=v=>H-B-(v-y0)/(y1-y0)*(H-T-B);let h='';
+  const ax=x0<=0&&0<=x1?0:x0, ay=y0<=0&&0<=y1?0:y0, n=v=>+v.toFixed(4);
+  for(let v=x0;v<=x1+1e-9;v=n(v+xs))h+=`<path d="M${X(v)} ${T}V${H-B}" stroke="#E3EBF3"/><text x="${X(v)}" y="${H-B+15}" text-anchor="middle" font-size="11" fill="#5B7183">${prepShow(v)}</text>`;
+  for(let v=y0;v<=y1+1e-9;v=n(v+ys))h+=`<path d="M${L} ${Y(v)}H${W-R}" stroke="#E3EBF3"/><text x="${L-5}" y="${Y(v)+4}" text-anchor="end" font-size="11" fill="#5B7183">${prepShow(v)}</text>`;
+  h+=`<path d="M${X(ax)} ${T}V${H-B}M${L} ${Y(ay)}H${W-R}" stroke="#8FA3B5" stroke-width="1.6"/>`;
+  if(C.xl)h+=`<text x="${(L+W-R)/2}" y="${H-4}" text-anchor="middle" font-size="12" font-weight="800" fill="#1D3540">${esc(C.xl)}</text>`;
+  if(C.yl)h+=`<text transform="translate(11 ${(T+H-B)/2}) rotate(-90)" text-anchor="middle" font-size="12" font-weight="800" fill="#1D3540">${esc(C.yl)}</text>`;
+  (C.lines||[]).forEach(l=>{h+=`<polyline points="${l.p.map(([a,b])=>X(a)+','+Y(b)).join(' ')}" fill="none" stroke="#2F7BC4" stroke-width="3" stroke-linecap="round"/>`;
+    [0,l.p.length-1].forEach((k,j)=>{const e=(l.ends||'--')[j];if(e==='c'||e==='o')h+=`<circle cx="${X(l.p[k][0])}" cy="${Y(l.p[k][1])}" r="4.5" fill="${e==='c'?'#2F7BC4':'#fff'}" stroke="#2F7BC4" stroke-width="2.4"/>`})});
+  (C.pts||[]).forEach(([a,b])=>{h+=`<circle cx="${X(a)}" cy="${Y(b)}" r="4" fill="#E0567A" fill-opacity=".85"/>`});
+  return `<div class="pchartw"><svg class="pchart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(C.alt||'Graph')}">${h}</svg></div>`};
+['mc','multi','num'].forEach(k=>{const f=TYPES[k];TYPES[k]=(st,el,ready)=>{const r=f(st,el,ready);
+  if(st.chart){const q=el.querySelector('.q');if(q)q.insertAdjacentHTML('afterend',prepChart(st.chart))}return r}});
+
+/* ---------- Fresh questions on every try of the practice set (2026-12-14) ----------
+   A final may carry pool:[...] extra questions in the same format as its steps. Each time the practice set
+   starts, it draws as many questions as steps has, mixed from steps + pool, so a retake (or extra practice
+   after passing) isn't the same set again. A question whose q starts with "Same " belongs to the one before
+   it and is always kept right after it. */
+window.addEventListener('load',()=>{if(typeof startLesson!=='function'||typeof LESSONS==='undefined')return;const base=startLesson;
+ startLesson=function(i){const L=LESSONS[i];
+  if(L&&L.final&&L.pool&&L.pool.length){
+   if(!L._all){L._all=L.steps.concat(L.pool);L._n=L.steps.length}
+   const groups=[];L._all.forEach(s=>{if(/^Same /.test(s.q||'')&&groups.length)groups[groups.length-1].push(s);else groups.push([s])});
+   for(let k=groups.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[groups[k],groups[j]]=[groups[j],groups[k]]}
+   const out=[];for(const g of groups){if(out.length+g.length<=L._n)out.push(...g);if(out.length===L._n)break}
+   L.steps=out}
+  return base(i)}});
 
 /* ============ Confetti ============ */
 function burst(){if(reduced)return;const c=document.createElement('canvas');c.className='confetti';document.body.appendChild(c);

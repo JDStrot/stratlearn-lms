@@ -843,7 +843,13 @@ const LESSONS=[
   {t:'multi',q:'f(x) = 3x + 2. Which statements are true?',opts:['f(2) = 8','f(x) + 1 = 3x + 3','f(2x) = 6x + 2','f(x + 1) = 3x + 3','2f(x) = 6x + 2'],a:[0,1,2],
     why:'f(x + 1) = 3(x + 1) + 2 = 3x + 5. 2f(x) = 2(3x + 2) = 6x + 4.'}
  ]},
- {id:'final',title:'Practice set',icon:'trophy',final:1,pass:8,steps:[
+ {id:'final',pool:[ /* extra questions: each try draws a fresh mix (2026-12-14) */
+  {t:'mc',q:'f(x) = |x| is reflected over the x-axis and shifted up 3. Which is the new function?',opts:['y = −|x| + 3','y = |x| − 3','y = |−x| + 3','y = −|x + 3|'],a:0,why:'Reflect: −|x|. Up 3: +3.'},
+  {t:'num',q:'f(x) = 4x − 7. What is f⁻¹(5)?',pre:'',a:3,why:'Solve 4x − 7 = 5 → x = 3.'},
+  {t:'mc',q:'Which function has a domain of all real numbers except x = 4?',opts:['f(x) = 1/(x − 4)','f(x) = √(x − 4)','f(x) = x − 4','f(x) = (x − 4)²'],a:0,why:'Only the fraction is undefined at 4 (and nowhere else).'},
+  {t:'num',q:'f(x) = x² − 4x. What is the average rate of change from x = 1 to x = 4?',pre:'',a:1,why:'f(4) = 0, f(1) = −3. (0 − (−3)) ÷ 3 = 1.'},
+  {t:'mc',q:'The graph of f is decreasing on the whole interval 0 < x < 5. Which must be true?',opts:['f(1) > f(3)','f(1) < f(3)','f(1) = f(3)','f(3) > f(4) and f(1) < f(4)'],a:0,why:'Decreasing means larger x gives smaller output.'}
+ ],title:'Practice set',icon:'trophy',final:1,pass:8,steps:[
   {t:'mc',q:'What is the domain of f(x) = √(6 − 2x)?',opts:['x ≤ 3','x ≥ 3','x ≤ 6','All real numbers'],a:0,
     why:'6 − 2x ≥ 0, so 6 ≥ 2x and x ≤ 3.'},
   {t:'num',q:'f(x) = −x + 4 if x < 2, and f(x) = x² if x ≥ 2. What is f(1) + f(3)?',pre:'',a:12,
@@ -2274,6 +2280,21 @@ const prepChart=C=>{const W=300,H=200,L=40,R=12,T=10,B=34,[x0,x1,xs]=C.x,[y0,y1,
   return `<div class="pchartw"><svg class="pchart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(C.alt||'Graph')}">${h}</svg></div>`};
 ['mc','multi','num'].forEach(k=>{const f=TYPES[k];TYPES[k]=(st,el,ready)=>{const r=f(st,el,ready);
   if(st.chart){const q=el.querySelector('.q');if(q)q.insertAdjacentHTML('afterend',prepChart(st.chart))}return r}});
+
+/* ---------- Fresh questions on every try of the practice set (2026-12-14) ----------
+   A final may carry pool:[...] extra questions in the same format as its steps. Each time the practice set
+   starts, it draws as many questions as steps has, mixed from steps + pool, so a retake (or extra practice
+   after passing) isn't the same set again. A question whose q starts with "Same " belongs to the one before
+   it and is always kept right after it. */
+window.addEventListener('load',()=>{if(typeof startLesson!=='function'||typeof LESSONS==='undefined')return;const base=startLesson;
+ startLesson=function(i){const L=LESSONS[i];
+  if(L&&L.final&&L.pool&&L.pool.length){
+   if(!L._all){L._all=L.steps.concat(L.pool);L._n=L.steps.length}
+   const groups=[];L._all.forEach(s=>{if(/^Same /.test(s.q||'')&&groups.length)groups[groups.length-1].push(s);else groups.push([s])});
+   for(let k=groups.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[groups[k],groups[j]]=[groups[j],groups[k]]}
+   const out=[];for(const g of groups){if(out.length+g.length<=L._n)out.push(...g);if(out.length===L._n)break}
+   L.steps=out}
+  return base(i)}});
 
 /* ============ Confetti ============ */
 function burst(){if(reduced)return;const c=document.createElement('canvas');c.className='confetti';document.body.appendChild(c);

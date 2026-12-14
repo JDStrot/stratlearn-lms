@@ -582,6 +582,9 @@ canvas.confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:non
 .pfigw{display:flex;justify-content:center;margin:0 0 6px}.pfig{width:min(100%,320px);height:auto;background:#fff;border-radius:14px}
 .swrow small.pswhy{margin-top:2px}
 .pswq{display:block;font-size:13px;font-weight:700;color:var(--muted);margin-bottom:2px}
+.deck.pdeck.pshort{height:184px}.deck.pshort .card.pcard{height:170px;padding:10px 14px}.pfig{max-height:122px}.pshort .pwait .pswhy{font-size:14px}.pshort .pswnext{margin-top:2px;padding:6px 16px}
+.ptext{white-space:pre-line}
+.pchartw{margin:8px 0 4px;text-align:center}.pchart{width:100%;max-width:360px;max-height:200px;background:#fff;border-radius:12px;border:1px solid #D7E2EE}
 </style>
 
 <div id="app"></div>
@@ -830,7 +833,13 @@ const LESSONS=[
     ['Students are picked at random, then each is randomly given music or silence while studying','',1,'Random assignment, so it can show cause. The random sample also lets you generalize to all the students.']],
     why:'Random ASSIGNMENT to groups shows cause and effect. A random SAMPLE lets you generalize to the bigger group. A test question can test either one, so check which one the study used.'}
  ]},
- {id:'final',title:'Practice set',icon:'trophy',final:1,pass:8,steps:[
+ {id:'final',pool:[ /* extra questions: each try draws a fresh mix (2026-12-14) */
+  {t:'num',q:'The mean of 4 numbers is 15. Three of them are 12, 18 and 10. What is the fourth?',pre:'',a:20,why:'Sum = 60. 60 − 40 = 20.'},
+  {t:'mc',q:'A data set is 3, 5, 5, 6, 8, 40. Which is true?',opts:['The mean is greater than the median.','The median is greater than the mean.','The mean equals the median.','The range is 5.'],a:0,why:'The outlier 40 pulls the mean (11.2) above the median (5.5).'},
+  {t:'mc',q:'Which change to a data set always increases its standard deviation?',opts:['Moving the largest value farther from the mean','Adding 10 to every value','Removing an outlier','Replacing every value with the mean'],a:0,why:'Adding the same amount shifts data without changing spread. Moving a value farther out spreads it.'},
+  {t:'num',q:'What is the median of 7, 2, 9, 4, 4, 10?',pre:'',a:5.5,why:'In order: 2, 4, 4, 7, 9, 10. Middle two: 4 and 7 → 5.5.'},
+  {t:'mc',q:'Two classes took a test. Class A: mean 80, standard deviation 4. Class B: mean 80, standard deviation 12. Which is true?',opts:['Class B’s scores were more spread out.','Class A did better on average.','Class B did better on average.','Both classes had the same range.'],a:0,why:'Same mean; a larger standard deviation means more spread.'}
+ ],title:'Practice set',icon:'trophy',final:1,pass:8,steps:[
   {t:'num',q:'The mean of 6, 10, x and 13 is 11. What is x?',pre:'x =',a:15,why:'Sum = 4 × 11 = 44. 44 − (6 + 10 + 13) = 15.'},
   {t:'mc',q:'What is the median of 15, 2, 8, 21, 9?',opts:['9','8','11','15'],a:0,why:'In order: 2, 8, 9, 15, 21. The middle is 9.'},
   {t:'num',q:'The mean of 5 numbers is 20. One number is removed, and the mean of the other 4 is 18. What number was removed?',pre:'',a:28,why:'Sum before: 5 × 20 = 100. Sum after: 4 × 18 = 72. Removed: 100 − 72 = 28.'},
@@ -2192,7 +2201,7 @@ const prepSwBody=(c,icon)=>{
 TYPES.swipe=(st,el,ready)=>{
   let i=0, wrong=0, wait=null; const res=[];
   el.innerHTML=`<div class="kicker">Swipe to sort</div><h2 class="q">${esc(st.q)}</h2>${st.fig&&prepFig[st.fig]?`<div class="pfigw">${prepFig[st.fig]()}</div>`:''}
-    <div class="deck pdeck" id="deck"></div><div class="swcount" id="swc"></div>
+    <div class="deck pdeck ${st.fig?'pshort':''}" id="deck"></div><div class="swcount" id="swc"></div>
     <div class="swbtns"><button class="btn sea" id="sl">← ${esc(st.left)}</button><button class="btn" id="sr">${esc(st.right)} →</button><p class="swhint">Tip: drag the card, click a button, or use the ← → arrow keys.</p></div>`;
   const deck=el.querySelector('#deck'), swc=el.querySelector('#swc');
   const lbl=s=>s?st.right:st.left;
@@ -2229,6 +2238,39 @@ TYPES.swipe=(st,el,ready)=>{
   draw();
   return {auto:1,label:'Check',bindFoot(){document.getElementById('chk').onclick=()=>feedback(wrong===0,wrong?`You missed ${wrong}. ${st.why}`:st.why)}};
 };
+
+/* st.chart on mc / multi / num (2026-12-11): a small graph under the question.
+   {x:[min,max,step], y:[min,max,step], xl, yl, pts:[[x,y]...], lines:[{p:[[x,y]...], ends:'co'}]}
+   ends = first and last point: c = closed dot, o = open dot, '-' = none. Axes sit at 0 when 0 is in range. */
+const prepChart=C=>{const W=300,H=200,L=40,R=12,T=10,B=34,[x0,x1,xs]=C.x,[y0,y1,ys]=C.y;
+  const X=v=>L+(v-x0)/(x1-x0)*(W-L-R),Y=v=>H-B-(v-y0)/(y1-y0)*(H-T-B);let h='';
+  const ax=x0<=0&&0<=x1?0:x0, ay=y0<=0&&0<=y1?0:y0, n=v=>+v.toFixed(4);
+  for(let v=x0;v<=x1+1e-9;v=n(v+xs))h+=`<path d="M${X(v)} ${T}V${H-B}" stroke="#E3EBF3"/><text x="${X(v)}" y="${H-B+15}" text-anchor="middle" font-size="11" fill="#5B7183">${prepShow(v)}</text>`;
+  for(let v=y0;v<=y1+1e-9;v=n(v+ys))h+=`<path d="M${L} ${Y(v)}H${W-R}" stroke="#E3EBF3"/><text x="${L-5}" y="${Y(v)+4}" text-anchor="end" font-size="11" fill="#5B7183">${prepShow(v)}</text>`;
+  h+=`<path d="M${X(ax)} ${T}V${H-B}M${L} ${Y(ay)}H${W-R}" stroke="#8FA3B5" stroke-width="1.6"/>`;
+  if(C.xl)h+=`<text x="${(L+W-R)/2}" y="${H-4}" text-anchor="middle" font-size="12" font-weight="800" fill="#1D3540">${esc(C.xl)}</text>`;
+  if(C.yl)h+=`<text transform="translate(11 ${(T+H-B)/2}) rotate(-90)" text-anchor="middle" font-size="12" font-weight="800" fill="#1D3540">${esc(C.yl)}</text>`;
+  (C.lines||[]).forEach(l=>{h+=`<polyline points="${l.p.map(([a,b])=>X(a)+','+Y(b)).join(' ')}" fill="none" stroke="#2F7BC4" stroke-width="3" stroke-linecap="round"/>`;
+    [0,l.p.length-1].forEach((k,j)=>{const e=(l.ends||'--')[j];if(e==='c'||e==='o')h+=`<circle cx="${X(l.p[k][0])}" cy="${Y(l.p[k][1])}" r="4.5" fill="${e==='c'?'#2F7BC4':'#fff'}" stroke="#2F7BC4" stroke-width="2.4"/>`})});
+  (C.pts||[]).forEach(([a,b])=>{h+=`<circle cx="${X(a)}" cy="${Y(b)}" r="4" fill="#E0567A" fill-opacity=".85"/>`});
+  return `<div class="pchartw"><svg class="pchart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(C.alt||'Graph')}">${h}</svg></div>`};
+['mc','multi','num'].forEach(k=>{const f=TYPES[k];TYPES[k]=(st,el,ready)=>{const r=f(st,el,ready);
+  if(st.chart){const q=el.querySelector('.q');if(q)q.insertAdjacentHTML('afterend',prepChart(st.chart))}return r}});
+
+/* ---------- Fresh questions on every try of the practice set (2026-12-14) ----------
+   A final may carry pool:[...] extra questions in the same format as its steps. Each time the practice set
+   starts, it draws as many questions as steps has, mixed from steps + pool, so a retake (or extra practice
+   after passing) isn't the same set again. A question whose q starts with "Same " belongs to the one before
+   it and is always kept right after it. */
+window.addEventListener('load',()=>{if(typeof startLesson!=='function'||typeof LESSONS==='undefined')return;const base=startLesson;
+ startLesson=function(i){const L=LESSONS[i];
+  if(L&&L.final&&L.pool&&L.pool.length){
+   if(!L._all){L._all=L.steps.concat(L.pool);L._n=L.steps.length}
+   const groups=[];L._all.forEach(s=>{if(/^Same /.test(s.q||'')&&groups.length)groups[groups.length-1].push(s);else groups.push([s])});
+   for(let k=groups.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[groups[k],groups[j]]=[groups[j],groups[k]]}
+   const out=[];for(const g of groups){if(out.length+g.length<=L._n)out.push(...g);if(out.length===L._n)break}
+   L.steps=out}
+  return base(i)}});
 
 /* ============ Confetti ============ */
 function burst(){if(reduced)return;const c=document.createElement('canvas');c.className='confetti';document.body.appendChild(c);

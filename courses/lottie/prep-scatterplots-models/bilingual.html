@@ -854,7 +854,13 @@ const LESSONS=[
     opts:['For adults at this gym, more weekly workouts are linked to a lower resting heart rate','Working out causes a lower resting heart rate in all adults','An adult at this gym who works out 15 times a week will have the rate the line predicts','The same link holds for adults at every gym'],a:0,
     why:'Random sample from this gym, so it speaks for this gym. It’s not an experiment (no cause), 15 is outside the 0 to 6 data, and other gyms weren’t sampled.'}
  ]},
- {id:'final',title:'Practice set',icon:'trophy',final:1,pass:8,steps:[
+ {id:'final',pool:[ /* extra questions: each try draws a fresh mix (2026-12-14) */
+  {t:'mc',q:'A line of best fit is y = −2.5x + 90, where x is hours of TV per day and y is a test score. What does −2.5 mean?',opts:['For each extra hour of TV, the predicted score drops by 2.5 points.','Students watch 2.5 hours of TV.','The lowest score is 2.5.','Each student lost 2.5 points.'],a:0,why:'The slope is the predicted change in y for each 1-unit increase in x.'},
+  {t:'num',q:'Using y = 3.2x + 15, what is the predicted y when x = 10?',pre:'',a:47,why:'3.2(10) + 15 = 47.'},
+  {t:'mc',q:'A scatterplot shows points rising quickly at first and then leveling off. Which model fits best?',opts:['A function that grows and levels off, not a straight line','A line with negative slope','A line with slope 0','A parabola opening up'],a:0,why:'Rapid rise then leveling is not linear.'},
+  {t:'mc',q:'A point lies 6 units above the line of best fit. What does that tell you?',opts:['Its actual y is 6 more than predicted.','Its x is 6 more than predicted.','It is an error and should be deleted.','The line is wrong.'],a:0,why:'A residual is actual minus predicted.'},
+  {t:'mc',q:'Which shows a strong negative association?',opts:['As x increases, y decreases, and points stay close to a line.','As x increases, y increases.','Points are scattered with no pattern.','All points have the same y.'],a:0,why:'Negative: y falls as x rises. Strong: points hug a line.'}
+ ],title:'Practice set',icon:'trophy',final:1,pass:8,steps:[
   {t:'mc',q:'Based on the line of best fit, which is closest to the predicted value of y when x = 7?',
     chart:{x:[0,10,2],y:[0,70,10],xl:'x',yl:'y',alt:'Scatterplot with a line of best fit from (0, 10) to (10, 60).',
       pts:[[1,14],[2,22],[3,23],[4,31],[5,33],[6,41],[8,52],[9,53]],lines:[{p:[[0,10],[10,60]]}]},
@@ -2291,6 +2297,21 @@ const prepChart=C=>{const W=300,H=200,L=40,R=12,T=10,B=34,[x0,x1,xs]=C.x,[y0,y1,
   return `<div class="pchartw"><svg class="pchart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(C.alt||'Graph')}">${h}</svg></div>`};
 ['mc','multi','num'].forEach(k=>{const f=TYPES[k];TYPES[k]=(st,el,ready)=>{const r=f(st,el,ready);
   if(st.chart){const q=el.querySelector('.q');if(q)q.insertAdjacentHTML('afterend',prepChart(st.chart))}return r}});
+
+/* ---------- Fresh questions on every try of the practice set (2026-12-14) ----------
+   A final may carry pool:[...] extra questions in the same format as its steps. Each time the practice set
+   starts, it draws as many questions as steps has, mixed from steps + pool, so a retake (or extra practice
+   after passing) isn't the same set again. A question whose q starts with "Same " belongs to the one before
+   it and is always kept right after it. */
+window.addEventListener('load',()=>{if(typeof startLesson!=='function'||typeof LESSONS==='undefined')return;const base=startLesson;
+ startLesson=function(i){const L=LESSONS[i];
+  if(L&&L.final&&L.pool&&L.pool.length){
+   if(!L._all){L._all=L.steps.concat(L.pool);L._n=L.steps.length}
+   const groups=[];L._all.forEach(s=>{if(/^Same /.test(s.q||'')&&groups.length)groups[groups.length-1].push(s);else groups.push([s])});
+   for(let k=groups.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[groups[k],groups[j]]=[groups[j],groups[k]]}
+   const out=[];for(const g of groups){if(out.length+g.length<=L._n)out.push(...g);if(out.length===L._n)break}
+   L.steps=out}
+  return base(i)}});
 
 /* ============ Confetti ============ */
 function burst(){if(reduced)return;const c=document.createElement('canvas');c.className='confetti';document.body.appendChild(c);

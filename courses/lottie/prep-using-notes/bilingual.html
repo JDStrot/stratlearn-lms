@@ -584,6 +584,7 @@ canvas.confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:non
 .pswq{display:block;font-size:13px;font-weight:700;color:var(--muted);margin-bottom:2px}
 .deck.pdeck.pshort{height:184px}.deck.pshort .card.pcard{height:170px;padding:10px 14px}.pfig{max-height:122px}.pshort .pwait .pswhy{font-size:14px}.pshort .pswnext{margin-top:2px;padding:6px 16px}
 .ptext{white-space:pre-line}
+.pchartw{margin:8px 0 4px;text-align:center}.pchart{width:100%;max-width:360px;max-height:200px;background:#fff;border-radius:12px;border:1px solid #D7E2EE}
 </style>
 
 <div id="app"></div>
@@ -784,7 +785,8 @@ const LESSONS=[
     why:'Popularity = how much it was used. Only the 600-tools choice shows that.'},
   {t:'swipe',q:'Goal: show a similarity between Ana’s and Ben’s results. Does it meet the goal?',left:'No',right:'Yes',items:[
     ['Ana used a window and Ben used a lamp.','x',0],['Both students’ plants grew about 10 cm in two weeks.','check',1],['Ben used a grow lamp.','x',0],['Like Ana’s plants, Ben’s grew about 10 cm.','check',1]],
-    why:'A similarity needs both students and something the same. Different light sources is a difference.'}
+    why:'A similarity needs both students and something the same. Different light sources is a difference.'},
+  {t:'mc',kind:'Test style',q:'The student wants to emphasize what makes the mountain unusual for climbers. Which choice best does that?',text:'Notes: • Mount Kilimanjaro is in Tanzania. • It is 19,341 feet tall. • It is the tallest mountain in Africa. • Climbers can reach the top without ropes.',opts:['Although it is Africa’s tallest peak at 19,341 feet, Kilimanjaro can be climbed without ropes.','Kilimanjaro is a mountain in Tanzania.','Mount Kilimanjaro is 19,341 feet tall.','Many people visit Tanzania each year.'],a:0,why:'The goal is what is unusual for climbers: tall, yet no ropes needed.'},  /* test-style check (2026-12-14) */
  ]},
  {id:'l2',title:'Goal words',icon:'eye',steps:[
   {t:'flip',q:'Common goals and what they need. Tap each card.',cards:[
@@ -795,7 +797,8 @@ const LESSONS=[
   {t:'mc',q:'Goal: emphasize a difference between the two chargers.',notes:N3,opts:['Ravi’s solar charger took about 3 hours to fill a phone, while a wall charger took about 1.5.','Ravi built a solar charger for a science fair.','A solar panel turns sunlight into electricity.','Ravi’s charger could fill a phone battery.'],a:0,
     why:'It names both chargers and how they differ (3 hours vs. 1.5).'},
   {t:'fix',kind:'Find the gap',q:'Goal: introduce Ravi’s project to readers who don’t know what a solar panel is. Tap the part that’s missing the needed explanation.',s:'[Ravi built a phone charger] [powered by a solar panel] [for a science fair.]',a:1,fix:'Ravi built a phone charger powered by a solar panel, a device that turns sunlight into electricity, for a science fair.',
-    why:'An unfamiliar audience needs to know what a solar panel does. Add the definition from the notes.'}
+    why:'An unfamiliar audience needs to know what a solar panel does. Add the definition from the notes.'},
+  {t:'mc',kind:'Test style',q:'The student wants to show how the second study added to the first. Which choice best does that?',text:'Notes: • The 2018 study tested 200 adults. • It found that walking after meals lowered blood sugar. • The 2021 study tested 400 adults. • It found the same effect after just 10 minutes of walking.',opts:['A 2021 study of 400 adults confirmed the 2018 finding and showed that just 10 minutes of walking after meals lowered blood sugar.','The 2018 study tested 200 adults.','Walking is good exercise for adults.','Both studies were about blood sugar.'],a:0,why:'Only the first choice shows both what was confirmed and what was new.'},  /* test-style check (2026-12-14) */
  ]},
  {id:'l3',title:'Match every part',icon:'check',steps:[
   {t:'talk',pose:'think',say:'Some goals have <b>two parts</b>, like “present the result <b>and</b> mention the method.” A choice that does only one part is wrong, even if it’s well written.',rule:'<b>Tip:</b> Underline each part of the goal. Check them off in the choice.'},
@@ -807,17 +810,25 @@ const LESSONS=[
     ['Goal word: “how long”','Look for time'],
     ['Note: about 3 hours to fill a phone','The matching note'],
     ['Pick: “Ravi’s solar charger needed about 3 hours to fill a phone battery.”','Uses the note, meets the goal'],
-    ['Skip choices about how solar panels work','True, but not the goal']]}
+    ['Skip choices about how solar panels work','True, but not the goal']]},
+  {t:'mc',kind:'Test style',q:'The student wants to introduce Kahlo to an audience unfamiliar with her. Which choice best does that?',text:'Notes: • Painter Frida Kahlo was born in 1907. • She painted about 200 works. • About 55 are self-portraits. • She often painted Mexican plants and animals.',opts:['Frida Kahlo, a Mexican painter born in 1907, created about 200 works, many of them self-portraits.','About 55 of Kahlo’s works are self-portraits.','Kahlo often painted plants and animals.','She painted about 200 works.'],a:0,why:'An unfamiliar audience needs who she was first.'},  /* test-style check (2026-12-14) */
  ]},
  {id:'l4',title:'Fast and sure',icon:'clock',steps:[
   {t:'order',q:'Put the steps in order.',items:['Read the goal and underline its key words','Skim the choices','Cross out choices that miss any part of the goal','Check the one left against the notes'],
     why:'You rarely need to read every note slowly.'},
+  {t:'mc',kind:'Test style',q:'The student wants to contrast the two deserts’ rainfall. Which choice best does that?',text:'Notes: • The Atacama Desert gets less than 1 mm of rain a year in some places. • The Sahara gets about 25 mm. • Both are deserts.',opts:['Parts of the Atacama get less than 1 mm of rain a year, while the Sahara gets about 25 mm.','The Atacama and the Sahara are both deserts.','The Sahara is a famous desert.','Rainfall is measured in millimeters.'],a:0,why:'A contrast needs both numbers set against each other.'},  /* test-style check (2026-12-14) */
   {t:'blank',q:'Finish the rule.',parts:['Every choice may be ',0,'. Pick the one that meets the ',1,'.'],bank:['true','false','goal','notes'],answer:['true','goal'],
     why:'True isn’t enough. It has to do the job.'},
   {t:'mc',q:'Goal: present the first-year number to an audience already familiar with tool libraries.',notes:N1,opts:['Pinecrest’s tool library lent more than 600 tools in its first year.','A tool library is a place where people borrow tools instead of buying them, and Pinecrest’s lent 600 in its first year.','Pinecrest is a small town in the mountains.','People in Pinecrest like drills.'],a:0,
     why:'The audience already knows what a tool library is, so skip the definition. Give the number.'}
  ]},
- {id:'final',title:'Practice set',icon:'trophy',final:1,pass:8,steps:[
+ {id:'final',pool:[ /* extra questions: each try draws a fresh mix (2026-12-14) */
+  {t:'mc',q:'The student wants to explain why Venus is hotter than Mercury. Which choice best does that?',text:'Notes: • Venus is the second planet from the Sun. • It is the hottest planet, about 870°F. • Mercury is closer to the Sun. • Venus’s thick clouds trap heat.',opts:['Although Mercury is closer to the Sun, Venus is hotter because its thick clouds trap heat.','Venus is the second planet from the Sun.','Venus is about 870°F.','Mercury is the closest planet to the Sun.'],a:0,why:'The goal asks why: the clouds trap heat, despite Mercury being closer.'},
+  {t:'mc',q:'The student wants to emphasize the bridge’s historic first. Which choice best does that?',text:'Notes: • The bridge opened in 1883. • It was the first steel-wire suspension bridge. • It took 14 years to build. • It connects two parts of a city.',opts:['When it opened in 1883, the bridge was the first ever built with steel-wire cables.','The bridge took 14 years to build.','The bridge connects two parts of a city.','The bridge is old.'],a:0,why:'The goal is the historic first: first steel-wire suspension bridge.'},
+  {t:'mc',q:'The student wants to present the results to an audience that hasn’t seen either study. Which choice best does that?',text:'Notes: • Study A: 50 students, no music while studying: average score 82. • Study B: 50 students, with music: average score 76.',opts:['In two groups of 50 students, those who studied without music averaged 82, while those who studied with music averaged 76.','Study B had music.','Scores were 82 and 76.','Music is popular with students.'],a:0,why:'A new audience needs who, what and both results.'},
+  {t:'mc',q:'The student wants to highlight the restaurant’s recent success. Which choice best does that?',text:'Notes: • Chef Ana Ruiz opened her restaurant in 2015. • It serves food from Peru. • In 2023 it won a national award. • Ruiz grew up in Lima.',opts:['Ana Ruiz’s Peruvian restaurant, opened in 2015, won a national award in 2023.','Ana Ruiz grew up in Lima.','The restaurant serves food from Peru.','Ruiz opened a restaurant.'],a:0,why:'Recent success = the 2023 award.'},
+  {t:'mc',q:'The student wants to contrast the two animals’ strengths. Which choice best does that?',text:'Notes: • Cheetahs can run 70 mph. • They can keep that speed for about 30 seconds. • Pronghorns run about 55 mph. • Pronghorns can keep their speed for miles.',opts:['Cheetahs are faster, reaching 70 mph, but pronghorns can hold their 55 mph pace for miles.','Cheetahs can run 70 mph.','Both animals are fast.','Pronghorns run about 55 mph.'],a:0,why:'A contrast names both strengths: speed vs. endurance.'}
+ ],title:'Practice set',icon:'trophy',final:1,pass:8,steps:[
   {"t": "mc", "notes": ["Rosa Kemal is an architect.", "In 2019, she designed the Tidewater Library in Norfolk, Virginia.", "The library stands on stilts so floodwater can pass beneath it.", "Its roof collects rainwater for the building’s restrooms.", "In 2022, she designed a school in Lagos, Nigeria, with a similar rain-catching roof."], "q": "While researching a topic, a student has taken the following notes. The student wants to emphasize how the library handles flooding. Which choice most effectively uses relevant information from the notes to accomplish this goal?", "opts": ["Kemal’s Tidewater Library stands on stilts, letting floodwater pass beneath it.", "Kemal designed the Tidewater Library in 2019 and a school in Lagos in 2022.", "The Tidewater Library’s roof collects rainwater for its restrooms.", "Rosa Kemal is an architect who has designed buildings in two countries."], "a": 0, "why": "All are true. Only the first is about flooding."},
   {"t": "mc", "notes": ["Rosa Kemal is an architect.", "In 2019, she designed the Tidewater Library in Norfolk, Virginia.", "The library stands on stilts so floodwater can pass beneath it.", "Its roof collects rainwater for the building’s restrooms.", "In 2022, she designed a school in Lagos, Nigeria, with a similar rain-catching roof."], "q": "While researching a topic, a student has taken the following notes. The student wants to point out a similarity between two of Kemal’s buildings. Which choice most effectively uses relevant information from the notes to accomplish this goal?", "opts": ["Both the Tidewater Library and Kemal’s 2022 school in Lagos have roofs that collect rainwater.", "The Tidewater Library, designed in 2019, stands on stilts.", "Kemal designed a school in Lagos in 2022.", "The library’s roof collects rainwater, and the library stands on stilts."], "a": 0, "why": "A similarity needs TWO buildings and one shared feature."},
   {"t": "mc", "notes": ["Rosa Kemal is an architect.", "In 2019, she designed the Tidewater Library in Norfolk, Virginia.", "The library stands on stilts so floodwater can pass beneath it.", "Its roof collects rainwater for the building’s restrooms.", "In 2022, she designed a school in Lagos, Nigeria, with a similar rain-catching roof."], "q": "While researching a topic, a student has taken the following notes. The student wants to introduce Kemal to an audience unfamiliar with her. Which choice most effectively uses relevant information from the notes to accomplish this goal?", "opts": ["Rosa Kemal, an architect, designed the flood-ready Tidewater Library in Norfolk, Virginia.", "The Tidewater Library was built in 2019.", "Kemal’s Lagos school has a rain-catching roof like the library’s.", "Floodwater can pass beneath the Tidewater Library."], "a": 0, "why": "An introduction says who she is and what she’s known for."},
@@ -2216,6 +2227,39 @@ TYPES.swipe=(st,el,ready)=>{
   draw();
   return {auto:1,label:'Check',bindFoot(){document.getElementById('chk').onclick=()=>feedback(wrong===0,wrong?`You missed ${wrong}. ${st.why}`:st.why)}};
 };
+
+/* st.chart on mc / multi / num (2026-12-11): a small graph under the question.
+   {x:[min,max,step], y:[min,max,step], xl, yl, pts:[[x,y]...], lines:[{p:[[x,y]...], ends:'co'}]}
+   ends = first and last point: c = closed dot, o = open dot, '-' = none. Axes sit at 0 when 0 is in range. */
+const prepChart=C=>{const W=300,H=200,L=40,R=12,T=10,B=34,[x0,x1,xs]=C.x,[y0,y1,ys]=C.y;
+  const X=v=>L+(v-x0)/(x1-x0)*(W-L-R),Y=v=>H-B-(v-y0)/(y1-y0)*(H-T-B);let h='';
+  const ax=x0<=0&&0<=x1?0:x0, ay=y0<=0&&0<=y1?0:y0, n=v=>+v.toFixed(4);
+  for(let v=x0;v<=x1+1e-9;v=n(v+xs))h+=`<path d="M${X(v)} ${T}V${H-B}" stroke="#E3EBF3"/><text x="${X(v)}" y="${H-B+15}" text-anchor="middle" font-size="11" fill="#5B7183">${prepShow(v)}</text>`;
+  for(let v=y0;v<=y1+1e-9;v=n(v+ys))h+=`<path d="M${L} ${Y(v)}H${W-R}" stroke="#E3EBF3"/><text x="${L-5}" y="${Y(v)+4}" text-anchor="end" font-size="11" fill="#5B7183">${prepShow(v)}</text>`;
+  h+=`<path d="M${X(ax)} ${T}V${H-B}M${L} ${Y(ay)}H${W-R}" stroke="#8FA3B5" stroke-width="1.6"/>`;
+  if(C.xl)h+=`<text x="${(L+W-R)/2}" y="${H-4}" text-anchor="middle" font-size="12" font-weight="800" fill="#1D3540">${esc(C.xl)}</text>`;
+  if(C.yl)h+=`<text transform="translate(11 ${(T+H-B)/2}) rotate(-90)" text-anchor="middle" font-size="12" font-weight="800" fill="#1D3540">${esc(C.yl)}</text>`;
+  (C.lines||[]).forEach(l=>{h+=`<polyline points="${l.p.map(([a,b])=>X(a)+','+Y(b)).join(' ')}" fill="none" stroke="#2F7BC4" stroke-width="3" stroke-linecap="round"/>`;
+    [0,l.p.length-1].forEach((k,j)=>{const e=(l.ends||'--')[j];if(e==='c'||e==='o')h+=`<circle cx="${X(l.p[k][0])}" cy="${Y(l.p[k][1])}" r="4.5" fill="${e==='c'?'#2F7BC4':'#fff'}" stroke="#2F7BC4" stroke-width="2.4"/>`})});
+  (C.pts||[]).forEach(([a,b])=>{h+=`<circle cx="${X(a)}" cy="${Y(b)}" r="4" fill="#E0567A" fill-opacity=".85"/>`});
+  return `<div class="pchartw"><svg class="pchart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(C.alt||'Graph')}">${h}</svg></div>`};
+['mc','multi','num'].forEach(k=>{const f=TYPES[k];TYPES[k]=(st,el,ready)=>{const r=f(st,el,ready);
+  if(st.chart){const q=el.querySelector('.q');if(q)q.insertAdjacentHTML('afterend',prepChart(st.chart))}return r}});
+
+/* ---------- Fresh questions on every try of the practice set (2026-12-14) ----------
+   A final may carry pool:[...] extra questions in the same format as its steps. Each time the practice set
+   starts, it draws as many questions as steps has, mixed from steps + pool, so a retake (or extra practice
+   after passing) isn't the same set again. A question whose q starts with "Same " belongs to the one before
+   it and is always kept right after it. */
+window.addEventListener('load',()=>{if(typeof startLesson!=='function'||typeof LESSONS==='undefined')return;const base=startLesson;
+ startLesson=function(i){const L=LESSONS[i];
+  if(L&&L.final&&L.pool&&L.pool.length){
+   if(!L._all){L._all=L.steps.concat(L.pool);L._n=L.steps.length}
+   const groups=[];L._all.forEach(s=>{if(/^Same /.test(s.q||'')&&groups.length)groups[groups.length-1].push(s);else groups.push([s])});
+   for(let k=groups.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[groups[k],groups[j]]=[groups[j],groups[k]]}
+   const out=[];for(const g of groups){if(out.length+g.length<=L._n)out.push(...g);if(out.length===L._n)break}
+   L.steps=out}
+  return base(i)}});
 
 /* ============ Confetti ============ */
 function burst(){if(reduced)return;const c=document.createElement('canvas');c.className='confetti';document.body.appendChild(c);
