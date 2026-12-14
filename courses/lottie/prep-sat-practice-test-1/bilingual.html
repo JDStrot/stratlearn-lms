@@ -160,6 +160,9 @@ p{line-height:1.5}.muted{color:var(--muted)}.small{font-size:.86rem}
 .sheet .card{width:100%;max-width:760px;max-height:85vh;overflow:auto;border-radius:20px 20px 0 0}
 .ref{font-size:.92rem;line-height:1.6}.ref b{display:inline-block;min-width:9em}
 .passage.long{max-height:46vh;overflow:auto}
+.passage.full{white-space:normal;position:relative}.passage.full p{margin:0 0 .8em}.passage.full .ptitle{display:block;text-align:center;margin-bottom:8px}
+.passage .un u{text-decoration-color:#9CB3C9}.passage .nb{display:inline-block;font-size:.7rem;line-height:1;padding:2px 4px;margin-left:2px;border:1px solid #9CB3C9;border-radius:4px;vertical-align:2px;font-weight:800;color:#557079}
+.passage .un.cur u{text-decoration-color:var(--teal);background:#DDF2F1;border-radius:3px}.passage .un.cur .nb{background:var(--teal);border-color:var(--teal);color:#fff}
 .optin{display:flex;gap:8px;align-items:center;margin-top:10px;font-weight:700}.optin input{width:20px;height:20px}
 .score{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
 .score div{background:#F4F8FC;border-radius:14px;padding:12px;text-align:center}.score b{display:block;font-size:1.8rem;font-weight:900}
@@ -170,7 +173,7 @@ p{line-height:1.5}.muted{color:var(--muted)}.small{font-size:.86rem}
 .rv .yo{font-size:.86rem;font-weight:800}.rv.ok .yo{color:var(--good)}.rv.no .yo{color:var(--bad)}
 .fine{font-size:.78rem;color:var(--muted);margin-top:18px;line-height:1.45}
 @media (prefers-color-scheme:dark){body{background-color:#132029;color:#E8EEF2;background-image:linear-gradient(rgba(140,170,200,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(140,170,200,.08) 1px,transparent 1px)}
- .card,.bar,.nav,.opt,.grid button{background:#1C2B36;color:#E8EEF2}.passage{background:#24333E;border-color:#33444F;color:#E8EEF2}.notes{background:#3A3415;color:#F3EBC5}
+ .card,.bar,.nav,.opt,.grid button{background:#1C2B36;color:#E8EEF2}.passage{background:#24333E;border-color:#33444F;color:#E8EEF2}.passage .un.cur u{background:#1F4D4C}.passage .nb{color:#B8C7D2}.notes{background:#3A3415;color:#F3EBC5}
  .muted,.mark{color:#9DB0BE}.timer,.tool{background:#26394A;color:#E8EEF2}.opt.sel{background:#1E3F42}.score div{background:#22323D}.score div:first-child{background:#173A38}.score div:first-child b{color:#7FD8CB}.ptbl{background:#1C2B36}.ptbl th{background:#26394A}
  .typein input{background:#1C2B36;color:#E8EEF2}.btn.ghost{background:#1C2B36}.elim{background:#26394A}}
 </style></head><body>
@@ -484,12 +487,15 @@ function welcome(){const started=Object.keys(S.ans).length>0||S.sec>0||S.mod>0;
  app.querySelectorAll('#mode .opt').forEach(b=>b.onclick=()=>{if(started)return;S.timed=b.dataset.t==='1';save();welcome()});
  app.querySelector('#go').onclick=()=>{if(!started){S.left=S.timed?curMod().min*60:null}S.stage='module';save();render()};
  const r=app.querySelector('#restart');if(r)r.onclick=()=>{const t=S.timed;S=blank();S.timed=t;save();render()}}
+/* a whole ACT English passage: every underlined part numbered, the current one highlighted */
+function fullPassage(g,num){return `<div class="passage long full" id="fullp"><b class="ptitle">${esc(g.title)}</b>${g.paras.map(p=>`<p>${p.map(x=>
+ esc(x.s).replace(/\[([^\]]+)\]/,(m,t)=>`<span class="un${x.n===num?' cur':''}"><u>${t}</u><b class="nb">${x.n}</b></span>`)).join(' ')}</p>`).join('')}</div>`}
 function module(){const M=curMod(),sec=TEST.sections[S.sec],n=M.q.length;if(S.cur>=n)S.cur=n-1;const i=S.cur,q=M.q[i],id=qid(i),v=S.ans[id],out=S.out[id]||[];
  const modName=sec.m1?`Module ${S.mod+1}`:(M.name||'');
  app.innerHTML=`<div class="bar"><div class="t">${esc(sec.name)}${modName?' · '+esc(modName):''}</div>${sec.ref?'<button class="tool" id="ref">Formulas</button>':''}
   ${S.left!=null?`<span class="timer${S.left<=300?' low':''}${S.hideT?' hid':''}" id="tm">${fmt(S.left)}</span><button class="tool" id="ht">${S.hideT?'Show':'Hide'}</button>`:'<span class="timer">Untimed</span>'}</div>
  <div class="wrap"><div class="card"><div class="qhead"><span class="qnum">${i+1}</span><span class="muted small">of ${n}</span><button class="mark${S.mk[id]?' on':''}" id="mk">${S.mk[id]?'★ Marked':'☆ Mark for review'}</button></div>
- ${q.p?`<div class="passage${q.p.length>900?' long':''}">${rich(q.p)}</div>`:''}${q.notes?`<div class="notes"><b class="small">Notes</b><ul>${q.notes.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}
+ ${q.full?fullPassage(q.full,i+1):q.p?`<div class="passage${q.p.length>900?' long':''}">${rich(q.p)}</div>`:''}${q.notes?`<div class="notes"><b class="small">Notes</b><ul>${q.notes.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}
  ${q.tbl?`<table class="ptbl"><tr>${q.tbl.head.map(h=>`<th>${esc(h)}</th>`).join('')}</tr>${q.tbl.rows.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</table>`:''}
  <p class="stem">${rich(q.q)}</p>
  ${q.n!=null?`<div class="typein"><input id="ti" inputmode="decimal" autocomplete="off" placeholder="Your answer" value="${v!=null?esc(v):''}"><span class="small muted">Type a number. Fractions like 3/4 are OK.</span></div>`
@@ -506,6 +512,7 @@ function module(){const M=curMod(),sec=TEST.sections[S.sec],n=M.q.length;if(S.cu
  app.querySelector('#gd').onclick=()=>gridSheet(false);
  const ht=app.querySelector('#ht');if(ht)ht.onclick=()=>{S.hideT=!S.hideT;save();module()};
  const rf=app.querySelector('#ref');if(rf)rf.onclick=refSheet;
+ const fp=app.querySelector('#fullp'),cu=fp&&fp.querySelector('.un.cur');if(cu)fp.scrollTop=Math.max(0,cu.offsetTop-fp.offsetTop-fp.clientHeight/3);
  if(S.left!=null)startTick(endModule)}
 function gridHtml(){const M=curMod();return `<div class="grid">${M.q.map((q,k)=>{const id=qid(k);return `<button data-g="${k}" class="${S.ans[id]!=null?'ans':''}${S.mk[id]?' mk':''}${k===S.cur&&S.stage==='module'?' cur':''}">${k+1}</button>`}).join('')}</div>
  <p class="small muted">Solid = answered. Dashed = not answered. Orange dot = marked.</p>`}

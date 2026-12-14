@@ -160,6 +160,9 @@ p{line-height:1.5}.muted{color:var(--muted)}.small{font-size:.86rem}
 .sheet .card{width:100%;max-width:760px;max-height:85vh;overflow:auto;border-radius:20px 20px 0 0}
 .ref{font-size:.92rem;line-height:1.6}.ref b{display:inline-block;min-width:9em}
 .passage.long{max-height:46vh;overflow:auto}
+.passage.full{white-space:normal;position:relative}.passage.full p{margin:0 0 .8em}.passage.full .ptitle{display:block;text-align:center;margin-bottom:8px}
+.passage .un u{text-decoration-color:#9CB3C9}.passage .nb{display:inline-block;font-size:.7rem;line-height:1;padding:2px 4px;margin-left:2px;border:1px solid #9CB3C9;border-radius:4px;vertical-align:2px;font-weight:800;color:#557079}
+.passage .un.cur u{text-decoration-color:var(--teal);background:#DDF2F1;border-radius:3px}.passage .un.cur .nb{background:var(--teal);border-color:var(--teal);color:#fff}
 .optin{display:flex;gap:8px;align-items:center;margin-top:10px;font-weight:700}.optin input{width:20px;height:20px}
 .score{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
 .score div{background:#F4F8FC;border-radius:14px;padding:12px;text-align:center}.score b{display:block;font-size:1.8rem;font-weight:900}
@@ -170,7 +173,7 @@ p{line-height:1.5}.muted{color:var(--muted)}.small{font-size:.86rem}
 .rv .yo{font-size:.86rem;font-weight:800}.rv.ok .yo{color:var(--good)}.rv.no .yo{color:var(--bad)}
 .fine{font-size:.78rem;color:var(--muted);margin-top:18px;line-height:1.45}
 @media (prefers-color-scheme:dark){body{background-color:#132029;color:#E8EEF2;background-image:linear-gradient(rgba(140,170,200,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(140,170,200,.08) 1px,transparent 1px)}
- .card,.bar,.nav,.opt,.grid button{background:#1C2B36;color:#E8EEF2}.passage{background:#24333E;border-color:#33444F;color:#E8EEF2}.notes{background:#3A3415;color:#F3EBC5}
+ .card,.bar,.nav,.opt,.grid button{background:#1C2B36;color:#E8EEF2}.passage{background:#24333E;border-color:#33444F;color:#E8EEF2}.passage .un.cur u{background:#1F4D4C}.passage .nb{color:#B8C7D2}.notes{background:#3A3415;color:#F3EBC5}
  .muted,.mark{color:#9DB0BE}.timer,.tool{background:#26394A;color:#E8EEF2}.opt.sel{background:#1E3F42}.score div{background:#22323D}.score div:first-child{background:#173A38}.score div:first-child b{color:#7FD8CB}.ptbl{background:#1C2B36}.ptbl th{background:#26394A}
  .typein input{background:#1C2B36;color:#E8EEF2}.btn.ghost{background:#1C2B36}.elim{background:#26394A}}
 </style></head><body>
@@ -182,6 +185,8 @@ const TEST=(()=>{
    version underlined and offers NO CHANGE first, like the real ACT English test. */
 const R4=(d,q,o,a,why,x)=>Object.assign({d,q,o,a,why},x||{});
 const RP=(d,p,q,o,a,why,x)=>Object.assign({d,p,q,o,a,why},x||{});
+/* PSG(title) starts a passage: the questions after it share one passage, shown whole on the page with numbered underlines. */
+const PSG=title=>({psg:title});
 const U=(d,p,t,c,why,q)=>({d,p,t,c,why,q:q||'Choose the best version of the underlined part. Pick NO CHANGE if it is already best.'});
 const SHUF=(seed)=>{let s=seed;const rnd=()=>{s=(s*1103515245+12345)%2147483648;return s/2147483648};let bag=[];
  const pos=()=>{if(!bag.length){bag=[0,1,2,3];for(let i=3;i>0;i--){const j=Math.floor(rnd()*(i+1));[bag[i],bag[j]]=[bag[j],bag[i]]}}return bag.pop()};
@@ -189,7 +194,7 @@ const SHUF=(seed)=>{let s=seed;const rnd=()=>{s=(s*1103515245+12345)%2147483648;
  return arr=>arr.map(q=>{
   if(q.t){const k=pos();const wrong=q.t.map((x,i)=>i).filter(i=>i!==q.c);const u=k===0?q.c:wrong[Math.floor(rnd()*wrong.length)];
    let rest=mix(q.t.map((x,i)=>i).filter(i=>i!==u));if(k!==0){rest=rest.filter(i=>i!==q.c);rest.splice(k-1,0,q.c)}
-   return {d:q.d,q:q.q,why:q.why,p:q.p.replace('{u}','['+q.t[u]+']'),o:['NO CHANGE'].concat(rest.map(i=>q.t[i])),a:k}}
+   return {d:q.d,q:q.q,why:q.why,u:1,p:q.p.replace('{u}','['+q.t[u]+']'),o:['NO CHANGE'].concat(rest.map(i=>q.t[i])),a:k}}
   if(!q.o)return q;const k=pos();const rest=mix(q.o.filter((_,i)=>i!==q.a));rest.splice(k,0,q.o[q.a]);return Object.assign({},q,{o:rest,a:k})})};
 /* rough raw-to-scale curve (1-36) */
 const ACT36=t=>{const x=t.r/t.n,pts=[[0,1],[.25,12],[.5,19],[.75,26],[.9,31],[1,36]];for(let i=1;i<pts.length;i++)if(x<=pts[i][0]){const[a,b]=pts[i-1],[c,d]=pts[i];return Math.round(b+(d-b)*(x-a)/(c-a))}return 36};
@@ -214,6 +219,24 @@ const POW='Production of Writing',KLA='Knowledge of Language',CSE='Conventions o
 const NQ='Number and Quantity',ALG='Algebra',FUN='Functions',GEO='Geometry',SP='Statistics and Probability',IES='Integrating Essential Skills';
 const KID='Key Ideas and Details',CRS='Craft and Structure',IKI='Integration of Knowledge and Ideas';
 const IOD='Interpretation of Data',SIN='Scientific Investigation',EMI='Evaluation of Models, Inferences and Results';
+/* Full ACT English passages: each passage's underlined sentences, in order, become one text with numbered
+   underlines (q.full). Every question of that passage carries it; q.p stays the one sentence for the review list.
+   A sentence starting with ¶ starts a new paragraph; otherwise paragraphs break every 3 sentences. */
+/* Some items repeat the sentence before them as context. In the whole passage, drop a leading sentence
+   (before the underline) that the previous sentence already says. */
+const plain=t=>t.toLowerCase().replace(/[^a-z0-9 ]/g,'').replace(/ +/g,' ').trim();
+function dropRepeat(s,prev){const i=s.indexOf('[');if(i<=0||!prev)return s;
+ const head=s.slice(0,i),parts=head.match(/[^.!?]+[.!?]+["”’]?\s*/g);if(!parts)return s;let cut=0;
+ for(const x of parts){const t=plain(x);if(t.length>12&&plain(prev).includes(t))cut+=x.length;else break}
+ return s.slice(cut)}
+function passages(arr){const out=[];let g=null;
+ arr.forEach(q=>{if(q.psg){g={title:q.psg,paras:[]};return}const k=out.length;out.push(q);if(!g)return;q.full=g;
+  if(!q.u)return;let s=q.p,newPara=false;if(s.charAt(0)==='¶'){s=s.slice(1).trim();newPara=true;q.p=s}
+  s=dropRepeat(s,g.prev||'');g.prev=s.replace(/[\[\]]/g,'');
+  const last=g.paras[g.paras.length-1];
+  if(!last||newPara||(!g.marked&&last.length>=3))g.paras.push([{n:k+1,s}]);else last.push({n:k+1,s});
+  if(newPara)g.marked=true});
+ return out}
 function makeACT(o){const sh=SHUF(o.seed);
  return {id:o.id,minutes:o.minutes||175,title:o.title,kindLabel:'ACT practice test',
   intro:'A full-length practice test built like the ACT: English, Math, a 10-minute break, Reading, then optional Science. Every question has four choices and there is no penalty for guessing. Take it timed if you can, in one sitting, with a calculator ready for Math. The optional ACT essay is not part of this test; practice it in the essay courses.',
@@ -221,7 +244,7 @@ function makeACT(o){const sh=SHUF(o.seed);
   doodles:o.doodles||['English · Math · Reading','Science optional','1–36'],
   reference:'',courses:ACT_COURSES,
   sections:[
-   {name:'English',summary:'50 questions · 35 minutes',mods:[{name:'',min:35,q:sh(o.en)}]},
+   {name:'English',summary:'50 questions · 35 minutes',mods:[{name:'',min:35,q:passages(sh(o.en))}]},
    {name:'Math',summary:'45 questions · 50 minutes · calculator allowed',mods:[{name:'',min:50,q:sh(o.ma)}]},
    {name:'Reading',summary:'36 questions · 40 minutes',brk:10,mods:[{name:'',min:40,q:sh(o.rd)}]},
    {name:'Science',summary:'40 questions · 40 minutes',optional:true,mods:[{name:'',min:40,q:sh(o.sc)}]}
@@ -234,7 +257,7 @@ function makeACT(o){const sh=SHUF(o.seed);
 
 /* ACT Practice Test 1, English (2026-12-05). Five original passages, 10 questions each. */
 const EN1=[
- /* Passage I: The Night Market */
+ PSG('The Night Market'), /* Passage I */
  U(CSE,'Every Friday in June, the empty parking lot behind Delgado Hardware {u} into a night market.',['transforms','transform','transforming','have transformed'],0,'The subject is “lot,” which is singular, so the verb is “transforms.”'),
  U(CSE,'By six o’clock, vendors have set up {u} crates of mangoes, tamales, and hand-stitched bags.',['their tables, strung lights, and unpacked','their tables strung lights, and unpacked','their tables, strung lights and, unpacked','their tables; strung lights, and unpacked'],0,'Three actions in a series get commas between them: set up their tables, strung lights, and unpacked.'),
  U(POW,'The market started small. {u} in its first summer, only four vendors showed up, and most of them sold out of folding chairs.',['In fact,','However,','Instead,','Nevertheless,'],0,'The second sentence adds proof that the market started small, so “In fact” fits. The others signal a contrast.'),
@@ -245,7 +268,7 @@ const EN1=[
  U(CSE,'Last year, the city council {u} to close the street for the market every Friday.',['voted','votes','will vote','has been voting'],0,'“Last year” points to a finished past action: “voted.”'),
  U(KLA,'Now the market draws about two thousand visitors a night, and nearby shops {u} from the crowds.',['benefit','rake in the dough','are totally cashing in','make bank'],0,'The essay is written in a neutral, informative tone. Slang like “make bank” does not match.'),
  RP(POW,'(The whole essay traces the market from four vendors to two thousand visitors and shows how nearby shops gain from it.)','Suppose the writer’s goal was an essay about how a small event can change a neighborhood. Does this essay meet that goal?',['Yes, because it traces how the market grew into a weekly event that draws crowds and helps local shops.','Yes, because it explains how vendors choose what to sell.','No, because it focuses mostly on one vendor’s recipes.','No, because it never says where the market takes place.'],0,'The essay follows the growth and its effect on the area. It does say where the market is, and Rosa is only one detail.'),
- /* Passage II: Trees That Cool Cities */
+ PSG('Trees That Cool Cities'), /* Passage II */
  U(CSE,'On a hot afternoon, a city street can be ten degrees warmer than a nearby {u} call this the urban heat island effect.',['park. Scientists','park, scientists','park scientists','park, and, scientists'],0,'Two complete sentences need a period (or other strong break). A comma alone makes a comma splice.'),
  U(POW,'Dark pavement and rooftops soak up sunlight all day. {u} they release that heat slowly at night, keeping neighborhoods warm long after sunset.',['As a result,','For example,','On the other hand,','Despite this,'],0,'Soaking up heat causes the slow release at night: cause and effect, so “As a result.”'),
  U(CSE,'Trees fight back in two ways. Their leaves shade the ground, and the water that evaporates from the leaves {u} the air.',['cools','cool','are cooling','have cooled'],0,'The subject is “water” (singular), not “leaves,” so the verb is “cools.”'),
@@ -256,7 +279,7 @@ const EN1=[
  U(KLA,'Planting is only the first step. Young trees need water and care for several years before they are {u} enough to survive a heat wave on their own.',['established','settled down','founded','instituted'],0,'For plants, “established” means rooted and able to survive. “Founded” and “instituted” are used for groups and rules.'),
  U(CSE,'{u} grow faster and live longer.',['Watered regularly, the city’s young trees','Watered regularly, faster growth happens in the city’s young trees, which','The city’s young trees, watered regularly, they','Watering regularly, the young trees of the city'],0,'The opening phrase must describe what comes right after it. The trees are the ones watered.'),
  RP(POW,'(1) Some cities pay neighbors to water new trees. (2) The program has kept nine out of ten new trees alive. (3) In Tucson, for example, volunteers sign up to care for a tree on their block.','For the paragraph to make the most sense, Sentence 2 should be placed:',['after Sentence 3.','where it is now.','before Sentence 1.','at the start of the essay.'],0,'“The program” needs a specific program to refer to. That comes in Sentence 3, so Sentence 2 belongs after it.'),
- /* Passage III: The Book Wagon */
+ PSG('The Book Wagon'), /* Passage III */
  U(CSE,'In the early 1900s, many rural families {u} no library within a day’s travel.',['had','has','having','would of had'],0,'The paragraph is in the past and the subject is plural: “had.” “Would of” is never correct.'),
  U(CSE,'One librarian in Maryland had an idea: if people couldn’t come to the {u} library would go to them.',['library, the','library the','library; the','library. The'],0,'An “if” clause at the start of a sentence is followed by a comma. A period or semicolon would leave the “if” clause as a fragment.'),
  U(POW,'She loaded a horse-drawn wagon with shelves of books and sent it along country roads. {u} families were waiting at their gates when they heard it coming.',['Soon,','Similarly,','In contrast,','For instance,'],0,'This is the next event in time, so “Soon” fits. Nothing is being compared or contrasted.'),
@@ -267,7 +290,7 @@ const EN1=[
  U(CSE,'Modern bookmobiles carry more than {u} hotspots, and even seeds for home gardens.',['books: tablets,','books, tablets,','books; tablets,','books tablets,'],0,'A colon after a complete clause introduces the list of what else they carry. A comma would wrongly put books in the list.'),
  U(KLA,'For kids who live far from a branch, the bookmobile is often {u}',['the highlight of their week.','the most supremely awesome thing ever.','a thing that exists.','an event of a weekly nature.'],0,'The first choice is clear and matches the essay’s tone. The others are too casual, too vague, or wordy.'),
  U(POW,'{u}',['More than a century later, libraries are still finding ways to reach readers who can’t reach them.','Bookmobiles come in many colors.','Many libraries also offer audiobooks.','Trucks are faster than horse-drawn wagons.'],0,'The first choice echoes the opening idea (bring books to people who can’t come) and ties the essay together.','Which choice best ends the essay by connecting back to its opening?'),
- /* Passage IV: The Bike in the Garage */
+ PSG('The Bike in the Garage'), /* Passage IV */
  U(CSE,'The summer I turned fifteen, my grandfather handed me a wrench and a {u} hadn’t moved in six years.',['bike that','bike, that','bike; that','bike. That'],0,'“That hadn’t moved” is a needed description, so no comma. A period or semicolon would leave a fragment.'),
  U(CSE,'“If you can fix this,” he said, “it’s yours.” Neither my sister nor {u} believed I could do it.',['I','me','myself','mine'],0,'This is part of the subject of “believed,” so use the subject pronoun “I.”'),
  U(KLA,'The chain was {u} the tires were flat, and one pedal was missing.',['rusted,','rusted and corroded with rust,','rusty with rust,','rusted, being corroded,'],0,'“Rusted” says it once. The others repeat the same idea.'),
@@ -278,7 +301,7 @@ const EN1=[
  U(CSE,'The first ride was {u} but thrilling.',['shaky','shaking','shook','shakily'],0,'After “was,” you need an adjective to describe the ride: “shaky.”'),
  U(CSE,'Riding down Elm Street with the wind in my face, {u}',['I felt proud of a bike I had fixed myself.','the bike felt like something I had fixed myself.','something I had fixed myself was the bike.','my pride in the bike I fixed grew.'],0,'The person riding must come right after the opening phrase: “I.” The bike wasn’t riding down the street.'),
  RP(POW,'(The essay shows the narrator doubting, learning step by step, and finally riding a bike they repaired.)','Suppose the writer’s goal was to show how a hands-on project helped the narrator build confidence. Does the essay meet that goal?',['Yes, because it shows the narrator struggling, learning, and finally riding the bike they fixed.','Yes, because it explains how to replace a bike chain step by step.','No, because it focuses on the grandfather’s career.','No, because it never says whether the bike was fixed.'],0,'The essay follows the narrator from doubt to success. It is not a how-to guide and it does say the bike was fixed.'),
- /* Passage V: The Moving Rocks */
+ PSG('The Moving Rocks'), /* Passage V */
  U(CSE,'In a dry lakebed in Death Valley, heavy rocks leave long trails across the {u} of them hundreds of feet long.',['ground, some','ground some','ground. Some','ground; some'],0,'“Some of them hundreds of feet long” is not a full sentence, so it attaches with a comma.'),
  U(CSE,'For decades, no one had seen the rocks {u} scientists argued about the cause.',['move, and','move and,','move, and,','move; and,'],0,'Two full sentences joined by “and” take a comma before “and,” and none after it.'),
  U(POW,'Some guessed that strong winds pushed the rocks. {u} blamed ice, mud, or even pranksters.',['Others','Despite this, others','As a result, others','Therefore, others'],0,'This just adds more guesses. No contrast or cause is needed, so plain “Others” is best.'),
@@ -582,12 +605,15 @@ function welcome(){const started=Object.keys(S.ans).length>0||S.sec>0||S.mod>0;
  app.querySelectorAll('#mode .opt').forEach(b=>b.onclick=()=>{if(started)return;S.timed=b.dataset.t==='1';save();welcome()});
  app.querySelector('#go').onclick=()=>{if(!started){S.left=S.timed?curMod().min*60:null}S.stage='module';save();render()};
  const r=app.querySelector('#restart');if(r)r.onclick=()=>{const t=S.timed;S=blank();S.timed=t;save();render()}}
+/* a whole ACT English passage: every underlined part numbered, the current one highlighted */
+function fullPassage(g,num){return `<div class="passage long full" id="fullp"><b class="ptitle">${esc(g.title)}</b>${g.paras.map(p=>`<p>${p.map(x=>
+ esc(x.s).replace(/\[([^\]]+)\]/,(m,t)=>`<span class="un${x.n===num?' cur':''}"><u>${t}</u><b class="nb">${x.n}</b></span>`)).join(' ')}</p>`).join('')}</div>`}
 function module(){const M=curMod(),sec=TEST.sections[S.sec],n=M.q.length;if(S.cur>=n)S.cur=n-1;const i=S.cur,q=M.q[i],id=qid(i),v=S.ans[id],out=S.out[id]||[];
  const modName=sec.m1?`Module ${S.mod+1}`:(M.name||'');
  app.innerHTML=`<div class="bar"><div class="t">${esc(sec.name)}${modName?' · '+esc(modName):''}</div>${sec.ref?'<button class="tool" id="ref">Formulas</button>':''}
   ${S.left!=null?`<span class="timer${S.left<=300?' low':''}${S.hideT?' hid':''}" id="tm">${fmt(S.left)}</span><button class="tool" id="ht">${S.hideT?'Show':'Hide'}</button>`:'<span class="timer">Untimed</span>'}</div>
  <div class="wrap"><div class="card"><div class="qhead"><span class="qnum">${i+1}</span><span class="muted small">of ${n}</span><button class="mark${S.mk[id]?' on':''}" id="mk">${S.mk[id]?'★ Marked':'☆ Mark for review'}</button></div>
- ${q.p?`<div class="passage${q.p.length>900?' long':''}">${rich(q.p)}</div>`:''}${q.notes?`<div class="notes"><b class="small">Notes</b><ul>${q.notes.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}
+ ${q.full?fullPassage(q.full,i+1):q.p?`<div class="passage${q.p.length>900?' long':''}">${rich(q.p)}</div>`:''}${q.notes?`<div class="notes"><b class="small">Notes</b><ul>${q.notes.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}
  ${q.tbl?`<table class="ptbl"><tr>${q.tbl.head.map(h=>`<th>${esc(h)}</th>`).join('')}</tr>${q.tbl.rows.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</table>`:''}
  <p class="stem">${rich(q.q)}</p>
  ${q.n!=null?`<div class="typein"><input id="ti" inputmode="decimal" autocomplete="off" placeholder="Your answer" value="${v!=null?esc(v):''}"><span class="small muted">Type a number. Fractions like 3/4 are OK.</span></div>`
@@ -604,6 +630,7 @@ function module(){const M=curMod(),sec=TEST.sections[S.sec],n=M.q.length;if(S.cu
  app.querySelector('#gd').onclick=()=>gridSheet(false);
  const ht=app.querySelector('#ht');if(ht)ht.onclick=()=>{S.hideT=!S.hideT;save();module()};
  const rf=app.querySelector('#ref');if(rf)rf.onclick=refSheet;
+ const fp=app.querySelector('#fullp'),cu=fp&&fp.querySelector('.un.cur');if(cu)fp.scrollTop=Math.max(0,cu.offsetTop-fp.offsetTop-fp.clientHeight/3);
  if(S.left!=null)startTick(endModule)}
 function gridHtml(){const M=curMod();return `<div class="grid">${M.q.map((q,k)=>{const id=qid(k);return `<button data-g="${k}" class="${S.ans[id]!=null?'ans':''}${S.mk[id]?' mk':''}${k===S.cur&&S.stage==='module'?' cur':''}">${k+1}</button>`}).join('')}</div>
  <p class="small muted">Solid = answered. Dashed = not answered. Orange dot = marked.</p>`}
