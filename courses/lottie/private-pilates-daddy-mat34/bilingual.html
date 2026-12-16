@@ -160,6 +160,27 @@ h1{letter-spacing:-.01em} .mods .t b,.flip .f{font-weight:400}
 .orb span{font-family:var(--head);font-size:30px;color:#fff}
 .pacinfo{flex:1;min-width:0}.pacw{min-height:22px;margin-bottom:8px}
 .pacbar{height:6px;border-radius:6px;background:var(--soft);overflow:hidden;margin-bottom:10px}.pacbar i{display:block;height:100%;width:0;background:var(--accent);transition:width .6s linear}
+
+.pick .opt{display:flex;gap:10px;align-items:center}
+.pick .opt .box{flex:0 0 20px;height:20px;border:2px solid var(--line);border-radius:6px;background:#fff}
+.pick .opt.on{border-color:var(--brand);background:var(--soft)}
+.pick .opt.on .box{background:var(--brand);border-color:var(--brand)}
+.pick .opt.ok .box{background:var(--good);border-color:var(--good)}
+.pick .opt.no .box{background:var(--bad);border-color:var(--bad)}
+.pick .opt.missed{border-color:var(--good);border-style:dashed}
+.pick .opt.missed::after{content:'missed';margin-left:auto;font-size:12px;color:var(--good);font-weight:700}
+.shapekey{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 14px}
+.shapekey>div{flex:1 1 52px;text-align:center;background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:8px 4px;font-size:13px;font-weight:600}
+.shapekey span{display:block;margin-top:2px}
+.spsvg{width:44px;height:56px}
+.spsvg path{fill:none;stroke:#6B39B1;stroke-width:5;stroke-linecap:round}
+.spsvg circle{fill:#400265}
+.a34tags{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px}
+.a34tags span{background:#E9E0FF;color:#400265;border-radius:999px;padding:6px 12px;font-size:14px}
+
+.pathbox ol{margin:6px 0 0;padding-left:22px;font-size:15px}
+.pathbox li{padding:3px 0;color:var(--muted,#6b6280)}
+.pathbox li.here{color:var(--brand);font-weight:600}
 </style></head>
 <body><main id="app"></main>
 <div id="privtag" role="note">Private training · Not for public use or sharing</div>
@@ -186,7 +207,7 @@ var EX=[
  form:['Feet pop up: hip flexors are taking over.','Jerking or throwing the arms to get up.','Flopping down the last part (no eccentric control).'],
  mods:['Bend the knees slightly or hold the backs of the thighs.','Use a strap around the feet.','Do half roll backs: sit, roll back halfway and return.'],
  next:'Finish lying down, arms by your sides on the mat for the Roll Over.'},
-{n:3,name:'The Roll Over',lvl:'I',reps:'3 each way (legs together, then apart)',
+{n:3,name:'The Roll Over with Legs Spread',lvl:'I',reps:'3 each way (legs together, then apart)',
  goal:'Flex the spine from the bottom up with the abdominals, not momentum.',
  setup:'Lie on your back, arms long by your sides pressing into the mat, legs together and lifted to about 90 degrees.',
  move:['Lift the hips and roll the legs over your head until the toes reach toward the mat behind you.','Open the legs hip-width.','Roll the spine down one vertebra at a time with the legs apart, then close them at the bottom.','Reverse the leg pattern on the next round (apart going over, together coming down).'],
@@ -195,7 +216,7 @@ var EX=[
  form:['Rolling onto the neck.','Swinging the legs to get over.','Dropping the hips at the end.'],
  mods:['Keep the toes in the air, not on the mat behind you.','Smaller range: lift the hips only a few inches.','Skip with neck or spine conditions (osteoporosis, disc injury).'],
  next:'Lower the legs to the mat, then lift one leg to the ceiling for One Leg Circle.'},
-{n:4,name:'One Leg Circle',lvl:'B',reps:'5 each direction, each leg',
+{n:4,name:'The One Leg Circle',lvl:'B',reps:'5 each direction, each leg',
  goal:'Move the leg in the hip socket while the pelvis stays still (dissociation).',
  setup:'Lie on your back, one leg long on the mat, the other leg reaching to the ceiling. Arms long and pressing down.',
  move:['Cross the lifted leg over the body, sweep it down, around and back up to center.','Do 5 circles, then reverse direction.','Switch legs.'],
@@ -203,8 +224,8 @@ var EX=[
  cues:[['"Draw the circle with your toes, keep your hips still."','The femur moves; the pelvis does not.'],['"Anchor the down leg long."','The bottom leg is part of the stabilizing system.'],['"Small and controlled beats big and rocking."','Range is set by stability.']],
  form:['Pelvis rocks side to side.','The top leg is so straight the hamstring pulls the pelvis off neutral.','The circle shrinks or goes lopsided on one side.'],
  mods:['Bend the bottom knee, foot flat.','Bend the circling knee slightly.','Make the circle the size of a dinner plate.'],
- next:'Roll up to sitting, scoot to the front of the mat and hug the knees in for Rolling Like a Ball.'},
-{n:5,name:'Rolling Back (Rolling Like a Ball)',lvl:'B',reps:'6',
+ next:'Roll up to sitting, scoot to the front of the mat and hug the knees in for Rolling Back.'},
+{n:5,name:'Rolling Back',lvl:'B',reps:'6',
  goal:'Massage the spine and learn to control the roll with the abdominals.',
  setup:'Sit near the front of the mat, knees pulled in, hands holding the shins or ankles, feet just off the mat. Head tucked, spine rounded into a C.',
  move:['Roll back to the shoulder blades, keeping the exact same shape.','Roll forward and balance on the sit bones with feet hovering.'],
@@ -213,7 +234,7 @@ var EX=[
  form:['Opening the shape or throwing the head back to get momentum.','Flat spot in the low back makes the roll thud.','Landing the feet on the mat at the top.'],
  mods:['Hold the backs of the thighs with a looser ball.','Just practice the balance at the top.','Skip with spinal conditions where flexion under load is not advised.'],
  next:'Roll back one more time and set down onto the back, then pull one knee in for One Leg Stretch.'},
-{n:6,name:'One Leg Stretch',lvl:'B',reps:'5 to 10 sets',
+{n:6,name:'The One Leg Stretch',lvl:'B',reps:'5 to 10 sets',
  goal:'Hold the curl and a still pelvis while the legs switch, coordinating the limbs.',
  setup:'Lie on your back, head and shoulders curled up. One knee in, the other leg reaching long.',
  move:['Outside hand on the ankle, inside hand on the knee of the bent leg.','Switch legs with control, switching the hands too.'],
@@ -222,7 +243,7 @@ var EX=[
  form:['Torso rocks side to side with each switch.','Low back arches as the leg extends.','The head drops back.'],
  mods:['Head down.','Extend the long leg higher.','Slow the switches.'],
  next:'Bring both knees in for Double Leg Stretch.'},
-{n:7,name:'Double Leg Stretch',lvl:'B',reps:'5 to 10',
+{n:7,name:'The Double Leg Stretch',lvl:'B',reps:'5 to 10',
  goal:'Stretch out and pull back in while the center stays still.',
  setup:'Lie on your back, head and shoulders curled up, hugging both knees in.',
  move:['Reach the arms overhead and the legs long at the same time.','Circle the arms out and around, and pull the knees back in.'],
@@ -231,7 +252,7 @@ var EX=[
  form:['Head follows the arms back.','Low back arches as the legs reach out.','Ribs flare.'],
  mods:['Legs reach to the ceiling instead of low.','Arms reach forward instead of overhead.','Head down.'],
  next:'Roll up to sitting and open the legs a little wider than the mat for Spine Stretch.'},
-{n:8,name:'Spine Stretch (Forward)',lvl:'B',reps:'3',
+{n:8,name:'The Spine Stretch',lvl:'B',reps:'3',
  goal:'Stretch the back while staying tall from the sit bones.',
  setup:'Sit tall with legs a bit wider than hip-width, feet flexed. Arms reach forward at shoulder height.',
  move:['Nod the head and round forward one vertebra at a time, reaching toward the feet.','Stack back up, starting from the low back, until you sit tall.'],
@@ -249,7 +270,7 @@ var EX=[
  form:['Throwing the head back.','Legs bend or drop.','Rolling onto the neck.'],
  mods:['Bend the knees slightly.','Hold the calves instead of the ankles.','Practice just the balance.'],
  next:'Close the legs, roll down to the back, legs to the ceiling for Corkscrew.'},
-{n:10,name:'The Corkscrew',lvl:'I',reps:'3 each direction',
+{n:10,name:'The Cork-Screw',lvl:'I',reps:'3 each direction',
  goal:'Control rotation of the pelvis and legs from a stable upper body.',
  setup:'Lie on your back, arms long by your sides, legs together and straight to the ceiling.',
  move:['Sweep both legs to one side, around down and up the other side, drawing a circle.','Reverse direction.','In the advanced version, the hips lift off the mat at the top (roll over) before circling.'],
@@ -267,7 +288,7 @@ var EX=[
  form:['Hips shift or a sit bone lifts.','Just reaching forward without real rotation.','Shoulders hiking.'],
  mods:['Sit on a cushion.','Bend the knees.','Hands on the shoulders instead of long arms.'],
  next:'Turn over onto your belly, hands under the shoulders, for the Swan Dive.'},
-{n:12,name:'The Swan Dive',lvl:'A',reps:'6',
+{n:12,name:'The Swan-Dive',lvl:'A',reps:'6',
  goal:'Extend the spine strongly and control rocking in extension.',
  setup:'Lie on your belly, hands under the shoulders, legs together or hip-width.',
  move:['Press up into extension through the upper back, with abs lifted.','Release the hands, reach the arms forward and rock forward onto the chest as the legs lift.','Rock back as the chest lifts and the legs lower. Keep the arc.'],
@@ -276,7 +297,7 @@ var EX=[
  form:['Pinching in the low back.','Shoulders up to the ears.','Collapsing the arc on the rock.'],
  mods:['Swan prep only: press up halfway and lower.','Keep the hands on the mat (no dive).','Skip with low-back pain in extension.'],
  next:'Lower down and prop up on the forearms for One Leg Kick.'},
-{n:13,name:'One Leg Kick',lvl:'I',reps:'5 each leg',
+{n:13,name:'The One Leg Kick',lvl:'I',reps:'5 each leg',
  goal:'Strengthen the hamstrings while holding a lifted, supported spine.',
  setup:'Lie on your belly, propped on the forearms, fists together, elbows under the shoulders. Legs long and together.',
  move:['Kick one heel toward the seat twice (a double pulse).','Reach that leg long and switch.'],
@@ -285,7 +306,7 @@ var EX=[
  form:['Sinking into the shoulders.','The pelvis lifts as the leg kicks.','Low back pinches.'],
  mods:['Place a pillow under the hips.','Smaller kicks.','Rest the forehead on the hands.'],
  next:'Turn the cheek to one side, hands clasped high on the back, for the Double Kick.'},
-{n:14,name:'Double Kick',lvl:'I',reps:'2 to 3 sets each side',
+{n:14,name:'The Double Kick',lvl:'I',reps:'2 to 3 sets each side',
  goal:'Open the chest and front of the shoulders and strengthen the back of the body.',
  setup:'Lie on your belly, one cheek on the mat, hands clasped high on the back, elbows relaxed down.',
  move:['Kick both heels toward the seat three times.','Reach the legs long and lift the chest, reaching the hands back toward the feet.','Lower, turn the head the other way and repeat.'],
@@ -321,7 +342,7 @@ var EX=[
  form:['Hips dropping.','Short, choppy pedaling.','Neck loading.'],
  mods:['Lying flat with the hips on the mat.','Smaller pedals.','Skip with neck issues.'],
  next:'Lower the hips, bend the knees, feet flat for the Shoulder Bridge.'},
-{n:18,name:'Shoulder Bridge',lvl:'I',reps:'3 each leg',
+{n:18,name:'The Shoulder Bridge',lvl:'I',reps:'3 each leg',
  goal:'Strengthen the glutes and hamstrings while the pelvis stays level on one leg.',
  setup:'Lie on your back, knees bent, feet flat. Lift into a bridge (classically with hands supporting the hips).',
  move:['Extend one leg to the ceiling.','Lower the leg with a flexed foot to hip height and kick back up with a pointed foot.','Switch legs.'],
@@ -366,7 +387,7 @@ var EX=[
  form:['Rounding forward and collapsing.','Hip flexors gripping hard.','Legs dropping while rolling down.'],
  mods:['Knees bent (tabletop Teaser).','One leg on the mat.','Hands holding the thighs.'],
  next:'Sit up, hands behind you, legs lifted for the Hip Twist.'},
-{n:23,name:'The Hip Twist (with stretched arms)',lvl:'A',reps:'3 each direction',
+{n:23,name:'The Hip Twist with Stretched Arms',lvl:'A',reps:'3 each direction',
  goal:'Circle the legs from a supported seated position with a stable upper body.',
  setup:'Sit leaning back on straight arms, hands behind you, legs together and lifted.',
  move:['Circle the legs to one side, down, around and up the other side.','Reverse.'],
@@ -384,7 +405,7 @@ var EX=[
  form:['The body rocks.','Neck cranking.','Holding the breath.'],
  mods:['Arms only or legs only.','Slow it down.','Pillow under the hips.'],
  next:'Press up into plank for Leg Pull Front.'},
-{n:25,name:'Leg Pull Front (Leg Pull Down)',lvl:'A',reps:'3 each leg',
+{n:25,name:'The Leg-Pull Front',lvl:'A',reps:'3 each leg',
  goal:'Hold a strong plank while one leg lifts.',
  setup:'Front plank on straight arms, hands under the shoulders.',
  move:['Lift one leg.','Shift the weight back and forth through the standing foot (heel back, then forward) while the leg stays up.','Lower and switch.'],
@@ -393,7 +414,7 @@ var EX=[
  form:['Hips sagging or piking.','Shoulders collapsing.','Hips twisting.'],
  mods:['Hold the plank without lifting the leg.','Plank on the knees.','Forearm plank.'],
  next:'Sit, turn to face the ceiling and press up for the Leg Pull.'},
-{n:26,name:'Leg Pull (back)',lvl:'A',reps:'3 each leg',
+{n:26,name:'The Leg-Pull',lvl:'A',reps:'3 each leg',
  goal:'Reverse plank with a leg kick: open the front of the body.',
  setup:'Reverse plank: seated, hands behind you, lift the hips to a straight line, face to the ceiling.',
  move:['Kick one leg up toward the ceiling.','Lower with control.','Switch legs.'],
@@ -402,7 +423,7 @@ var EX=[
  form:['Hips dropping.','Shoulders up by the ears.','Hyperextended elbows or knees.'],
  mods:['Hold reverse plank only.','Bend the knees (tabletop).','Point fingers forward to ease the wrists.'],
  next:'Come to kneeling for the Side Kick Kneeling.'},
-{n:27,name:'Side Kick Kneeling',lvl:'A',reps:'4 each side',
+{n:27,name:'The Side Kick Kneeling',lvl:'A',reps:'4 each side',
  goal:'Side kicks from a kneeling side bridge: balance plus hip control.',
  setup:'Kneel, lean to one side placing that hand on the mat, other hand behind the head. Lift the top leg to hip height.',
  move:['Kick the top leg forward, then sweep it back.','Switch sides.'],
@@ -434,7 +455,7 @@ var EX=[
  setup:'Sit with knees open, hands threaded inside the legs holding the outsides of the ankles, feet together and lifted.',
  move:['Clap the feet 3 times.','Roll back to the shoulder blades, clap 3 times.','Roll up to balance and clap 3 times.'],
  breath:'Inhale to roll back. Exhale to roll up.',
- cues:[['"Stay in your round shape."','Same skill as Rolling Like a Ball.'],['"Clap from the hips."','Inner thigh and hip control.'],['"Smile, it\'s the Seal."','Pilates had joy built in.']],
+ cues:[['"Stay in your round shape."','Same skill as Rolling Back.'],['"Clap from the hips."','Inner thigh and hip control.'],['"Smile, it\'s the Seal."','Pilates had joy built in.']],
  form:['Rolling onto the neck.','Opening the shape.','Using momentum to get up.'],
  mods:['No clap.','Smaller roll.','Balance only.'],
  next:'Cross the ankles, hold the feet for the Crab.'},
@@ -447,7 +468,7 @@ var EX=[
  form:['Heavy landing on the head.','Losing the ball shape.','Momentum.'],
  mods:['Skip the head touch.','Do the Seal.','Skip with neck issues.'],
  next:'Turn onto your belly and hold your ankles for Rocking.'},
-{n:32,name:'Rocking',lvl:'A',reps:'6',
+{n:32,name:'The Rocking',lvl:'A',reps:'6',
  goal:'Big spinal extension and rocking like a rocking horse.',
  setup:'Lie on your belly, bend the knees and hold the ankles. Lift the chest and knees.',
  move:['Rock forward onto the chest and back onto the thighs, keeping the bow shape.'],
@@ -456,7 +477,7 @@ var EX=[
  form:['Low back pinching.','Losing the shape.','Shoulders crunching.'],
  mods:['Hold one ankle at a time.','Just lift (no rock).','Skip with low back pain.'],
  next:'Roll onto your back and roll over for Control Balance.'},
-{n:33,name:'Control Balance',lvl:'A',reps:'3 each leg',
+{n:33,name:'The Control Balance',lvl:'A',reps:'3 each leg',
  goal:'Balance on the shoulder blades while switching the legs.',
  setup:'Lie on your back, roll the legs over the head, toes to the mat behind.',
  move:['Lift one leg to the ceiling, holding the other ankle.','Switch legs in a scissor-like motion, holding the ankle each time.'],
@@ -623,7 +644,7 @@ var BREATH={
 34:[['in',2,'Roll down'],['out',3,'Walk out'],['in',1,'Bend'],['out',1,'Push'],['in',3,'Walk back'],['out',3,'Roll up']]
 };
 EX.forEach(function(e){var c=CALLS[e.n];e.calls=c;e.call=c.set.concat(c.move,c.end);e.br=BREATH[e.n]});
-var WORD={1:"Pump! · In with the air.",2:"Peel up.",3:"Up and over.",4:"Hips quiet.",5:"Little ball. · Tippy toe.",6:"Switch! · Push away.",7:"Stretch!",8:"Empty the lungs.",9:"Balance.",10:"Shoulders square.",11:"Saw! · Beyond the toe.",12:"Rock.",13:"Kick, kick!",14:"Kick, kick, kick!",15:"Nose to knees.",16:"Scissor!",17:"Ride.",18:"Hips level.",19:"Grow taller.",20:"Shoot up.",21:"Kick front. · Like a pendulum.",22:"Roll up. · Reach for the wall.",23:"Chest lifted.",24:"Swim!",25:"Push away.",26:"Hips up.",27:"Knee to ear.",28:"Lift up.",29:"Change.",30:"Clap, clap, clap.",31:"Keep round.",32:"Rock.",33:"Change.",34:"Push up!"};
+var WORD={1:"Pump! · In with the air.",2:"Peel up.",3:"Up and over.",4:"Hips quiet.",5:"Little ball. · Tippy toe.",6:"Switch! · Push away.",7:"Stretch!",8:"Empty the lungs.",9:"Balance.",10:"Shoulders square.",11:"Saw! · Beyond the toe.",12:"Rock.",13:"Kick, kick!",14:"Kick, kick, kick!",15:"Nose to knees.",16:"Scissor!",17:"Ride.",18:"Hips level.",19:"Grow taller.",20:"Shoot up.",21:"Kick front. · Like a pendulum.",22:"Roll up. · Reach for the wall.",23:"Chest lifted.",24:"Swim!",25:"Push away.",26:"Hips up.",27:"Kick front. · Hip height.",28:"Lift up.",29:"Change.",30:"Clap, clap, clap.",31:"Keep round.",32:"Rock.",33:"Change.",34:"Push up!"};
 EX.forEach(function(e){e.word=WORD[e.n]});
 
 /* Pilates Daddy · course 2: The Original 34 (classical mat). PRIVATE, Jesse only (2026-12-06).
@@ -729,7 +750,7 @@ var MODULES=[
  orderStep(exs(1,10),'Order 1 to 10'),
  orderStep(exs(11,20),'Order 11 to 20'),
  orderStep(exs(21,34),'Order 21 to 34'),
- {t:'sort',h:'Beginner or not?',intro:'Which of these belong in a typical beginner mat class?',bins:['Beginner','Later'],items:[['The Hundred',0],['Roll Over',1],['One Leg Circle',0],['Rolling Like a Ball',0],['Swan Dive',1],['Spine Stretch',0],['Jack Knife',1],['The Seal',0]]},
+ {t:'sort',h:'Beginner or not?',intro:'Which of these belong in a typical beginner mat class?',bins:['Beginner','Later'],items:[['The Hundred',0],['The Roll Over with Legs Spread',1],['The One Leg Circle',0],['Rolling Back',0],['The Swan-Dive',1],['The Spine Stretch',0],['The Jack Knife',1],['The Seal',0]]},
  {t:'mc',kind:'Coach\'s eye',q:'You skip Roll Over for a beginner. How do you move from Roll Up to One Leg Circle?',opts:['Finish the Roll Up lying down, lift one leg to the ceiling and start the circle','Stand up and lie down again','Do a Swan in between'],a:0,why:'Skipping keeps the order. Join the neighbors with the simplest clean transition.'},
  {t:'recall',q:'Say all 34 in order, out loud. Then check.',hint:'Ten at a time: warm-up five, abdominal flow, twist and extend…',a:'<ol style="columns:2;margin:0;padding-left:22px">'+EX.map(function(e){return '<li>'+e.name+'</li>'}).join('')+'</ol>'},
  {t:'try',h:'Teach the first ten with Romana cues',time:'10 min',steps:['Set up the Hundred in one sentence, then cue it only in short words on the beat.','Go through exercises 1 to 10 out loud, using each card\'s Romana cue and call.','Each time you catch yourself explaining, cut it to three words or fewer.'],feel:'Fewer words give the body room to work. Your voice and rhythm do the rest.'},
@@ -815,6 +836,7 @@ function home(){
   '<ol class="mods">'+MODULES.map(function(m,i){var d=S.done[m.id];return '<li class="'+(d?'done':'')+'"><span class="num">'+(d?'✓':(i+1))+'</span><span class="t"><b>'+esc(m.title)+'</b><span>'+esc(m.sub)+'</span></span><button class="btn ghost" onclick="PD.go(\''+m.id+'\')">'+(d?'Review':'Open')+'</button></li>'}).join('')+
   '<li class="'+(S.passed?'done':'')+'"><span class="num">'+(S.passed?'✓':'★')+'</span><span class="t"><b>Final check</b><span>'+EXAM.length+' questions · pass at '+COURSE.pass+'%</span></span><button class="btn ghost" onclick="PD.go(\'exam\')">'+(S.passed?'Retake':'Open')+'</button></li></ol>'+
   (nDone?'<div class="row"><button class="btn ghost" onclick="PD.sheet()">Cheat sheet</button><button class="btn ghost" onclick="PD.cards()">Review cards</button></div>':'')+
+  (typeof PATH!=='undefined'&&COURSE.part?'<div class="card pathbox"><div class="eyebrow">Your Pilates Anatomy path</div><ol>'+PATH.map(function(t,i){return '<li class="'+(i+1===COURSE.part?'here':'')+'">'+esc(t)+(i+1===COURSE.part?' <b>· you are here</b>':'')+'</li>'}).join('')+'</ol><p class="muted" style="font-size:14px;margin:6px 0 0">Each part is its own course in your list. Take them in order.</p></div>':'')+
   '<p class="fine"><b>Fine print.</b> '+COURSE.fine+'<br>'+CREDIT+'</p>';
   app.innerHTML=html;scrollTop();
 }
@@ -852,7 +874,7 @@ function next(){
 }
 function back(){if(idx>0){idx--;step()}else home()}
 
-var NEEDS={hot:1,find:1,mc:1,sort:1,order:1,flip:1,try:1,recall:1};
+var NEEDS={hot:1,find:1,mc:1,sort:1,order:1,flip:1,try:1,recall:1,pick:1,shape:1};
 var AFTER={};
 var R={};
 R.read=function(s){
@@ -1013,10 +1035,61 @@ AFTER.recall=function(s){
   };
 };
 
+
+/* pick every right answer (multi-select) */
+R.pick=function(s){
+  return '<div class="eyebrow">'+(s.kind||'Pick every one that fits')+'</div><h2>'+s.q+'</h2>'+(s.intro?'<p>'+s.intro+'</p>':'')+
+   '<p class="muted" style="font-size:14px;margin:0 0 8px">Tap all that apply, then check.</p><div class="opts pick">'+s.opts.map(function(o,i){return '<button class="opt" data-i="'+i+'" aria-pressed="false"><span class="box"></span>'+o+'</button>'}).join('')+'</div>'+
+   '<div class="row"><button class="btn" id="chk" disabled>Check</button></div><div id="why"></div>';
+};
+AFTER.pick=function(s){
+  var on={},bs=document.querySelectorAll('.pick .opt'),chk=document.getElementById('chk');
+  [].forEach.call(bs,function(b){b.onclick=function(){if(chk.dataset.done)return;var i=b.dataset.i;on[i]=!on[i];b.classList.toggle('on',!!on[i]);b.setAttribute('aria-pressed',!!on[i]);
+    chk.disabled=!Object.keys(on).some(function(k){return on[k]})}});
+  chk.onclick=function(){chk.dataset.done=1;chk.disabled=true;var hit=0,extra=0;
+    [].forEach.call(bs,function(b){var i=+b.dataset.i,want=s.a.indexOf(i)>=0;b.disabled=true;b.classList.remove('on');
+      if(want){b.classList.add(on[i]?'ok':'missed');if(on[i])hit++}else if(on[i]){b.classList.add('no');extra++}});
+    var all=hit===s.a.length&&!extra;
+    document.getElementById('why').innerHTML='<div class="why '+(all?'':'no')+'"><b>'+(all?'All of them.':'Found '+hit+' of '+s.a.length+(extra?', plus '+extra+' that do not fit':'')+'.')+'</b><br>'+(s.why||'')+'</div>';
+    setReady()};
+};
+/* spinal shape sorter: drawn spines on the bins */
+var SPINE={
+ 'Neutral':'M30 6 C24 16 24 24 30 32 C36 40 36 48 30 56 C26 62 26 66 30 70',
+ 'Flexion':'M14 10 C36 18 44 40 34 60 C30 66 28 68 26 70',
+ 'Extension':'M46 10 C22 20 18 42 28 60 C30 64 32 68 34 70',
+ 'Side bend':'M30 70 C30 50 32 36 40 24 C44 18 48 12 52 8',
+ 'Rotation':'M30 6 L30 70 M18 26 C26 20 38 20 44 26 M20 44 C26 40 36 40 42 46',
+ 'Imprint':'M30 6 C24 16 24 24 30 32 C34 40 34 50 30 58 C28 62 28 66 30 70'
+};
+function spineSvg(n){var d=SPINE[n];if(!d)return '';return '<svg class="spsvg" viewBox="0 0 60 76" aria-hidden="true"><path d="'+d+'"/>'+(n==='Rotation'?'':'<circle cx="'+d.match(/M(\d+) (\d+)/)[1]+'" cy="'+d.match(/M(\d+) (\d+)/)[2]+'" r="5"/>')+'</svg>'}
+R.shape=function(s){
+  return '<div class="eyebrow">Spinal shape sorter</div><h2>'+s.h+'</h2>'+(s.intro?'<p>'+s.intro+'</p>':'')+
+   '<div class="shapekey">'+s.bins.map(function(b){return '<div>'+spineSvg(b)+'<span>'+b+'</span></div>'}).join('')+'</div>'+
+   s.items.map(function(it,i){return '<div class="sortitem"><b>'+it[0]+'</b><div class="chips" data-i="'+i+'">'+s.bins.map(function(b,j){return '<button class="chip" data-j="'+j+'">'+b+'</button>'}).join('')+'</div><div class="muted" style="font-size:14px;margin-top:6px" id="sw'+i+'"></div></div>'}).join('')+
+   '<div class="row"><button class="btn" id="chk" disabled>Check my answers</button></div><div id="why"></div>';
+};
+AFTER.shape=function(s){AFTER.sort(s)};
+/* anatomy card for one of the Original 34 (needs EX + A34) */
+R.a34=function(s){var e=EX.filter(function(x){return x.n===s.n})[0],a=e.a;
+  function sec(t,b){return '<div class="exs"><div class="eyebrow">'+t+'</div>'+b+'</div>'}
+  function tbl(r){return '<table class="lens">'+r.map(function(c){return '<tr><th>'+c[0]+'</th><td>'+c[1]+'</td></tr>'}).join('')+'</table>'}
+  return '<div class="card excard"><div class="exhead"><span class="exn">'+e.n+'</span><div><div class="eyebrow">'+e.n+' of 34 · '+LVL[e.lvl]+' · '+a.orient+'</div><h2>'+e.name+'</h2></div></div>'+
+   '<p class="exgoal">'+e.goal+'</p>'+
+   '<div class="a34tags"><span><b>Spine</b> '+a.shape+'</span><span><b>Plane</b> '+a.plane+'</span></div>'+
+   sec('Main movers',tbl(a.movers))+
+   sec('Stabilizers (holding still is work)',tbl(a.stab))+
+   sec('What lengthens','<ul>'+a.stretch.map(function(m){return '<li>'+m+'</li>'}).join('')+'</ul>')+
+   sec('Where you should feel it','<p>'+a.feel+'</p>')+
+   sec('Where you should not, and why','<p>'+a.wrong+'</p>')+
+   sec('Take care','<p>'+a.care+'</p>')+
+   sec('Modify with anatomy','<p>'+a.mod+'</p>')+'</div>';
+};
+
 /* ---------- final check ---------- */
 var ex=null;
 function exam(){
-  ex={qs:shuffle(EXAM),k:0,first:0};
+  ex={qs:shuffle(EXAM).map(function(x){var o=shuffle(x.opts.map(function(t,i){return [t,i]}));return {q:x.q,opts:o.map(function(p){return p[0]}),a:o.map(function(p){return p[1]}).indexOf(x.a),why:x.why}}),k:0,first:0};
   app.innerHTML=top('<button class="link" onclick="PD.home()">All lessons</button>')+'<div class="card band step"><div class="eyebrow">Final check</div><div class="big">'+EXAM.length+' questions</div><p class="sub">Mostly real studio situations. Pass at '+COURSE.pass+'%. You see why after each answer.</p><button class="btn" onclick="PD.q()">Begin</button></div>';
   scrollTop();
 }
