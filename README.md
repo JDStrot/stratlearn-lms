@@ -33,6 +33,11 @@ from `public/course-art/<slug>.jpg`. After adding or changing courses, run
 `node scripts/make-course-art.mjs` (or pass one slug) to make the pictures,
 then commit them. Needs Playwright with Chromium.
 
+## Resource center (`/resources`)
+
+How-to videos, written guides and FAQs for workers and managers. The words live in `src/lib/guides/`.
+See `docs/resource-center.md` to change them or film a video again.
+
 ## Manager console (`/admin`)
 
 Managers sign in at `/admin/login` with email + password (or an emailed link).

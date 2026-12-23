@@ -18,7 +18,7 @@ export default function NotFound() {
           <p className="text-muted">No encontramos esa página. Puede que el enlace sea viejo o tenga un error.</p>
           <div className="mt-2 flex flex-wrap gap-3">
             <Link href="/" className="btn btn-primary">Home · Inicio</Link>
-            <Link href="/help" className="btn btn-ghost">Help · Ayuda</Link>
+            <Link href="/resources" className="btn btn-ghost">Help · Ayuda</Link>
           </div>
         </div>
       </main>

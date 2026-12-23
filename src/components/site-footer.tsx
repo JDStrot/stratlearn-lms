@@ -5,7 +5,7 @@ import { Logo } from "./logo";
 export function SiteFooter({ es = false }: { es?: boolean }) {
   const links = [
     { label: es ? "Mis cursos" : "My learning", href: "/learn" },
-    { label: es ? "Ayuda" : "Help", href: es ? "/help?lang=es" : "/help" },
+    { label: es ? "Centro de recursos" : "Resource center", href: es ? "/resources?lang=es" : "/resources" },
     { label: es ? "Contáctanos" : "Contact us", href: "/contact" },
     { label: es ? "Para gerentes" : "Manager sign in", href: "/admin/login" },
   ];

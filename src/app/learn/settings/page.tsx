@@ -155,9 +155,12 @@ export default async function Settings() {
           <section className="card p-6">
             <h2 className="mb-1 text-3xl">{es ? "¿Necesitas ayuda?" : "Need help?"}</h2>
             <p className="mb-4 text-muted">
-              {es ? "Cuéntanos de un problema o una idea." : "Tell us about a problem or an idea."}
+              {es ? "Mira cómo hacer algo, o cuéntanos de un problema o una idea." : "See how to do something, or tell us about a problem or an idea."}
             </p>
-            <Link href="/contact" className="btn btn-ghost btn-sm">{es ? "Contáctanos" : "Contact us"}</Link>
+            <div className="flex flex-wrap gap-3">
+              <Link href="/resources" className="btn btn-ghost btn-sm">{es ? "Centro de recursos" : "Resource center"}</Link>
+              <Link href="/contact" className="btn btn-ghost btn-sm">{es ? "Contáctanos" : "Contact us"}</Link>
+            </div>
           </section>
 
           <form action={logout} className="pt-2">
