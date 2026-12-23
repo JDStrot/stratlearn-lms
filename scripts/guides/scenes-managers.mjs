@@ -31,19 +31,23 @@ const findPerson = (name) => async (f) => {
 };
 const csv = async (f, type) => (await f.context.request.get(`${f.origin}/admin/reports/export?type=${type}`)).text();
 const download = (type) => (f) => f.see(f.css(`a[href*="type=${type}"]`));
-/** Drop-downs can show their old choice right after a save, so load the page again off camera. */
-const refresh = async (f) => {
-  const y = await f.page.evaluate(() => scrollY);
-  f.ring = null;
-  await f.page.reload();
-  await f.settle();
-  await f.page.evaluate((y) => scrollTo(0, y), y);
-  await f.snap();
-  f.hold(0.5, 6);
-};
 const LIST = "Carmen Ruiz, Front desk, Downtown\nJay Kim, Trainer, Eastside\nPriya Nair, Trainer, Brooklyn\nTom Baker, Cleaning crew, Downtown";
 
 export const MANAGER_SCENES = {
+  "change-password": {
+    start: "/admin",
+    poster: 3,
+    steps: [
+      (f) => f.click(f.page.getByRole("link", { name: "My account" }), { settle: 900 }),
+      (f) => f.type(f.css("input[name=current]"), "riverside-2026", { hide: true }),
+      async (f) => {
+        // The same password again keeps the made-up manager's sign-in working for the other guides.
+        await f.type(f.css("input[name=password]"), "riverside-2026", { hide: true });
+        await f.type(f.css("input[name=again]"), "riverside-2026", { hide: true });
+      },
+      (f) => f.click(f.button("Change password"), { settle: 900 }),
+    ],
+  },
   "manager-sign-in": {
     as: "nobody",
     start: "/admin/login",
@@ -572,7 +576,6 @@ export const MANAGER_SCENES = {
       },
       async (f) => {
         await save()(f);
-        await refresh(f);
       },
       (f) => f.choose(f.field("Retraining for Slips, Trips and Falls"), "Every year"),
     ],
@@ -588,7 +591,6 @@ export const MANAGER_SCENES = {
         await f.choose(s.locator("select[name=state]"), "NY");
         await f.type(s.locator("input[name=city]"), "New York");
         await f.click(s.getByRole("button", { name: "Save" }), { settle: 1000 });
-        await refresh(f);
       },
       (f) => f.see(section(f, "Brooklyn").locator("ul"), { align: 0.5 }),
       (f) => f.click(section(f, "Brooklyn").getByRole("button", { name: "Assign to this location" }).first(), { settle: 1000 }),

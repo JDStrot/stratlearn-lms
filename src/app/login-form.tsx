@@ -266,7 +266,7 @@ function PasskeyButton() {
       const msg = (e as Error).message || "";
       setError(
         /NotAllowed|cancel|abort/i.test(`${(e as Error).name} ${msg}`)
-          ? "No Face ID set up on this device yet. Sign in once with your PIN, then turn it on under My sign-in."
+          ? "No Face ID set up on this device yet. Sign in once with your PIN, then turn it on in Settings."
           : msg || "That didn't work. Use your PIN this time.",
       );
       setBusy(false);

@@ -32,7 +32,13 @@ export default async function ConsoleLayout({ children }: { children: React.Reac
             )}
           </div>
           <div className="ml-auto flex items-center gap-3">
-            <span className="hidden text-sm text-muted md:inline">{s.email}</span>
+            <span className="hidden text-sm text-muted lg:inline">{s.email}</span>
+            <Link href="/admin/account" aria-label="My account" className="label grid min-h-[44px] min-w-[44px] place-items-center text-plum no-underline hover:text-violet">
+              <span className="hidden sm:inline">My account</span>
+              <svg className="sm:hidden" aria-hidden width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
+                <circle cx="12" cy="12" r="10" /><circle cx="12" cy="9.5" r="3.2" /><path d="M5.8 19.2c1-3 3.4-4.4 6.2-4.4s5.2 1.4 6.2 4.4" />
+              </svg>
+            </Link>
             <Link href="/contact" className="label hidden text-plum no-underline hover:text-violet sm:inline">Contact us</Link>
             <form action={staffSignOut}>
               <button className="btn btn-ghost btn-sm">Sign out</button>

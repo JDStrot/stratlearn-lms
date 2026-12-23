@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState, useState } from "react";
+import { keepChoices } from "@/lib/keep-choices";
 import {
   addGroup,
   addStaff,
@@ -18,7 +19,7 @@ import { Field, Notice } from "../../ui";
 export function TeamForm({ org, disabled }: { org: Org; disabled: boolean }) {
   const [state, action, pending] = useActionState<FormState, FormData>(saveTeam, {});
   return (
-    <form action={action} className="grid gap-4">
+    <form action={action} ref={keepChoices} className="grid gap-4">
       <fieldset disabled={disabled} className="grid gap-4">
         <Field label="Team name"><input name="name" defaultValue={org.name} className="field" required /></Field>
         <Field label="Team code" hint="Workers type this to sign in. Changing it doesn't affect QR badges.">
@@ -123,7 +124,7 @@ export function AddStaff({ locations = [] }: { locations?: { id: string; name: s
         {state.password ? (
           <p role="status" className="rounded-[10px] border border-success/30 bg-success/5 px-4 py-3">
             {state.ok} Their first password is <b className="font-mono text-plum">{state.password}</b>. Send it to them privately. They sign in at
-            /admin/login and can change it there.
+            /admin/login and can change it under My account.
           </p>
         ) : (
           <Notice state={state} />

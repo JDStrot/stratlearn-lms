@@ -34,7 +34,7 @@ Never point it at the live database.
 2. `npm run build && npm start` with `.env.local` pointing at it.
 3. One time: `pip install kokoro-onnx soundfile pillow numpy`, install `ffmpeg` and `psql`, and download
    `kokoro-v1.0.onnx` and `voices-v1.0.bin` from the kokoro-onnx releases on GitHub.
-   The narrator is an AI voice (Kokoro, Apache 2.0) that runs on your own computer. Nothing is sent anywhere.
+   The narrators (`VOICES` in `voice.mjs`: Puck in English, Dora in Spanish) are AI voices (Kokoro, Apache 2.0) that run on your own computer. Nothing is sent anywhere.
 4. Set these, then run:
 
 ```bash

@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState, useState } from "react";
+import { keepChoices } from "@/lib/keep-choices";
 import { assignTraining, type FormState } from "../../actions";
 import { Field, Notice } from "../../ui";
 
@@ -39,7 +40,7 @@ export function AssignForm({
   const pack = packs.find((p) => p.id === packId);
 
   return (
-    <form action={action} className="card grid gap-6 p-6 lg:grid-cols-3">
+    <form action={action} ref={keepChoices} className="card grid gap-6 p-6 lg:grid-cols-3">
       <fieldset className="flex flex-col gap-4">
         <legend className="mb-3 font-serif text-2xl text-plum">1. What</legend>
         <div role="tablist" className="grid grid-cols-2 gap-1 rounded-full bg-mist p-1">

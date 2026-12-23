@@ -10,7 +10,7 @@ from kokoro_onnx import Kokoro
 
 model, voices, out = sys.argv[1:4]
 shard, of = (int(x) for x in (sys.argv[4] if len(sys.argv) > 4 else "0/1").split("/"))
-VOICE = {"en": ("af_heart", "en-us", 1.0), "es": ("ef_dora", "es", 0.95)}
+SPEAK = {"en": ("en-us", 1.0), "es": ("es", 0.95)}
 os.makedirs(out, exist_ok=True)
 tts = Kokoro(model, voices)
 for i, line in enumerate(sys.stdin):
@@ -18,8 +18,8 @@ for i, line in enumerate(sys.stdin):
     path = f"{out}/{clip['key']}.wav"
     if i % of != shard or os.path.exists(path):
         continue
-    voice, lang, speed = VOICE[clip["lang"]]
-    audio, rate = tts.create(clip["text"], voice=voice, speed=speed, lang=lang)
+    lang, speed = SPEAK[clip["lang"]]
+    audio, rate = tts.create(clip["text"], voice=clip["voice"], speed=speed, lang=lang)
     # Trim silence at both ends so steps start on time.
     loud = np.flatnonzero(np.abs(audio) > 0.01)
     if len(loud):

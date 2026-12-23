@@ -1,6 +1,7 @@
 "use client";
 
-import { useActionState, useRef, useState } from "react";
+import { useActionState, useEffect, useRef, useState } from "react";
+import { keepChoices } from "@/lib/keep-choices";
 import type { FormState } from "./actions";
 
 const PRESETS = ["never", "12", "24", "36"];
@@ -28,6 +29,7 @@ export function RepeatPicker({
 }) {
   const [state, formAction, pending] = useActionState<FormState, FormData>(action, {});
   const ref = useRef<HTMLFormElement>(null);
+  useEffect(() => keepChoices(ref.current), []);
   const custom = value !== "" && !PRESETS.includes(value);
   const [choice, setChoice] = useState(custom ? "custom" : value);
   const submit = () => setTimeout(() => ref.current?.requestSubmit(), 0);

@@ -30,7 +30,7 @@ export const WORKER_FAQS: Faq[] = [
 export const MANAGER_FAQS: Faq[] = [
   q("start", ["What's the fastest way to set up a new team?", "Add roles and locations, paste your list of people, print welcome slips, then assign a pack by role. Most teams can do it in one sitting."], undefined, ["roles-locations", "add-a-list", "print-welcome-slips", "assign-a-pack"]),
   q("start", ["What's the difference between a manager, an admin and an owner?", "Managers add people, assign training and run reports. Admins can also change team settings and managers. Owners can do everything, and only an owner can remove another owner."], undefined, ["add-manager"]),
-  q("start", ["Can I change my own manager password?", "There's no change-password screen for managers yet. Use **Email me a link** to sign in without one, or [contact us](/contact) and we'll help."], undefined, ["manager-sign-in"]),
+  q("start", ["Can I change my own manager password?", "Yes. Click **My account** at the top of the console. Forgot the old one? Sign in with **Email me a link** first, and you won't need it."], undefined, ["change-password", "manager-sign-in"]),
   q("start", ["Is the manager console in Spanish?", "Not yet. The console is in English. Everything workers use after they sign in, including every course, is in English and Spanish."]),
   q("people", ["Do my workers need email addresses?", "No. A PIN or QR badge is enough. Email adds two extras: reminder emails and email sign-in."], undefined, ["add-a-list", "print-badges"]),
   q("people", ["I didn't write down the PINs. Now what?", "Open the person and reset the PIN, or print QR badges for everyone. Badges don't need a PIN."], undefined, ["reset-pin", "print-badges"]),

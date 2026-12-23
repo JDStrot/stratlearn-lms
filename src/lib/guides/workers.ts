@@ -141,7 +141,7 @@ export const WORKER_GUIDES: Guide[] = [
     intro: t("Forgot your PIN, or locked out? Here's how to get back in.", "¿Olvidaste tu PIN o estás bloqueado? Así vuelves a entrar."),
     steps: [
       s("If you see \"That didn't match\", check your team code and username first.", "Si ves \"That didn't match\", revisa primero el código de equipo y tu usuario."),
-      s("After 5 wrong PINs, sign-in locks for 15 minutes. Wait, then try again.", "Después de 5 PIN equivocados, se bloquea 15 minutos. Espera y prueba otra vez."),
+      s("After 5 wrong PINs, sign-in locks for 15 minutes. The message tells you how long to wait.", "Después de 5 PIN equivocados, se bloquea 15 minutos. El mensaje te dice cuánto esperar."),
       s("Forgot your PIN? Your manager can give you a new one in seconds.", "¿Olvidaste tu PIN? Tu gerente te da uno nuevo en segundos."),
       s("Or skip the PIN. Scan your **QR badge**, or use the **Email** tab.", "O entra sin PIN. Escanea tu **gafete QR** o usa la pestaña **Email**."),
     ],

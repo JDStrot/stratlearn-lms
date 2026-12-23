@@ -28,10 +28,29 @@ export const MANAGER_GUIDES: Guide[] = [
     ],
     tips: [
       t("Forgot your password? Use **Email me a link**. It works every time, with no password."),
+      t("Got a first password from someone else? Swap it for your own under **My account**."),
       t("\"That account isn't a manager on any team yet\" means your team owner still needs to add you."),
     ],
-    see: ["console-tour", "add-manager"],
+    see: ["change-password", "console-tour", "add-manager"],
     words: "login log in admin password forgot",
+  },
+  {
+    slug: "change-password",
+    group: "start",
+    title: t("Change your password"),
+    intro: t("Pick your own manager password any time. It takes a few seconds."),
+    steps: [
+      s("Click **My account** at the top of the console.", "On a phone, it's the little person icon."),
+      s("Type your current password.", "Signed in with **Email me a link**? We skip this step."),
+      s("Type your new password twice. Use at least 8 characters."),
+      s("Click **Change password**. Use the new one next time you sign in."),
+    ],
+    tips: [
+      t("Forgot your current password? Sign out, then sign in with **Email me a link**. You can set a new one without it."),
+      t("If you also take courses with the same email, the new password works there too."),
+    ],
+    see: ["manager-sign-in", "worker-email-sign-in"],
+    words: "reset password own account security forgot",
   },
   {
     slug: "console-tour",
@@ -564,7 +583,7 @@ export const MANAGER_GUIDES: Guide[] = [
       s("Click **Add manager**, then send them the password privately."),
     ],
     tips: [
-      t("They sign in at **learn.stratlearn.co/admin**. They can also use **Email me a link** instead of the password."),
+      t("They sign in at **learn.stratlearn.co/admin**. They can change the password under **My account**, or use **Email me a link** instead."),
       t("If they already have an account, they won't get a new password. The team just appears for them."),
       t("Adding a manager doesn't give them courses. To take training too, add them under **People**."),
     ],

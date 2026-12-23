@@ -25,6 +25,8 @@ import {
   type Staff,
 } from "@/lib/staff";
 import { appliesTo, type AssignmentRow } from "@/lib/status";
+import { signedInWithoutPassword } from "@/lib/sign-in-method";
+import { supabaseAnonNoSession } from "@/lib/learner-auth";
 import { visibleToTeam } from "@/lib/private-courses";
 
 export type FormState = { error?: string; ok?: string };
@@ -63,6 +65,32 @@ export async function staffSignOut() {
   const sb = await supabaseServer();
   await sb.auth.signOut();
   redirect("/admin/login");
+}
+
+/** A manager changes their own password. */
+export async function changeMyPassword(_p: FormState, f: FormData): Promise<FormState> {
+  const s = await requireStaff();
+  // Not trimmed: spaces can be part of a password.
+  const current = String(f.get("current") ?? "");
+  const password = String(f.get("password") ?? "");
+  if (password.length < 8) return { error: "Use at least 8 characters for your new password." };
+  if (password !== String(f.get("again") ?? "")) return { error: "The two new passwords don't match. Type them again." };
+  if (!(await signedInWithoutPassword())) {
+    const { error } = await supabaseAnonNoSession().auth.signInWithPassword({ email: s.email, password: current });
+    if (error?.status === 429) return { error: "Too many tries. Wait a few minutes, then try again." };
+    if (error) return { error: "That isn't your current password. Forgot it? Sign out and use Email me a link." };
+  }
+  // As the manager, not the service role: this keeps them signed in here and signs out their other devices.
+  const { error } = await (await supabaseServer()).auth.updateUser({ password });
+  if (error) {
+    if (error.code === "same_password") return { error: "That's already your password. Pick a new one." };
+    if (error.code === "weak_password") return { error: "That password is too easy to guess. Try a longer one." };
+    if (error.code === "reauthentication_needed") return { error: "To keep your account safe, sign out, sign back in, then change it." };
+    console.error("change password", error.message);
+    return { error: "Couldn't change it just now. Please try again." };
+  }
+  await logEvent(s, "staff.password_change");
+  return { ok: "Password changed. Use the new one next time you sign in." };
 }
 
 export async function switchTeam(f: FormData) {

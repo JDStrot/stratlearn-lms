@@ -1,8 +1,11 @@
 // What the narrator says for each guide: the title, then every step, spelled the way it should sound.
-// Prints one JSON line per clip: { key, lang, text }. `key` names the audio file, so unchanged lines are never redone.
+// Prints one JSON line per clip: { key, lang, voice, text }. `key` names the audio file, so unchanged lines are never redone.
 import { createHash } from "node:crypto";
 import { MANAGER_GUIDES } from "../../src/lib/guides/managers.ts";
 import { WORKER_GUIDES } from "../../src/lib/guides/workers.ts";
+
+/** The narrators. Changing one re-records its lines, then refilm that language. */
+export const VOICES = { en: "am_puck", es: "ef_dora" };
 
 const COMMON = [
   [/\*\*/g, ""],
@@ -48,7 +51,7 @@ const ES = [
 ];
 
 export const spoken = (text, lang) => [...COMMON, ...(lang === "es" ? ES : EN)].reduce((s, [a, b]) => s.replace(a, b), text);
-export const clipKey = (text, lang) => createHash("sha1").update(`${lang}|${spoken(text, lang)}`).digest("hex").slice(0, 16);
+export const clipKey = (text, lang) => createHash("sha1").update(`${VOICES[lang]}|${spoken(text, lang)}`).digest("hex").slice(0, 16);
 /** The lines of one video: its title, then each step. */
 export const lines = (guide, lang) => [guide.title, ...guide.steps.map((s) => s.text)].map((t) => (lang === "es" && t.es) || t.en);
 export const videos = () => [
@@ -61,7 +64,7 @@ if (process.argv[1] === import.meta.filename) {
   for (const { guide, lang } of videos())
     for (const text of lines(guide, lang)) {
       const key = clipKey(text, lang);
-      if (!seen.has(key)) console.log(JSON.stringify({ key, lang, text: spoken(text, lang) }));
+      if (!seen.has(key)) console.log(JSON.stringify({ key, lang, voice: VOICES[lang], text: spoken(text, lang) }));
       seen.add(key);
     }
 }

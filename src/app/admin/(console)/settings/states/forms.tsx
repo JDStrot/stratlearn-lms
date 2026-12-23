@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState } from "react";
+import { keepChoices } from "@/lib/keep-choices";
 import { assignTraining, saveLocationPlace, type FormState } from "../../../actions";
 import { US_STATES } from "@/lib/state-rules";
 import { STATE_TZ, TIME_ZONES, tzName } from "@/lib/time-zones";
@@ -8,7 +9,7 @@ import { STATE_TZ, TIME_ZONES, tzName } from "@/lib/time-zones";
 export function PlaceForm({ id, state, city, timeZone, disabled }: { id: string; state: string | null; city: string | null; timeZone: string | null; disabled: boolean }) {
   const [s, action, pending] = useActionState<FormState, FormData>(saveLocationPlace, {});
   return (
-    <form action={action} className="flex flex-wrap items-end gap-2">
+    <form action={action} ref={keepChoices} className="flex flex-wrap items-end gap-2">
       <input type="hidden" name="id" value={id} />
       <label className="flex flex-col gap-1">
         <span className="label text-plum">State</span>

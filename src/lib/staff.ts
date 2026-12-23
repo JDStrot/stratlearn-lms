@@ -71,8 +71,9 @@ export async function requireStaff(): Promise<Staff> {
 
   const db = supabaseAdmin();
   const ORG_COLS = "id, name, join_code, default_language, login_settings, records_settings";
+  // In a fixed order (first joined first), so the team on screen never changes by itself after a save.
   const [{ data: rows }, { data: platform }] = await Promise.all([
-    db.from("staff_members").select(`org_id, role, location_ids, organizations(${ORG_COLS})`).eq("user_id", user.id),
+    db.from("staff_members").select(`org_id, role, location_ids, organizations(${ORG_COLS})`).eq("user_id", user.id).order("created_at").order("org_id"),
     db.from("platform_admins").select("user_id").eq("user_id", user.id).maybeSingle(),
   ]);
   const isPlatformAdmin = !!platform;

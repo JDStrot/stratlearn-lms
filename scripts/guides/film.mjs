@@ -57,7 +57,16 @@ export class Film {
     this.dirty = true;
   }
   async settle(ms = 250) {
-    await this.page.waitForLoadState("networkidle", { timeout: 6000 }).catch(() => {});
+    // Playwright's own "networkidle" only covers page loads, not saves and in-app links, so count requests.
+    if (!this.waiting) {
+      this.waiting = new Set();
+      this.context.on("request", (r) => this.waiting.add(r));
+      for (const done of ["requestfinished", "requestfailed"]) this.context.on(done, (r) => this.waiting.delete(r));
+      await this.page.waitForLoadState("networkidle", { timeout: 6000 }).catch(() => {});
+    }
+    const end = Date.now() + 10_000;
+    for (let quiet = 0; quiet < 3 && Date.now() < end; quiet = this.waiting.size ? 0 : quiet + 1) await this.page.waitForTimeout(60);
+    if (this.waiting.size) console.log(`still loading: ${[...this.waiting].map((r) => r.url()).join(" ")}`);
     await this.page.waitForTimeout(ms);
   }
   /** Shows a stand-in screen for something outside the app: a camera, an inbox, a printer box. */
