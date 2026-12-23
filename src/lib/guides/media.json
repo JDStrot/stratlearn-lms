@@ -1,0 +1,207 @@
+{
+ "add-a-list": {
+  "en": 23
+ },
+ "add-a-person": {
+  "en": 24
+ },
+ "add-manager": {
+  "en": 23
+ },
+ "add-optional-courses": {
+  "en": 14
+ },
+ "answer-questions": {
+  "en": 19
+ },
+ "ask-a-trainer": {
+  "en": 16,
+  "es": 17
+ },
+ "assign-a-pack": {
+  "en": 20
+ },
+ "assign-one-course": {
+  "en": 14
+ },
+ "audit-records": {
+  "en": 24
+ },
+ "certificate-branding": {
+  "en": 20
+ },
+ "change-language": {
+  "en": 14,
+  "es": 15
+ },
+ "change-password": {
+  "en": 23
+ },
+ "check-certificate": {
+  "en": 17
+ },
+ "choose-dashboard-panels": {
+  "en": 14
+ },
+ "company-documents": {
+  "en": 11,
+  "es": 13
+ },
+ "console-tour": {
+  "en": 25
+ },
+ "download-report": {
+  "en": 12
+ },
+ "due-dates-retraining": {
+  "en": 21
+ },
+ "edit-person": {
+  "en": 14
+ },
+ "email-password": {
+  "en": 19,
+  "es": 21
+ },
+ "find-people": {
+  "en": 16
+ },
+ "forgot-pin": {
+  "en": 22,
+  "es": 25
+ },
+ "get-certificate": {
+  "en": 17,
+  "es": 20
+ },
+ "get-help": {
+  "en": 22,
+  "es": 22
+ },
+ "give-more-tries": {
+  "en": 12
+ },
+ "home-page": {
+  "en": 22,
+  "es": 24
+ },
+ "limit-remove-manager": {
+  "en": 17
+ },
+ "manager-sign-in": {
+  "en": 23
+ },
+ "optional-courses": {
+  "en": 11,
+  "es": 13
+ },
+ "passing-score": {
+  "en": 19
+ },
+ "print-badges": {
+  "en": 16
+ },
+ "print-welcome-slips": {
+  "en": 15
+ },
+ "records-and-reports": {
+  "en": 22
+ },
+ "remove-assignment": {
+  "en": 11
+ },
+ "replace-badge": {
+  "en": 13
+ },
+ "reset-pin": {
+  "en": 16
+ },
+ "roles-locations": {
+  "en": 15
+ },
+ "see-whos-behind": {
+  "en": 15
+ },
+ "set-reminders": {
+  "en": 22
+ },
+ "set-trainers": {
+  "en": 29
+ },
+ "set-up-tablet": {
+  "en": 25
+ },
+ "share-badge": {
+  "en": 13,
+  "es": 16
+ },
+ "shared-tablet": {
+  "en": 18,
+  "es": 20
+ },
+ "sign-in-email": {
+  "en": 20,
+  "es": 22
+ },
+ "sign-in-face-id": {
+  "en": 20,
+  "es": 21
+ },
+ "sign-in-options": {
+  "en": 12
+ },
+ "sign-in-pin": {
+  "en": 21,
+  "es": 23
+ },
+ "sign-in-qr": {
+  "en": 11,
+  "es": 13
+ },
+ "sign-out": {
+  "en": 9,
+  "es": 10
+ },
+ "state-rules": {
+  "en": 20
+ },
+ "switch-teams": {
+  "en": 10
+ },
+ "take-a-course": {
+  "en": 23,
+  "es": 26
+ },
+ "take-it-again": {
+  "en": 15
+ },
+ "team-name-code": {
+  "en": 12
+ },
+ "try-again": {
+  "en": 17,
+  "es": 20
+ },
+ "turn-off-person": {
+  "en": 15
+ },
+ "unlock-person": {
+  "en": 13
+ },
+ "upload-policies": {
+  "en": 20
+ },
+ "use-dashboards": {
+  "en": 22
+ },
+ "view-as-worker": {
+  "en": 13
+ },
+ "worker-email-sign-in": {
+  "en": 20
+ },
+ "xp-pearls": {
+  "en": 15,
+  "es": 18
+ }
+}

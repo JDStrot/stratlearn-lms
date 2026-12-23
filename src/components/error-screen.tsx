@@ -36,7 +36,7 @@ export function ErrorScreen({ retry }: { retry?: () => void }) {
             </button>
           )}
           <Link href="/" className="btn btn-ghost">Home · Inicio</Link>
-          <Link href="/help" className="btn btn-ghost">Help · Ayuda</Link>
+          <Link href="/resources" className="btn btn-ghost">Help · Ayuda</Link>
         </div>
       </div>
     </main>

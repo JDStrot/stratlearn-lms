@@ -9,7 +9,7 @@ import { staffSignOut } from "@/app/admin/actions";
 type Who = { kind: "learner"; kiosk: boolean } | { kind: "staff" } | null;
 
 /** Who is signed in on this browser: a learner (PIN, QR, email...), a manager, or nobody. */
-async function whoIsSignedIn(): Promise<Who> {
+export async function whoIsSignedIn(): Promise<Who> {
   const learner = await readSession();
   if (learner) return { kind: "learner", kiosk: !!learner.kiosk };
   // Only ask Supabase when a manager sign-in cookie is present.
@@ -34,6 +34,8 @@ const link = "inline-flex min-h-[44px] items-center rounded-full px-3 text-plum 
 export async function SiteHeader({ es = false, extra }: { es?: boolean; extra?: React.ReactNode }) {
   const who = await whoIsSignedIn();
   const home = who?.kind === "learner" ? "/learn" : who?.kind === "staff" ? "/admin" : "/";
+
+  const resources = who?.kind === "staff" ? "/admin/help" : es ? "/resources?lang=es" : "/resources";
 
   let button: React.ReactNode;
   if (who?.kind === "learner" && who.kiosk) {
@@ -77,12 +79,23 @@ export async function SiteHeader({ es = false, extra }: { es?: boolean; extra?: 
                 <Link href="/admin" className={link}>Manager console</Link>
               </li>
             )}
+            <li>
+              <Link href={resources} className={link}>{es ? "Centro de recursos" : "Resource center"}</Link>
+            </li>
             {!(who?.kind === "learner" && who.kiosk) && (
               <li>
                 <Link href="/contact" className={link}>{es ? "Contáctanos" : "Contact us"}</Link>
               </li>
             )}
           </ul>
+          {/* Phones hide the text links above, so help gets its own button. */}
+          <Link
+            href={resources}
+            aria-label={es ? "Centro de recursos" : "Resource center"}
+            className={`${link} min-w-[44px] justify-center !px-2 md:hidden`}
+          >
+            <HelpIcon />
+          </Link>
           {who?.kind === "learner" && !who.kiosk && (
             <Link
               href="/learn/settings"
@@ -98,6 +111,15 @@ export async function SiteHeader({ es = false, extra }: { es?: boolean; extra?: 
         </nav>
       </div>
     </header>
+  );
+}
+
+function HelpIcon() {
+  return (
+    <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <circle cx="12" cy="12" r="10" />
+      <path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 2.5-3 4M12 17.5h.01" />
+    </svg>
   );
 }
 

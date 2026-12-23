@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState } from "react";
+import { keepChoices } from "@/lib/keep-choices";
 import type { FormState } from "../../actions";
 import { saveCertificate, saveNotify, saveQuiz, saveRecords, uploadDocument } from "../../settings-actions";
 import type { CertificateSettings, NotifySettings, QuizSettings, RecordsSettings } from "@/lib/org-settings";
@@ -17,7 +18,7 @@ const Save = ({ pending, disabled }: { pending: boolean; disabled: boolean }) =>
 export function NotifyForm({ v, disabled }: { v: NotifySettings; disabled: boolean }) {
   const [state, action, pending] = useForm(saveNotify);
   return (
-    <form action={action} className="grid gap-4">
+    <form action={action} ref={keepChoices} className="grid gap-4">
       <fieldset disabled={disabled} className="grid gap-4 md:grid-cols-2">
         <Field label="First reminder" hint="Days before it's due. 0 = no reminders before the due date">
           <input type="number" name="remindBefore" min={0} max={60} defaultValue={v.remind_before_days} className="field" />
@@ -44,7 +45,7 @@ export function NotifyForm({ v, disabled }: { v: NotifySettings; disabled: boole
 export function RecordsForm({ v, disabled }: { v: RecordsSettings; disabled: boolean }) {
   const [state, action, pending] = useForm(saveRecords);
   return (
-    <form action={action} className="grid gap-4">
+    <form action={action} ref={keepChoices} className="grid gap-4">
       <fieldset disabled={disabled} className="grid gap-4 md:grid-cols-2">
         <Field label="Team time zone" hint="For the console, CSV files and emailed reports. Each location uses its state's zone unless you change it in State rules">
           <select name="timeZone" defaultValue={v.time_zone} className="field">

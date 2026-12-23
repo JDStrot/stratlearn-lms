@@ -8,6 +8,7 @@ import { endSession, readSession, startSession } from "@/lib/session";
 import { learnerForAuthUser, providerFlags, supabaseAnonNoSession } from "@/lib/learner-auth";
 import { DEFAULT_LOGIN_SETTINGS, normalizePhone, type LoginSettings } from "@/lib/staff";
 import { siteOrigin } from "@/lib/origin";
+import { lockedMessage } from "@/lib/pin-lock";
 
 export type LoginState = { error?: string; ok?: string; step?: "code" };
 
@@ -39,8 +40,9 @@ export async function loginWithPin(_prev: LoginState, form: FormData): Promise<L
   }
   const match = Array.isArray(data) ? data[0] : null;
   if (!match) {
+    const locked = await lockedMessage(joinCode, who.username);
     return {
-      error: "That didn't match. Check your details, or ask your manager to reset your PIN.",
+      error: locked ?? "That didn't match. Check your details, or ask your manager to reset your PIN.",
     };
   }
 

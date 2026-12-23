@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState } from "react";
+import { keepChoices } from "@/lib/keep-choices";
 import { saveTrainingTiming, type FormState } from "../../../actions";
 import { Field, Notice } from "../../../ui";
 
@@ -9,7 +10,7 @@ type Settings = { default_due_days: number | null; grace_days: number; retrain_n
 export function TimingForm({ settings, disabled }: { settings: Settings; disabled: boolean }) {
   const [state, action, pending] = useActionState<FormState, FormData>(saveTrainingTiming, {});
   return (
-    <form action={action} className="grid gap-4">
+    <form action={action} ref={keepChoices} className="grid gap-4">
       <fieldset disabled={disabled} className="grid gap-4 md:grid-cols-3">
         <Field label="New training is due" hint="The starting choice on the Assign page">
           <select name="dueDays" defaultValue={settings.default_due_days == null ? "none" : String(settings.default_due_days)} className="field">

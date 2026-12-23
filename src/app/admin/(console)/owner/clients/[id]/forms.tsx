@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState } from "react";
+import { keepChoices } from "@/lib/keep-choices";
 import { setClientPacks, updateClientTeam, type OwnerState } from "../../../../owner-actions";
 import { Field, Notice } from "../../../../ui";
 import { PLAN_OPTIONS } from "../../new-client";
@@ -10,7 +11,7 @@ type Org = { id: string; name: string; plan: string; status: string; seat_limit:
 export function ClientForm({ org }: { org: Org }) {
   const [state, action, pending] = useActionState<OwnerState, FormData>(updateClientTeam, {});
   return (
-    <form action={action} className="grid gap-4 sm:grid-cols-2">
+    <form action={action} ref={keepChoices} className="grid gap-4 sm:grid-cols-2">
       <input type="hidden" name="id" value={org.id} />
       <Field label="Name"><input name="name" defaultValue={org.name} className="field" required /></Field>
       <Field label="Plan">

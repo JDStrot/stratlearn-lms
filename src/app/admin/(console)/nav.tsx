@@ -12,7 +12,7 @@ const LINKS = [
   ["/admin/questions", "Questions"],
   ["/admin/badges", "Print badges"],
   ["/admin/settings", "Team settings"],
-  ["/admin/help", "Help"],
+  ["/admin/help", "Resource center"],
 ] as const;
 
 export function AdminNav({ owner = false }: { owner?: boolean }) {
@@ -28,7 +28,7 @@ export function AdminNav({ owner = false }: { owner?: boolean }) {
               <Link
                 href={href}
                 aria-current={on ? "page" : undefined}
-                className={`inline-flex min-h-[40px] items-center rounded-full px-4 no-underline transition ${
+                className={`inline-flex min-h-[40px] items-center rounded-full px-3.5 no-underline transition ${
                   on ? "bg-plum text-white" : "text-plum hover:bg-mist"
                 }`}
               >

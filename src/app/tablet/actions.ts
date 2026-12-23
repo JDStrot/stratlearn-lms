@@ -3,6 +3,7 @@
 import { redirect } from "next/navigation";
 import { supabaseAdmin } from "@/lib/supabase/admin";
 import { startSession } from "@/lib/session";
+import { lockedMessage } from "@/lib/pin-lock";
 import { readTablet } from "@/lib/tablet";
 
 export type TabletState = { error?: string };
@@ -23,13 +24,14 @@ export async function tabletLogin(_p: TabletState, f: FormData): Promise<TabletS
     .eq("is_active", true)
     .maybeSingle();
   if (!person) return { error: "Tap your name again." };
+  const joinCode = (person.organizations as unknown as { join_code: string }).join_code;
   const { data } = await db.rpc("verify_learner_pin", {
-    p_join_code: (person.organizations as unknown as { join_code: string }).join_code,
+    p_join_code: joinCode,
     p_username: person.username,
     p_pin: pin,
   });
   const match = Array.isArray(data) ? data[0] : null;
-  if (!match) return { error: "That PIN didn't match. After 5 tries it locks for 15 minutes." };
+  if (!match) return { error: (await lockedMessage(joinCode, person.username)) ?? "That PIN didn't match. After 5 tries it locks for 15 minutes." };
   await startSession(match.learner_id, match.org_id, false, true);
   redirect("/learn");
 }

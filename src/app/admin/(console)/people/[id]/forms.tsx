@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState } from "react";
+import { keepChoices } from "@/lib/keep-choices";
 import { emailLearnerLink, resetPin, setLearnerPassword, updatePerson, type FormState, type PinState, type StaffState } from "../../../actions";
 import type { Person } from "../../../data";
 import { Field, Notice } from "../../../ui";
@@ -44,7 +45,7 @@ export function EditPerson({
 }) {
   const [state, action, pending] = useActionState<FormState, FormData>(updatePerson, {});
   return (
-    <form action={action} className="grid gap-4">
+    <form action={action} ref={keepChoices} className="grid gap-4">
       <input type="hidden" name="id" value={p.id} />
       <datalist id="role-list">{roles.map((r) => <option key={r} value={r} />)}</datalist>
       <datalist id="location-list">{locations.map((r) => <option key={r} value={r} />)}</datalist>
@@ -99,7 +100,7 @@ export function EmailSignIn({ id, email }: { id: string; email: string | null })
       {pw.password ? (
         <p role="status" className="rounded-[10px] border border-success/30 bg-success/5 px-4 py-3">
           New password: <b className="font-mono text-plum">{pw.password}</b>
-          <span className="block text-sm text-muted">Give it to them privately. They can change it under My sign-in.</span>
+          <span className="block text-sm text-muted">Give it to them privately. They can change it in their Settings.</span>
         </p>
       ) : (
         <Notice state={pw} />

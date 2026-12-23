@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { redirect } from "next/navigation";
 import { readSession } from "@/lib/session";
 import { SiteHeader } from "@/components/site-header";
@@ -36,7 +37,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ e
             </p>
             <p className="mt-3 text-center text-xs text-muted">
               By signing in you agree to the <a href="/terms">Terms</a> and <a href="/privacy">Privacy Policy</a>.{" "}
-              <a href="/help">Need help?</a>
+              <Link href="/resources?for=workers">Need help?</Link>
             </p>
           </section>
         </div>

@@ -1,8 +1,10 @@
 import Link from "next/link";
 import { PageHead } from "../../ui";
 import { PrintSnapshot } from "../../print-button";
+import { Library } from "@/app/resources/library";
+import { libraryProps } from "@/app/resources/library-data";
 
-export const metadata = { title: "STRATLEARN · Manager quick-start" };
+export const metadata = { title: "STRATLEARN · Resource center" };
 
 const STEPS: { title: string; body: React.ReactNode }[] = [
   {
@@ -98,12 +100,28 @@ const FIXES: [string, string][] = [
   ["You want to see what they see", "People > their name > View as."],
 ];
 
-export default function ManagerHelp() {
+/** Resource center inside the console: how-to guides with videos and FAQs, plus the one-page quick-start. */
+export default async function ManagerHelp({ searchParams }: { searchParams: Promise<{ tab?: string }> }) {
+  const quick = (await searchParams).tab === "quick-start";
+  const tab = (on: boolean) => `btn btn-sm ${on ? "btn-primary" : "btn-ghost"}`;
   return (
     <div>
-      <PageHead eyebrow="✦ Help" title={<>Manager <em>quick-start</em></>}>
-        <PrintSnapshot label="Print this guide" />
+      <PageHead eyebrow="✦ Resource center" title={quick ? <>Manager <em>quick-start</em></> : <>How to do <em>anything</em></>}>
+        {quick && <PrintSnapshot label="Print this guide" />}
       </PageHead>
+      <nav aria-label="Resource center" className="mb-8 flex flex-wrap gap-3 print:hidden">
+        <Link href="/admin/help" aria-current={quick ? undefined : "page"} className={tab(!quick)}>Guides and FAQs</Link>
+        <Link href="/admin/help?tab=quick-start" aria-current={quick ? "page" : undefined} className={tab(quick)}>Quick-start</Link>
+        <Link href="/resources?for=workers" className={tab(false)}>Worker guides</Link>
+      </nav>
+      {quick ? <QuickStart /> : <Library {...libraryProps("managers", false)} />}
+    </div>
+  );
+}
+
+function QuickStart() {
+  return (
+    <>
 
       <div className="doc !max-w-none">
         <ol className="!list-none !pl-0 grid gap-4 lg:grid-cols-2">
@@ -136,8 +154,8 @@ export default function ManagerHelp() {
             day for sign-in problems that stop your team from training.
           </li>
           <li>
-            Share the <Link href="/help">worker help page</Link> with your team. It answers the common sign-in questions in
-            English and Spanish.
+            Share the <Link href="/resources?for=workers">worker guides</Link> with your team. They have short videos in English
+            and Spanish.
           </li>
           <li>
             How we handle your team&apos;s data: <Link href="/client-agreement">client data agreement</Link> and{" "}
@@ -145,6 +163,6 @@ export default function ManagerHelp() {
           </li>
         </ul>
       </div>
-    </div>
+    </>
   );
 }
